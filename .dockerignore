@@ -1,0 +1,18 @@
+# Documentation
+docs/
+
+# AI assistant configuration
+CLAUDE.md
+AGENTS.md
+.claude/
+
+# Development files
+.git
+.github
+
+.env
+.env.local
+
+node_modules
+
+.next
