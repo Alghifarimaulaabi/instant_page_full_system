@@ -31,17 +31,17 @@
 - [ ✔ ] 1.5 Production hygiene: exclude docs/, CLAUDE.md, AGENTS.md, .claude/ dari build/deploy (bukan via .gitignore)
 - [ ] 1.6 Docker Compose lokal untuk Postgres + MinIO (dev)
 
-## Phase 2 — Database, Auth & persistensi situs `[pending]`
+## Phase 2 — Database, Auth & persistensi situs `[done]`
 
 **Goal:** User bisa daftar/login; Site tersimpan di Postgres dengan otorisasi kepemilikan.
 **Depends on:** Phase 1
 
-- [ ] 2.1 Prisma schema: User + tabel Auth.js (Account/Session/VerificationToken) + Site; migrasi awal
-- [ ] 2.2 Integrasi Auth.js (email/password + Google, adapter Prisma)
-- [ ] 2.3 Halaman login/register/forgot/reset + verifikasi email
-- [ ] 2.4 Middleware guard rute `/dashboard` & `/editor`
-- [ ] 2.5 Site API: `POST /api/sites`, `GET /api/sites`, `GET/PUT /api/sites/:id` dengan validasi (Zod) + cek kepemilikan
-- [ ] 2.6 Test: otorisasi (user tak bisa akses situs orang lain), alur auth
+- [ ✔ ] 2.1 Prisma schema: User + tabel Auth.js (Account/Session/VerificationToken) + Site; migrasi awal
+- [ ✔ ] 2.2 Integrasi Auth.js (email/password + Google, adapter Prisma)
+- [ ✔ ] 2.3 Halaman login/register/forgot/reset + verifikasi email
+- [ ✔ ] 2.4 Middleware guard rute `/dashboard` & `/editor`
+- [ ✔ ] 2.5 Site API: `POST /api/sites`, `GET /api/sites`, `GET/PUT /api/sites/:id` dengan validasi (Zod) + cek kepemilikan
+- [ ✔ ] 2.6 Test: otorisasi (user tak bisa akses situs orang lain), alur auth
 
 ## Phase 3 — Wizard + Editor terintegrasi DB `[pending]`
 
