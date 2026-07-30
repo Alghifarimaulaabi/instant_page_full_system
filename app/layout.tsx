@@ -24,7 +24,10 @@ export default function RootLayout({
       className={`${jakarta.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">
+<<<<<<< HEAD
         
+=======
+>>>>>>> origin/bagian-renri
         <NextAuthSessionProvider>{children}</NextAuthSessionProvider>
       </body>
     </html>

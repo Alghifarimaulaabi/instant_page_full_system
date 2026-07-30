@@ -54,3 +54,8 @@ Next.js 16 (App Router, standalone) + React 19 + Puck 0.20 + Tailwind 4 + Prisma
 | 2026-07-24 | Design system disatukan ke palet `themes`: ivory/forest/emerald + Plus Jakarta Sans. Token `--ip-*` dari `instant-page` dipetakan ke palet ini. | Konsisten dengan identitas brand marketing. |
 | 2026-07-24 | Bahasa UI v1: Indonesia saja. Dukungan EN masuk backlog (meski prototype themes punya ID/EN). | Fokus pasar & percepatan v1. |
 | 2026-07-24 | Niche/layout/tema/ContentPack didefinisikan di **kode**, bukan data user. Menambah niche = menambah file, bukan migrasi DB. | Menjaga model data user tetap sederhana. |
+| 2026-07-28 | Integrasi usulan `daffa.md`: penambahan tabel `Media` (metadata MinIO) & `ActivityLog` (audit log aktivitas pengguna). | Mengelola file MinIO secara terpusat & menyediakan histori audit sistem. |
+| 2026-07-28 | **FR-6**: Pre-publish slug editing & dialog konfirmasi publikasi sebelum situs go-live. | Fleksibilitas kustomisasi URL & pencegahan ketidaksengajaan publish. |
+| 2026-07-28 | **FR-12**: Alur Downgrade Site Selection — client dapat memilih situs yang tetap online saat downgrade langganan; situs selebihnya beralih ke `offline_downgraded`. | Perlindungan data pelanggan & kontrol status situs saat perubahan paket. |
+| 2026-07-28 | **FR-15 & NFR-7**: Moderasi Platform Superadmin — hak akses suspend & takedown situs melanggar pedoman secara seketika (instant SSR cache purge). | Menjaga integritas platform & kepatuhan hukum konten. |
+| 2026-07-28 | **FR-16**: Manajemen Akun & UU PDP — ubah email (verifikasi), ubah password, permohonan hapus akun, dan ekspor data pribadi dalam format JSON/ZIP. | Kepatuhan terhadap UU No. 27 Tahun 2022 tentang Perlindungan Data Pribadi (UU PDP). |

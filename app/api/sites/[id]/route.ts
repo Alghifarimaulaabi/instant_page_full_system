@@ -77,3 +77,37 @@ export async function PUT(
     return errorResponse("SERVER_ERROR", "Gagal memperbarui situs", 500);
   }
 }
+<<<<<<< HEAD
+=======
+
+// DELETE /api/sites/:id - Delete site and associated media (owner only)
+export async function DELETE(
+  _req: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  try {
+    const { id } = await params;
+    const authCheck = await requireSiteOwner(id);
+
+    if (!authCheck.authorized) {
+      return authCheck.response;
+    }
+
+    // Delete associated media records first
+    await prisma.media.deleteMany({
+      where: { siteId: id },
+    });
+
+    // Delete site record
+    await prisma.site.delete({
+      where: { id },
+    });
+
+    return successResponse({ deleted: true, id });
+  } catch (error) {
+    console.error("DELETE /api/sites/:id error:", error);
+    return errorResponse("SERVER_ERROR", "Gagal menghapus situs", 500);
+  }
+}
+
+>>>>>>> origin/bagian-renri

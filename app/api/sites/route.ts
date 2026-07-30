@@ -4,6 +4,10 @@ import { nanoid } from "nanoid";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { successResponse, errorResponse } from "@/lib/api-response";
+<<<<<<< HEAD
+=======
+import { buildInitialPuckData } from "@/lib/domain/content-packs";
+>>>>>>> origin/bagian-renri
 
 const createSiteSchema = z.object({
   title: z.string().min(1, "Judul situs wajib diisi"),
@@ -95,10 +99,19 @@ export async function POST(req: NextRequest) {
       if (attempts > 5) break;
     }
 
+<<<<<<< HEAD
     const initialDraftData = {
       content: [],
       root: { props: { title } },
     };
+=======
+    const initialDraftData = buildInitialPuckData({
+      businessTypeId,
+      layoutId,
+      themeId,
+      title,
+    });
+>>>>>>> origin/bagian-renri
 
     const site = await prisma.site.create({
       data: {

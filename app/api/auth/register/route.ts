@@ -35,7 +35,11 @@ export async function POST(req: NextRequest) {
       return errorResponse(
         "EMAIL_EXISTS",
         "Email sudah terdaftar. Silakan gunakan email lain atau login.",
+<<<<<<< HEAD
         400
+=======
+        409
+>>>>>>> origin/bagian-renri
       );
     }
 
