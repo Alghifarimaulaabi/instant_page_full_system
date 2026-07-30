@@ -4,6 +4,7 @@ import { nanoid } from "nanoid";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { successResponse, errorResponse } from "@/lib/api-response";
+import { buildInitialPuckData } from "@/lib/domain/content-packs";
 
 const createSiteSchema = z.object({
   title: z.string().min(1, "Judul situs wajib diisi"),
@@ -95,10 +96,12 @@ export async function POST(req: NextRequest) {
       if (attempts > 5) break;
     }
 
-    const initialDraftData = {
-      content: [],
-      root: { props: { title } },
-    };
+    const initialDraftData = buildInitialPuckData({
+      businessTypeId,
+      layoutId,
+      themeId,
+      title,
+    });
 
     const site = await prisma.site.create({
       data: {

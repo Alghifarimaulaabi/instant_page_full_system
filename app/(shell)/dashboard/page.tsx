@@ -35,6 +35,30 @@ export default function DashboardPage() {
   const [creating, setCreating] = useState(false);
   const [modalError, setModalError] = useState<string | null>(null);
 
+  // Modal State for Site Deletion
+  const [siteToDelete, setSiteToDelete] = useState<Site | null>(null);
+  const [deleting, setDeleting] = useState(false);
+
+  const handleDeleteSite = async () => {
+    if (!siteToDelete) return;
+    setDeleting(true);
+    try {
+      const res = await fetch(`/api/sites/${siteToDelete.id}`, { method: "DELETE" });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setSites((prev) => prev.filter((s) => s.id !== siteToDelete.id));
+        setSiteToDelete(null);
+      } else {
+        alert(data.error?.message || "Gagal menghapus situs");
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Terjadi kesalahan jaringan saat menghapus situs");
+    } finally {
+      setDeleting(false);
+    }
+  };
+
   // Fetch user sites
   const fetchSites = async () => {
     setLoading(true);
@@ -309,13 +333,20 @@ export default function DashboardPage() {
                     </span>
 
                     <div className="flex gap-2">
-                      <Link
+                      <button
+                        onClick={() => setSiteToDelete(site)}
+                        className="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-red-600 hover:bg-red-50 border border-red-200 transition-all cursor-pointer flex items-center gap-1"
+                        title="Hapus Situs"
+                      >
+                        🗑️ Hapus
+                      </button>
+                      <a
                         href={`/editor/${site.id}`}
-                        className="px-3 py-1.5 rounded-lg text-xs font-semibold text-white shadow hover:opacity-95 transition-all"
+                        className="px-3 py-1.5 rounded-lg text-xs font-semibold text-white shadow hover:opacity-95 transition-all flex items-center gap-1"
                         style={{ backgroundColor: "var(--ip-primary)" }}
                       >
-                        Edit Situs
-                      </Link>
+                        ✏️ Edit Situs
+                      </a>
                     </div>
                   </div>
                 </div>
@@ -449,6 +480,44 @@ export default function DashboardPage() {
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* Modal: Konfirmasi Hapus Situs */}
+      {siteToDelete && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in duration-150">
+          <div className="w-full max-w-md p-6 bg-white rounded-2xl shadow-2xl border border-gray-100 space-y-4">
+            <div className="flex items-center gap-3 text-red-600">
+              <div className="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center text-xl font-bold">
+                🗑️
+              </div>
+              <div>
+                <h3 className="text-base font-bold text-gray-900">Hapus Situs Ini?</h3>
+                <p className="text-xs text-gray-500">Tindakan ini tidak dapat dibatalkan</p>
+              </div>
+            </div>
+
+            <p className="text-xs text-gray-600 leading-relaxed bg-gray-50 p-3 rounded-xl border border-gray-200">
+              Apakah Anda yakin ingin menghapus situs <strong className="text-gray-900">"{siteToDelete.title}"</strong> (<code>instan.page/{siteToDelete.slug}</code>)? Seluruh data layout & media akan dihapus permanen.
+            </p>
+
+            <div className="flex items-center justify-end gap-2 pt-2">
+              <button
+                onClick={() => setSiteToDelete(null)}
+                disabled={deleting}
+                className="px-4 py-2 rounded-xl text-xs font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 transition-all cursor-pointer"
+              >
+                Batal
+              </button>
+              <button
+                onClick={handleDeleteSite}
+                disabled={deleting}
+                className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-red-600 hover:bg-red-700 transition-all disabled:opacity-50 flex items-center gap-1.5 cursor-pointer shadow-sm"
+              >
+                {deleting ? "Menghapus..." : "Ya, Hapus Permanen"}
+              </button>
+            </div>
           </div>
         </div>
       )}

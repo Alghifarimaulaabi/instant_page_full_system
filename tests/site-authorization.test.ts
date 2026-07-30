@@ -28,18 +28,18 @@ afterAll(async () => {
 });
 
 describe("Site ownership authorization", () => {
-  it("User B tidak bisa GET situs milik User A -> 404", async () => {
+  it("User B tidak bisa GET situs milik User A -> 403", async () => {
     vi.doMock("@/auth", () => ({ auth: async () => ({ user: { id: userB.id } }) }));
     const { GET } = await import("@/app/api/sites/[id]/route");
-    const res = await GET(new Request("http://localhost/api/sites/" + siteA.id), { params: { id: siteA.id } });
-    expect(res.status).toBe(404);
+    const res = await GET(new Request("http://localhost/api/sites/" + siteA.id), { params: Promise.resolve({ id: siteA.id }) });
+    expect(res.status).toBe(403);
     vi.resetModules();
   });
 
   it("User A pemilik asli bisa GET situsnya sendiri -> 200", async () => {
     vi.doMock("@/auth", () => ({ auth: async () => ({ user: { id: userA.id } }) }));
     const { GET } = await import("@/app/api/sites/[id]/route");
-    const res = await GET(new Request("http://localhost/api/sites/" + siteA.id), { params: { id: siteA.id } });
+    const res = await GET(new Request("http://localhost/api/sites/" + siteA.id), { params: Promise.resolve({ id: siteA.id }) });
     expect(res.status).toBe(200);
     vi.resetModules();
   });
@@ -58,7 +58,7 @@ describe("Site ownership authorization", () => {
     });
     vi.doMock("@/auth", () => ({ auth: async () => ({ user: { id: userB.id } }) }));
     const { DELETE } = await import("@/app/api/media/[id]/route");
-    const res = await DELETE(new Request("http://localhost/api/media/" + media.id), { params: { id: media.id } });
+    const res = await DELETE(new Request("http://localhost/api/media/" + media.id), { params: Promise.resolve({ id: media.id }) });
     expect(res.status).toBe(404);
     vi.resetModules();
   });

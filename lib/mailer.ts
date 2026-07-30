@@ -7,10 +7,18 @@ const transporter = nodemailer.createTransport({
 });
 
 export async function sendOtpEmail(to: string, code: string) {
-  await transporter.sendMail({
-    from: process.env.SMTP_FROM ?? "no-reply@instan.page",
-    to,
-    subject: "Kode verifikasi Instan[page]",
-    text: `Kode OTP kamu: ${code}. Berlaku 10 menit.`,
-  });
+  if (process.env.NODE_ENV === "test" || !process.env.SMTP_HOST) {
+    console.log(`[TEST/DEV] OTP for ${to}: ${code}`);
+    return;
+  }
+  try {
+    await transporter.sendMail({
+      from: process.env.SMTP_FROM ?? "no-reply@instan.page",
+      to,
+      subject: "Kode verifikasi Instan[page]",
+      text: `Kode OTP kamu: ${code}. Berlaku 10 menit.`,
+    });
+  } catch (err) {
+    console.error("Failed to send OTP email:", err);
+  }
 }

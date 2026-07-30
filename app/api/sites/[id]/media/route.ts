@@ -4,7 +4,7 @@ import { NextResponse } from "next/server";
 
 export async function GET(
   _req: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   const session = await auth();
   if (!session?.user?.id) {
@@ -14,8 +14,10 @@ export async function GET(
     );
   }
 
+  const { id } = await params;
+
   const site = await prisma.site.findFirst({
-    where: { id: params.id, userId: session.user.id },
+    where: { id, userId: session.user.id },
   });
   if (!site) {
     return NextResponse.json(
@@ -25,7 +27,7 @@ export async function GET(
   }
 
   const media = await prisma.media.findMany({
-    where: { siteId: params.id },
+    where: { siteId: id },
     orderBy: { uploadedAt: "desc" },
   });
 
