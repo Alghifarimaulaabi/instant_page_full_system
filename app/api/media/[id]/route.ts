@@ -1,23 +1,33 @@
-// app/api/media/[id]/route.ts
-import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { deleteFromMinio } from "@/lib/minio";
+import { NextResponse } from "next/server";
 
-export async function DELETE(req: NextRequest, { params }: { params: { id: string } }) {
+export async function DELETE(
+  _req: Request,
+  { params }: { params: { id: string } }
+) {
   const session = await auth();
   if (!session?.user?.id) {
-    return NextResponse.json({ success: false, data: null, error: { code: "UNAUTHORIZED", message: "Login dulu" } }, { status: 401 });
+    return NextResponse.json(
+      { success: false, data: null, error: { code: "UNAUTHORIZED", message: "Login dulu" } },
+      { status: 401 }
+    );
   }
 
-  // join lewat Site untuk validasi kepemilikan (Media tidak punya userId langsung)
-  const media = await prisma.media.findUnique({ where: { id: params.id }, include: { site: true } });
-  if (!media || media.site.userId !== session.user.id) {
-    return NextResponse.json({ success: false, data: null, error: { code: "NOT_FOUND", message: "Media tidak ditemukan" } }, { status: 404 });
+  // Cek kepemilikan lewat relasi Media -> Site -> User (bukan cuma cek Media.id)
+  const media = await prisma.media.findFirst({
+    where: { id: params.id, site: { userId: session.user.id } },
+  });
+  if (!media) {
+    return NextResponse.json(
+      { success: false, data: null, error: { code: "NOT_FOUND", message: "Media tidak ditemukan" } },
+      { status: 404 }
+    );
   }
 
   await deleteFromMinio(media.filename);
-  await prisma.media.delete({ where: { id: params.id } });
+  await prisma.media.delete({ where: { id: media.id } });
 
-  return NextResponse.json({ success: true, data: { id: params.id, deleted: true } });
+  return NextResponse.json({ success: true, data: { deleted: true }, error: null, meta: {} });
 }

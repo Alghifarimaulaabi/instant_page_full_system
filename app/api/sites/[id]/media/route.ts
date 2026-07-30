@@ -1,19 +1,33 @@
-// app/api/sites/[id]/media/route.ts
-import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
+import { NextResponse } from "next/server";
 
-export async function GET(req: NextRequest, { params }: { params: { id: string } }) {
+export async function GET(
+  _req: Request,
+  { params }: { params: { id: string } }
+) {
   const session = await auth();
   if (!session?.user?.id) {
-    return NextResponse.json({ success: false, data: null, error: { code: "UNAUTHORIZED", message: "Login dulu" } }, { status: 401 });
+    return NextResponse.json(
+      { success: false, data: null, error: { code: "UNAUTHORIZED", message: "Login dulu" } },
+      { status: 401 }
+    );
   }
 
-  const site = await prisma.site.findFirst({ where: { id: params.id, userId: session.user.id } });
+  const site = await prisma.site.findFirst({
+    where: { id: params.id, userId: session.user.id },
+  });
   if (!site) {
-    return NextResponse.json({ success: false, data: null, error: { code: "NOT_FOUND", message: "Situs tidak ditemukan" } }, { status: 404 });
+    return NextResponse.json(
+      { success: false, data: null, error: { code: "NOT_FOUND", message: "Situs tidak ditemukan" } },
+      { status: 404 }
+    );
   }
 
-  const media = await prisma.media.findMany({ where: { siteId: params.id }, orderBy: { uploadedAt: "desc" } });
-  return NextResponse.json({ success: true, data: media });
+  const media = await prisma.media.findMany({
+    where: { siteId: params.id },
+    orderBy: { uploadedAt: "desc" },
+  });
+
+  return NextResponse.json({ success: true, data: media, error: null, meta: {} });
 }
