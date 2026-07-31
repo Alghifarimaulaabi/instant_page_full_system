@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
-
+import PublishModal from "@/components/editor/PublishModal";
 interface Site {
   id: string;
   slug: string;
@@ -25,6 +25,9 @@ export default function DashboardPage() {
   const [sites, setSites] = useState<Site[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  // Modal State for Pre-Publishing Site
+  const [siteToPublish, setSiteToPublish] = useState<Site | null>(null);
 
   // Modal State for New Site Creation
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -334,6 +337,13 @@ export default function DashboardPage() {
 
                     <div className="flex gap-2">
                       <button
+                        onClick={() => setSiteToPublish(site)}
+                        className="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-sky-700 hover:bg-sky-50 border border-sky-200 transition-all cursor-pointer flex items-center gap-1"
+                        title="Publikasikan Situs"
+                      >
+                        🌐 Publish
+                      </button>
+                      <button
                         onClick={() => setSiteToDelete(site)}
                         className="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-red-600 hover:bg-red-50 border border-red-200 transition-all cursor-pointer flex items-center gap-1"
                         title="Hapus Situs"
@@ -520,6 +530,31 @@ export default function DashboardPage() {
             </div>
           </div>
         </div>
+      )}
+      {/* Modal: Pre-Publish Slug & Konfirmasi */}
+      {siteToPublish && (
+        <PublishModal
+          siteId={siteToPublish.id}
+          siteTitle={siteToPublish.title}
+          currentSlug={siteToPublish.slug}
+          open={!!siteToPublish}
+          onClose={() => setSiteToPublish(null)}
+          onPublished={(updated) => {
+            setSites((prev) =>
+              prev.map((s) =>
+                s.id === siteToPublish.id
+                  ? {
+                      ...s,
+                      slug: updated.slug,
+                      status: updated.status,
+                      publishedAt: updated.publishedAt || s.publishedAt,
+                    }
+                  : s
+              )
+            );
+            setSiteToPublish(null);
+          }}
+        />
       )}
     </div>
   );

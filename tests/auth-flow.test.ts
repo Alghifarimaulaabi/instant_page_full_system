@@ -1,4 +1,5 @@
 import { describe, it, expect, afterAll } from "vitest";
+import { NextRequest } from "next/server";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
 import { POST as registerHandler } from "@/app/api/auth/register/route";
@@ -15,7 +16,7 @@ afterAll(async () => {
 
 describe("Alur registrasi", () => {
   it("Register menyimpan passwordHash ter-hash, bukan plaintext", async () => {
-    const req = new Request("http://localhost/api/auth/register", {
+    const req = new NextRequest("http://localhost/api/auth/register", {
       method: "POST",
       body: JSON.stringify({ email: testEmail, password: "password123", name: "Test User" }),
     });
@@ -28,7 +29,7 @@ describe("Alur registrasi", () => {
   });
 
   it("Register dengan email yang sama -> 409", async () => {
-    const req = new Request("http://localhost/api/auth/register", {
+    const req = new NextRequest("http://localhost/api/auth/register", {
       method: "POST",
       body: JSON.stringify({ email: testEmail, password: "password123" }),
     });

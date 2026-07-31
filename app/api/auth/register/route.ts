@@ -3,6 +3,7 @@ import { z } from "zod";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
 import { successResponse, errorResponse } from "@/lib/api-response";
+import { logActivity } from "@/lib/activity-logger";
 
 const registerSchema = z.object({
   email: z.string().email("Format email tidak valid"),
@@ -54,6 +55,8 @@ export async function POST(req: NextRequest) {
         createdAt: true,
       },
     });
+
+    await logActivity(user.id, "REGISTER_SUCCESS", { email: user.email });
 
     return successResponse(user, 201);
   } catch (error) {

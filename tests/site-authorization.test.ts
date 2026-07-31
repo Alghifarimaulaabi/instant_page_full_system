@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
+import { NextRequest } from "next/server";
 import { prisma } from "@/lib/prisma";
 
 let userA: { id: string };
@@ -31,7 +32,7 @@ describe("Site ownership authorization", () => {
   it("User B tidak bisa GET situs milik User A -> 403", async () => {
     vi.doMock("@/auth", () => ({ auth: async () => ({ user: { id: userB.id } }) }));
     const { GET } = await import("@/app/api/sites/[id]/route");
-    const res = await GET(new Request("http://localhost/api/sites/" + siteA.id), { params: Promise.resolve({ id: siteA.id }) });
+    const res = await GET(new NextRequest("http://localhost/api/sites/" + siteA.id), { params: Promise.resolve({ id: siteA.id }) });
     expect(res.status).toBe(403);
     vi.resetModules();
   });
@@ -39,7 +40,7 @@ describe("Site ownership authorization", () => {
   it("User A pemilik asli bisa GET situsnya sendiri -> 200", async () => {
     vi.doMock("@/auth", () => ({ auth: async () => ({ user: { id: userA.id } }) }));
     const { GET } = await import("@/app/api/sites/[id]/route");
-    const res = await GET(new Request("http://localhost/api/sites/" + siteA.id), { params: Promise.resolve({ id: siteA.id }) });
+    const res = await GET(new NextRequest("http://localhost/api/sites/" + siteA.id), { params: Promise.resolve({ id: siteA.id }) });
     expect(res.status).toBe(200);
     vi.resetModules();
   });

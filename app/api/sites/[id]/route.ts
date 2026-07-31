@@ -3,6 +3,7 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { requireSiteOwner } from "@/lib/auth/require-site-owner";
 import { successResponse, errorResponse } from "@/lib/api-response";
+import { logActivity } from "@/lib/activity-logger";
 
 const updateSiteSchema = z.object({
   title: z.string().optional(),
@@ -100,6 +101,8 @@ export async function DELETE(
     await prisma.site.delete({
       where: { id },
     });
+
+    await logActivity(authCheck.user!.id, "DELETE_SITE", { siteId: id });
 
     return successResponse({ deleted: true, id });
   } catch (error) {

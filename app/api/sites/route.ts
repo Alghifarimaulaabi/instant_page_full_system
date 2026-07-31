@@ -5,6 +5,7 @@ import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { successResponse, errorResponse } from "@/lib/api-response";
 import { buildInitialPuckData } from "@/lib/domain/content-packs";
+import { logActivity } from "@/lib/activity-logger";
 
 const createSiteSchema = z.object({
   title: z.string().min(1, "Judul situs wajib diisi"),
@@ -115,6 +116,12 @@ export async function POST(req: NextRequest) {
         draftData: initialDraftData,
         status: "draft",
       },
+    });
+
+    await logActivity(session.user.id, "CREATE_SITE", {
+      siteId: site.id,
+      slug: site.slug,
+      title: site.title,
     });
 
     return successResponse(

@@ -5,7 +5,7 @@ import { Puck } from "@puckeditor/core";
 import type { Data } from "@puckeditor/core";
 import "@puckeditor/core/dist/index.css";
 import { config } from "@/lib/puck/config";
-
+import PublishModal from "./PublishModal";
 interface PuckEditorClientProps {
   siteId: string;
   initialTitle: string;
@@ -37,7 +37,7 @@ export default function PuckEditorClient({
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const [showPublishModal, setShowPublishModal] = useState(false);
-  const [isPublishing, setIsPublishing] = useState(false);
+  const [currentSlug, setCurrentSlug] = useState(slug);
 
   const saveTimerRef = useRef<NodeJS.Timeout | null>(null);
   const isFirstRenderRef = useRef(true);
@@ -143,15 +143,6 @@ export default function PuckEditorClient({
     }
   };
 
-  // Publish site action
-  const handlePublishSite = async () => {
-    setIsPublishing(true);
-    const success = await saveToDatabase(data, title, { status: "published" });
-    setIsPublishing(false);
-    if (success) {
-      setShowPublishModal(false);
-    }
-  };
 
   useEffect(() => {
     return () => {
@@ -313,50 +304,19 @@ export default function PuckEditorClient({
       )}
 
       {/* MODAL 2: Confirmation Modal for Publishing Site */}
-      {showPublishModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 animate-in fade-in duration-200">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-100 space-y-4">
-            <div className="flex items-center gap-3 text-sky-600">
-              <div className="w-10 h-10 rounded-full bg-sky-100 flex items-center justify-center text-xl font-bold">
-                🌐
-              </div>
-              <div>
-                <h3 className="text-base font-bold text-gray-900">Publikasikan Situs?</h3>
-                <p className="text-xs text-gray-500">Situs akan dapat diakses publik oleh siapa saja</p>
-              </div>
-            </div>
+<PublishModal
+  siteId={siteId}
+  siteTitle={title}
+  currentSlug={currentSlug}
+  open={showPublishModal}
+  onClose={() => setShowPublishModal(false)}
+        onPublished={(updated: { slug: string; status: string; publishedAt?: string }) => {
+          setStatus(updated.status);
+          setCurrentSlug(updated.slug);
+          if (onSaveCompleted) onSaveCompleted(updated);
+        }}
+/>    
 
-            <div className="text-xs text-gray-600 leading-relaxed bg-sky-50/70 p-3 rounded-xl border border-sky-100 space-y-1">
-              <p>Situs <strong className="text-gray-900">"{title}"</strong> akan diterbitkan dan siap menerima statistik kunjungan.</p>
-              <p className="text-[11px] text-sky-800 font-mono pt-1">URL Publik: instan.page/{slug}</p>
-            </div>
-
-            <div className="flex items-center justify-end gap-2 pt-2">
-              <button
-                onClick={() => setShowPublishModal(false)}
-                disabled={isPublishing}
-                className="px-4 py-2 rounded-xl text-xs font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 transition-all cursor-pointer"
-              >
-                Kembali ke Draft
-              </button>
-              <button
-                onClick={handlePublishSite}
-                disabled={isPublishing}
-                className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-emerald-700 hover:bg-emerald-800 transition-all disabled:opacity-50 flex items-center gap-1.5 cursor-pointer shadow-sm"
-              >
-                {isPublishing ? (
-                  <>
-                    <span className="animate-spin w-3 h-3 border-2 border-white border-t-transparent rounded-full" />
-                    Memproses...
-                  </>
-                ) : (
-                  "Ya, Publikasikan Sekarang"
-                )}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
+</div>
   );
 }
