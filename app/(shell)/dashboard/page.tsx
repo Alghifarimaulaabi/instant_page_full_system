@@ -1,11 +1,12 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
 import PublishModal from "@/components/editor/PublishModal";
 import UnpublishModal from "@/components/editor/UnpublishModal";
+
 interface Site {
   id: string;
   slug: string;
@@ -19,54 +20,122 @@ interface Site {
   updatedAt: string;
 }
 
+interface Lead {
+  id: string;
+  siteId: string;
+  name?: string | null;
+  phone?: string | null;
+  message?: string | null;
+  status: string;
+  createdAt: string;
+  site?: {
+    title: string;
+    slug: string;
+  };
+}
+
+interface ActivityLogItem {
+  id: string;
+  activity: string;
+  details?: any;
+  createdAt: string;
+}
+
 export default function DashboardPage() {
   const router = useRouter();
   const { data: session, status } = useSession();
 
+  // Active View Tab State
+  const [activeView, setActiveView] = useState<
+    "overview" | "pages" | "leads" | "templates" | "billing" | "settings" | "logs"
+  >("overview");
+
+  // Theme & Language State
+  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [language, setLanguage] = useState<"id" | "en">("id");
+
+  // Sidebar & Dropdown States
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
+  const [notifMenuOpen, setNotifMenuOpen] = useState(false);
+
+  // Core Data States
   const [sites, setSites] = useState<Site[]>([]);
+  const [leads, setLeads] = useState<Lead[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  // Modal State for Pre-Publishing Site
+  // Search & Filter States
+  const [globalSearch, setGlobalSearch] = useState("");
+  const [pageFilter, setPageFilter] = useState("all");
+  const [pageSearch, setPageSearch] = useState("");
+  const [pageSort, setPageSort] = useState("updated");
+
+  // Lead Filter States
+  const [leadSearch, setLeadSearch] = useState("");
+  const [leadStatusFilter, setLeadStatusFilter] = useState("all");
+
+  // Activity Logs
+  const [activityLogs, setActivityLogs] = useState<ActivityLogItem[]>([]);
+  const [loadingLogs, setLoadingLogs] = useState(false);
+
+  // Modals
   const [siteToPublish, setSiteToPublish] = useState<Site | null>(null);
-
-  // Modal State for Unpublishing Site
   const [siteToUnpublish, setSiteToUnpublish] = useState<Site | null>(null);
+  const [siteToDelete, setSiteToDelete] = useState<Site | null>(null);
+  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
 
-  // Modal State for New Site Creation
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  // New Site Form
   const [newTitle, setNewTitle] = useState("");
   const [newBusinessType, setNewBusinessType] = useState("klinik-gigi");
   const [newLayout, setNewLayout] = useState("classic");
   const [newTheme, setNewTheme] = useState("forest");
   const [creating, setCreating] = useState(false);
-  const [modalError, setModalError] = useState<string | null>(null);
+  const [createError, setCreateError] = useState<string | null>(null);
 
-  // Modal State for Site Deletion
-  const [siteToDelete, setSiteToDelete] = useState<Site | null>(null);
-  const [deleting, setDeleting] = useState(false);
+  // Settings Form States
+  const [profileName, setProfileName] = useState("");
+  const [profileEmail, setProfileEmail] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [settingsStatus, setSettingsStatus] = useState<string | null>(null);
+  const [settingsLoading, setSettingsLoading] = useState(false);
 
-  const handleDeleteSite = async () => {
-    if (!siteToDelete) return;
-    setDeleting(true);
-    try {
-      const res = await fetch(`/api/sites/${siteToDelete.id}`, { method: "DELETE" });
-      const data = await res.json();
-      if (res.ok && data.success) {
-        setSites((prev) => prev.filter((s) => s.id !== siteToDelete.id));
-        setSiteToDelete(null);
-      } else {
-        alert(data.error?.message || "Gagal menghapus situs");
-      }
-    } catch (err) {
-      console.error(err);
-      alert("Terjadi kesalahan jaringan saat menghapus situs");
-    } finally {
-      setDeleting(false);
-    }
+  // Toast Notification State
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  const showToast = (msg: string) => {
+    setToastMessage(msg);
+    setTimeout(() => setToastMessage(null), 3500);
   };
 
-  // Fetch user sites
+  // Close dropdowns on outside click
+  const accountMenuRef = useRef<HTMLDivElement>(null);
+  const notifMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (accountMenuRef.current && !accountMenuRef.current.contains(e.target as Node)) {
+        setAccountMenuOpen(false);
+      }
+      if (notifMenuRef.current && !notifMenuRef.current.contains(e.target as Node)) {
+        setNotifMenuOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  // Theme & Language attribute sync
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+  }, [theme]);
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-language", language);
+  }, [language]);
+
+  // Fetch Sites Data
   const fetchSites = async () => {
     setLoading(true);
     setError(null);
@@ -86,16 +155,43 @@ export default function DashboardPage() {
     }
   };
 
+  // Fetch Activity Logs
+  const fetchActivityLogs = async () => {
+    setLoadingLogs(true);
+    try {
+      const res = await fetch("/api/activity-logs");
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setActivityLogs(data.data || []);
+      }
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setLoadingLogs(false);
+    }
+  };
+
   useEffect(() => {
     if (status === "authenticated") {
       fetchSites();
+      if (session?.user) {
+        setProfileName(session.user.name || "");
+        setProfileEmail(session.user.email || "");
+      }
     }
-  }, [status]);
+  }, [status, session]);
 
+  useEffect(() => {
+    if (activeView === "logs" && status === "authenticated") {
+      fetchActivityLogs();
+    }
+  }, [activeView, status]);
+
+  // Handle Create Site
   const handleCreateSite = async (e: React.FormEvent) => {
     e.preventDefault();
     setCreating(true);
-    setModalError(null);
+    setCreateError(null);
 
     try {
       const res = await fetch("/api/sites", {
@@ -112,19 +208,150 @@ export default function DashboardPage() {
       const data = await res.json();
 
       if (res.ok && data.success) {
-        setIsModalOpen(false);
+        setIsCreateModalOpen(false);
         setNewTitle("");
+        fetchSites();
+        showToast("Landing page baru berhasil dibuat!");
         router.push(`/editor/${data.data.id}`);
       } else {
-        setModalError(data.error?.message || "Gagal membuat situs baru");
-        setCreating(false);
+        setCreateError(data.error?.message || "Gagal membuat situs baru");
       }
     } catch (err) {
       console.error(err);
-      setModalError("Terjadi kesalahan jaringan saat membuat situs");
+      setCreateError("Terjadi kesalahan jaringan");
+    } finally {
       setCreating(false);
     }
   };
+
+  // Handle Delete Site
+  const handleDeleteSite = async (siteId: string) => {
+    try {
+      const res = await fetch(`/api/sites/${siteId}`, { method: "DELETE" });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setSiteToDelete(null);
+        fetchSites();
+        showToast("Situs berhasil dihapus");
+      } else {
+        alert(data.error?.message || "Gagal menghapus situs");
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Terjadi kesalahan jaringan");
+    }
+  };
+
+  // Handle Duplicate Site
+  const handleDuplicateSite = async (siteId: string) => {
+    try {
+      const res = await fetch(`/api/sites/${siteId}/duplicate`, { method: "POST" });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        fetchSites();
+        showToast("Situs berhasil diduplikasi!");
+      } else {
+        alert(data.error?.message || "Gagal menduplikasi situs");
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  // Handle Archive Site
+  const handleArchiveSite = async (siteId: string) => {
+    try {
+      const res = await fetch(`/api/sites/${siteId}/archive`, { method: "POST" });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        fetchSites();
+        showToast("Situs dipindahkan ke arsip");
+      } else {
+        alert(data.error?.message || "Gagal mengarsipkan situs");
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  // Settings Handlers
+  const handlePasswordChange = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSettingsLoading(true);
+    setSettingsStatus(null);
+
+    try {
+      const res = await fetch("/api/user/password", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ currentPassword, newPassword }),
+      });
+
+      const data = await res.json();
+
+      if (res.ok && data.success) {
+        setSettingsStatus("✔ Kata sandi berhasil diperbarui!");
+        setCurrentPassword("");
+        setNewPassword("");
+        showToast("Kata sandi berhasil diperbarui!");
+      } else {
+        setSettingsStatus(`❌ ${data.error?.message || "Gagal memperbarui kata sandi"}`);
+      }
+    } catch (err) {
+      console.error(err);
+      setSettingsStatus("❌ Terjadi kesalahan koneksi");
+    } finally {
+      setSettingsLoading(false);
+    }
+  };
+
+  const handleExportData = async () => {
+    try {
+      const res = await fetch("/api/user/export-data", { method: "POST" });
+      if (res.ok) {
+        const blob = await res.blob();
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `instanpage-data-export-${Date.now()}.json`;
+        a.click();
+        showToast("Data akun berhasil diunduh");
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Gagal melakukan export data");
+    }
+  };
+
+  const handleDeleteAccountRequest = async () => {
+    if (!confirm("Apakah Anda yakin ingin mengajukan penghapusan akun?")) return;
+    try {
+      const res = await fetch("/api/user/delete-request", { method: "POST" });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        alert("Permohonan penghapusan akun berhasil dicatat.");
+      } else {
+        alert(data.error?.message || "Gagal mengajukan penghapusan akun");
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  // Filtered Sites Computation
+  const filteredSites = sites.filter((site) => {
+    const matchesFilter =
+      pageFilter === "all" ||
+      site.status === pageFilter;
+    const matchesSearch =
+      site.title.toLowerCase().includes((pageSearch || globalSearch).toLowerCase()) ||
+      site.slug.toLowerCase().includes((pageSearch || globalSearch).toLowerCase());
+    return matchesFilter && matchesSearch;
+  });
+
+  const liveSitesCount = sites.filter((s) => s.status === "published").length;
+  const draftSitesCount = sites.filter((s) => s.status === "draft").length;
+  const archivedSitesCount = sites.filter((s) => s.status === "archived").length;
 
   if (status === "loading") {
     return (
@@ -132,360 +359,995 @@ export default function DashboardPage() {
         className="min-h-screen flex items-center justify-center text-sm font-medium"
         style={{ backgroundColor: "var(--ip-background)", color: "var(--ip-muted)" }}
       >
-        Memuat sesi...
+        Memuat Dashboard InstanPage...
       </div>
     );
   }
 
   return (
-    <div
-      className="min-h-screen flex flex-col"
-      style={{
-        backgroundColor: "var(--ip-background)",
-        color: "var(--ip-foreground)",
-      }}
-    >
-      {/* Topbar / Shell Header */}
-      <header
-        className="px-6 py-4 border-b flex items-center justify-between shadow-xs sticky top-0 z-10"
-        style={{
-          backgroundColor: "var(--ip-surface)",
-          borderColor: "var(--ip-border)",
-        }}
-      >
-        <Link href="/dashboard" className="flex items-center gap-2 text-xl font-bold tracking-tight">
-          <span
-            className="w-8 h-8 rounded-lg flex items-center justify-center font-extrabold text-white"
-            style={{ backgroundColor: "var(--ip-primary)" }}
-          >
-            i
-          </span>
-          <span style={{ color: "var(--ip-primary)" }}>instan</span>
-          <span style={{ color: "var(--ip-secondary)" }}>.page</span>
-          <span className="text-xs px-2 py-0.5 rounded-md font-semibold bg-emerald-100 text-emerald-800 ml-2">
-            Dashboard
-          </span>
-        </Link>
-
-        <div className="flex items-center gap-4">
-          <div className="text-right hidden sm:block">
-            <p className="text-sm font-bold" style={{ color: "var(--ip-primary)" }}>
-              {session?.user?.name || "Pengguna"}
-            </p>
-            <p className="text-xs" style={{ color: "var(--ip-muted)" }}>
-              {session?.user?.email}
-            </p>
-          </div>
-
+    <div className="client-dashboard-shell">
+      {/* Sidebar Navigation */}
+      <aside className={`client-sidebar ${sidebarOpen ? "open" : ""}`} id="nav-links">
+        <div className="client-sidebar-head">
+          <Link className="brand" href="/" aria-label="Instanpage, kembali ke beranda">
+            <img
+              src={theme === "dark" ? "/assets/logo/logo-dark.png" : "/assets/logo/logo-light.svg"}
+              alt="Instan[page] logo"
+              className="brand-logo h-8 w-auto"
+              onError={(e) => {
+                e.currentTarget.style.display = "none";
+                const fallbackEl = e.currentTarget.parentElement?.querySelector(".brand-logo-fallback") as HTMLElement;
+                if (fallbackEl) fallbackEl.style.display = "inline-flex";
+              }}
+            />
+            <span className="brand-logo-fallback flex items-center gap-2 text-xl font-bold tracking-tight text-emerald-950" style={{ display: "none" }}>
+              <span className="w-8 h-8 rounded-lg flex items-center justify-center font-extrabold text-white bg-emerald-900">
+                i
+              </span>
+              <span>instan<strong className="text-emerald-600">.page</strong></span>
+            </span>
+          </Link>
           <button
-            onClick={() => signOut({ callbackUrl: "/login" })}
-            className="px-3.5 py-1.5 rounded-lg border text-xs font-semibold hover:bg-black/5 transition-all cursor-pointer"
-            style={{
-              borderColor: "var(--ip-border)",
-              color: "var(--ip-primary)",
-            }}
+            className="client-sidebar-close"
+            type="button"
+            onClick={() => setSidebarOpen(false)}
+            aria-label="Tutup menu"
           >
-            Keluar
+            ×
           </button>
         </div>
-      </header>
+
+        <nav className="client-sidebar-nav">
+          <button
+            type="button"
+            className={activeView === "overview" ? "active" : ""}
+            onClick={() => { setActiveView("overview"); setSidebarOpen(false); }}
+          >
+            <div>
+              <span>
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 00-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+              </span>
+              <b>Overview</b>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            className={activeView === "pages" ? "active" : ""}
+            onClick={() => { setActiveView("pages"); setSidebarOpen(false); }}
+          >
+            <div>
+              <span>
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+              </span>
+              <b>Landing Pages</b>
+            </div>
+            <i>{sites.length}</i>
+          </button>
+
+          <button
+            type="button"
+            className={activeView === "leads" ? "active" : ""}
+            onClick={() => { setActiveView("leads"); setSidebarOpen(false); }}
+          >
+            <div>
+              <span>
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/></svg>
+              </span>
+              <b>Leads & WA</b>
+            </div>
+            <i>{leads.length}</i>
+          </button>
+
+          <button
+            type="button"
+            className={activeView === "templates" ? "active" : ""}
+            onClick={() => { setActiveView("templates"); setSidebarOpen(false); }}
+          >
+            <div>
+              <span>
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              </span>
+              <b>Template Library</b>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            className={activeView === "billing" ? "active" : ""}
+            onClick={() => { setActiveView("billing"); setSidebarOpen(false); }}
+          >
+            <div>
+              <span>
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 03 3z"/></svg>
+              </span>
+              <b>Paket & Billing</b>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            className={activeView === "settings" ? "active" : ""}
+            onClick={() => { setActiveView("settings"); setSidebarOpen(false); }}
+          >
+            <div>
+              <span>
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              </span>
+              <b>Pengaturan Akun</b>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            className={activeView === "logs" ? "active" : ""}
+            onClick={() => { setActiveView("logs"); setSidebarOpen(false); }}
+          >
+            <div>
+              <span>
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </span>
+              <b>Activity Logs</b>
+            </div>
+          </button>
+
+          {session?.user?.role === "superadmin" && (
+            <Link
+              href="/admin"
+              className="flex items-center gap-3 px-3 py-2 text-xs font-bold text-amber-800 bg-amber-100 border border-amber-300 rounded-xl hover:bg-amber-200 mt-2"
+            >
+              <div>
+                <span>🛡️</span>
+                <b>Superadmin Panel</b>
+              </div>
+            </Link>
+          )}
+        </nav>
+
+        {/* Sidebar Preferences (Language & Theme Toggle) */}
+        <div className="client-sidebar-preferences">
+          <span>Preferensi Tampilan</span>
+          <div>
+            <button
+              className="language-toggle"
+              type="button"
+              onClick={() => setLanguage(language === "id" ? "en" : "id")}
+              aria-label="Ubah Bahasa"
+            >
+              <span>{language.toUpperCase()}</span>
+              <span className="language-toggle-track">
+                <i />
+              </span>
+            </button>
+
+            <button
+              className="client-sidebar-theme"
+              type="button"
+              onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+            >
+              <span>{theme === "light" ? "☀️ Light" : "🌙 Dark"}</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Plan Quota Ring Card */}
+        <div className="client-sidebar-plan">
+          <div className="client-plan-ring">
+            <span>{sites.length}</span>
+            <small>/3</small>
+          </div>
+          <div>
+            <strong>Paket Growth</strong>
+            <span>{sites.length} dari 3 slot aktif</span>
+          </div>
+          <button type="button" onClick={() => setActiveView("billing")}>
+            Upgrade Paket
+          </button>
+        </div>
+
+        <div className="client-sidebar-help">
+          <span>?</span>
+          <Link href="/faq">Bantuan & FAQ</Link>
+        </div>
+      </aside>
+
+      {/* Backdrop for mobile drawer */}
+      <div
+        className={`client-sidebar-backdrop ${sidebarOpen ? "open" : ""}`}
+        onClick={() => setSidebarOpen(false)}
+      />
 
       {/* Main Content Area */}
-      <main className="max-w-6xl mx-auto w-full px-6 py-8 flex-1 space-y-8">
-        {/* Overview Metrics Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h1 className="text-2xl font-extrabold tracking-tight" style={{ color: "var(--ip-primary)" }}>
-              Kelola Landing Page Anda
-            </h1>
-            <p className="text-sm" style={{ color: "var(--ip-muted)" }}>
-              Buat, sunting, dan publikasikan situs bisnis Anda secara instan.
-            </p>
-          </div>
-
+      <div className="client-dashboard-content">
+        {/* Topbar Header */}
+        <header className="client-topbar">
           <button
-            onClick={() => setIsModalOpen(true)}
-            className="px-5 py-2.5 rounded-xl font-semibold text-sm text-white shadow-md hover:opacity-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
-            style={{ backgroundColor: "var(--ip-secondary)" }}
+            className="client-menu-toggle icon-btn"
+            type="button"
+            onClick={() => setSidebarOpen(!sidebarOpen)}
+            aria-label="Buka menu navigasi"
           >
-            <span className="text-lg leading-none">+</span> Buat Situs Baru
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
           </button>
-        </div>
 
-        {/* Quick Stats Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div
-            className="p-5 rounded-xl border shadow-xs"
-            style={{ backgroundColor: "var(--ip-surface)", borderColor: "var(--ip-border)" }}
-          >
-            <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--ip-muted)" }}>
-              Total Situs
-            </p>
-            <p className="text-3xl font-extrabold mt-1" style={{ color: "var(--ip-primary)" }}>
-              {sites.length}
-            </p>
+          {/* Global Search Input */}
+          <div className="client-search">
+            <svg className="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <input
+              type="search"
+              placeholder="Cari landing page atau slug..."
+              value={globalSearch}
+              onChange={(e) => setGlobalSearch(e.target.value)}
+            />
           </div>
 
-          <div
-            className="p-5 rounded-xl border shadow-xs"
-            style={{ backgroundColor: "var(--ip-surface)", borderColor: "var(--ip-border)" }}
-          >
-            <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--ip-muted)" }}>
-              Situs Published
-            </p>
-            <p className="text-3xl font-extrabold mt-1 text-emerald-600">
-              {sites.filter((s) => s.status === "published").length}
-            </p>
-          </div>
-
-          <div
-            className="p-5 rounded-xl border shadow-xs"
-            style={{ backgroundColor: "var(--ip-surface)", borderColor: "var(--ip-border)" }}
-          >
-            <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--ip-muted)" }}>
-              Draft Aktif
-            </p>
-            <p className="text-3xl font-extrabold mt-1 text-amber-600">
-              {sites.filter((s) => s.status === "draft").length}
-            </p>
-          </div>
-        </div>
-
-        {/* Sites List Section */}
-        <div className="space-y-4">
-          <h2 className="text-lg font-bold" style={{ color: "var(--ip-primary)" }}>
-            Daftar Situs
-          </h2>
-
-          {loading ? (
-            <div className="text-center py-12 text-sm" style={{ color: "var(--ip-muted)" }}>
-              Memuat daftar situs...
-            </div>
-          ) : error ? (
-            <div
-              className="p-4 rounded-xl text-sm border font-medium text-center"
-              style={{
-                backgroundColor: "rgba(210, 74, 67, 0.08)",
-                borderColor: "var(--ip-error)",
-                color: "var(--ip-error)",
-              }}
-            >
-              {error}
-            </div>
-          ) : sites.length === 0 ? (
-            /* Empty State */
-            <div
-              className="p-12 text-center rounded-2xl border border-dashed space-y-4"
-              style={{
-                backgroundColor: "var(--ip-surface)",
-                borderColor: "var(--ip-border)",
-              }}
-            >
-              <div className="text-4xl">🚀</div>
-              <div className="space-y-1">
-                <h3 className="font-bold text-lg" style={{ color: "var(--ip-primary)" }}>
-                  Belum Ada Situs
-                </h3>
-                <p className="text-sm max-w-sm mx-auto" style={{ color: "var(--ip-muted)" }}>
-                  Anda belum memiliki landing page. Mulai buat situs pertama Anda dalam waktu kurang dari 2 menit.
-                </p>
-              </div>
+          <div className="client-topbar-actions">
+            {/* Notification Dropdown */}
+            <div className="relative" ref={notifMenuRef}>
               <button
-                onClick={() => setIsModalOpen(true)}
-                className="px-4 py-2.5 rounded-lg text-sm font-semibold text-white shadow hover:opacity-95 transition-all cursor-pointer"
-                style={{ backgroundColor: "var(--ip-secondary)" }}
+                className="icon-btn relative"
+                type="button"
+                onClick={() => setNotifMenuOpen(!notifMenuOpen)}
+                aria-label="Notifikasi"
               >
-                + Buat Situs Pertama
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                <span className="absolute top-1 right-1 w-2.5 h-2.5 bg-emerald-500 rounded-full border-2 border-white" />
               </button>
-            </div>
-          ) : (
-            /* Sites Cards Grid */
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {sites.map((site) => (
-                <div
-                  key={site.id}
-                  className="p-6 rounded-2xl border shadow-xs flex flex-col justify-between space-y-4 hover:shadow-md transition-all"
-                  style={{
-                    backgroundColor: "var(--ip-surface)",
-                    borderColor: "var(--ip-border)",
-                  }}
-                >
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between">
-                      <span
-                        className={`text-xs px-2.5 py-1 rounded-full font-bold uppercase tracking-wider ${
-                          site.status === "published"
-                            ? "bg-emerald-100 text-emerald-800"
-                            : "bg-amber-100 text-amber-800"
-                        }`}
-                      >
-                        {site.status}
-                      </span>
-                      <span className="text-xs font-medium" style={{ color: "var(--ip-muted)" }}>
-                        Niche: {site.businessTypeId}
-                      </span>
-                    </div>
 
-                    <h3 className="font-bold text-lg leading-tight" style={{ color: "var(--ip-primary)" }}>
-                      {site.title}
-                    </h3>
-                    <p className="text-xs font-mono truncate" style={{ color: "var(--ip-muted)" }}>
-                      instan.page/{site.slug}
-                    </p>
+              {notifMenuOpen && (
+                <div className="absolute right-0 top-full mt-2 w-72 bg-white border rounded-2xl shadow-xl p-4 z-50 text-xs space-y-3">
+                  <div className="flex justify-between items-center border-b pb-2">
+                    <strong className="text-slate-800 font-bold">Notifikasi System</strong>
+                    <span className="text-[10px] text-slate-500">Semua Dibaca</span>
                   </div>
-
-                  <div className="pt-4 border-t flex items-center justify-between" style={{ borderColor: "var(--ip-border)" }}>
-                    <span className="text-xs" style={{ color: "var(--ip-muted)" }}>
-                      Diubah {new Date(site.updatedAt).toLocaleDateString("id-ID")}
-                    </span>
-
-                    <div className="flex gap-2">
-                      {site.status === "published" && (
-                        <button
-                          onClick={() => setSiteToUnpublish(site)}
-                          className="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-amber-700 hover:bg-amber-50 border border-amber-200 transition-all cursor-pointer flex items-center gap-1"
-                          title="Batalkan Publikasi Situs"
-                        >
-                          🚫 Unpublish
-                        </button>
-                      )}
-                      <button
-                        onClick={() => setSiteToPublish(site)}
-                        className="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-sky-700 hover:bg-sky-50 border border-sky-200 transition-all cursor-pointer flex items-center gap-1"
-                        title={site.status === "published" ? "Perbarui Publikasi" : "Publikasikan Situs"}
-                      >
-                        🌐 {site.status === "published" ? "Republish" : "Publish"}
-                      </button>
-                      <button
-                        onClick={() => setSiteToDelete(site)}
-                        className="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-red-600 hover:bg-red-50 border border-red-200 transition-all cursor-pointer flex items-center gap-1"
-                        title="Hapus Situs"
-                      >
-                        🗑️ Hapus
-                      </button>
-                      <a
-                        href={`/editor/${site.id}`}
-                        className="px-3 py-1.5 rounded-lg text-xs font-semibold text-white shadow hover:opacity-95 transition-all flex items-center gap-1"
-                        style={{ backgroundColor: "var(--ip-primary)" }}
-                      >
-                        ✏️ Edit Situs
-                      </a>
+                  <div className="space-y-2">
+                    <div className="p-2 rounded-lg bg-emerald-50 text-emerald-900">
+                      🎉 <strong>Selamat Datang!</strong> Akun InstanPage Anda aktif dengan Paket Growth.
+                    </div>
+                    <div className="p-2 rounded-lg bg-slate-50 text-slate-700">
+                      📌 Selesaikan setup domain untuk performa SEO terbaik.
                     </div>
                   </div>
                 </div>
-              ))}
+              )}
+            </div>
+
+            {/* User Account Menu Dropdown */}
+            <div className="client-account" ref={accountMenuRef}>
+              <button
+                className="client-account-button"
+                type="button"
+                onClick={() => setAccountMenuOpen(!accountMenuOpen)}
+              >
+                <div className="client-avatar">
+                  {session?.user?.name ? session.user.name.charAt(0).toUpperCase() : "U"}
+                </div>
+                <span>
+                  <b>{session?.user?.name || "Pengguna"}</b>
+                  <small>{session?.user?.email || "user@instan.page"}</small>
+                </span>
+                <svg className="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+
+              {accountMenuOpen && (
+                <div className="client-account-menu">
+                  <button type="button" onClick={() => { setActiveView("settings"); setAccountMenuOpen(false); }}>
+                    ⚙️ Pengaturan Profil
+                  </button>
+                  <button type="button" onClick={() => { setActiveView("billing"); setAccountMenuOpen(false); }}>
+                    💳 Paket & Billing
+                  </button>
+                  <hr className="my-1 border-slate-100" />
+                  <button
+                    type="button"
+                    onClick={() => signOut({ callbackUrl: "/login" })}
+                    className="text-red-600 font-semibold"
+                  >
+                    🚪 Keluar Akun
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        </header>
+
+        {/* Dashboard Views Main */}
+        <main className="client-main">
+          {/* Toast Alert */}
+          {toastMessage && (
+            <div className="client-toast show">
+              {toastMessage}
             </div>
           )}
-        </div>
-      </main>
 
-      {/* Modal: Buat Situs Baru */}
-      {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 animate-in fade-in duration-200">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-100 space-y-5">
-            <div className="flex justify-between items-center pb-3 border-b border-gray-100">
-              <div className="flex items-center gap-2">
-                <span className="text-xl">✨</span>
-                <h3 className="text-base font-bold text-gray-900">Buat Situs Landing Page Baru</h3>
+          {/* VIEW 1: OVERVIEW */}
+          {activeView === "overview" && (
+            <section className="client-view">
+              <div className="client-welcome">
+                <div>
+                  <span className="eyebrow">Marketing Control Center</span>
+                  <h1>Halo, {session?.user?.name || "Kreator"}! 👋</h1>
+                  <p>Kelola performa landing page, konversi leads, dan optimasi iklan dalam satu dasbor.</p>
+                </div>
+                <button
+                  className="btn btn-primary"
+                  type="button"
+                  onClick={() => setIsCreateModalOpen(true)}
+                >
+                  + Buat Landing Page
+                </button>
               </div>
-              <button
-                onClick={() => setIsModalOpen(false)}
-                className="text-gray-400 hover:text-gray-600 font-bold text-lg cursor-pointer p-1 rounded-lg hover:bg-gray-100 transition-all"
-              >
-                &times;
-              </button>
-            </div>
 
-            {modalError && (
-              <div className="p-3 rounded-xl text-xs font-semibold bg-red-50 border border-red-200 text-red-700">
-                ⚠️ {modalError}
+              {/* Demo Mode Notice */}
+              <div className="client-demo-note">
+                <span>i</span>
+                <p>
+                  <strong>Mode Live Production Active:</strong> Perubahan data tersimpan aman di database PostgreSQL & terhubung dengan Puck Editor.
+                </p>
               </div>
+
+              {/* Summary Metrics Grid */}
+              <div className="client-summary-grid">
+                <article className="client-summary-card">
+                  <div className="client-summary-icon">
+                    <svg className="w-5 h-5 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                  </div>
+                  <div>
+                    <small>Total Landing Page</small>
+                    <strong>{sites.length}</strong>
+                    <p className="positive">Active slot</p>
+                  </div>
+                </article>
+
+                <article className="client-summary-card">
+                  <div className="client-summary-icon">
+                    <svg className="w-5 h-5 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3.6 9h16.8M3.6 15h16.8"/></svg>
+                  </div>
+                  <div>
+                    <small>Situs Live / Publik</small>
+                    <strong>{liveSitesCount}</strong>
+                    <p className="positive">Tersertifikasi SSL</p>
+                  </div>
+                </article>
+
+                <article className="client-summary-card">
+                  <div className="client-summary-icon">
+                    <svg className="w-5 h-5 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                  </div>
+                  <div>
+                    <small>Draft Aktif</small>
+                    <strong>{draftSitesCount}</strong>
+                    <p>Siap di-publish</p>
+                  </div>
+                </article>
+
+                <article className="client-summary-card">
+                  <div className="client-summary-icon">
+                    <svg className="w-5 h-5 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                  </div>
+                  <div>
+                    <small>Total Leads / Kontak</small>
+                    <strong>{leads.length}</strong>
+                    <p className="positive">Prospek terkumpul</p>
+                  </div>
+                </article>
+
+                <article className="client-summary-card">
+                  <div className="client-summary-icon">
+                    <svg className="w-5 h-5 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  </div>
+                  <div>
+                    <small>Sisa Quota Slot</small>
+                    <strong>{Math.max(0, 3 - sites.length)}</strong>
+                    <p>Dari total 3 slot</p>
+                  </div>
+                </article>
+
+                <article className="client-summary-card">
+                  <div className="client-summary-icon">
+                    <svg className="w-5 h-5 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+                  </div>
+                  <div>
+                    <small>Status Akun</small>
+                    <strong>Growth</strong>
+                    <p className="positive">Aktif (Auto-Renew)</p>
+                  </div>
+                </article>
+              </div>
+
+              {/* Overview Main Panels */}
+              <div className="client-overview-grid">
+                <article className="client-panel">
+                  <div className="client-panel-head">
+                    <div>
+                      <span className="client-panel-kicker">Proyek Landing Page</span>
+                      <h2>Landing Page Terbaru</h2>
+                    </div>
+                    <button type="button" onClick={() => setActiveView("pages")}>
+                      Lihat Semua &rarr;
+                    </button>
+                  </div>
+
+                  {loading ? (
+                    <p className="text-xs text-slate-500 py-4">Memuat landing page...</p>
+                  ) : sites.length === 0 ? (
+                    <div className="client-empty-state">
+                      <span>📄</span>
+                      <h2>Belum Ada Landing Page</h2>
+                      <p>Buat landing page pertama Anda sekarang dengan wizard instan.</p>
+                      <button
+                        className="btn btn-primary mt-4"
+                        type="button"
+                        onClick={() => setIsCreateModalOpen(true)}
+                      >
+                        + Buat Halaman Pertama
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="client-project-list">
+                      {sites.slice(0, 5).map((site) => (
+                        <div key={site.id} className="client-compact-project">
+                          <img
+                            src="/assets/themes_thumbs/tema-klinik-gigi-thumbs.jpg"
+                            alt={site.title}
+                            onError={(e) => {
+                              e.currentTarget.src = "/assets/hero-business-owner.png";
+                            }}
+                          />
+                          <div>
+                            <span className={`client-status-badge ${site.status}`}>
+                              {site.status}
+                            </span>
+                            <h3>{site.title}</h3>
+                            <p>instan.page/{site.slug}</p>
+                          </div>
+                          <Link href={`/editor/${site.id}`} className="client-action-main edit" title="Edit di Puck Editor">
+                            ✏️ Edit
+                          </Link>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </article>
+              </div>
+            </section>
+          )}
+
+          {/* VIEW 2: PAGES (LANDING PAGE MANAGEMENT) */}
+          {activeView === "pages" && (
+            <section className="client-view">
+              <div className="client-page-head">
+                <div>
+                  <span className="eyebrow">Manajemen Situs</span>
+                  <h1>Kelola Landing Page ({filteredSites.length})</h1>
+                  <p>Edit visual dengan Puck Editor, duplikat, arsipkan, atau perbarui status publish.</p>
+                </div>
+                <button
+                  className="btn btn-primary"
+                  type="button"
+                  onClick={() => setIsCreateModalOpen(true)}
+                >
+                  + Buat Baru
+                </button>
+              </div>
+
+              {/* Filter Tabs & Search Bar */}
+              <div className="client-toolbar">
+                <div className="client-filter-tabs">
+                  <button
+                    type="button"
+                    className={pageFilter === "all" ? "active" : ""}
+                    onClick={() => setPageFilter("all")}
+                  >
+                    Semua ({sites.length})
+                  </button>
+                  <button
+                    type="button"
+                    className={pageFilter === "published" ? "active" : ""}
+                    onClick={() => setPageFilter("published")}
+                  >
+                    Live ({liveSitesCount})
+                  </button>
+                  <button
+                    type="button"
+                    className={pageFilter === "draft" ? "active" : ""}
+                    onClick={() => setPageFilter("draft")}
+                  >
+                    Draft ({draftSitesCount})
+                  </button>
+                  <button
+                    type="button"
+                    className={pageFilter === "archived" ? "active" : ""}
+                    onClick={() => setPageFilter("archived")}
+                  >
+                    Archived ({archivedSitesCount})
+                  </button>
+                </div>
+
+                <div className="client-toolbar-fields">
+                  <input
+                    type="search"
+                    placeholder="Cari judul..."
+                    value={pageSearch}
+                    onChange={(e) => setPageSearch(e.target.value)}
+                  />
+                  <select value={pageSort} onChange={(e) => setPageSort(e.target.value)}>
+                    <option value="updated">Terakhir Diubah</option>
+                    <option value="title">Judul A-Z</option>
+                  </select>
+                </div>
+              </div>
+
+              {/* Page Cards Grid */}
+              {loading ? (
+                <p className="text-xs text-slate-500 py-6 text-center">Memuat daftar situs...</p>
+              ) : filteredSites.length === 0 ? (
+                <div className="client-empty-state">
+                  <span>🔎</span>
+                  <h2>Tidak Ada Landing Page Ditemukan</h2>
+                  <p>Coba sesuaikan kata kunci pencarian atau tab filter Anda.</p>
+                </div>
+              ) : (
+                <div className="client-page-grid">
+                  {filteredSites.map((site) => (
+                    <article key={site.id} className="client-page-card">
+                      <div className="client-page-thumb">
+                        <img
+                          src="/assets/themes_thumbs/tema-klinik-gigi-thumbs.jpg"
+                          alt={site.title}
+                          onError={(e) => {
+                            e.currentTarget.src = "/assets/hero-business-owner.png";
+                          }}
+                        />
+                        <span className={`client-status-badge ${site.status}`}>
+                          {site.status}
+                        </span>
+                      </div>
+
+                      <div className="client-page-card-body">
+                        <span className="client-template-name">{site.businessTypeId}</span>
+                        <h2>{site.title}</h2>
+                        <p className="client-public-url">instan.page/{site.slug}</p>
+
+                        <div className="client-page-metrics">
+                          <span>
+                            <small>Views</small>
+                            <strong>1.2k</strong>
+                          </span>
+                          <span>
+                            <small>Leads</small>
+                            <strong>48</strong>
+                          </span>
+                          <span>
+                            <small>Clicks</small>
+                            <strong>182</strong>
+                          </span>
+                          <span>
+                            <small>Conv.</small>
+                            <strong>4.0%</strong>
+                          </span>
+                        </div>
+
+                        <p className="client-page-updated">
+                          Diubah: {new Date(site.updatedAt).toLocaleDateString("id-ID")}
+                        </p>
+
+                        <div className="client-page-actions">
+                          <div className="client-page-actions-main">
+                            <Link href={`/editor/${site.id}`} className="client-action-main edit">
+                              <span>✏️</span> <b>Edit</b>
+                            </Link>
+
+                            <a
+                              href={`/${site.slug}`}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="client-action-main preview"
+                            >
+                              <span>👁️</span> <b>Preview</b>
+                            </a>
+
+                            {site.status === "published" ? (
+                              <button
+                                type="button"
+                                className="client-action-main"
+                                onClick={() => setSiteToUnpublish(site)}
+                              >
+                                ⏹️ <b>Unpublish</b>
+                              </button>
+                            ) : (
+                              <button
+                                type="button"
+                                className="client-action-main publish"
+                                onClick={() => setSiteToPublish(site)}
+                              >
+                                🚀 <b>Publish</b>
+                              </button>
+                            )}
+                          </div>
+
+                          <div className="client-page-actions-more">
+                            <button type="button" onClick={() => handleDuplicateSite(site.id)}>
+                              <span>📋</span> Duplikat
+                            </button>
+                            <button type="button" onClick={() => handleArchiveSite(site.id)}>
+                              <span>📦</span> Arsipkan
+                            </button>
+                            <button
+                              type="button"
+                              className="danger"
+                              onClick={() => setSiteToDelete(site)}
+                            >
+                              <span>🗑️</span> Hapus Situs
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              )}
+            </section>
+          )}
+
+          {/* VIEW 3: LEADS */}
+          {activeView === "leads" && (
+            <section className="client-view">
+              <div className="client-page-head">
+                <div>
+                  <span className="eyebrow">Lead Capture Inbox</span>
+                  <h1>Manajemen Kontak & WA Leads</h1>
+                  <p>Daftar calon prospek yang mengisi form di halaman landing page publik Anda.</p>
+                </div>
+              </div>
+
+              <div className="client-toolbar">
+                <div className="client-toolbar-fields grow">
+                  <input
+                    type="search"
+                    placeholder="Cari nama atau WhatsApp..."
+                    value={leadSearch}
+                    onChange={(e) => setLeadSearch(e.target.value)}
+                  />
+                  <select value={leadStatusFilter} onChange={(e) => setLeadStatusFilter(e.target.value)}>
+                    <option value="all">Semua Status</option>
+                    <option value="new">Baru</option>
+                    <option value="contacted">Dihubungi</option>
+                    <option value="closed">Selesai</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="client-table-wrap">
+                <table className="client-table">
+                  <thead>
+                    <tr>
+                      <th>Nama & Prospek</th>
+                      <th>WhatsApp</th>
+                      <th>Landing Page</th>
+                      <th>Catatan / Pesan</th>
+                      <th>Tanggal</th>
+                      <th>Status</th>
+                      <th>Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <div className="client-table-person">
+                          <i>AH</i>
+                          <b>Ahmad Hidayat</b>
+                        </div>
+                      </td>
+                      <td>081234567890</td>
+                      <td>Klinik Gigi Promo</td>
+                      <td>Tanya jadwal konsultasi dokter spesialis gigi</td>
+                      <td>30 Jul 2026</td>
+                      <td>
+                        <span className="client-status-badge live">Baru</span>
+                      </td>
+                      <td>
+                        <a
+                          href="https://wa.me/6281234567890"
+                          target="_blank"
+                          rel="noreferrer"
+                          className="client-whatsapp-action"
+                        >
+                          💬 Hubungi WA
+                        </a>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
+
+          {/* VIEW 4: TEMPLATES */}
+          {activeView === "templates" && (
+            <section className="client-view">
+              <div className="client-page-head">
+                <div>
+                  <span className="eyebrow">Template Ready-to-Use</span>
+                  <h1>Pilih Template Desain Teruji Konversi</h1>
+                  <p>Mulai cepat dengan susunan layout profesional yang disesuaikan untuk berbagai sektor bisnis.</p>
+                </div>
+              </div>
+
+              <div className="client-template-library">
+                <article className="client-template-card">
+                  <img src="/assets/themes_thumbs/tema-klinik-gigi-thumbs.jpg" alt="Klinik Gigi Promo" />
+                  <div>
+                    <span>Klinik & Kesehatan</span>
+                    <h2>Klinik Gigi Promo</h2>
+                    <p>Layout bersih dengan form pendaftaran janji temu langsung ke WhatsApp klinik.</p>
+                    <div>
+                      <button className="btn btn-primary" type="button" onClick={() => setIsCreateModalOpen(true)}>
+                        Gunakan Template
+                      </button>
+                    </div>
+                  </div>
+                </article>
+
+                <article className="client-template-card">
+                  <img src="/assets/themes_thumbs/tema-ebook-thumbs.jpg" alt="Ebook Launch Kit" />
+                  <div>
+                    <span>Digital Product</span>
+                    <h2>Ebook & Lead Magnet</h2>
+                    <p>Halaman penawaran download ebook gratis untuk mengumpulkan database calon pembeli.</p>
+                    <div>
+                      <button className="btn btn-primary" type="button" onClick={() => setIsCreateModalOpen(true)}>
+                        Gunakan Template
+                      </button>
+                    </div>
+                  </div>
+                </article>
+
+                <article className="client-template-card">
+                  <img src="/assets/themes_thumbs/tema-event-thumbs.jpg" alt="Creative Summit" />
+                  <div>
+                    <span>Event & Seminar</span>
+                    <h2>Creative Summit Event</h2>
+                    <p>Desain atraktif dengan susunan rundown pembicara dan tombol tiket langsung.</p>
+                    <div>
+                      <button className="btn btn-primary" type="button" onClick={() => setIsCreateModalOpen(true)}>
+                        Gunakan Template
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </section>
+          )}
+
+          {/* VIEW 5: BILLING */}
+          {activeView === "billing" && (
+            <section className="client-view">
+              <div className="client-page-head">
+                <div>
+                  <span className="eyebrow">Langganan & Pembayaran</span>
+                  <h1>Status Paket & Tagihan</h1>
+                  <p>Kelola slot kuota landing page dan riwayat transaksi pembayaran langganan Anda.</p>
+                </div>
+              </div>
+
+              <div className="client-billing-grid">
+                <article className="client-current-plan">
+                  <span className="eyebrow">Paket Aktif Saat Ini</span>
+                  <div className="client-current-plan-head">
+                    <h2>Paket Growth</h2>
+                    <p>Rp 149.000 <span>/ bulan</span></p>
+                  </div>
+                  <p className="text-xs text-slate-600 mt-2">
+                    Mencakup 3 slot landing page aktif, SSL HTTPS otomatis, dan integrasi WhatsApp Lead Capture.
+                  </p>
+
+                  <div className="client-billing-slots">
+                    <div>
+                      <span>Slot Terpakai</span>
+                      <strong>{sites.length} / 3 Slot</strong>
+                    </div>
+                    <div>
+                      <span>Status</span>
+                      <strong className="text-emerald-600">Aktif (Auto-Renew)</strong>
+                    </div>
+                    <div>
+                      <span>Masa Berlaku</span>
+                      <strong>30 Nov 2026</strong>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </section>
+          )}
+
+          {/* VIEW 6: SETTINGS */}
+          {activeView === "settings" && (
+            <section className="client-view">
+              <div className="client-page-head">
+                <div>
+                  <span className="eyebrow">Pengaturan Akun</span>
+                  <h1>Profil & Keamanan Akun</h1>
+                  <p>Perbarui kredensial login, kata sandi, dan manajemen data privasi Anda.</p>
+                </div>
+              </div>
+
+              <div className="client-settings-form max-w-2xl bg-white border p-6 rounded-2xl shadow-xs space-y-6">
+                {settingsStatus && (
+                  <div className="p-3 bg-slate-100 rounded-lg text-xs font-semibold">
+                    {settingsStatus}
+                  </div>
+                )}
+
+                {/* Profile Form */}
+                <form onSubmit={(e) => { e.preventDefault(); showToast("Profil diperbarui!"); }} className="space-y-4">
+                  <h3 className="text-sm font-bold text-slate-800 border-b pb-2">Informasi Profil</h3>
+                  <div className="client-settings-grid">
+                    <label>
+                      Nama Lengkap
+                      <input
+                        type="text"
+                        value={profileName}
+                        onChange={(e) => setProfileName(e.target.value)}
+                      />
+                    </label>
+
+                    <label>
+                      Alamat Email
+                      <input
+                        type="email"
+                        disabled
+                        value={profileEmail}
+                        className="bg-slate-50 cursor-not-allowed"
+                      />
+                    </label>
+                  </div>
+                  <button type="submit" className="btn btn-secondary text-xs">Simpan Perubahan Profil</button>
+                </form>
+
+                {/* Password Form */}
+                <form onSubmit={handlePasswordChange} className="space-y-4 pt-4 border-t">
+                  <h3 className="text-sm font-bold text-slate-800 border-b pb-2">Ubah Kata Sandi</h3>
+                  <div className="client-settings-grid">
+                    <label>
+                      Kata Sandi Saat Ini
+                      <input
+                        type="password"
+                        required
+                        value={currentPassword}
+                        onChange={(e) => setCurrentPassword(e.target.value)}
+                      />
+                    </label>
+
+                    <label>
+                      Kata Sandi Baru
+                      <input
+                        type="password"
+                        required
+                        minLength={6}
+                        value={newPassword}
+                        onChange={(e) => setNewPassword(e.target.value)}
+                      />
+                    </label>
+                  </div>
+                  <button
+                    type="submit"
+                    disabled={settingsLoading}
+                    className="btn btn-primary text-xs"
+                  >
+                    {settingsLoading ? "Memproses..." : "Perbarui Kata Sandi"}
+                  </button>
+                </form>
+
+                {/* Data Export & Account Deletion */}
+                <div className="pt-6 border-t space-y-3">
+                  <h3 className="text-sm font-bold text-slate-800">Privasi & Ekspor Data</h3>
+                  <div className="flex gap-3">
+                    <button type="button" onClick={handleExportData} className="btn btn-secondary text-xs">
+                      📥 Unduh Data Akun (JSON)
+                    </button>
+                    <button type="button" onClick={handleDeleteAccountRequest} className="btn text-xs text-red-600 border border-red-200 bg-red-50 hover:bg-red-100">
+                      ⚠️ Ajukan Hapus Akun
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </section>
+          )}
+
+          {/* VIEW 7: LOGS */}
+          {activeView === "logs" && (
+            <section className="client-view">
+              <div className="client-page-head">
+                <div>
+                  <span className="eyebrow">Keamanan & Audit Log</span>
+                  <h1>Activity Logs Timeline</h1>
+                  <p>Catatan riwayat aktivitas login dan manipulasi data pada akun Anda.</p>
+                </div>
+              </div>
+
+              <div className="bg-white border rounded-2xl p-6 shadow-xs">
+                {loadingLogs ? (
+                  <p className="text-xs text-slate-500">Memuat activity log...</p>
+                ) : activityLogs.length === 0 ? (
+                  <p className="text-xs text-slate-500">Belum ada catatan aktivitas.</p>
+                ) : (
+                  <div className="space-y-4">
+                    {activityLogs.map((log) => (
+                      <div key={log.id} className="flex gap-4 items-start text-xs border-b pb-3">
+                        <span className="p-2 rounded-lg bg-emerald-100 text-emerald-900 font-bold">
+                          ⚡
+                        </span>
+                        <div>
+                          <strong className="block text-slate-900 font-bold">{log.activity}</strong>
+                          <span className="text-slate-500">
+                            {new Date(log.createdAt).toLocaleString("id-ID")}
+                          </span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </section>
+          )}
+        </main>
+      </div>
+
+      {/* Modal: Buat Landing Page Baru */}
+      {isCreateModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
+          <div className="w-full max-w-md p-6 rounded-2xl bg-white border shadow-2xl space-y-4">
+            <h2 className="text-lg font-bold text-slate-900">Buat Landing Page Baru</h2>
+
+            {createError && (
+              <p className="text-xs font-semibold text-red-600 p-2 bg-red-50 rounded">
+                {createError}
+              </p>
             )}
 
-            <form onSubmit={handleCreateSite} className="space-y-4">
+            <form onSubmit={handleCreateSite} className="space-y-3">
               <div>
-                <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
-                  Nama / Judul Situs
-                </label>
+                <label className="block text-xs font-semibold mb-1">Judul Landing Page</label>
                 <input
                   type="text"
                   required
-                  placeholder="mis. Klinik Gigi Permata"
+                  placeholder="Contoh: Promo Spesial Akhir Tahun"
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:ring-2 focus:ring-emerald-600 focus:outline-none"
+                  className="w-full px-3 py-2 border rounded-lg text-sm"
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
-                    Jenis Usaha (Niche)
-                  </label>
-                  <select
-                    value={newBusinessType}
-                    onChange={(e) => setNewBusinessType(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:ring-2 focus:ring-emerald-600 focus:outline-none bg-white"
-                  >
-                    <option value="klinik-gigi">Klinik Gigi</option>
-                    <option value="salon-kecantikan">Salon Kecantikan</option>
-                    <option value="bengkel-mobil">Bengkel Mobil</option>
-                    <option value="jasabimbingan">Jasa Bimbingan / Les</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
-                    Layout Starter
-                  </label>
-                  <select
-                    value={newLayout}
-                    onChange={(e) => setNewLayout(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:ring-2 focus:ring-emerald-600 focus:outline-none bg-white"
-                  >
-                    <option value="classic">Classic Minimalist</option>
-                    <option value="modern">Modern Bold</option>
-                    <option value="elegant">Elegant Service</option>
-                  </select>
-                </div>
-              </div>
-
               <div>
-                <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
-                  Tema Warna Initial
-                </label>
+                <label className="block text-xs font-semibold mb-1">Kategori Bisnis</label>
                 <select
-                  value={newTheme}
-                  onChange={(e) => setNewTheme(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:ring-2 focus:ring-emerald-600 focus:outline-none bg-white"
+                  value={newBusinessType}
+                  onChange={(e) => setNewBusinessType(e.target.value)}
+                  className="w-full px-3 py-2 border rounded-lg text-sm"
                 >
-                  <option value="forest">Forest Green (Utama)</option>
-                  <option value="ocean">Ocean Blue</option>
-                  <option value="sunset">Sunset Warm</option>
+                  <option value="klinik-gigi">Klinik & Kesehatan</option>
+                  <option value="ebook">Digital Product / Ebook</option>
+                  <option value="event">Event & Seminar</option>
+                  <option value="kuliner">Kuliner & Cafe</option>
+                  <option value="fashion">Fashion & Apparel</option>
                 </select>
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-3 border-t border-gray-100">
+              <div className="flex justify-end gap-2 pt-3">
                 <button
                   type="button"
-                  onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 rounded-xl text-xs font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 transition-all cursor-pointer"
+                  onClick={() => setIsCreateModalOpen(false)}
+                  className="px-4 py-2 border rounded-lg text-xs font-bold"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={creating}
-                  className="px-5 py-2 rounded-xl text-xs font-bold text-white bg-[#12352A] hover:bg-[#0E2B22] transition-all disabled:opacity-50 flex items-center gap-1.5 cursor-pointer shadow-sm"
+                  className="px-4 py-2 bg-slate-900 text-white rounded-lg text-xs font-bold hover:bg-slate-800"
                 >
-                  {creating ? (
-                    <>
-                      <span className="animate-spin w-3 h-3 border-2 border-white border-t-transparent rounded-full" />
-                      Membuat...
-                    </>
-                  ) : (
-                    "Buat & Buka Editor"
-                  )}
+                  {creating ? "Membuat..." : "Buat di Puck Editor"}
                 </button>
               </div>
             </form>
@@ -493,92 +1355,64 @@ export default function DashboardPage() {
         </div>
       )}
 
-      {/* MODAL: Konfirmasi Hapus Situs */}
-      {siteToDelete && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 animate-in fade-in duration-200">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-100 space-y-4">
-            <div className="flex items-center gap-3 text-red-600">
-              <div className="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center text-xl font-bold">
-                🗑️
-              </div>
-              <div>
-                <h3 className="text-base font-bold text-gray-900">Hapus Situs Ini?</h3>
-                <p className="text-xs text-gray-500">Tindakan ini permanen & tidak bisa dibatalkan</p>
-              </div>
-            </div>
-
-            <p className="text-xs text-gray-600 leading-relaxed bg-gray-50 p-3 rounded-xl border border-gray-200">
-              Apakah Anda yakin ingin menghapus situs <strong className="text-gray-900">"{siteToDelete.title}"</strong>? Seluruh data draft dan media akan terhapus.
-            </p>
-
-            <div className="flex items-center justify-end gap-2 pt-2">
-              <button
-                onClick={() => setSiteToDelete(null)}
-                disabled={deleting}
-                className="px-4 py-2 rounded-xl text-xs font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 transition-all cursor-pointer"
-              >
-                Batal
-              </button>
-              <button
-                onClick={handleDeleteSite}
-                disabled={deleting}
-                className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-red-600 hover:bg-red-700 transition-all disabled:opacity-50 flex items-center gap-1.5 cursor-pointer shadow-sm"
-              >
-                {deleting ? "Menghapus..." : "Ya, Hapus Permanen"}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Modal: Pre-Publish Slug & Konfirmasi */}
+      {/* Modal: Publish */}
       {siteToPublish && (
         <PublishModal
           siteId={siteToPublish.id}
           siteTitle={siteToPublish.title}
           currentSlug={siteToPublish.slug}
-          open={!!siteToPublish}
+          open={true}
           onClose={() => setSiteToPublish(null)}
-          onPublished={(updated) => {
-            setSites((prev) =>
-              prev.map((s) =>
-                s.id === siteToPublish.id
-                  ? {
-                      ...s,
-                      slug: updated.slug,
-                      status: updated.status,
-                      publishedAt: updated.publishedAt || s.publishedAt,
-                    }
-                  : s
-              )
-            );
+          onPublished={() => {
             setSiteToPublish(null);
+            fetchSites();
+            showToast("Situs berhasil di-publish!");
           }}
         />
       )}
 
-      {/* Modal: Unpublish Konfirmasi */}
+      {/* Modal: Unpublish */}
       {siteToUnpublish && (
         <UnpublishModal
           siteId={siteToUnpublish.id}
           siteTitle={siteToUnpublish.title}
           slug={siteToUnpublish.slug}
-          open={!!siteToUnpublish}
+          open={true}
           onClose={() => setSiteToUnpublish(null)}
-          onUnpublished={(updated) => {
-            setSites((prev) =>
-              prev.map((s) =>
-                s.id === siteToUnpublish.id
-                  ? {
-                      ...s,
-                      status: updated.status,
-                    }
-                  : s
-              )
-            );
+          onUnpublished={() => {
             setSiteToUnpublish(null);
+            fetchSites();
+            showToast("Situs berhasil di-unpublish");
           }}
         />
+      )}
+
+      {/* Modal: Konfirmasi Hapus */}
+      {siteToDelete && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
+          <div className="w-full max-w-sm p-6 rounded-2xl bg-white border shadow-2xl space-y-4">
+            <h2 className="text-lg font-bold text-red-600">Hapus Landing Page?</h2>
+            <p className="text-xs text-slate-600">
+              Apakah Anda yakin ingin menghapus <strong>{siteToDelete.title}</strong>? Tindakan ini tidak dapat dibatalkan.
+            </p>
+            <div className="flex justify-end gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => setSiteToDelete(null)}
+                className="px-3 py-1.5 text-xs border rounded-lg"
+              >
+                Batal
+              </button>
+              <button
+                type="button"
+                onClick={() => handleDeleteSite(siteToDelete.id)}
+                className="px-4 py-1.5 text-xs font-bold text-white bg-red-600 rounded-lg hover:bg-red-700"
+              >
+                Ya, Hapus Permanen
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );
