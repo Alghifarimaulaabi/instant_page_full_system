@@ -4,38 +4,10 @@ import { z } from "zod";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { successResponse, errorResponse } from "@/lib/api-response";
-
-const RESERVED_SLUGS = new Set([
-  "admin",
-  "api",
-  "dashboard",
-  "editor",
-  "www",
-  "app",
-  "auth",
-  "login",
-  "register",
-  "settings",
-  "billing",
-  "docs",
-  "help",
-  "support",
-  "static",
-  "public",
-  "assets",
-  "instan",
-  "instanpage",
-]);
+import { RESERVED_SLUGS, slugSchema } from "@/lib/slug";
 
 const checkSlugSchema = z.object({
-  slug: z
-    .string()
-    .min(3, "Slug minimal 3 karakter")
-    .max(63, "Slug maksimal 63 karakter")
-    .regex(
-      /^[a-z0-9]+(-[a-z0-9]+)*$/,
-      "Slug hanya boleh huruf kecil, angka, dan strip (tidak boleh diawali/diakhiri strip)"
-    ),
+  slug: slugSchema,
   siteId: z.string().uuid().optional(),
 });
 
