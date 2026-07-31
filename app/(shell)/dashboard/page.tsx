@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
 import PublishModal from "@/components/editor/PublishModal";
+import UnpublishModal from "@/components/editor/UnpublishModal";
 interface Site {
   id: string;
   slug: string;
@@ -28,6 +29,9 @@ export default function DashboardPage() {
 
   // Modal State for Pre-Publishing Site
   const [siteToPublish, setSiteToPublish] = useState<Site | null>(null);
+
+  // Modal State for Unpublishing Site
+  const [siteToUnpublish, setSiteToUnpublish] = useState<Site | null>(null);
 
   // Modal State for New Site Creation
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -336,12 +340,21 @@ export default function DashboardPage() {
                     </span>
 
                     <div className="flex gap-2">
+                      {site.status === "published" && (
+                        <button
+                          onClick={() => setSiteToUnpublish(site)}
+                          className="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-amber-700 hover:bg-amber-50 border border-amber-200 transition-all cursor-pointer flex items-center gap-1"
+                          title="Batalkan Publikasi Situs"
+                        >
+                          🚫 Unpublish
+                        </button>
+                      )}
                       <button
                         onClick={() => setSiteToPublish(site)}
                         className="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-sky-700 hover:bg-sky-50 border border-sky-200 transition-all cursor-pointer flex items-center gap-1"
-                        title="Publikasikan Situs"
+                        title={site.status === "published" ? "Perbarui Publikasi" : "Publikasikan Situs"}
                       >
-                        🌐 Publish
+                        🌐 {site.status === "published" ? "Republish" : "Publish"}
                       </button>
                       <button
                         onClick={() => setSiteToDelete(site)}
@@ -368,125 +381,111 @@ export default function DashboardPage() {
 
       {/* Modal: Buat Situs Baru */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
-          <div
-            className="w-full max-w-lg p-6 rounded-2xl shadow-2xl border space-y-6 animate-in fade-in zoom-in duration-150"
-            style={{
-              backgroundColor: "var(--ip-surface)",
-              borderColor: "var(--ip-border)",
-            }}
-          >
-            <div className="flex justify-between items-center pb-2 border-b" style={{ borderColor: "var(--ip-border)" }}>
-              <h2 className="text-xl font-bold" style={{ color: "var(--ip-primary)" }}>
-                Buat Landing Page Baru
-              </h2>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 animate-in fade-in duration-200">
+          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-100 space-y-5">
+            <div className="flex justify-between items-center pb-3 border-b border-gray-100">
+              <div className="flex items-center gap-2">
+                <span className="text-xl">✨</span>
+                <h3 className="text-base font-bold text-gray-900">Buat Situs Landing Page Baru</h3>
+              </div>
               <button
                 onClick={() => setIsModalOpen(false)}
-                className="text-gray-400 hover:text-gray-600 font-bold text-lg cursor-pointer"
+                className="text-gray-400 hover:text-gray-600 font-bold text-lg cursor-pointer p-1 rounded-lg hover:bg-gray-100 transition-all"
               >
                 &times;
               </button>
             </div>
 
             {modalError && (
-              <div
-                className="p-3 rounded-lg text-xs border font-medium"
-                style={{
-                  backgroundColor: "rgba(210, 74, 67, 0.08)",
-                  borderColor: "var(--ip-error)",
-                  color: "var(--ip-error)",
-                }}
-              >
-                {modalError}
+              <div className="p-3 rounded-xl text-xs font-semibold bg-red-50 border border-red-200 text-red-700">
+                ⚠️ {modalError}
               </div>
             )}
 
             <form onSubmit={handleCreateSite} className="space-y-4">
               <div>
-                <label className="block text-sm font-semibold mb-1.5" style={{ color: "var(--ip-foreground)" }}>
+                <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
                   Nama / Judul Situs
                 </label>
                 <input
                   type="text"
                   required
+                  placeholder="mis. Klinik Gigi Permata"
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
-                  placeholder="Misal: Klinik Dental Care Permata"
-                  className="w-full px-3.5 py-2.5 rounded-lg border text-sm focus:outline-none"
-                  style={{ borderColor: "var(--ip-border)", backgroundColor: "var(--ip-surface)" }}
+                  className="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:ring-2 focus:ring-emerald-600 focus:outline-none"
                 />
               </div>
 
-              <div>
-                <label className="block text-sm font-semibold mb-1.5" style={{ color: "var(--ip-foreground)" }}>
-                  Tipe Bisnis / Niche
-                </label>
-                <select
-                  value={newBusinessType}
-                  onChange={(e) => setNewBusinessType(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg border text-sm focus:outline-none"
-                  style={{ borderColor: "var(--ip-border)", backgroundColor: "var(--ip-surface)" }}
-                >
-                  <option value="klinik-gigi">Klinik Gigi / Medis</option>
-                  <option value="pet-clinic">Pet Clinic / Perawatan Hewan</option>
-                  <option value="salon-beauty">Salon & Perawatan Kecantikan</option>
-                  <option value="kuliner-resto">Restoran & Cafe</option>
-                  <option value="jasa-kebersihan">Jasa Kebersihan / Cleaning</option>
-                  <option value="general-business">Bisnis Umum / Jasa</option>
-                </select>
-              </div>
-
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-sm font-semibold mb-1.5" style={{ color: "var(--ip-foreground)" }}>
-                    Layout Awal
+                  <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
+                    Jenis Usaha (Niche)
+                  </label>
+                  <select
+                    value={newBusinessType}
+                    onChange={(e) => setNewBusinessType(e.target.value)}
+                    className="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:ring-2 focus:ring-emerald-600 focus:outline-none bg-white"
+                  >
+                    <option value="klinik-gigi">Klinik Gigi</option>
+                    <option value="salon-kecantikan">Salon Kecantikan</option>
+                    <option value="bengkel-mobil">Bengkel Mobil</option>
+                    <option value="jasabimbingan">Jasa Bimbingan / Les</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
+                    Layout Starter
                   </label>
                   <select
                     value={newLayout}
                     onChange={(e) => setNewLayout(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg border text-sm focus:outline-none"
-                    style={{ borderColor: "var(--ip-border)", backgroundColor: "var(--ip-surface)" }}
+                    className="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:ring-2 focus:ring-emerald-600 focus:outline-none bg-white"
                   >
-                    <option value="classic">Classic</option>
-                    <option value="modern">Modern</option>
-                    <option value="compact">Compact</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-sm font-semibold mb-1.5" style={{ color: "var(--ip-foreground)" }}>
-                    Tema Warna
-                  </label>
-                  <select
-                    value={newTheme}
-                    onChange={(e) => setNewTheme(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg border text-sm focus:outline-none"
-                    style={{ borderColor: "var(--ip-border)", backgroundColor: "var(--ip-surface)" }}
-                  >
-                    <option value="forest">Forest (Hijau Tua)</option>
-                    <option value="emerald">Emerald (Zamrud)</option>
-                    <option value="ocean">Ocean (Biru Laut)</option>
-                    <option value="warm">Warm (Hangat / Terakota)</option>
+                    <option value="classic">Classic Minimalist</option>
+                    <option value="modern">Modern Bold</option>
+                    <option value="elegant">Elegant Service</option>
                   </select>
                 </div>
               </div>
 
-              <div className="flex justify-end gap-3 pt-4 border-t" style={{ borderColor: "var(--ip-border)" }}>
+              <div>
+                <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
+                  Tema Warna Initial
+                </label>
+                <select
+                  value={newTheme}
+                  onChange={(e) => setNewTheme(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:ring-2 focus:ring-emerald-600 focus:outline-none bg-white"
+                >
+                  <option value="forest">Forest Green (Utama)</option>
+                  <option value="ocean">Ocean Blue</option>
+                  <option value="sunset">Sunset Warm</option>
+                </select>
+              </div>
+
+              <div className="flex items-center justify-end gap-2 pt-3 border-t border-gray-100">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 rounded-lg border text-sm font-medium hover:bg-black/5 transition-all cursor-pointer"
-                  style={{ borderColor: "var(--ip-border)" }}
+                  className="px-4 py-2 rounded-xl text-xs font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 transition-all cursor-pointer"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={creating}
-                  className="px-5 py-2 rounded-lg text-sm font-semibold text-white shadow hover:opacity-95 transition-all disabled:opacity-50 cursor-pointer"
-                  style={{ backgroundColor: "var(--ip-secondary)" }}
+                  className="px-5 py-2 rounded-xl text-xs font-bold text-white bg-[#12352A] hover:bg-[#0E2B22] transition-all disabled:opacity-50 flex items-center gap-1.5 cursor-pointer shadow-sm"
                 >
-                  {creating ? "Membuat..." : "Buat Situs"}
+                  {creating ? (
+                    <>
+                      <span className="animate-spin w-3 h-3 border-2 border-white border-t-transparent rounded-full" />
+                      Membuat...
+                    </>
+                  ) : (
+                    "Buat & Buka Editor"
+                  )}
                 </button>
               </div>
             </form>
@@ -494,22 +493,22 @@ export default function DashboardPage() {
         </div>
       )}
 
-      {/* Modal: Konfirmasi Hapus Situs */}
+      {/* MODAL: Konfirmasi Hapus Situs */}
       {siteToDelete && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in duration-150">
-          <div className="w-full max-w-md p-6 bg-white rounded-2xl shadow-2xl border border-gray-100 space-y-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 animate-in fade-in duration-200">
+          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-100 space-y-4">
             <div className="flex items-center gap-3 text-red-600">
               <div className="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center text-xl font-bold">
                 🗑️
               </div>
               <div>
                 <h3 className="text-base font-bold text-gray-900">Hapus Situs Ini?</h3>
-                <p className="text-xs text-gray-500">Tindakan ini tidak dapat dibatalkan</p>
+                <p className="text-xs text-gray-500">Tindakan ini permanen & tidak bisa dibatalkan</p>
               </div>
             </div>
 
             <p className="text-xs text-gray-600 leading-relaxed bg-gray-50 p-3 rounded-xl border border-gray-200">
-              Apakah Anda yakin ingin menghapus situs <strong className="text-gray-900">"{siteToDelete.title}"</strong> (<code>instan.page/{siteToDelete.slug}</code>)? Seluruh data layout & media akan dihapus permanen.
+              Apakah Anda yakin ingin menghapus situs <strong className="text-gray-900">"{siteToDelete.title}"</strong>? Seluruh data draft dan media akan terhapus.
             </p>
 
             <div className="flex items-center justify-end gap-2 pt-2">
@@ -531,6 +530,7 @@ export default function DashboardPage() {
           </div>
         </div>
       )}
+
       {/* Modal: Pre-Publish Slug & Konfirmasi */}
       {siteToPublish && (
         <PublishModal
@@ -553,6 +553,30 @@ export default function DashboardPage() {
               )
             );
             setSiteToPublish(null);
+          }}
+        />
+      )}
+
+      {/* Modal: Unpublish Konfirmasi */}
+      {siteToUnpublish && (
+        <UnpublishModal
+          siteId={siteToUnpublish.id}
+          siteTitle={siteToUnpublish.title}
+          slug={siteToUnpublish.slug}
+          open={!!siteToUnpublish}
+          onClose={() => setSiteToUnpublish(null)}
+          onUnpublished={(updated) => {
+            setSites((prev) =>
+              prev.map((s) =>
+                s.id === siteToUnpublish.id
+                  ? {
+                      ...s,
+                      status: updated.status,
+                    }
+                  : s
+              )
+            );
+            setSiteToUnpublish(null);
           }}
         />
       )}

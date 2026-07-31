@@ -6,6 +6,8 @@ import type { Data } from "@puckeditor/core";
 import "@puckeditor/core/dist/index.css";
 import { config } from "@/lib/puck/config";
 import PublishModal from "./PublishModal";
+import UnpublishModal from "./UnpublishModal";
+
 interface PuckEditorClientProps {
   siteId: string;
   initialTitle: string;
@@ -37,6 +39,7 @@ export default function PuckEditorClient({
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const [showPublishModal, setShowPublishModal] = useState(false);
+  const [showUnpublishModal, setShowUnpublishModal] = useState(false);
   const [currentSlug, setCurrentSlug] = useState(slug);
 
   const saveTimerRef = useRef<NodeJS.Timeout | null>(null);
@@ -228,13 +231,24 @@ export default function PuckEditorClient({
             <span>🗑️</span> <span>Hapus Draft</span>
           </button>
 
+          {/* Action: Unpublish Button (visible when published) */}
+          {status === "published" && (
+            <button
+              onClick={() => setShowUnpublishModal(true)}
+              className="px-3 py-1.5 rounded-lg border border-amber-500 text-amber-700 hover:bg-amber-50 text-xs font-semibold transition-all flex items-center gap-1 cursor-pointer"
+              title="Batalkan publikasi situs ini"
+            >
+              <span>🚫</span> <span>Unpublish</span>
+            </button>
+          )}
+
           {/* Secondary Action: Publish Button (with confirmation modal) */}
           <button
             onClick={() => setShowPublishModal(true)}
             className="px-3 py-1.5 rounded-lg border border-sky-600 text-sky-700 hover:bg-sky-50 text-xs font-semibold transition-all flex items-center gap-1 cursor-pointer"
-            title="Publikasikan situs ke publik"
+            title={status === "published" ? "Perbarui publikasi situs" : "Publikasikan situs ke publik"}
           >
-            <span>🌐</span> <span>Publikasikan</span>
+            <span>🌐</span> <span>{status === "published" ? "Republish" : "Publikasikan"}</span>
           </button>
 
           {/* PRIMARY UTAMA: Simpan Draft Button (Highlighted Emerald/Forest Green) */}
@@ -304,19 +318,31 @@ export default function PuckEditorClient({
       )}
 
       {/* MODAL 2: Confirmation Modal for Publishing Site */}
-<PublishModal
-  siteId={siteId}
-  siteTitle={title}
-  currentSlug={currentSlug}
-  open={showPublishModal}
-  onClose={() => setShowPublishModal(false)}
+      <PublishModal
+        siteId={siteId}
+        siteTitle={title}
+        currentSlug={currentSlug}
+        open={showPublishModal}
+        onClose={() => setShowPublishModal(false)}
         onPublished={(updated: { slug: string; status: string; publishedAt?: string }) => {
           setStatus(updated.status);
           setCurrentSlug(updated.slug);
           if (onSaveCompleted) onSaveCompleted(updated);
         }}
-/>    
+      />
 
-</div>
+      {/* MODAL 3: Confirmation Modal for Unpublishing Site */}
+      <UnpublishModal
+        siteId={siteId}
+        siteTitle={title}
+        slug={currentSlug}
+        open={showUnpublishModal}
+        onClose={() => setShowUnpublishModal(false)}
+        onUnpublished={(updated: { id: string; slug: string; status: string }) => {
+          setStatus("draft");
+          if (onSaveCompleted) onSaveCompleted(updated);
+        }}
+      />
+    </div>
   );
 }

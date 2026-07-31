@@ -66,9 +66,9 @@
 - [x] 4.2 Modal pre-publish di Editor & Dashboard: form edit slug, validasi unik, dan dialog konfirmasi publikasi (FR-6)
 - [x] 4.3 `POST /api/sites/:id/publish` (draft→published, slug kustom, catat `ActivityLog`, `revalidateTag`)
 - [x] 4.4 Route publik `app/[slug]/page.tsx` render `<Render>` Puck dari `publishedData` (cache by tag)
-- [ ] 4.5 Guard SSR: not-found untuk slug tak dikenal / status non-published (`draft`, `offline_downgraded`); pesan takedown khusus untuk status `suspended` (FR-15 & NFR-7)
-- [ ] 4.6 SEO: metadata dinamis, Open Graph, `robots`, sitemap
-- [ ] 4.7 Unpublish + revalidate
+- [x] 4.5 Guard SSR: not-found untuk slug tak dikenal / status non-published (`draft`, `offline_downgraded`); pesan takedown khusus untuk status `suspended` (FR-15 & NFR-7)
+- [x] 4.6 SEO: metadata dinamis, Open Graph, `robots`, sitemap
+- [x] 4.7 Unpublish + revalidate
 - [ ] 4.8 Test: edit slug→konfirmasi publish→akses publik→edit→republish→cache ter-refresh
 
 ## Phase 5 — Dashboard klien, Settings UU PDP & Admin Moderasi `[pending]`
