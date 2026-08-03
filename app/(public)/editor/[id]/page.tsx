@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, use } from "react";
 import Link from "next/link";
-import PuckEditorClient from "@/components/editor/PuckEditorClient";
+import PuckEditorClient from "@/components/Landing/editor/PuckEditorClient";
 
 interface Site {
   id: string;

@@ -4,8 +4,8 @@ import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
-import PublishModal from "@/components/editor/PublishModal";
-import UnpublishModal from "@/components/editor/UnpublishModal";
+import PublishModal from "@/components/Landing/editor/PublishModal";
+import UnpublishModal from "@/components/Landing/editor/UnpublishModal";
 
 interface Site {
   id: string;

@@ -2,7 +2,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/auth"; // sesuaikan import Auth.js v5 kalian
 import { prisma } from "@/lib/prisma";
-import { uploadToMinio } from "@/lib/minio";
+import { uploadToCloudinary } from "@/lib/cloudinary";
 import { logActivity } from "@/lib/activity-logger";
 
 const MAX_SIZE = 5 * 1024 * 1024; // 5MB — belum ada di dokumen, ini asumsi wajar; catat di backlog.md kalau mau resmikan
@@ -35,7 +35,7 @@ export async function POST(req: NextRequest) {
   }
 
   const buffer = Buffer.from(await file.arrayBuffer());
-  const { filename, url } = await uploadToMinio(buffer, file.type, file.name);
+  const { filename, url } = await uploadToCloudinary(buffer, file.type, file.name);
 
   const media = await prisma.media.create({
     data: {
@@ -55,4 +55,4 @@ export async function POST(req: NextRequest) {
   });
 
   return NextResponse.json({ success: true, data: { id: media.id, url: media.url, filename: media.filename } }, { status: 200 });
-}
+}

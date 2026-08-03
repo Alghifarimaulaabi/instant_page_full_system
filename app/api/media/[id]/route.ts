@@ -1,6 +1,6 @@
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
-import { deleteFromMinio } from "@/lib/minio";
+import { deleteFromCloudinary } from "@/lib/cloudinary";
 import { NextResponse } from "next/server";
 
 export async function DELETE(
@@ -28,7 +28,8 @@ export async function DELETE(
     );
   }
 
-  await deleteFromMinio(media.filename);
+  // media.filename sekarang berisi Cloudinary public_id
+  await deleteFromCloudinary(media.filename);
   await prisma.media.delete({ where: { id: media.id } });
 
   return NextResponse.json({ success: true, data: { deleted: true }, error: null, meta: {} });
