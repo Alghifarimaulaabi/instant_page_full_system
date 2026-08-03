@@ -15,17 +15,19 @@
 
 | Feature | Description | Priority | FE md | BE md | UI/UX md | QA md | DevOps md | Total |
 |---|---|---|---|---|---|---|---|---|
-| Auth.js setup | Email/password + Google, adapter Prisma, sesi | must | 1 | 3 | 0 | 1 | 0 | 5 |
+| Auth.js setup | Email/password + Google, adapter Prisma, sesi, role user/superadmin | must | 1 | 3 | 0 | 1 | 0 | 5 |
 | Halaman auth | Login, register, forgot/reset, verifikasi email | must | 3 | 1 | 1 | 1 | 0 | 6 |
-| Guard & sesi | Middleware proteksi rute dashboard/editor | must | 1 | 1 | 0 | 1 | 0 | 3 |
+| Guard & sesi | Middleware proteksi rute dashboard, editor, dan admin | must | 1 | 1 | 0 | 1 | 0 | 3 |
+| Manajemen Akun & UU PDP | Ubah email, ubah password, permohonan hapus akun, & ekspor data (FR-16) | must | 2 | 3 | 1 | 1 | 0 | 7 |
 
-## Module: Persistensi Situs (DB)
+## Module: Persistensi Situs & Audit Log (DB)
 
 | Feature | Description | Priority | FE md | BE md | UI/UX md | QA md | DevOps md | Total |
 |---|---|---|---|---|---|---|---|---|
-| Skema Prisma inti | User/Site + migrasi | must | 0 | 2 | 0 | 0 | 0 | 2 |
+| Skema Prisma inti | User, Site, Media, ActivityLog + migrasi | must | 0 | 3 | 0 | 0 | 0 | 3 |
 | Site CRUD API | create/list/get/update(draft autosave) | must | 1 | 3 | 0 | 1 | 0 | 5 |
 | Otorisasi kepemilikan | User hanya akses situs miliknya | must | 0 | 1 | 0 | 1 | 0 | 2 |
+| Activity Logger | Interceptor logger aktivitas user ke tabel `ActivityLog` | must | 0 | 2 | 0 | 1 | 0 | 3 |
 
 ## Module: Wizard & Editor
 
@@ -33,15 +35,15 @@
 |---|---|---|---|---|---|---|---|---|
 | Wizard multi-situs | Wizard 3 langkah membuat Site baru via API | must | 2 | 1 | 1 | 1 | 0 | 5 |
 | Editor ↔ DB | Load `draftData`, autosave debounced ke DB per situs | must | 3 | 1 | 0 | 1 | 0 | 5 |
-| Upload gambar ke MinIO | Ganti dataURL; field image upload → object storage | must | 2 | 2 | 0 | 1 | 1 | 6 |
+| Upload gambar ke MinIO + Media DB | Ganti dataURL; simpan file ke MinIO + catat metadata ke tabel `Media` | must | 2 | 3 | 1 | 1 | 1 | 8 |
 | Perluasan niche/tema | Tambah ContentPack & tema di luar klinik | should | 1 | 0 | 2 | 0 | 0 | 3 |
 
 ## Module: Publish & Render Publik
 
 | Feature | Description | Priority | FE md | BE md | UI/UX md | QA md | DevOps md | Total |
 |---|---|---|---|---|---|---|---|---|
-| Publish flow | draft→published, slug unik, revalidate | must | 1 | 2 | 0 | 1 | 0 | 4 |
-| Render SSR publik | Route `<slug>` render `<Render>` Puck + cache by tag | must | 2 | 3 | 0 | 1 | 0 | 6 |
+| Publish flow & Pre-publish modal | Modal konfirmasi publish, edit slug + validasi keunikan, draft→published, revalidate | must | 2 | 3 | 1 | 1 | 0 | 7 |
+| Render SSR publik | Route `<slug>` render `<Render>` Puck + cache by tag + penanganan status offline/suspended | must | 2 | 3 | 0 | 1 | 0 | 6 |
 | SEO & meta | title/description/OG/robots/sitemap | must | 1 | 1 | 1 | 0 | 0 | 3 |
 
 ## Module: Dashboard Klien
@@ -49,8 +51,8 @@
 | Feature | Description | Priority | FE md | BE md | UI/UX md | QA md | DevOps md | Total |
 |---|---|---|---|---|---|---|---|---|
 | Shell dashboard | Sidebar + drawer, overview metrik | must | 3 | 1 | 2 | 1 | 0 | 7 |
-| Manajemen situs | List/filter + aksi edit/preview/publish/duplicate/archive | must | 3 | 2 | 1 | 1 | 0 | 7 |
-| Settings akun | Profil & default bisnis | should | 2 | 1 | 1 | 0 | 0 | 4 |
+| Manajemen situs | List/filter + aksi edit/preview/publish/unpublish/duplicate/archive | must | 3 | 2 | 1 | 1 | 0 | 7 |
+| Settings akun & UU PDP | Profil, ubah email/password, ekspor data, permohonan hapus akun | must | 3 | 2 | 1 | 1 | 0 | 7 |
 
 ## Module: Lead Capture
 
@@ -65,9 +67,18 @@
 | Feature | Description | Priority | FE md | BE md | UI/UX md | QA md | DevOps md | Total |
 |---|---|---|---|---|---|---|---|---|
 | Plans & gating | Definisi paket + batas kuota situs | must | 1 | 2 | 1 | 1 | 0 | 5 |
+| Downgrade site selector | Alur UI & API pemilu situs yang tetap online saat downgrade paket (FR-12) | must | 2 | 3 | 1 | 1 | 0 | 7 |
 | Midtrans Snap | Checkout + Snap token | must | 2 | 3 | 0 | 1 | 1 | 7 |
 | Webhook & invoice | Verifikasi signature, idempoten, aktivasi langganan | must | 0 | 3 | 0 | 2 | 1 | 6 |
-| Billing dashboard | Status paket, invoice, upgrade | must | 2 | 1 | 1 | 0 | 0 | 4 |
+| Billing dashboard | Status paket, invoice, upgrade/downgrade UI | must | 2 | 1 | 1 | 0 | 0 | 4 |
+
+## Module: Admin Platform & Moderasi Konten (Superadmin)
+
+| Feature | Description | Priority | FE md | BE md | UI/UX md | QA md | DevOps md | Total |
+|---|---|---|---|---|---|---|---|---|
+| Panel Moderasi Admin | Dashboard Superadmin untuk memantau seluruh situs publik (FR-15) | must | 3 | 2 | 2 | 1 | 0 | 8 |
+| Action Suspend & Takedown | Fitur suspend/unsuspend situs + instant SSR cache purge & status update | must | 1 | 3 | 1 | 1 | 0 | 6 |
+| Viewer Activity Log | Antarmuka audit trail aktivitas & tindakan moderasi | must | 2 | 2 | 1 | 1 | 0 | 6 |
 
 ## Module: Situs Marketing
 
@@ -89,15 +100,15 @@
 |---|---|---|---|---|---|---|---|---|
 | Setup VPS + Nginx | Debian, Nginx, systemd/PM2, TLS domain utama | must | 0 | 1 | 0 | 0 | 4 | 5 |
 | Backup & monitoring | pg_dump harian, MinIO backup, uptime/log | must | 0 | 1 | 0 | 1 | 3 | 5 |
-| Security review & E2E | Audit boundary, otorisasi, E2E alur inti | must | 1 | 2 | 0 | 4 | 1 | 8 |
+| Security review & E2E | Audit boundary, otorisasi, E2E alur inti & moderasi | must | 1 | 2 | 0 | 4 | 1 | 8 |
 
 ## Totals
 
 | Division | Total mandays |
 |---|---|
-| Frontend | 65 |
-| Backend | 66 |
-| UI/UX | 26 |
-| QA | 34 |
+| Frontend | 77 |
+| Backend | 82 |
+| UI/UX | 31 |
+| QA | 40 |
 | DevOps | 24 |
-| **Grand total** | **215** |
+| **Grand total** | **254** |

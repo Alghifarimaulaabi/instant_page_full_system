@@ -1,0 +1,151 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                  String         @id @default(uuid()) @db.Uuid
+  email               String         @unique
+  name                String?
+  phone               String?
+  passwordHash        String?
+  role                String         @default("user")
+  emailVerified       DateTime?
+  deletionRequestedAt DateTime?
+  createdAt           DateTime       @default(now())
+  accounts            Account[]
+  sessions            Session[]
+  sites               Site[]
+  subscriptions       Subscription[]
+  activityLogs        ActivityLog[]
+}
+
+model Account {
+  id                String  @id @default(uuid()) @db.Uuid
+  userId            String  @db.Uuid
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(uuid()) @db.Uuid
+  sessionToken String   @unique
+  userId       String   @db.Uuid
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+model Site {
+  id              String    @id @default(uuid()) @db.Uuid
+  userId          String    @db.Uuid
+  slug            String    @unique
+  title           String
+  status          String    @default("draft") // draft | published | archived | offline_downgraded | suspended
+  suspendedReason String?
+  suspendedAt     DateTime?
+  businessTypeId  String
+  layoutId        String
+  themeId         String
+  themeOverrides  Json?
+  draftData       Json
+  publishedData   Json?
+  publishedAt     DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  media           Media[]
+  leads           Lead[]
+
+  @@index([userId])
+}
+
+model Media {
+  id           String   @id @default(uuid()) @db.Uuid
+  siteId       String   @db.Uuid
+  filename     String
+  originalName String
+  url          String
+  mimeType     String
+  size         Int
+  uploadedAt   DateTime @default(now())
+  site         Site     @relation(fields: [siteId], references: [id], onDelete: Cascade)
+
+  @@index([siteId])
+}
+
+model Lead {
+  id        String   @id @default(uuid()) @db.Uuid
+  siteId    String   @db.Uuid
+  name      String?
+  phone     String?
+  message   String?
+  payload   Json?
+  status    String   @default("new")
+  createdAt DateTime @default(now())
+  site      Site     @relation(fields: [siteId], references: [id], onDelete: Cascade)
+
+  @@index([siteId])
+}
+
+model Subscription {
+  id               String    @id @default(uuid()) @db.Uuid
+  userId           String    @db.Uuid
+  plan             String
+  status           String
+  currentPeriodEnd DateTime?
+  user             User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  invoices         Invoice[]
+}
+
+model Invoice {
+  id              String       @id @default(uuid()) @db.Uuid
+  subscriptionId  String       @db.Uuid
+  midtransOrderId String       @unique
+  amount          Int
+  status          String
+  paidAt          DateTime?
+  subscription    Subscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+}
+
+model CustomDomain {
+  id          String    @id @default(uuid()) @db.Uuid
+  siteId      String    @unique @db.Uuid
+  domain      String    @unique
+  verifyToken String
+  status      String
+  verifiedAt  DateTime?
+}
+
+model ActivityLog {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  activity  String
+  details   Json?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
