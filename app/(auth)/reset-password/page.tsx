@@ -2,27 +2,58 @@
 
 import React, { useState, Suspense } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 
 function ResetPasswordContent() {
+  const searchParams = useSearchParams();
+  const tokenFromUrl = searchParams.get("token") || "";
+  const emailFromUrl = searchParams.get("email") || "";
+
+  const [email, setEmail] = useState(emailFromUrl);
+  const [token, setToken] = useState(tokenFromUrl);
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (password !== confirmPassword) {
       setError("Konfirmasi kata sandi tidak cocok.");
       return;
     }
+
+    if (!token || !email) {
+      setError("Token atau email tidak ditemukan. Gunakan link dari email Anda.");
+      return;
+    }
+
     setError(null);
     setLoading(true);
-    // Simulate updating password
-    setTimeout(() => {
-      setLoading(false);
+
+    try {
+      const res = await fetch("/api/auth/reset-password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, token, password }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok || !data.success) {
+        setError(data.error?.message || "Gagal memperbarui kata sandi.");
+        setLoading(false);
+        return;
+      }
+
       setSubmitted(true);
-    }, 1000);
+    } catch (err) {
+      console.error(err);
+      setError("Terjadi kesalahan koneksi saat memperbarui kata sandi.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -71,6 +102,46 @@ function ResetPasswordContent() {
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4">
+          {!emailFromUrl && (
+            <div>
+              <label className="block text-sm font-medium mb-1.5" style={{ color: "var(--ip-foreground)" }}>
+                Alamat Email
+              </label>
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="nama@email.com"
+                className="w-full px-3.5 py-2.5 rounded-lg border text-sm focus:outline-none transition-all"
+                style={{
+                  borderColor: "var(--ip-border)",
+                  backgroundColor: "var(--ip-surface)",
+                }}
+              />
+            </div>
+          )}
+
+          {!tokenFromUrl && (
+            <div>
+              <label className="block text-sm font-medium mb-1.5" style={{ color: "var(--ip-foreground)" }}>
+                Token Reset
+              </label>
+              <input
+                type="text"
+                required
+                value={token}
+                onChange={(e) => setToken(e.target.value)}
+                placeholder="Masukkan token reset"
+                className="w-full px-3.5 py-2.5 rounded-lg border text-sm focus:outline-none transition-all"
+                style={{
+                  borderColor: "var(--ip-border)",
+                  backgroundColor: "var(--ip-surface)",
+                }}
+              />
+            </div>
+          )}
+
           <div>
             <label className="block text-sm font-medium mb-1.5" style={{ color: "var(--ip-foreground)" }}>
               Kata Sandi Baru

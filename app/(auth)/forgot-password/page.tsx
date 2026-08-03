@@ -7,15 +7,35 @@ export default function ForgotPasswordPage() {
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    // Simulate sending email verification link
-    setTimeout(() => {
-      setLoading(false);
+    setError(null);
+
+    try {
+      const res = await fetch("/api/auth/forgot-password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok || !data.success) {
+        setError(data.error?.message || "Gagal memproses permintaan reset kata sandi.");
+        setLoading(false);
+        return;
+      }
+
       setSubmitted(true);
-    }, 1000);
+    } catch (err) {
+      console.error(err);
+      setError("Terjadi kesalahan koneksi saat meminta reset kata sandi.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -28,6 +48,19 @@ export default function ForgotPasswordPage() {
           Masukkan email Anda untuk menerima petunjuk pemulihan kata sandi
         </p>
       </div>
+
+      {error && (
+        <div
+          className="p-3 rounded-lg text-sm border font-medium"
+          style={{
+            backgroundColor: "rgba(210, 74, 67, 0.08)",
+            borderColor: "var(--ip-error)",
+            color: "var(--ip-error)",
+          }}
+        >
+          {error}
+        </div>
+      )}
 
       {submitted ? (
         <div className="space-y-4 text-center">
@@ -75,7 +108,7 @@ export default function ForgotPasswordPage() {
             className="w-full py-3 px-4 rounded-lg font-medium text-sm text-white shadow hover:opacity-95 transition-all disabled:opacity-50 cursor-pointer"
             style={{ backgroundColor: "var(--ip-primary)" }}
           >
-            {loading ? "Sending..." : "Kirim Link Pemulihan"}
+            {loading ? "Memproses..." : "Kirim Link Pemulihan"}
           </button>
 
           <div className="text-center pt-2">
