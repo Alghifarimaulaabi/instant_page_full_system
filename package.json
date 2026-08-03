@@ -22,6 +22,7 @@
     "@vitejs/plugin-react": "^6.0.4",
     "bcryptjs": "^3.0.3",
     "dotenv": "^17.4.2",
+    "lucide-react": "^1.28.0",
     "minio": "^8.0.7",
     "nanoid": "^6.0.0",
     "next": "16.2.12",

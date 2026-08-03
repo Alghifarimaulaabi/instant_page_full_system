@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma";
 import type { Data } from "@puckeditor/core";
 import PuckRenderClient from "@/components/public/PuckRenderClient";
 import SiteSuspendedTakedown from "@/components/public/SiteSuspendedTakedown";
+import GlobalLeadModal from "@/components/public/GlobalLeadModal";
 
 interface PublicPageProps {
   params: Promise<{ slug: string }>;
@@ -136,5 +137,10 @@ export default async function PublicSlugPage({ params }: PublicPageProps) {
 
   const publishedData = site.publishedData as unknown as Data;
 
-  return <PuckRenderClient data={publishedData} />;
+  return (
+    <>
+      <PuckRenderClient data={publishedData} />
+      <GlobalLeadModal siteId={site.id} />
+    </>
+  );
 }

@@ -4,8 +4,8 @@ import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
-import PublishModal from "@/components/editor/PublishModal";
-import UnpublishModal from "@/components/editor/UnpublishModal";
+import PublishModal from "@/components/Landing/editor/PublishModal";
+import UnpublishModal from "@/components/Landing/editor/UnpublishModal";
 
 interface Site {
   id: string;
@@ -100,6 +100,8 @@ export default function DashboardPage() {
   const [currentPassword, setCurrentPassword] = useState("");
   const [settingsStatus, setSettingsStatus] = useState<string | null>(null);
   const [settingsLoading, setSettingsLoading] = useState(false);
+  const [leadNotifEnabled, setLeadNotifEnabled] = useState(true);
+  const [notifToggleLoading, setNotifToggleLoading] = useState(false);
 
   // Toast Notification State
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -171,13 +173,62 @@ export default function DashboardPage() {
     }
   };
 
+  const fetchLeads = async () => {
+    try {
+      const query = new URLSearchParams();
+      if (leadStatusFilter && leadStatusFilter !== "all") query.set("status", leadStatusFilter);
+      if (leadSearch) query.set("search", leadSearch);
+      
+      const res = await fetch(`/api/leads?${query.toString()}`);
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setLeads(data.data || []);
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  const updateLeadStatus = async (id: string, newStatus: string) => {
+    try {
+      const res = await fetch(`/api/leads/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status: newStatus }),
+      });
+      if (res.ok) {
+        setLeads((prev) => prev.map((l) => (l.id === id ? { ...l, status: newStatus } : l)));
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  const deleteLead = async (id: string) => {
+    if (!confirm("Yakin ingin menghapus prospek ini secara permanen?")) return;
+    try {
+      const res = await fetch(`/api/leads/${id}`, { method: "DELETE" });
+      if (res.ok) {
+        setLeads((prev) => prev.filter((l) => l.id !== id));
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
   useEffect(() => {
     if (status === "authenticated") {
       fetchSites();
+      fetchLeads();
       if (session?.user) {
         setProfileName(session.user.name || "");
         setProfileEmail(session.user.email || "");
       }
+      // Fetch user settings (notif toggle)
+      fetch("/api/user/settings")
+        .then(r => r.json())
+        .then(data => { if (data.success) setLeadNotifEnabled(data.data.leadNotifEnabled); })
+        .catch(() => {});
     }
   }, [status, session]);
 
@@ -804,6 +855,9 @@ export default function DashboardPage() {
                           <Link href={`/editor/${site.id}`} className="client-action-main edit" title="Edit di Puck Editor">
                             ✏️ Edit
                           </Link>
+                          <Link href={`/dashboard/sites/${site.id}/leads`} className="client-action-main preview" title="Lihat Leads">
+                            📩 Leads
+                          </Link>
                         </div>
                       ))}
                     </div>
@@ -947,6 +1001,13 @@ export default function DashboardPage() {
                               <span>👁️</span> <b>Preview</b>
                             </a>
 
+                            <Link
+                              href={`/dashboard/sites/${site.id}/leads`}
+                              className="client-action-main preview"
+                            >
+                              <span>📩</span> <b>Leads</b>
+                            </Link>
+
                             {site.status === "published" ? (
                               <button
                                 type="button"
@@ -1005,16 +1066,29 @@ export default function DashboardPage() {
                 <div className="client-toolbar-fields grow">
                   <input
                     type="search"
-                    placeholder="Cari nama atau WhatsApp..."
+                    placeholder="Cari nama, WA, atau landing page..."
                     value={leadSearch}
                     onChange={(e) => setLeadSearch(e.target.value)}
+                    onKeyDown={(e) => e.key === "Enter" && fetchLeads()}
                   />
-                  <select value={leadStatusFilter} onChange={(e) => setLeadStatusFilter(e.target.value)}>
+                  <select 
+                    value={leadStatusFilter} 
+                    onChange={(e) => {
+                      setLeadStatusFilter(e.target.value);
+                      // fetchLeads dipanggil via useEffect nanti, tapi agar responsif kita bisa manual:
+                    }}
+                  >
                     <option value="all">Semua Status</option>
                     <option value="new">Baru</option>
                     <option value="contacted">Dihubungi</option>
                     <option value="closed">Selesai</option>
                   </select>
+                  <button type="button" className="btn btn-secondary" onClick={fetchLeads}>Cari</button>
+                </div>
+                <div className="flex gap-2">
+                  <a href={`/api/leads?format=csv${leadStatusFilter !== 'all' ? '&status=' + leadStatusFilter : ''}${leadSearch ? '&search=' + leadSearch : ''}`} className="btn btn-outline text-xs">
+                    📥 Export CSV
+                  </a>
                 </div>
               </div>
 
@@ -1032,31 +1106,70 @@ export default function DashboardPage() {
                     </tr>
                   </thead>
                   <tbody>
-                    <tr>
-                      <td>
-                        <div className="client-table-person">
-                          <i>AH</i>
-                          <b>Ahmad Hidayat</b>
-                        </div>
-                      </td>
-                      <td>081234567890</td>
-                      <td>Klinik Gigi Promo</td>
-                      <td>Tanya jadwal konsultasi dokter spesialis gigi</td>
-                      <td>30 Jul 2026</td>
-                      <td>
-                        <span className="client-status-badge live">Baru</span>
-                      </td>
-                      <td>
-                        <a
-                          href="https://wa.me/6281234567890"
-                          target="_blank"
-                          rel="noreferrer"
-                          className="client-whatsapp-action"
-                        >
-                          💬 Hubungi WA
-                        </a>
-                      </td>
-                    </tr>
+                    {leads.length === 0 ? (
+                      <tr>
+                        <td colSpan={7} className="text-center py-8 text-slate-500">
+                          Belum ada data leads.
+                        </td>
+                      </tr>
+                    ) : (
+                      leads.map((lead) => (
+                        <tr key={lead.id}>
+                          <td>
+                            <div className="client-table-person">
+                              <i>{lead.name ? lead.name.substring(0, 2).toUpperCase() : "??"}</i>
+                              <b>{lead.name || "Tanpa Nama"}</b>
+                            </div>
+                          </td>
+                          <td>{lead.phone || "-"}</td>
+                          <td>
+                            {lead.site ? (
+                              <a href={`/${lead.site.slug}`} target="_blank" rel="noreferrer" className="text-emerald-600 hover:underline">
+                                {lead.site.title}
+                              </a>
+                            ) : (
+                              "-"
+                            )}
+                          </td>
+                          <td className="max-w-[200px] truncate" title={lead.message || ""}>
+                            {lead.message || "-"}
+                          </td>
+                          <td>{new Date(lead.createdAt).toLocaleDateString("id-ID")}</td>
+                          <td>
+                            <select
+                              value={lead.status}
+                              onChange={(e) => updateLeadStatus(lead.id, e.target.value)}
+                              className={`text-sm rounded py-1 px-2 border-0 cursor-pointer text-white font-medium ${lead.status === "new" ? "bg-emerald-500" : lead.status === "contacted" ? "bg-amber-500" : "bg-slate-500"}`}
+                            >
+                              <option value="new">Baru</option>
+                              <option value="contacted">Dihubungi</option>
+                              <option value="closed">Selesai</option>
+                            </select>
+                          </td>
+                          <td>
+                            <div className="flex items-center gap-2">
+                              {lead.phone && (
+                                <a
+                                  href={`https://wa.me/${lead.phone.replace(/[^0-9]/g, "")}`}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="client-whatsapp-action"
+                                >
+                                  💬 WA
+                                </a>
+                              )}
+                              <button
+                                onClick={() => deleteLead(lead.id)}
+                                className="text-rose-500 hover:bg-rose-50 p-1 rounded transition-colors text-sm"
+                                title="Hapus Lead"
+                              >
+                                🗑️
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      ))
+                    )}
                   </tbody>
                 </table>
               </div>
@@ -1238,6 +1351,47 @@ export default function DashboardPage() {
                     {settingsLoading ? "Memproses..." : "Perbarui Kata Sandi"}
                   </button>
                 </form>
+
+                {/* Lead Notification Toggle */}
+                <div className="pt-4 border-t">
+                  <h3 className="text-sm font-bold text-slate-800 border-b pb-2 mb-4">Notifikasi Leads</h3>
+                  <div className="flex items-center justify-between p-4 bg-slate-50 rounded-xl border">
+                    <div>
+                      <p className="font-semibold text-sm text-slate-800">Email Notifikasi Lead Baru</p>
+                      <p className="text-xs text-slate-500 mt-1">Kirim email ke akun Anda setiap ada pengunjung yang mengisi form di situs Anda.</p>
+                    </div>
+                    <button
+                      type="button"
+                      disabled={notifToggleLoading}
+                      onClick={async () => {
+                        setNotifToggleLoading(true);
+                        try {
+                          const res = await fetch("/api/user/settings", {
+                            method: "PATCH",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({ leadNotifEnabled: !leadNotifEnabled }),
+                          });
+                          const data = await res.json();
+                          if (data.success) {
+                            setLeadNotifEnabled(data.data.leadNotifEnabled);
+                            showToast(data.data.leadNotifEnabled ? "✅ Notifikasi lead diaktifkan" : "🔕 Notifikasi lead dinonaktifkan");
+                          }
+                        } catch (e) {
+                          showToast("Gagal mengubah pengaturan notifikasi");
+                        } finally {
+                          setNotifToggleLoading(false);
+                        }
+                      }}
+                      className={`relative inline-flex h-7 w-12 items-center rounded-full transition-colors ${
+                        leadNotifEnabled ? "bg-emerald-500" : "bg-slate-300"
+                      } ${notifToggleLoading ? "opacity-60 cursor-wait" : "cursor-pointer"}`}
+                    >
+                      <span className={`inline-block h-5 w-5 transform rounded-full bg-white shadow transition-transform ${
+                        leadNotifEnabled ? "translate-x-6" : "translate-x-1"
+                      }`} />
+                    </button>
+                  </div>
+                </div>
 
                 {/* Data Export & Account Deletion */}
                 <div className="pt-6 border-t space-y-3">
