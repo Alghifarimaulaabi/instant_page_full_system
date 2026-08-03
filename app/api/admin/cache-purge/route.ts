@@ -22,9 +22,9 @@ export async function POST(req: NextRequest) {
     const slug = validation.success ? validation.data.slug : undefined;
 
     if (slug) {
-      revalidateTag(`site:${slug}`);
+      (revalidateTag as any)(`site:${slug}`);
     } else {
-      revalidateTag("public-sites");
+      (revalidateTag as any)("public-sites");
     }
 
     await logActivity(adminCheck.user.id, "ADMIN_CACHE_PURGE", { slug: slug || "all" });

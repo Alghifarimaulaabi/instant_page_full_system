@@ -24,7 +24,7 @@ export async function DELETE(
 
     // Revalidate public tag cache immediately
     try {
-      revalidateTag(`site:${site.slug}`);
+      (revalidateTag as any)(`site:${site.slug}`);
     } catch (e) {
       console.warn("Revalidate tag warning during takedown:", e);
     }
