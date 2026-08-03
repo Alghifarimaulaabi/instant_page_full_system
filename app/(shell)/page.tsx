@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import Navbar from "@/components/Layouts/Navbar'/Navbar";
+import Navbar from "@/components/Layouts/Navbar/Navbar";
 import Hero from "@/components/Landing/hero/Hero";
 import WhyLandingPage from "@/components/Landing/why-landing-page/WhyLandingPage";
 import HowItWorks from "@/components/Landing/how-it-works/HowItWorks";
