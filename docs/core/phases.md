@@ -13,7 +13,7 @@
 | 3 | Wizard + Editor terintegrasi DB & Media | done | completed |
 | 4 | Publish flow (pre-publish slug edit) & SSR publik | pending | |
 | 5 | Dashboard klien, Settings UU PDP & Admin Moderasi | pending | |
-| 6 | Lead capture | pending | |
+| 6 | Lead capture | done | completed |
 | 7 | Payment, billing & Downgrade Selection | pending | |
 | 8 | Situs marketing | pending | |
 | 9 | Custom domain | pending | |
@@ -84,23 +84,23 @@
 - [ ] 5.6 Viewer `ActivityLog` di dashboard admin
 - [ ] 5.7 Test: aksi situs, pembaruan akun, moderasi superadmin takedown
 
-## Phase 6 — Lead capture `[pending]`
+## Phase 6 — Lead capture `[done]`
 
 **Goal:** Form booking di halaman publik menghasilkan Lead + notifikasi.
 **Depends on:** Phase 4 (form ada di halaman publik), Phase 5 (tampil di dashboard)
 
-- [ ] 6.1 Tabel Lead + migrasi
-- [ ] 6.2 `POST /api/leads` (publik) + validasi + rate-limit/anti-spam
-- [ ] 6.3 Notifikasi email ke pemilik (SMTP/Nodemailer) + tombol balas `wa.me`
-- [ ] 6.4 Leads dashboard: list/filter/update status + export CSV
-- [ ] 6.5 Test: submit→tersimpan→notif→muncul di dashboard
+- [x] 6.1 Tabel Lead + migrasi
+- [x] 6.2 `POST /api/leads` (publik) + validasi + rate-limit/anti-spam
+- [x] 6.3 Notifikasi email ke pemilik (SMTP/Nodemailer) + tombol balas `wa.me`
+- [x] 6.4 Leads dashboard: list/filter/update status + export CSV
+- [x] 6.5 Test: submit→tersimpan→notif→muncul di dashboard
 
-## Phase 7 — Payment, billing & Downgrade Selection `[pending]`
+## Phase 7 — Payment, billing & Downgrade Selection `[in progress]`
 
 **Goal:** Langganan berbayar via Midtrans, plan gating, dan alur pemilihan situs tetap online saat downgrade.
 **Depends on:** Phase 5
 
-- [ ] 7.1 Tabel Subscription + Invoice + definisi paket (starter/growth/pro) & aturan kuota
+- [x] 7.1 Tabel Subscription + Invoice + definisi paket (starter/growth/pro) & aturan kuota
 - [ ] 7.2 `POST /api/billing/checkout` → Snap token Midtrans
 - [ ] 7.3 `POST /api/webhooks/midtrans` (verifikasi signature, idempoten) → aktivasi langganan + invoice
 - [ ] 7.4 Plan gating: batasi jumlah situs/publish sesuai paket
