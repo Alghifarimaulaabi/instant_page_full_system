@@ -225,10 +225,34 @@ export default function DashboardPage() {
     }
   };
 
+  // Subscription Plan State
+  const [activePlan, setActivePlan] = useState<{
+    name: string;
+    maxSites: number;
+    maxPublishedSites: number;
+  }>({ name: "Starter", maxSites: 1, maxPublishedSites: 1 });
+
+  const fetchSubscription = async () => {
+    try {
+      const res = await fetch("/api/billing/subscription");
+      const data = await res.json();
+      if (res.ok && data.success && data.data?.plan) {
+        setActivePlan({
+          name: data.data.plan.name,
+          maxSites: data.data.plan.maxSites,
+          maxPublishedSites: data.data.plan.maxPublishedSites,
+        });
+      }
+    } catch (err) {
+      console.error("Gagal memuat paket langganan:", err);
+    }
+  };
+
   useEffect(() => {
     if (status === "authenticated") {
       fetchSites();
       fetchLeads();
+      fetchSubscription();
       if (session?.user) {
         setProfileName(session.user.name || "");
         setProfileEmail(session.user.email || "");
@@ -594,14 +618,14 @@ export default function DashboardPage() {
         <div className="client-sidebar-plan">
           <div className="client-plan-ring">
             <span>{sites.length}</span>
-            <small>/3</small>
+            <small>/{activePlan.maxSites}</small>
           </div>
           <div>
-            <strong>Paket Growth</strong>
-            <span>{sites.length} dari 3 slot aktif</span>
+            <strong>Paket {activePlan.name}</strong>
+            <span>{sites.length} dari {activePlan.maxSites} slot aktif</span>
           </div>
           <button type="button" onClick={() => setActiveView("billing")}>
-            Upgrade Paket
+            Tingkatkan Paket
           </button>
         </div>
 
@@ -662,7 +686,7 @@ export default function DashboardPage() {
                   </div>
                   <div className="space-y-2">
                     <div className="p-2 rounded-lg bg-emerald-50 text-emerald-900">
-                      🎉 <strong>Selamat Datang!</strong> Akun InstanPage Anda aktif dengan Paket Growth.
+                      🎉 <strong>Selamat Datang!</strong> Akun InstanPage Anda aktif dengan Paket {activePlan.name}.
                     </div>
                     <div className="p-2 rounded-lg bg-slate-50 text-slate-700">
                       📌 Selesaikan setup domain untuk performa SEO terbaik.

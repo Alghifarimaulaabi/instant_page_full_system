@@ -1,10 +1,16 @@
 // @ts-ignore midtrans-client does not provide complete built-in typescript declarations
 import midtransClient from "midtrans-client";
+import { prisma } from "@/lib/prisma";
+import { logActivity } from "@/lib/activity-logger";
+
+export function isMidtransProduction(): boolean {
+  return process.env.MIDTRANS_IS_PRODUCTION === "true";
+}
 
 export function getMidtransSnap() {
   const serverKey = process.env.MIDTRANS_SERVER_KEY || "";
   const clientKey = process.env.MIDTRANS_CLIENT_KEY || "";
-  const isProduction = process.env.MIDTRANS_IS_PRODUCTION === "true";
+  const isProduction = isMidtransProduction();
 
   return new midtransClient.Snap({
     isProduction,
@@ -33,6 +39,10 @@ export async function createSnapTransaction(params: CreateSnapTransactionParams)
   snapUrl: string;
 }> {
   const snap = getMidtransSnap();
+  const baseUrl =
+    process.env.AUTH_URL ||
+    process.env.NEXT_PUBLIC_APP_URL ||
+    "http://localhost:3000";
 
   const parameter = {
     transaction_details: {
@@ -47,6 +57,9 @@ export async function createSnapTransaction(params: CreateSnapTransactionParams)
       email: params.customerEmail,
     },
     item_details: params.itemDetails,
+    callbacks: {
+      finish: `${baseUrl}/dashboard/billing?status=success&order_id=${params.orderId}`,
+    },
   };
 
   const transaction = await snap.createTransaction(parameter);
@@ -72,3 +85,140 @@ export function verifyMidtransSignature(
   const computedHash = crypto.createHash("sha512").update(rawString).digest("hex");
   return computedHash === signatureKey;
 }
+
+export function parseMidtransDate(dateStr?: string | null): Date {
+  if (!dateStr) return new Date();
+  try {
+    const formattedStr = dateStr.includes(" ") ? dateStr.replace(" ", "T") : dateStr;
+    const d = new Date(formattedStr);
+    return isNaN(d.getTime()) ? new Date() : d;
+  } catch (e) {
+    return new Date();
+  }
+}
+
+/**
+ * Memeriksa dan memperbarui status transaksi secara langsung dari API Midtrans
+ */
+export async function syncMidtransTransactionStatus(orderId: string) {
+  try {
+    const invoice = await prisma.invoice.findUnique({
+      where: { midtransOrderId: orderId },
+      include: { subscription: true },
+    });
+
+    if (!invoice) return null;
+    if (invoice.status === "paid") return invoice;
+
+    const snap = getMidtransSnap();
+    const response = await snap.transaction.status(orderId);
+
+    const transactionStatus = response.transaction_status;
+    const fraudStatus = response.fraud_status;
+    const settlementTime = response.settlement_time;
+
+    const isSuccess =
+      transactionStatus === "settlement" ||
+      (transactionStatus === "capture" && fraudStatus === "accept");
+
+    if (isSuccess) {
+      const paidDate = parseMidtransDate(settlementTime);
+      const currentPeriodEnd = new Date(paidDate.getTime() + 30 * 24 * 60 * 60 * 1000);
+
+      // Nonaktifkan subscription active lama milik user jika ada
+      await prisma.subscription.updateMany({
+        where: {
+          userId: invoice.subscription.userId,
+          id: { not: invoice.subscriptionId },
+          status: "active",
+        },
+        data: {
+          status: "expired",
+        },
+      });
+
+      const [updatedInvoice] = await prisma.$transaction([
+        prisma.invoice.update({
+          where: { id: invoice.id },
+          data: {
+            status: "paid",
+            paidAt: paidDate,
+          },
+        }),
+        prisma.subscription.update({
+          where: { id: invoice.subscriptionId },
+          data: {
+            status: "active",
+            currentPeriodEnd,
+          },
+        }),
+      ]);
+
+      await logActivity(invoice.subscription.userId, "PAYMENT_SUCCESS", {
+        orderId,
+        plan: invoice.subscription.plan,
+        amount: invoice.amount,
+      });
+
+      return updatedInvoice;
+    }
+
+    const isFailed =
+      transactionStatus === "expire" ||
+      transactionStatus === "cancel" ||
+      transactionStatus === "deny";
+
+    if (isFailed) {
+      const [updatedInvoice] = await prisma.$transaction([
+        prisma.invoice.update({
+          where: { id: invoice.id },
+          data: { status: "failed" },
+        }),
+        prisma.subscription.update({
+          where: { id: invoice.subscriptionId },
+          data: { status: "expired" },
+        }),
+      ]);
+
+      await logActivity(invoice.subscription.userId, "PAYMENT_FAILED", {
+        orderId,
+        plan: invoice.subscription.plan,
+        status: transactionStatus,
+      });
+
+      return updatedInvoice;
+    }
+
+    return invoice;
+  } catch (error: any) {
+    // Handle 404 "Transaction doesn't exist" gracefully (umum di Sandbox)
+    const statusCode = error?.httpStatusCode || error?.ApiResponse?.status_code;
+    if (statusCode === 404 || statusCode === "404") {
+      console.warn(`[SYNC_MIDTRANS_STATUS] Transaction not found at Midtrans for Order ID: ${orderId} (likely Sandbox behavior)`);
+      return null;
+    }
+    console.error(`[SYNC_MIDTRANS_STATUS_ERROR] Order ID ${orderId}:`, error?.message || error);
+    return null;
+  }
+}
+
+/**
+ * Sinkronkan seluruh invoice pending milik user dengan API Midtrans
+ */
+export async function syncUserPendingInvoices(userId: string) {
+  try {
+    const pendingInvoices = await prisma.invoice.findMany({
+      where: {
+        subscription: { userId },
+        status: "pending",
+      },
+    });
+
+    for (const inv of pendingInvoices) {
+      await syncMidtransTransactionStatus(inv.midtransOrderId);
+    }
+  } catch (error) {
+    console.error("[SYNC_USER_PENDING_INVOICES_ERROR]:", error);
+  }
+}
+

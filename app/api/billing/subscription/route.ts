@@ -3,6 +3,7 @@ import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { successResponse, errorResponse } from "@/lib/api-response";
 import { getUserActivePlan, checkSiteQuota, checkPublishQuota } from "@/lib/domain/plans";
+import { syncUserPendingInvoices } from "@/lib/midtrans";
 
 export async function GET(req: NextRequest) {
   try {
@@ -12,6 +13,9 @@ export async function GET(req: NextRequest) {
     }
 
     const userId = session.user.id;
+    // Sinkronkan status invoice pending milik user dengan Midtrans (non-blocking)
+    try { await syncUserPendingInvoices(userId); } catch (e) { /* ignore sync errors */ }
+
     const plan = await getUserActivePlan(userId);
     const siteQuota = await checkSiteQuota(userId);
     const publishQuota = await checkPublishQuota(userId);
