@@ -103,8 +103,8 @@
 - [x] 7.1 Tabel Subscription + Invoice + definisi paket (starter/growth/pro) & aturan kuota
 - [x] 7.2 `POST /api/billing/checkout` → Snap token Midtrans
 - [x] 7.3 `POST /api/webhooks/midtrans` (verifikasi signature, idempoten) → aktivasi langganan + invoice
-- [ ] 7.4 Plan gating: batasi jumlah situs/publish sesuai paket
-- [ ] 7.5 Alur & UI Downgrade Site Selector (`POST /api/billing/downgrade-selection`): prompt user memilih situs yang tetap `online` saat downgrade, situs selebihnya menjadi `offline_downgraded` (FR-12)
+- [x] 7.4 Plan gating: batasi jumlah situs/publish sesuai paket
+- [x] 7.5 Alur & UI Downgrade Site Selector (`POST /api/billing/downgrade-selection`): prompt user memilih situs yang tetap `online` saat downgrade, situs selebihnya menjadi `offline_downgraded` (FR-12)
 - [ ] 7.6 Billing dashboard: status paket, invoice, upgrade/downgrade modal UI
 - [ ] 7.7 Test: sandbox bayar→webhook→paket aktif→downgrade workflow→gating benar
 

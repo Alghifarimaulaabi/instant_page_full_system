@@ -6,6 +6,7 @@ import { requireSiteOwner } from "@/lib/auth/require-site-owner";
 import { successResponse, errorResponse } from "@/lib/api-response";
 import { logActivity } from "@/lib/activity-logger";
 import { RESERVED_SLUGS, slugSchema } from "@/lib/slug";
+import { checkPublishQuota } from "@/lib/domain/plans";
 
 const publishSchema = z.object({
   slug: slugSchema.optional(),
@@ -32,6 +33,16 @@ export async function POST(
         "FORBIDDEN",
         "Situs ini dalam status ditangguhkan dan tidak dapat dipublikasikan.",
         403
+      );
+    }
+
+    // Check publish quota
+    const publishQuotaCheck = await checkPublishQuota(authCheck.user!.id, id);
+    if (!publishQuotaCheck.allowed) {
+      return errorResponse(
+        "QUOTA_EXCEEDED",
+        `Batas jumlah situs dipublikasikan untuk paket Anda (${publishQuotaCheck.plan.name}) telah tercapai (maksimal ${publishQuotaCheck.limit} situs). Silakan upgrade paket langganan Anda.`,
+        402
       );
     }
 
