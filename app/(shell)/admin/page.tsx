@@ -3,6 +3,24 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
+import {
+  Shield,
+  ArrowLeft,
+  RefreshCw,
+  Trash2,
+  AlertTriangle,
+  Check,
+  X,
+  Loader2,
+  Globe,
+  User,
+  Activity,
+  AlertOctagon,
+} from "lucide-react";
+import DashboardShell from "@/components/Layouts/DashboardShell";
+import Badge, { BadgeVariant } from "@/components/ui/Badge";
+import Modal from "@/components/ui/Modal";
+import LoadingState from "@/components/ui/LoadingState";
 
 interface AdminSite {
   id: string;
@@ -107,7 +125,12 @@ export default function AdminModerationPage() {
   };
 
   const handleInstantTakedown = async (siteId: string, slug: string) => {
-    if (!confirm(`PERINGATAN: Lakukan instant takedown pada situs "${slug}"? Situs akan dihapus permanen dan cache dibersihkan!`)) return;
+    if (
+      !confirm(
+        `PERINGATAN: Lakukan instant takedown pada situs "${slug}"? Situs akan dihapus permanen dan cache dibersihkan!`
+      )
+    )
+      return;
 
     try {
       const res = await fetch(`/api/admin/sites/${siteId}/takedown`, { method: "DELETE" });
@@ -135,206 +158,223 @@ export default function AdminModerationPage() {
       const data = await res.json();
 
       if (res.ok && data.success) {
-        setPurgeStatus(`✔ Cache berhasil dibersihkan untuk target: ${data.data.target}`);
+        setPurgeStatus(`Cache berhasil dibersihkan untuk target: ${data.data.target}`);
         setPurgeSlug("");
       } else {
-        setPurgeStatus(`❌ ${data.error?.message || "Gagal membersihkan cache"}`);
+        setPurgeStatus(data.error?.message || "Gagal membersihkan cache");
       }
     } catch (err) {
       console.error(err);
-      setPurgeStatus("❌ Terjadi kesalahan koneksi");
+      setPurgeStatus("Terjadi kesalahan koneksi");
     }
   };
 
   if (status === "loading") {
-    return (
-      <div className="min-h-screen flex items-center justify-center text-sm font-medium">
-        Memuat Superadmin Panel...
-      </div>
-    );
+    return <LoadingState label="Memuat Superadmin Panel..." minHeight="min-h-screen" />;
   }
 
   if (session?.user?.role !== "superadmin") {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center space-y-4">
-        <div className="p-4 rounded-xl border border-red-300 bg-red-50 text-red-700 max-w-md">
-          <strong>Akses Ditolak:</strong> Halaman ini khusus untuk pengguna dengan peran Superadmin.
+      <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)] flex flex-col items-center justify-center p-6 text-center space-y-4">
+        <div className="p-5 rounded-2xl border border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-400 max-w-md text-xs font-bold space-y-1">
+          <AlertOctagon className="w-8 h-8 mx-auto text-rose-500 mb-2" />
+          <strong className="block text-sm">Akses Ditolak</strong>
+          <p className="font-normal text-[var(--muted)]">
+            Halaman ini khusus untuk pengguna dengan peran Superadmin.
+          </p>
         </div>
-        <Link href="/dashboard" className="px-4 py-2 bg-emerald-900 text-white font-bold text-sm rounded-lg">
-          &larr; Kembali ke Dashboard
+        <Link
+          href="/dashboard"
+          className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-xs transition flex items-center gap-1.5"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          <span>Kembali ke Dashboard</span>
         </Link>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 p-6 space-y-8">
-      {/* Admin Top Header */}
-      <header className="flex justify-between items-center pb-4 border-b">
-        <div>
-          <span className="text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-2 py-0.5 rounded">
-            Superadmin Moderation Panel
-          </span>
-          <h1 className="text-2xl font-extrabold text-slate-900 mt-1">Moderasi & Manajemen Situs Global</h1>
+    <DashboardShell activeView="overview">
+      <div className="space-y-8 animate-in fade-in duration-200">
+        {/* Admin Top Header */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--line)] pb-4">
+          <div>
+            <span className="text-[10px] font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-300 bg-amber-500/15 px-2.5 py-1 rounded-full border border-amber-500/20 inline-flex items-center gap-1">
+              <Shield className="w-3.5 h-3.5 text-amber-500" />
+              Superadmin Moderation Panel
+            </span>
+            <h1 className="text-2xl font-black text-[var(--ink)] tracking-tight mt-2">
+              Moderasi & Manajemen Situs Global
+            </h1>
+          </div>
+
+          <Link
+            href="/dashboard"
+            className="px-4 py-2 border border-[var(--line)] rounded-xl text-xs font-bold text-[var(--ink)] bg-[var(--surface-soft)] hover:bg-[var(--line)] transition inline-flex items-center gap-1.5 shrink-0"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Ke Client Dashboard</span>
+          </Link>
         </div>
 
-        <Link
-          href="/dashboard"
-          className="px-4 py-2 border rounded-lg text-xs font-bold text-slate-700 bg-white hover:bg-slate-100"
-        >
-          &larr; Ke Client Dashboard
-        </Link>
-      </header>
+        {/* Cache Purge Section */}
+        <section className="p-6 bg-[var(--surface)] border border-[var(--line)] rounded-2xl space-y-4 shadow-xs">
+          <h2 className="text-base font-extrabold text-[var(--ink)] flex items-center gap-2">
+            <RefreshCw className="w-4 h-4 text-emerald-500" />
+            Cache Purge Manual CDN
+          </h2>
+          <p className="text-xs text-[var(--muted)]">
+            Bersihkan cache SSR halaman publik untuk slug tertentu atau seluruh situs publik secara global.
+          </p>
 
-      {/* Cache Purge Section */}
-      <section className="p-6 bg-white border rounded-2xl space-y-3 shadow-xs">
-        <h2 className="text-lg font-bold text-slate-900">Cache Purge Manual</h2>
-        <p className="text-xs text-slate-500">
-          Bersihkan cache SSR halaman publik untuk slug tertentu atau seluruh situs publik.
-        </p>
+          {purgeStatus && (
+            <div className="text-xs font-bold p-3 bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-300 rounded-xl flex items-center gap-2">
+              <Check className="w-4 h-4 text-emerald-500 shrink-0" />
+              <span>{purgeStatus}</span>
+            </div>
+          )}
 
-        {purgeStatus && <p className="text-xs font-semibold p-2 bg-slate-100 rounded">{purgeStatus}</p>}
+          <form onSubmit={handleCachePurge} className="flex gap-3 max-w-lg">
+            <input
+              type="text"
+              placeholder="Ketik slug (kosongkan untuk bersihkan semua)"
+              value={purgeSlug}
+              onChange={(e) => setPurgeSlug(e.target.value)}
+              className="flex-1 px-3.5 py-2 border border-[var(--line)] bg-[var(--surface-soft)] text-[var(--ink)] rounded-xl text-xs outline-hidden focus:border-emerald-500 transition"
+            />
+            <button
+              type="submit"
+              className="px-4 py-2 bg-[var(--ip-primary)] hover:bg-[#0e2b22] text-white text-xs font-bold rounded-xl transition shadow-xs cursor-pointer flex items-center gap-1.5"
+            >
+              <RefreshCw className="w-3.5 h-3.5" />
+              <span>Purge Cache</span>
+            </button>
+          </form>
+        </section>
 
-        <form onSubmit={handleCachePurge} className="flex gap-3 max-w-lg">
-          <input
-            type="text"
-            placeholder="Ketik slug (kosongkan untuk bersihkan semua)"
-            value={purgeSlug}
-            onChange={(e) => setPurgeSlug(e.target.value)}
-            className="flex-1 px-3 py-2 border rounded-lg text-sm"
-          />
-          <button type="submit" className="px-4 py-2 bg-slate-900 text-white text-xs font-bold rounded-lg hover:bg-slate-800">
-            Purge Cache
-          </button>
-        </form>
-      </section>
+        {/* Global Sites List */}
+        <section className="space-y-4">
+          <h2 className="text-base font-extrabold text-[var(--ink)] flex items-center gap-2">
+            <Globe className="w-4 h-4 text-emerald-500" />
+            Daftar Seluruh Situs Pengguna ({sites.length})
+          </h2>
 
-      {/* Global Sites List */}
-      <section className="space-y-4">
-        <h2 className="text-lg font-bold text-slate-900">Daftar Seluruh Situs Pengguna ({sites.length})</h2>
-
-        {loading ? (
-          <p className="text-sm text-slate-500">Memuat daftar situs admin...</p>
-        ) : error ? (
-          <p className="text-sm text-red-600 font-medium">{error}</p>
-        ) : sites.length === 0 ? (
-          <p className="text-sm text-slate-500">Belum ada situs terdaftar dalam sistem.</p>
-        ) : (
-          <div className="overflow-x-auto border rounded-2xl bg-white shadow-xs">
-            <table className="w-full text-left border-collapse text-sm">
-              <thead className="bg-slate-100 border-b text-slate-600 text-xs font-bold uppercase">
-                <tr>
-                  <th className="p-4">Situs & Slug</th>
-                  <th className="p-4">Pemilik (User)</th>
-                  <th className="p-4">Status</th>
-                  <th className="p-4">Tanggal Diubah</th>
-                  <th className="p-4">Aksi Moderasi</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y">
-                {sites.map((site) => (
-                  <tr key={site.id} className="hover:bg-slate-50">
-                    <td className="p-4">
-                      <p className="font-bold text-slate-900">{site.title}</p>
-                      <p className="text-xs font-mono text-slate-500">instan.page/{site.slug}</p>
-                    </td>
-                    <td className="p-4">
-                      <p className="font-semibold text-slate-800">{site.user.name || "Tanpa Nama"}</p>
-                      <p className="text-xs text-slate-500">{site.user.email}</p>
-                    </td>
-                    <td className="p-4">
-                      <span
-                        className={`text-xs px-2.5 py-1 rounded-full font-bold uppercase ${
-                          site.status === "published"
-                            ? "bg-emerald-100 text-emerald-800"
-                            : site.status === "suspended"
-                            ? "bg-red-100 text-red-800"
-                            : "bg-amber-100 text-amber-800"
-                        }`}
-                      >
-                        {site.status}
-                      </span>
-                      {site.suspendedReason && (
-                        <p className="text-xs text-red-600 mt-1">Alasan: {site.suspendedReason}</p>
-                      )}
-                    </td>
-                    <td className="p-4 text-xs text-slate-500">
-                      {new Date(site.updatedAt).toLocaleDateString("id-ID")}
-                    </td>
-                    <td className="p-4">
-                      <div className="flex gap-2">
-                        {site.status === "suspended" ? (
-                          <button
-                            onClick={() => handleUnsuspend(site.id)}
-                            className="px-3 py-1 rounded text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-300"
-                          >
-                            Unsuspend
-                          </button>
-                        ) : (
-                          <button
-                            onClick={() => setSiteToSuspend(site)}
-                            className="px-3 py-1 rounded text-xs font-bold text-amber-800 bg-amber-100 border border-amber-300"
-                          >
-                            Suspend
-                          </button>
-                        )}
-
-                        <button
-                          onClick={() => handleInstantTakedown(site.id, site.slug)}
-                          className="px-3 py-1 rounded text-xs font-bold text-white bg-red-600 hover:bg-red-700"
-                        >
-                          Takedown
-                        </button>
-                      </div>
-                    </td>
+          {loading ? (
+            <LoadingState label="Memuat daftar situs admin..." />
+          ) : error ? (
+            <div className="p-4 bg-rose-500/10 text-rose-600 dark:text-rose-400 rounded-xl border border-rose-500/20 text-xs font-bold">
+              {error}
+            </div>
+          ) : sites.length === 0 ? (
+            <p className="text-xs text-[var(--muted)]">Belum ada situs terdaftar dalam sistem.</p>
+          ) : (
+            <div className="overflow-x-auto border border-[var(--line)] rounded-2xl bg-[var(--surface)] shadow-xs">
+              <table className="w-full text-left border-collapse text-xs text-[var(--ink)]">
+                <thead className="bg-[var(--surface-soft)] border-b border-[var(--line)] text-[10px] uppercase tracking-wider text-[var(--muted)] font-extrabold">
+                  <tr>
+                    <th className="p-4">Situs & Slug</th>
+                    <th className="p-4">Pemilik (User)</th>
+                    <th className="p-4">Status</th>
+                    <th className="p-4">Tanggal Diubah</th>
+                    <th className="p-4 text-right">Aksi Moderasi</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </section>
+                </thead>
+                <tbody className="divide-y divide-[var(--line)]">
+                  {sites.map((site) => (
+                    <tr key={site.id} className="hover:bg-[var(--surface-soft)]/50 transition">
+                      <td className="p-4">
+                        <p className="font-extrabold text-[var(--ink)]">{site.title}</p>
+                        <p className="text-[11px] font-mono text-[var(--muted)]">instan.page/{site.slug}</p>
+                      </td>
+                      <td className="p-4">
+                        <p className="font-bold text-[var(--ink)]">{site.user.name || "Tanpa Nama"}</p>
+                        <p className="text-[11px] text-[var(--muted)]">{site.user.email}</p>
+                      </td>
+                      <td className="p-4">
+                        <Badge variant={site.status as BadgeVariant}>{site.status.toUpperCase()}</Badge>
+                        {site.suspendedReason && (
+                          <p className="text-[11px] text-rose-600 dark:text-rose-400 mt-1 font-semibold">
+                            Alasan: {site.suspendedReason}
+                          </p>
+                        )}
+                      </td>
+                      <td className="p-4 text-[11px] text-[var(--muted)]">
+                        {new Date(site.updatedAt).toLocaleDateString("id-ID")}
+                      </td>
+                      <td className="p-4 text-right">
+                        <div className="flex items-center justify-end gap-2">
+                          {site.status === "suspended" ? (
+                            <button
+                              onClick={() => handleUnsuspend(site.id)}
+                              className="px-3 py-1.5 rounded-lg text-xs font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 transition cursor-pointer"
+                            >
+                              Unsuspend
+                            </button>
+                          ) : (
+                            <button
+                              onClick={() => setSiteToSuspend(site)}
+                              className="px-3 py-1.5 rounded-lg text-xs font-bold text-amber-700 dark:text-amber-300 bg-amber-500/15 border border-amber-500/30 transition cursor-pointer"
+                            >
+                              Suspend
+                            </button>
+                          )}
 
-      {/* Suspend Modal */}
-      {siteToSuspend && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
-          <div className="w-full max-w-md p-6 rounded-2xl bg-white border shadow-2xl space-y-4">
-            <h2 className="text-lg font-bold text-red-600">Tangguhkan (Suspend) Situs</h2>
-            <p className="text-xs text-slate-600">
-              Situs <strong>{siteToSuspend.title}</strong> akan ditangguhkan dan tidak dapat diakses publik.
-            </p>
-            <form onSubmit={handleSuspend} className="space-y-3">
-              <div>
-                <label className="block text-xs font-semibold mb-1">Alasan Penangguhan</label>
-                <textarea
-                  required
-                  rows={3}
-                  value={suspendReason}
-                  onChange={(e) => setSuspendReason(e.target.value)}
-                  placeholder="Misal: Pelanggaran syarat & ketentuan konten"
-                  className="w-full px-3 py-2 border rounded-lg text-sm"
-                />
-              </div>
-              <div className="flex justify-end gap-2 pt-2">
-                <button
-                  type="button"
-                  onClick={() => setSiteToSuspend(null)}
-                  className="px-3 py-1.5 text-xs border rounded-lg"
-                >
-                  Batal
-                </button>
-                <button
-                  type="submit"
-                  disabled={actionLoading}
-                  className="px-4 py-1.5 text-xs font-bold text-white bg-red-600 rounded-lg hover:bg-red-700"
-                >
-                  {actionLoading ? "Memproses..." : "Konfirmasi Suspend"}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-    </div>
+                          <button
+                            onClick={() => handleInstantTakedown(site.id, site.slug)}
+                            className="px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 transition cursor-pointer"
+                          >
+                            Takedown
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
+
+        {/* Suspend Modal */}
+        <Modal
+          isOpen={!!siteToSuspend}
+          onClose={() => setSiteToSuspend(null)}
+          title="Tangguhkan (Suspend) Situs"
+          description={`Situs "${siteToSuspend?.title}" akan ditangguhkan dan tidak dapat diakses publik.`}
+        >
+          <form onSubmit={handleSuspend} className="space-y-4 text-xs">
+            <div>
+              <label className="block font-bold text-[var(--ink)] mb-1">Alasan Penangguhan</label>
+              <textarea
+                required
+                rows={3}
+                value={suspendReason}
+                onChange={(e) => setSuspendReason(e.target.value)}
+                placeholder="Misal: Pelanggaran syarat & ketentuan konten"
+                className="w-full px-3 py-2 border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] rounded-xl outline-hidden focus:border-emerald-500 resize-none"
+              />
+            </div>
+            <div className="flex justify-end gap-3 pt-3 border-t border-[var(--line)]">
+              <button
+                type="button"
+                onClick={() => setSiteToSuspend(null)}
+                className="px-4 py-2 border border-[var(--line)] text-[var(--muted)] hover:text-[var(--ink)] rounded-xl font-semibold"
+              >
+                Batal
+              </button>
+              <button
+                type="submit"
+                disabled={actionLoading}
+                className="px-5 py-2 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl flex items-center gap-1.5 cursor-pointer"
+              >
+                {actionLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <AlertOctagon className="w-3.5 h-3.5" />}
+                <span>Konfirmasi Suspend</span>
+              </button>
+            </div>
+          </form>
+        </Modal>
+      </div>
+    </DashboardShell>
   );
 }
