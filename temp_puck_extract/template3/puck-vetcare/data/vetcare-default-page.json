@@ -1,0 +1,196 @@
+{
+  "root": {
+    "props": {
+      "title": "VetCare - Premium Pet Health & Clinic"
+    }
+  },
+  "content": [
+    {
+      "type": "Navbar",
+      "props": {
+        "id": "Navbar-1",
+        "logoText": "VetCare",
+        "navLinks": [
+          { "label": "Home", "href": "#home" },
+          { "label": "About Us", "href": "#about" },
+          { "label": "Gallery", "href": "#gallery" },
+          { "label": "Service", "href": "#service" }
+        ],
+        "contactLabel": "Contact Us",
+        "contactHref": "#contact"
+      }
+    },
+    {
+      "type": "HeroSlider",
+      "props": {
+        "id": "HeroSlider-1",
+        "backgroundImageUrl": "assets/hero_cat.jpg",
+        "sideDescription": "We make consult a fun, loving, and stress-free experience both human & animal",
+        "ctaLabel": "Book Consult Now",
+        "ctaHref": "#contact",
+        "tagPills": [
+          { "label": "Loving" },
+          { "label": "Trusted" },
+          { "label": "Caring" },
+          { "label": "Comfort" }
+        ],
+        "slides": [
+          {
+            "title": "Give your fur-friend the care they deserve",
+            "videoThumbUrl": "assets/doctor_risa.jpg",
+            "videoUrl": "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ",
+            "videoTitle": "Superior Pet Care",
+            "videoDesc": "Complete consult services with high standards in every detail."
+          },
+          {
+            "title": "Professional Medical & Surgical Expertise",
+            "videoThumbUrl": "assets/doctor_josh.jpg",
+            "videoUrl": "https://www.youtube-nocookie.com/embed/L_LUpnjgPso",
+            "videoTitle": "Advanced Diagnostics",
+            "videoDesc": "State-of-the-art laboratory testing & digital X-ray diagnostics."
+          }
+        ]
+      }
+    },
+    {
+      "type": "AboutSection",
+      "props": {
+        "id": "AboutSection-1",
+        "badge": "[ About Us ]",
+        "headingMain": "Pet Care Built",
+        "headingMuted": "Around Your City",
+        "leftImageUrl": "assets/about_card_left.png",
+        "leftFeatures": [
+          { "label": "Preventive Care" },
+          { "label": "Advanced Diagnostics" },
+          { "label": "Holistic Wellness" }
+        ],
+        "leftOverlayDesc": "Our comprehensive assessments help identify subtle factors affecting your pet's health, vitality, and well-being.",
+        "leftOverlayHeading": "Caring for the Companion That Brings You Joy",
+        "leftCtaLabel": "Start Their Wellness Journey",
+        "leftCtaHref": "#contact",
+        "rightImageUrl": "assets/about_card_right.png",
+        "rightOverlayDesc": "Receive expert guidance, personalized treatment, and continuous support that adapts as your pet's health needs change.",
+        "stats": [
+          { "number": "92", "unit": "%", "description": "of pet owners report feeling more at ease about their pets' health." },
+          { "number": "4.9", "unit": "/5", "description": "Average pet owner satisfaction with routine and preventive care." },
+          { "number": "87", "unit": "%", "description": "of pet owners remain compliant with their personalized preventive care plans." }
+        ]
+      }
+    },
+    {
+      "type": "GalleryCarousel",
+      "props": {
+        "id": "GalleryCarousel-1",
+        "autoplayMs": 6000,
+        "slides": [
+          {
+            "bgImageUrl": "assets/banner_golden.jpg",
+            "categoryTag": "Veterinary Clinic",
+            "title": "Premium pet health start with the best care",
+            "description": "Whether you want to improve your pet's diet, increase their activity, optimize grooming, or ensure they get the right vaccinations, our programs are tailored to meet your pet's individual needs.",
+            "buttonLabel": "Book a Consultant",
+            "buttonHref": "#contact",
+            "insetImageUrl": "assets/doctor_josh.jpg",
+            "cardTitle": "Complete Animal Care",
+            "cardDescription": "Comprehensive care guided by professional veterinarians, designed to support your pet's vitality, happiness, and long-term well-being.",
+            "cardLinkLabel": "Learn More →",
+            "cardLinkHref": "#service"
+          },
+          {
+            "bgImageUrl": "assets/hero_cat.jpg",
+            "categoryTag": "Advanced Surgery",
+            "title": "Modern Facilities for Stress-Free Treatment",
+            "description": "Equipped with sterile surgical suites, modern anesthesia monitoring, and experienced surgical teams to safeguard your pet at every single moment.",
+            "buttonLabel": "Schedule Surgery",
+            "buttonHref": "#contact",
+            "insetImageUrl": "assets/doctor_ken.jpg",
+            "cardTitle": "24/7 Emergency Support",
+            "cardDescription": "Immediate response team dedicated to non-stop monitoring and critical medical treatment whenever your pets need emergency assistance.",
+            "cardLinkLabel": "Contact Emergency →",
+            "cardLinkHref": "#contact"
+          },
+          {
+            "bgImageUrl": "assets/doctor_risa.jpg",
+            "categoryTag": "Wellness & Vaccine",
+            "title": "Tailored Nutrition & Routine Immunization",
+            "description": "Preventive health schedules designed specifically for puppies, kittens, adult pets, and senior animals to keep them energetic throughout their life.",
+            "buttonLabel": "Get Wellness Plan",
+            "buttonHref": "#contact",
+            "insetImageUrl": "assets/about_card_left.png",
+            "cardTitle": "Certified Vaccination",
+            "cardDescription": "Full protection against common viruses and pathogens with official health certificates provided by certified veterinarians.",
+            "cardLinkLabel": "Learn More →",
+            "cardLinkHref": "#service"
+          }
+        ]
+      }
+    },
+    {
+      "type": "DoctorsGrid",
+      "props": {
+        "id": "DoctorsGrid-1",
+        "badge": "[ Our Professional ]",
+        "headingMain": "Better health start with",
+        "headingMuted": "better doctor",
+        "doctors": [
+          {
+            "name": "Dr. Risa",
+            "description": "Dedicated veterinary care specialist committed to preventive health and compassionate treatments.",
+            "imageUrl": "assets/doctor_risa.jpg"
+          },
+          {
+            "name": "Dr. Josh",
+            "description": "Experienced veterinary surgeon focusing on advanced diagnostics and complex procedures.",
+            "imageUrl": "assets/doctor_josh.jpg"
+          },
+          {
+            "name": "Dr. Ken",
+            "description": "Expert in animal wellness, nutrition plans, and routine healthcare monitoring.",
+            "imageUrl": "assets/doctor_ken.jpg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "FooterBar",
+      "props": {
+        "id": "FooterBar-1",
+        "logoText": "VetCare",
+        "aboutText": "We are committed to providing compassionate care and advanced veterinary services for your beloved pets.",
+        "facebookHref": "#",
+        "instagramHref": "#",
+        "youtubeHref": "#",
+        "linkedinHref": "#",
+        "quickLinks": [
+          { "label": "Home", "href": "#home" },
+          { "label": "About Us", "href": "#about" },
+          { "label": "Gallery", "href": "#gallery" },
+          { "label": "Services", "href": "#service" },
+          { "label": "Contact Us", "href": "#contact" }
+        ],
+        "services": [
+          { "label": "General Checkup" },
+          { "label": "Vaccination" },
+          { "label": "Dental Care" },
+          { "label": "Surgery" },
+          { "label": "Pet Grooming" },
+          { "label": "Laboratory" }
+        ],
+        "address": "123 Pet Avenue, Jakarta, Indonesia",
+        "phone": "+62 812 3456 7890",
+        "email": "info@vetcare.com",
+        "hours": "Mon - Sat: 09.00 - 18.00, Sunday: Closed",
+        "sideImageUrl": "assets/banner_golden.jpg",
+        "features": [
+          { "label": "Experienced Veterinarians" },
+          { "label": "Advanced Facilities" },
+          { "label": "Compassionate Care" },
+          { "label": "Personalized Treatment" },
+          { "label": "Continuity of Care" }
+        ],
+        "copyrightText": "© 2026 VetCare. All Rights Reserved."
+      }
+    }
+  ]
+}

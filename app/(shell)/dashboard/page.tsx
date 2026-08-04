@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
 import PublishModal from "@/components/Landing/editor/PublishModal";
 import UnpublishModal from "@/components/Landing/editor/UnpublishModal";
+import { TEMPLATES } from "@/lib/domain/templates";
 
 interface Site {
   id: string;
@@ -87,7 +88,7 @@ export default function DashboardPage() {
 
   // New Site Form
   const [newTitle, setNewTitle] = useState("");
-  const [newBusinessType, setNewBusinessType] = useState("klinik-gigi");
+  const [newBusinessType, setNewBusinessType] = useState("klinik-kesehatan");
   const [newLayout, setNewLayout] = useState("classic");
   const [newTheme, setNewTheme] = useState("forest");
   const [creating, setCreating] = useState(false);
@@ -1474,21 +1475,55 @@ export default function DashboardPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold mb-1">Kategori Bisnis</label>
+                <label className="block text-xs font-semibold mb-1">Kategori Bisnis & Template</label>
                 <select
                   value={newBusinessType}
-                  onChange={(e) => setNewBusinessType(e.target.value)}
-                  className="w-full px-3 py-2 border rounded-lg text-sm"
+                  onChange={(e) => {
+                    setNewBusinessType(e.target.value);
+                    // auto-select first template in category
+                    const firstTemplate = TEMPLATES?.find(t => t.categoryId === e.target.value);
+                    if (firstTemplate) setNewLayout(firstTemplate.id);
+                  }}
+                  className="w-full px-3 py-2 border rounded-lg text-sm mb-3"
                 >
-                  <option value="klinik-gigi">Klinik & Kesehatan</option>
+                  <option value="klinik-kesehatan">Klinik Kesehatan</option>
+                  <option value="klinik-hewan">Klinik Hewan & Petshop</option>
                   <option value="ebook">Digital Product / Ebook</option>
                   <option value="event">Event & Seminar</option>
                   <option value="kuliner">Kuliner & Cafe</option>
                   <option value="fashion">Fashion & Apparel</option>
                 </select>
+
+                <div className="grid grid-cols-2 gap-3 max-h-[300px] overflow-y-auto p-1">
+                  {TEMPLATES?.filter(t => t.categoryId === newBusinessType).length > 0 ? (
+                    TEMPLATES.filter(t => t.categoryId === newBusinessType).map((tpl) => (
+                      <div 
+                        key={tpl.id}
+                        onClick={() => setNewLayout(tpl.id)}
+                        className={`cursor-pointer border-2 rounded-xl overflow-hidden transition-all duration-200 ${newLayout === tpl.id ? 'border-emerald-500 shadow-md ring-2 ring-emerald-200' : 'border-slate-200 hover:border-emerald-300'}`}
+                      >
+                        <div className="h-24 bg-slate-100 overflow-hidden relative">
+                           {tpl.previewImage ? (
+                             <img src={tpl.previewImage} alt={tpl.name} className="w-full h-full object-cover" />
+                           ) : (
+                             <div className="w-full h-full flex items-center justify-center text-slate-300">No Preview</div>
+                           )}
+                        </div>
+                        <div className="p-2 bg-white">
+                          <p className="text-[11px] font-bold text-slate-800 line-clamp-1">{tpl.name}</p>
+                          <p className="text-[9px] text-slate-500 line-clamp-2 mt-0.5 leading-tight">{tpl.description}</p>
+                        </div>
+                      </div>
+                    ))
+                  ) : (
+                    <div className="col-span-2 text-center py-6 text-xs text-slate-500 bg-slate-50 rounded-lg border border-dashed">
+                      Belum ada template khusus untuk kategori ini.<br/>Template Default akan digunakan.
+                    </div>
+                  )}
+                </div>
               </div>
 
-              <div className="flex justify-end gap-2 pt-3">
+              <div className="flex justify-end gap-2 pt-3 border-t mt-4">
                 <button
                   type="button"
                   onClick={() => setIsCreateModalOpen(false)}
@@ -1501,7 +1536,7 @@ export default function DashboardPage() {
                   disabled={creating}
                   className="px-4 py-2 bg-slate-900 text-white rounded-lg text-xs font-bold hover:bg-slate-800"
                 >
-                  {creating ? "Membuat..." : "Buat di Puck Editor"}
+                  {creating ? "Membuat..." : "Buat Landing Page"}
                 </button>
               </div>
             </form>

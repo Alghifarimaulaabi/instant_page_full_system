@@ -27,6 +27,8 @@ const getPublicSiteBySlug = async (slug: string) => {
           slug: true,
           status: true,
           suspendedReason: true,
+          themeId: true,
+          layoutId: true,
           publishedData: true,
           publishedAt: true,
           updatedAt: true,
@@ -137,9 +139,11 @@ export default async function PublicSlugPage({ params }: PublicPageProps) {
 
   const publishedData = site.publishedData as unknown as Data;
 
+  const layoutId = site.layoutId || "petcare";
+
   return (
     <>
-      <PuckRenderClient data={publishedData} />
+      <PuckRenderClient data={publishedData} layoutId={layoutId} />
       <GlobalLeadModal siteId={site.id} />
     </>
   );

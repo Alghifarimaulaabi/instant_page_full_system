@@ -45,6 +45,24 @@ export default function PuckEditorClient({
   const saveTimerRef = useRef<NodeJS.Timeout | null>(null);
   const isFirstRenderRef = useRef(true);
 
+  // Inject template CSS stylesheets dynamically
+  useEffect(() => {
+    const cssFiles = ["/themes/petcare-theme.css", "/themes/vetcare-theme.css"];
+    const addedLinks: HTMLLinkElement[] = [];
+    cssFiles.forEach((href) => {
+      if (!document.querySelector(`link[href="${href}"]`)) {
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = href;
+        document.head.appendChild(link);
+        addedLinks.push(link);
+      }
+    });
+    return () => {
+      addedLinks.forEach((link) => link.remove());
+    };
+  }, []);
+
   const saveToDatabase = useCallback(
     async (currentData: Data, currentTitle: string, extraData?: Record<string, any>) => {
       setSaveStatus("saving");

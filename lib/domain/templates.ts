@@ -2,14 +2,20 @@ export type Template = {
   id: string;
   name: string;
   description: string;
+  categoryId: string;
+  categoryName: string;
+  previewImage: string;
   sections: string[];
 };
 
 export const TEMPLATES: Template[] = [
   {
     id: "classic",
-    name: "Classic",
-    description: "Hero besar, fitur grid, CTA kontak di bawah",
+    name: "Classic Clinic",
+    description: "Desain profesional dan bersih untuk klinik medis umum atau klinik gigi.",
+    categoryId: "klinik-kesehatan",
+    categoryName: "Klinik Kesehatan",
+    previewImage: "/assets/about_card_left.png",
     sections: [
       "Header",
       "HeroSection",
@@ -22,16 +28,37 @@ export const TEMPLATES: Template[] = [
     ],
   },
   {
-    id: "minimal",
-    name: "Minimal",
-    description: "Fokus ke satu pesan utama + kontak",
+    id: "petcare",
+    name: "Petcare Modern",
+    description: "Template ceria dan hangat, sangat cocok untuk petshop atau layanan grooming.",
+    categoryId: "klinik-hewan",
+    categoryName: "Klinik Hewan & Petshop",
+    previewImage: "/assets/petcare_preview.jpg",
     sections: [
-      "HeaderCentered",
-      "HeroCentered",
-      "AboutMinimal",
-      "ServicesList",
-      "CTASection",
-      "FooterMinimal",
+      "Petcare_HeaderNav",
+      "Petcare_HeroSplit",
+      "Petcare_ServicesGrid",
+      "Petcare_WhyUsList",
+      "Petcare_DoctorsSlider",
+      "Petcare_ReviewsSection",
+      "Petcare_Contact",
+      "Petcare_FooterBar",
+    ],
+  },
+  {
+    id: "vetcare",
+    name: "Vetcare Pro",
+    description: "Desain elegan dan terpercaya khusus untuk klinik dokter hewan profesional.",
+    categoryId: "klinik-hewan",
+    categoryName: "Klinik Hewan & Petshop",
+    previewImage: "/assets/vetcare_preview.jpg",
+    sections: [
+      "Vetcare_Navbar",
+      "Vetcare_HeroSlider",
+      "Vetcare_AboutUs",
+      "Vetcare_DoctorsGrid",
+      "Vetcare_GalleryCarousel",
+      "Vetcare_FooterBar",
     ],
   },
 ];
