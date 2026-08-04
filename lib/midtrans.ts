@@ -55,3 +55,20 @@ export async function createSnapTransaction(params: CreateSnapTransactionParams)
     snapUrl: transaction.redirect_url,
   };
 }
+
+/**
+ * Verifikasi signature key yang dikirim oleh webhook Midtrans
+ * Formula: SHA512(order_id + status_code + gross_amount + ServerKey)
+ */
+export function verifyMidtransSignature(
+  orderId: string,
+  statusCode: string,
+  grossAmount: string,
+  signatureKey: string
+): boolean {
+  const crypto = require("crypto");
+  const serverKey = process.env.MIDTRANS_SERVER_KEY || "";
+  const rawString = `${orderId}${statusCode}${grossAmount}${serverKey}`;
+  const computedHash = crypto.createHash("sha512").update(rawString).digest("hex");
+  return computedHash === signatureKey;
+}
