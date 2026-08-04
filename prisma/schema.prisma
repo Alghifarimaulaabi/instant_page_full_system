@@ -74,6 +74,14 @@ model Site {
   draftData       Json
   publishedData   Json?
   publishedAt     DateTime?
+  // SEO Fields
+  seoTitle        String?
+  seoDescription  String?
+  seoKeywords     String?
+  seoOgImage      String?
+  // Social Media Links
+  socialWhatsapp  String?
+  socialInstagram String?
   createdAt       DateTime  @default(now())
   updatedAt       DateTime  @updatedAt
   user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)

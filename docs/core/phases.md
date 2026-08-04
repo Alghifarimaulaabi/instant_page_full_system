@@ -105,7 +105,7 @@
 - [x] 7.3 `POST /api/webhooks/midtrans` (verifikasi signature, idempoten) → aktivasi langganan + invoice
 - [x] 7.4 Plan gating: batasi jumlah situs/publish sesuai paket
 - [x] 7.5 Alur & UI Downgrade Site Selector (`POST /api/billing/downgrade-selection`): prompt user memilih situs yang tetap `online` saat downgrade, situs selebihnya menjadi `offline_downgraded` (FR-12)
-- [ ] 7.6 Billing dashboard: status paket, invoice, upgrade/downgrade modal UI
+- [x] 7.6 Billing dashboard: status paket, invoice, upgrade/downgrade modal UI
 - [ ] 7.7 Test: sandbox bayar→webhook→paket aktif→downgrade workflow→gating benar
 
 ## Phase 8 — Situs marketing `[pending]`

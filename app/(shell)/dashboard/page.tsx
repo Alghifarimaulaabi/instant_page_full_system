@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
 import PublishModal from "@/components/Landing/editor/PublishModal";
 import UnpublishModal from "@/components/Landing/editor/UnpublishModal";
+import SiteSettingsModal from "@/components/Landing/editor/SiteSettingsModal";
 
 interface Site {
   id: string;
@@ -18,6 +19,13 @@ interface Site {
   publishedAt?: string | null;
   createdAt: string;
   updatedAt: string;
+  // SEO fields
+  seoTitle?: string | null;
+  seoDescription?: string | null;
+  seoKeywords?: string | null;
+  seoOgImage?: string | null;
+  socialWhatsapp?: string | null;
+  socialInstagram?: string | null;
 }
 
 interface Lead {
@@ -83,6 +91,7 @@ export default function DashboardPage() {
   const [siteToPublish, setSiteToPublish] = useState<Site | null>(null);
   const [siteToUnpublish, setSiteToUnpublish] = useState<Site | null>(null);
   const [siteToDelete, setSiteToDelete] = useState<Site | null>(null);
+  const [siteToSettings, setSiteToSettings] = useState<Site | null>(null);
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
 
   // New Site Form
@@ -855,6 +864,14 @@ export default function DashboardPage() {
                           <Link href={`/editor/${site.id}`} className="client-action-main edit" title="Edit di Puck Editor">
                             ✏️ Edit
                           </Link>
+                          <button
+                            type="button"
+                            className="client-action-main"
+                            title="Pengaturan SEO & Media Sosial"
+                            onClick={() => setSiteToSettings(site)}
+                          >
+                            ⚙️ Settings
+                          </button>
                           <Link href={`/dashboard/sites/${site.id}/leads`} className="client-action-main preview" title="Lihat Leads">
                             📩 Leads
                           </Link>
@@ -1028,6 +1045,9 @@ export default function DashboardPage() {
                           </div>
 
                           <div className="client-page-actions-more">
+                            <button type="button" onClick={() => setSiteToSettings(site)}>
+                              <span>⚙️</span> Settings SEO
+                            </button>
                             <button type="button" onClick={() => handleDuplicateSite(site.id)}>
                               <span>📋</span> Duplikat
                             </button>
@@ -1240,35 +1260,35 @@ export default function DashboardPage() {
                 <div>
                   <span className="eyebrow">Langganan & Pembayaran</span>
                   <h1>Status Paket & Tagihan</h1>
-                  <p>Kelola slot kuota landing page dan riwayat transaksi pembayaran langganan Anda.</p>
+                  <p>Kelola slot kuota landing page, paket langganan, dan riwayat transaksi pembayaran Midtrans Anda.</p>
+                </div>
+                <div>
+                  <Link
+                    href="/dashboard/billing"
+                    className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs rounded-xl shadow-xs transition"
+                  >
+                    Buka Portal Billing Selengkapnya →
+                  </Link>
                 </div>
               </div>
 
               <div className="client-billing-grid">
                 <article className="client-current-plan">
-                  <span className="eyebrow">Paket Aktif Saat Ini</span>
+                  <span className="eyebrow">Paket Langganan</span>
                   <div className="client-current-plan-head">
-                    <h2>Paket Growth</h2>
-                    <p>Rp 149.000 <span>/ bulan</span></p>
+                    <h2>Manajemen Billing Midtrans & Quota</h2>
+                    <p>Integrasi pembayaran otomatis dan alur pemilihan situs saat downgrade (FR-12).</p>
                   </div>
-                  <p className="text-xs text-slate-600 mt-2">
-                    Mencakup 3 slot landing page aktif, SSL HTTPS otomatis, dan integrasi WhatsApp Lead Capture.
+                  <p className="text-xs text-slate-600 mt-2 mb-4">
+                    Lihat detail kuota situs aktif, lakukan checkout paket Growth/Pro via Midtrans Snap, serta unduh riwayat invoice pembayaran Anda.
                   </p>
 
-                  <div className="client-billing-slots">
-                    <div>
-                      <span>Slot Terpakai</span>
-                      <strong>{sites.length} / 3 Slot</strong>
-                    </div>
-                    <div>
-                      <span>Status</span>
-                      <strong className="text-emerald-600">Aktif (Auto-Renew)</strong>
-                    </div>
-                    <div>
-                      <span>Masa Berlaku</span>
-                      <strong>30 Nov 2026</strong>
-                    </div>
-                  </div>
+                  <Link
+                    href="/dashboard/billing"
+                    className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl shadow-xs transition"
+                  >
+                    Kelola Paket & Tagihan di /dashboard/billing
+                  </Link>
                 </article>
               </div>
             </section>
@@ -1567,6 +1587,19 @@ export default function DashboardPage() {
             </div>
           </div>
         </div>
+      )}
+
+      {/* Modal: Site Settings (SEO & Sosial Media) */}
+      {siteToSettings && (
+        <SiteSettingsModal
+          site={siteToSettings}
+          open={true}
+          onClose={() => setSiteToSettings(null)}
+          onSaved={() => {
+            fetchSites();
+            showToast("Pengaturan SEO berhasil disimpan! ✅");
+          }}
+        />
       )}
     </div>
   );
