@@ -1,47 +1,80 @@
 services:
-
   postgres:
-    image: postgres:17
-
+    image: postgres:17-alpine
     container_name: instanpage-postgres
-
     restart: always
-
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: instanpage
-
     ports:
-      - "5432:5432"
-
+      - "5433:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
-
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d instanpage"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
 
   minio:
-    image: minio/minio
-
+    image: minio/minio:latest
     container_name: instanpage-minio
-
     restart: always
-
     command: server /data --console-address ":9001"
-
     environment:
       MINIO_ROOT_USER: admin
       MINIO_ROOT_PASSWORD: password123
-
     ports:
       - "9000:9000"
       - "9001:9001"
-
     volumes:
       - minio_data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
 
+  minio-init:
+    image: minio/mc
+    container_name: instanpage-minio-init
+    depends_on:
+      minio:
+        condition: service_healthy
+    entrypoint: >
+      /bin/sh -c "
+      /usr/bin/mc alias set myminio http://minio:9000 admin password123;
+      /usr/bin/mc mb myminio/instanpage --ignore-existing;
+      /usr/bin/mc anonymous set download myminio/instanpage;
+      exit 0;
+      "
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: instanpage-app
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - DATABASE_URL=postgresql://postgres:[REDACTED]@postgres:5432/instanpage
+      - AUTH_SECRET=dev-secret-key-32-chars-minimum-length-for-authjs
+      - AUTH_URL=http://localhost:3000
+      - MINIO_ENDPOINT=minio
+      - MINIO_PORT=9000
+      - MINIO_ACCESS_KEY=admin
+      - MINIO_SECRET_KEY=password123
+      - MINIO_BUCKET=instanpage
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    profiles:
+      - fullstack
 
 volumes:
-
   postgres_data:
-
   minio_data:

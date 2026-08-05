@@ -4,6 +4,9 @@ import { nanoid } from "nanoid";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { successResponse, errorResponse } from "@/lib/api-response";
+import { buildInitialPuckData } from "@/lib/domain/content-packs";
+import { logActivity } from "@/lib/activity-logger";
+import { checkSiteQuota } from "@/lib/domain/plans";
 
 const createSiteSchema = z.object({
   title: z.string().min(1, "Judul situs wajib diisi"),
@@ -72,6 +75,15 @@ export async function POST(req: NextRequest) {
       return errorResponse("UNAUTHORIZED", "Anda harus login terlebih dahulu", 401);
     }
 
+    const quotaCheck = await checkSiteQuota(session.user.id);
+    if (!quotaCheck.allowed) {
+      return errorResponse(
+        "QUOTA_EXCEEDED",
+        `Batas jumlah pembuatan situs untuk paket Anda (${quotaCheck.plan.name}) telah tercapai (maksimal ${quotaCheck.limit} situs). Silakan tingkatkan paket langganan Anda.`,
+        402
+      );
+    }
+
     const body = await req.json();
     const validation = createSiteSchema.safeParse(body);
 
@@ -95,10 +107,12 @@ export async function POST(req: NextRequest) {
       if (attempts > 5) break;
     }
 
-    const initialDraftData = {
-      content: [],
-      root: { props: { title } },
-    };
+    const initialDraftData = buildInitialPuckData({
+      businessTypeId,
+      layoutId,
+      themeId,
+      title,
+    });
 
     const site = await prisma.site.create({
       data: {
@@ -112,6 +126,12 @@ export async function POST(req: NextRequest) {
         draftData: initialDraftData,
         status: "draft",
       },
+    });
+
+    await logActivity(session.user.id, "CREATE_SITE", {
+      siteId: site.id,
+      slug: site.slug,
+      title: site.title,
     });
 
     return successResponse(

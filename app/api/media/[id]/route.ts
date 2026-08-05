@@ -5,7 +5,7 @@ import { NextResponse } from "next/server";
 
 export async function DELETE(
   _req: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   const session = await auth();
   if (!session?.user?.id) {
@@ -15,9 +15,11 @@ export async function DELETE(
     );
   }
 
+  const { id } = await params;
+
   // Cek kepemilikan lewat relasi Media -> Site -> User (bukan cuma cek Media.id)
   const media = await prisma.media.findFirst({
-    where: { id: params.id, site: { userId: session.user.id } },
+    where: { id, site: { userId: session.user.id } },
   });
   if (!media) {
     return NextResponse.json(

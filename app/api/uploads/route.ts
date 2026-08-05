@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/auth"; // sesuaikan import Auth.js v5 kalian
 import { prisma } from "@/lib/prisma";
 import { uploadToMinio } from "@/lib/minio";
+import { logActivity } from "@/lib/activity-logger";
 
 const MAX_SIZE = 5 * 1024 * 1024; // 5MB — belum ada di dokumen, ini asumsi wajar; catat di backlog.md kalau mau resmikan
 const ALLOWED_MIME = ["image/png", "image/jpeg", "image/webp", "image/gif"];
@@ -47,5 +48,11 @@ export async function POST(req: NextRequest) {
     },
   });
 
+  await logActivity(session.user.id, "UPLOAD_MEDIA", {
+    mediaId: media.id,
+    siteId,
+    filename: media.filename,
+  });
+
   return NextResponse.json({ success: true, data: { id: media.id, url: media.url, filename: media.filename } }, { status: 200 });
-}
+}

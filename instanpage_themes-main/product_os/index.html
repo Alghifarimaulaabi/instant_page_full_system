@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Instan Page Product OS adalah documentation hub untuk roadmap, validasi sales, production system, metrics, backlog, dan decision log."
+    />
+    <title>Instan Page — Product OS</title>
+    <link rel="icon" href="../assets/logo/fav-icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="page-progress" id="page-progress" aria-hidden="true"></div>
+
+    <button class="mobile-nav-toggle" id="mobile-nav-toggle" type="button">
+      <span aria-hidden="true">☰</span>
+      Menu
+    </button>
+
+    <aside class="product-sidebar" id="product-sidebar">
+      <a class="sidebar-brand" href="#overview" aria-label="Ke overview">
+        <img src="../assets/logo/logo-light.svg" alt="Instan[page]" />
+      </a>
+
+      <p class="sidebar-kicker">Head of Product Room</p>
+
+      <nav class="sidebar-nav" aria-label="Product OS navigation">
+        <a class="active" href="#overview">Overview</a>
+        <a href="#core">Product Core</a>
+        <a href="#map">30-Day Map</a>
+        <a href="#system">Product System</a>
+        <a href="#validation">Sales Validation</a>
+        <a href="#roles">Roles</a>
+        <a href="#metrics">Metrics</a>
+        <a href="#backlog">Backlog</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#rhythm">Rhythm</a>
+        <a href="#principles">Principles</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="theme-toggle" id="theme-toggle" type="button">
+          <span aria-hidden="true">◐</span>
+          Toggle theme
+        </button>
+        <a href="../dashboard.html">← Client dashboard</a>
+      </div>
+    </aside>
+
+    <main class="product-main">
+      <section class="hero-section section-block" id="overview">
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow">Instan Page — Product OS</p>
+            <h1>Head of Product Room for building, validating, and scaling.</h1>
+            <p class="hero-copy">
+              Product documentation hub untuk memahami arah produk, roadmap,
+              validasi sales, production system, metrics, backlog, dan decision
+              log dalam satu tempat.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#map">Lihat 30-Day Map</a>
+              <a class="button button-secondary" href="#backlog">Cek Backlog</a>
+            </div>
+          </div>
+
+          <div class="hero-panel" aria-label="Product operating snapshot">
+            <div>
+              <span>Current product mode</span>
+              <strong>Market Validation</strong>
+            </div>
+            <div>
+              <span>Primary signal</span>
+              <strong>Live customer websites</strong>
+            </div>
+            <div>
+              <span>Operating rule</span>
+              <strong>Evidence before platform scale</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="overview-cards" id="overview-cards"></div>
+      </section>
+
+      <section class="section-block" id="core">
+        <div class="section-heading">
+          <p class="eyebrow">Product Core</p>
+          <h2>Clarity before execution.</h2>
+          <p>
+            Semua keputusan produk harus kembali ke customer pertama, problem
+            utama, value proposition, positioning, dan north star metric.
+          </p>
+        </div>
+        <div class="card-grid" id="core-cards"></div>
+        <article class="rule-card">
+          <span>PM Rule</span>
+          <p>
+            Jika sebuah feature tidak mendukung core product, validation, atau
+            production speed, masukkan ke backlog.
+          </p>
+        </article>
+      </section>
+
+      <section class="section-block" id="map">
+        <div class="section-heading split-heading">
+          <div>
+            <p class="eyebrow">30-Day Product Map</p>
+            <h2>Validate the market without overbuilding.</h2>
+            <p>
+              Timeline empat minggu ini fokus pada clarity, demo, outreach,
+              insight, dan keputusan berbasis data.
+            </p>
+          </div>
+          <div class="map-progress">
+            <span id="map-progress-label">0% complete</span>
+            <div>
+              <i id="map-progress-bar"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline" id="timeline"></div>
+
+        <div class="two-column">
+          <article class="info-card">
+            <h3>Success Criteria</h3>
+            <ul id="success-list"></ul>
+          </article>
+          <article class="info-card warning-card">
+            <h3>Avoid for Now</h3>
+            <ul id="avoid-list"></ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-block" id="system">
+        <div class="section-heading">
+          <p class="eyebrow">Product System</p>
+          <h2>Pipeline for repeatable production.</h2>
+          <p>
+            Setiap tahap punya owner, output, checklist, dan quality gate agar
+            delivery cepat tanpa mengorbankan standar.
+          </p>
+        </div>
+        <div class="pipeline" id="pipeline"></div>
+      </section>
+
+      <section class="section-block" id="validation">
+        <div class="section-heading">
+          <p class="eyebrow">Sales Validation</p>
+          <h2>Convert conversations into product learning.</h2>
+          <p>
+            Funnel ini menjaga sales outreach tetap menjadi sumber validasi,
+            bukan hanya aktivitas promosi.
+          </p>
+        </div>
+        <div class="funnel" id="validation-funnel"></div>
+        <div class="table-shell">
+          <table>
+            <caption>
+              Sales validation tracker
+            </caption>
+            <thead>
+              <tr>
+                <th>Niche</th>
+                <th>Business Name</th>
+                <th>Pain Point</th>
+                <th>Interest</th>
+                <th>Objection</th>
+                <th>Price</th>
+                <th>Next Action</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="sales-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section-block" id="roles">
+        <div class="section-heading">
+          <p class="eyebrow">Roles & Accountability</p>
+          <h2>Clear ownership, fewer loose ends.</h2>
+        </div>
+        <div class="card-grid three-columns" id="role-cards"></div>
+      </section>
+
+      <section class="section-block" id="metrics">
+        <div class="section-heading">
+          <p class="eyebrow">Metrics Dashboard</p>
+          <h2>Measure signal, not vanity.</h2>
+        </div>
+        <div class="metric-grid" id="metric-cards"></div>
+      </section>
+
+      <section class="section-block" id="backlog">
+        <div class="section-heading split-heading">
+          <div>
+            <p class="eyebrow">Backlog & Decision Log</p>
+            <h2>Backlog is not commitment.</h2>
+            <p>
+              Gunakan filter dan search untuk menjaga setiap ide punya reason,
+              impact, effort, owner, dan review date yang jelas.
+            </p>
+          </div>
+          <label class="search-box">
+            <span>Search</span>
+            <input
+              id="backlog-search"
+              type="search"
+              placeholder="Cari idea, owner, atau reason..."
+            />
+          </label>
+        </div>
+
+        <div class="filter-group" id="backlog-filters" aria-label="Backlog filter">
+          <button class="active" type="button" data-filter="All">All</button>
+          <button type="button" data-filter="Do Now">Do Now</button>
+          <button type="button" data-filter="Next">Next</button>
+          <button type="button" data-filter="Later">Later</button>
+          <button type="button" data-filter="Drop">Drop</button>
+        </div>
+
+        <div class="table-shell">
+          <table>
+            <caption>
+              Product backlog and decision log
+            </caption>
+            <thead>
+              <tr>
+                <th>Idea</th>
+                <th>Reason</th>
+                <th>Impact</th>
+                <th>Effort</th>
+                <th>Decision</th>
+                <th>Owner</th>
+                <th>Review Date</th>
+              </tr>
+            </thead>
+            <tbody id="backlog-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section-block" id="roadmap">
+        <div class="section-heading">
+          <p class="eyebrow">Outcome-Based Roadmap</p>
+          <h2>Roadmap follows evidence.</h2>
+        </div>
+        <div class="roadmap-grid" id="roadmap-grid"></div>
+      </section>
+
+      <section class="section-block" id="rhythm">
+        <div class="section-heading">
+          <p class="eyebrow">Sprint Operating Rhythm</p>
+          <h2>Weekly cadence for decisions.</h2>
+        </div>
+        <div class="rhythm-list" id="rhythm-list"></div>
+      </section>
+
+      <section class="section-block" id="principles">
+        <div class="section-heading">
+          <p class="eyebrow">Product Principles</p>
+          <h2>Operating beliefs for the team.</h2>
+        </div>
+        <div class="principle-grid" id="principle-grid"></div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

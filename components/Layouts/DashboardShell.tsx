@@ -1,0 +1,451 @@
+"use client";
+
+import React, { useState, useEffect, useRef } from "react";
+import Link from "next/link";
+import { useRouter, usePathname } from "next/navigation";
+import { useSession, signOut } from "next-auth/react";
+import {
+  LayoutDashboard,
+  Globe,
+  Users,
+  LayoutTemplate,
+  CreditCard,
+  Settings,
+  Activity,
+  Shield,
+  Menu,
+  X,
+  Search,
+  Bell,
+  User,
+  LogOut,
+  Sun,
+  Moon,
+  Sparkles,
+  ChevronRight,
+  Pin,
+  HelpCircle,
+} from "lucide-react";
+
+interface DashboardShellProps {
+  children: React.ReactNode;
+  activeView?: "overview" | "pages" | "leads" | "templates" | "billing" | "settings" | "logs";
+  onViewChange?: (view: "overview" | "pages" | "leads" | "templates" | "billing" | "settings" | "logs") => void;
+}
+
+export default function DashboardShell({
+  children,
+  activeView = "overview",
+  onViewChange,
+}: DashboardShellProps) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const { data: session } = useSession();
+
+  // Layout & Theme State
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
+  const [notifMenuOpen, setNotifMenuOpen] = useState(false);
+  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [language, setLanguage] = useState<"id" | "en">("id");
+  const [globalSearch, setGlobalSearch] = useState("");
+
+  // Plan Quota State
+  const [activePlan, setActivePlan] = useState<{
+    name: string;
+    maxSites: number;
+    currentSites: number;
+  }>({ name: "Starter", maxSites: 1, currentSites: 0 });
+
+  const accountMenuRef = useRef<HTMLDivElement>(null);
+  const notifMenuRef = useRef<HTMLDivElement>(null);
+
+  // Close dropdowns on outside click
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (accountMenuRef.current && !accountMenuRef.current.contains(e.target as Node)) {
+        setAccountMenuOpen(false);
+      }
+      if (notifMenuRef.current && !notifMenuRef.current.contains(e.target as Node)) {
+        setNotifMenuOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  // Theme Sync
+  useEffect(() => {
+    const savedTheme = localStorage.getItem("ip-theme") as "light" | "dark" | null;
+    if (savedTheme) {
+      setTheme(savedTheme);
+      document.documentElement.setAttribute("data-theme", savedTheme);
+    } else {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+  }, []);
+
+  const toggleTheme = () => {
+    const nextTheme = theme === "light" ? "dark" : "light";
+    setTheme(nextTheme);
+    localStorage.setItem("ip-theme", nextTheme);
+    document.documentElement.setAttribute("data-theme", nextTheme);
+  };
+
+  // Fetch Plan & Quota Summary
+  useEffect(() => {
+    const fetchQuota = async () => {
+      try {
+        const [subRes, siteRes] = await Promise.all([
+          fetch("/api/billing/subscription"),
+          fetch("/api/sites"),
+        ]);
+        const subJson = await subRes.json();
+        const siteJson = await siteRes.json();
+
+        if (subJson.success && subJson.data?.plan) {
+          setActivePlan({
+            name: subJson.data.plan.name,
+            maxSites: subJson.data.plan.maxSites,
+            currentSites: siteJson.success && Array.isArray(siteJson.data) ? siteJson.data.length : 0,
+          });
+        }
+      } catch (e) {
+        console.error("Gagal memuat kuota sidebar:", e);
+      }
+    };
+    fetchQuota();
+  }, [pathname]);
+
+  const handleNavClick = (view: "overview" | "pages" | "leads" | "templates" | "billing" | "settings" | "logs", targetHref?: string) => {
+    setSidebarOpen(false);
+    if (onViewChange) {
+      onViewChange(view);
+    }
+    if (targetHref) {
+      router.push(targetHref);
+    } else if (view === "billing") {
+      router.push("/dashboard/billing");
+    } else if (pathname !== "/dashboard") {
+      router.push("/dashboard");
+    }
+  };
+
+  const isBillingRoute = pathname === "/dashboard/billing";
+
+  return (
+    <div className="dashboard-app min-h-screen bg-[var(--bg)] text-[var(--ink)] font-sans antialiased">
+      <div className="client-dashboard-shell">
+        {/* SIDEBAR PERSISTEN */}
+        <aside className={`client-sidebar ${sidebarOpen ? "open" : ""} bg-[var(--surface)] border-r border-[var(--line)]`}>
+          <div className="client-sidebar-head">
+            <Link href="/dashboard" className="brand flex items-center gap-2 group">
+              <span className="text-xl font-black tracking-tight text-[var(--ink)] group-hover:text-emerald-600 transition">
+                instan<span className="text-emerald-500">.page</span>
+              </span>
+            </Link>
+            <button
+              className="client-sidebar-close flex items-center justify-center p-2 rounded-xl text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-soft)] transition focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:outline-hidden"
+              type="button"
+              onClick={() => setSidebarOpen(false)}
+              aria-label="Tutup menu"
+            >
+              <X className="w-5 h-5 text-[var(--muted)]" />
+            </button>
+          </div>
+
+          <nav className="client-sidebar-nav space-y-1">
+            <button
+              type="button"
+              className={!isBillingRoute && activeView === "overview" ? "active" : ""}
+              onClick={() => handleNavClick("overview")}
+            >
+              <div>
+                <span>
+                  <LayoutDashboard className="w-4 h-4" />
+                </span>
+                <b>Overview</b>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              className={!isBillingRoute && activeView === "pages" ? "active" : ""}
+              onClick={() => handleNavClick("pages")}
+            >
+              <div>
+                <span>
+                  <Globe className="w-4 h-4" />
+                </span>
+                <b>Landing Pages</b>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              className={!isBillingRoute && activeView === "leads" ? "active" : ""}
+              onClick={() => handleNavClick("leads")}
+            >
+              <div>
+                <span>
+                  <Users className="w-4 h-4" />
+                </span>
+                <b>Leads & WA</b>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              className={!isBillingRoute && activeView === "templates" ? "active" : ""}
+              onClick={() => handleNavClick("templates")}
+            >
+              <div>
+                <span>
+                  <LayoutTemplate className="w-4 h-4" />
+                </span>
+                <b>Template Library</b>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              className={isBillingRoute || activeView === "billing" ? "active" : ""}
+              onClick={() => handleNavClick("billing", "/dashboard/billing")}
+            >
+              <div>
+                <span>
+                  <CreditCard className="w-4 h-4" />
+                </span>
+                <b>Paket & Billing</b>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              className={!isBillingRoute && activeView === "settings" ? "active" : ""}
+              onClick={() => handleNavClick("settings")}
+            >
+              <div>
+                <span>
+                  <Settings className="w-4 h-4" />
+                </span>
+                <b>Pengaturan Akun</b>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              className={!isBillingRoute && activeView === "logs" ? "active" : ""}
+              onClick={() => handleNavClick("logs")}
+            >
+              <div>
+                <span>
+                  <Activity className="w-4 h-4" />
+                </span>
+                <b>Activity Logs</b>
+              </div>
+            </button>
+
+            {session?.user?.role === "superadmin" && (
+              <Link
+                href="/admin"
+                className="flex items-center justify-between px-3.5 py-2.5 text-xs font-bold text-amber-800 dark:text-amber-300 bg-amber-500/10 border border-amber-500/20 rounded-xl hover:bg-amber-500/20 transition mt-3"
+              >
+                <div className="flex items-center gap-2">
+                  <Shield className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+                  <span>Superadmin Panel</span>
+                </div>
+                <ChevronRight className="w-3.5 h-3.5" />
+              </Link>
+            )}
+          </nav>
+
+          {/* SIDEBAR PREFERENCES */}
+          <div className="client-sidebar-preferences mt-6 pt-4 border-t border-[var(--line)]">
+            <span className="text-[10px] font-extrabold uppercase tracking-wider text-[var(--muted)] block mb-2">
+              Preferensi Tampilan
+            </span>
+            <div className="flex items-center justify-between gap-2">
+              <button
+                className="language-toggle flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--line)] bg-[var(--surface-soft)] text-xs font-bold text-[var(--ink)] hover:border-emerald-500 transition cursor-pointer"
+                type="button"
+                onClick={() => setLanguage(language === "id" ? "en" : "id")}
+                aria-label="Ubah Bahasa"
+              >
+                <span>{language.toUpperCase()}</span>
+              </button>
+
+              <button
+                className="client-sidebar-theme flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--line)] bg-[var(--surface-soft)] text-xs font-semibold text-[var(--ink)] hover:border-emerald-500 transition cursor-pointer"
+                type="button"
+                onClick={toggleTheme}
+                aria-label="Toggle tema"
+              >
+                {theme === "light" ? (
+                  <>
+                    <Sun className="w-3.5 h-3.5 text-amber-500" />
+                    <span>Light</span>
+                  </>
+                ) : (
+                  <>
+                    <Moon className="w-3.5 h-3.5 text-emerald-400" />
+                    <span>Dark</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+
+          {/* PLAN QUOTA WIDGET */}
+          <div className="client-sidebar-plan border border-[var(--line)] bg-[var(--surface-soft)] rounded-2xl p-3.5 mt-auto">
+            <div className="flex items-center gap-3">
+              <div className="client-plan-ring w-11 h-11 rounded-full border-3 border-emerald-500 border-r-[var(--line)] flex items-center justify-center font-extrabold text-xs text-[var(--ink)] shrink-0">
+                <span>{activePlan.currentSites}</span>
+                <small className="text-[9px] text-[var(--muted)]">/{activePlan.maxSites}</small>
+              </div>
+              <div className="min-w-0 flex-1">
+                <strong className="block text-xs font-bold text-[var(--ink)] truncate">
+                  Paket {activePlan.name}
+                </strong>
+                <span className="text-[10px] text-[var(--muted)] block truncate">
+                  {activePlan.currentSites} dari {activePlan.maxSites} slot aktif
+                </span>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => handleNavClick("billing", "/dashboard/billing")}
+              className="w-full mt-3 py-2 px-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:outline-hidden"
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              Tingkatkan Paket
+            </button>
+          </div>
+        </aside>
+
+        {/* MOBILE SIDEBAR BACKDROP */}
+        {sidebarOpen && (
+          <div
+            className="fixed inset-0 z-[110] bg-black/60 backdrop-blur-xs md:hidden"
+            onClick={() => setSidebarOpen(false)}
+          />
+        )}
+
+        {/* MAIN DASHBOARD CONTENT */}
+        <div className="client-dashboard-content min-w-0">
+          {/* TOPBAR HEADER */}
+          <header className="client-topbar sticky top-0 z-40 bg-[var(--surface)]/90 backdrop-blur-md border-b border-[var(--line)] px-4 md:px-8 py-3.5 flex items-center justify-between gap-4">
+            <button
+              className="md:hidden p-2 rounded-xl border border-[var(--line)] text-[var(--ink)] bg-[var(--surface-soft)] hover:bg-[var(--line)] transition cursor-pointer"
+              type="button"
+              onClick={() => setSidebarOpen(!sidebarOpen)}
+              aria-label="Buka menu navigasi"
+            >
+              <Menu className="w-5 h-5" />
+            </button>
+
+            {/* Global Search Input */}
+            <div className="client-search flex-1 max-w-md bg-[var(--surface-soft)] border border-[var(--line)] rounded-xl px-3 py-2 flex items-center gap-2 focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-500/20 transition">
+              <Search className="w-4 h-4 text-[var(--muted)] shrink-0" />
+              <input
+                type="search"
+                placeholder="Cari landing page atau slug..."
+                value={globalSearch}
+                onChange={(e) => setGlobalSearch(e.target.value)}
+                className="w-full bg-transparent text-xs text-[var(--ink)] outline-none placeholder:text-[var(--muted)]"
+              />
+            </div>
+
+            <div className="client-topbar-actions flex items-center gap-3">
+              {/* Notification Menu */}
+              <div className="relative" ref={notifMenuRef}>
+                <button
+                  className="p-2.5 rounded-xl border border-[var(--line)] text-[var(--ink)] bg-[var(--surface-soft)] hover:bg-emerald-500/10 transition relative cursor-pointer focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:outline-hidden"
+                  type="button"
+                  onClick={() => setNotifMenuOpen(!notifMenuOpen)}
+                  aria-label="Notifikasi"
+                >
+                  <Bell className="w-4 h-4 text-[var(--ink)]" />
+                  <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-emerald-500 rounded-full" />
+                </button>
+
+                {notifMenuOpen && (
+                  <div className="absolute right-0 top-full mt-2 w-72 bg-[var(--surface)] border border-[var(--line)] rounded-2xl shadow-xl p-4 z-50 text-xs space-y-3 animate-in zoom-in-95 duration-150">
+                    <div className="flex justify-between items-center border-b border-[var(--line)] pb-2">
+                      <strong className="text-[var(--ink)] font-bold">Notifikasi Sistem</strong>
+                      <span className="text-[10px] text-[var(--muted)]">Semua Dibaca</span>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-900 dark:text-emerald-200 border border-emerald-500/20 flex items-start gap-2">
+                        <Sparkles className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                        <div>
+                          <strong>Selamat Datang!</strong> Akun InstanPage Anda aktif dengan Paket {activePlan.name}.
+                        </div>
+                      </div>
+                      <div className="p-2.5 rounded-xl bg-[var(--surface-soft)] text-[var(--muted)] border border-[var(--line)] flex items-start gap-2">
+                        <Pin className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+                        <div>Selesaikan setup domain untuk performa SEO terbaik.</div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* User Account Menu */}
+              <div className="client-account relative" ref={accountMenuRef}>
+                <button
+                  className="client-account-button flex items-center gap-2 px-3 py-1.5 rounded-xl border border-[var(--line)] bg-[var(--surface-soft)] text-[var(--ink)] text-xs font-semibold hover:border-emerald-500 transition cursor-pointer focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:outline-hidden"
+                  type="button"
+                  onClick={() => setAccountMenuOpen(!accountMenuOpen)}
+                >
+                  <div className="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-extrabold text-xs shrink-0">
+                    {session?.user?.name?.[0]?.toUpperCase() || "U"}
+                  </div>
+                  <span className="hidden sm:inline max-w-[100px] truncate">{session?.user?.name || "User"}</span>
+                </button>
+
+                {accountMenuOpen && (
+                  <div className="client-account-menu absolute right-0 top-full mt-2 w-48 bg-[var(--surface)] border border-[var(--line)] rounded-2xl shadow-xl p-2 z-50 text-xs space-y-1 animate-in zoom-in-95 duration-150">
+                    <button
+                      onClick={() => {
+                        setAccountMenuOpen(false);
+                        handleNavClick("settings");
+                      }}
+                      className="w-full text-left px-3 py-2 rounded-xl hover:bg-[var(--surface-soft)] text-[var(--ink)] font-medium transition flex items-center gap-2 cursor-pointer"
+                    >
+                      <User className="w-3.5 h-3.5 text-[var(--muted)]" />
+                      Profil & Pengaturan
+                    </button>
+                    <button
+                      onClick={() => {
+                        setAccountMenuOpen(false);
+                        handleNavClick("billing", "/dashboard/billing");
+                      }}
+                      className="w-full text-left px-3 py-2 rounded-xl hover:bg-[var(--surface-soft)] text-[var(--ink)] font-medium transition flex items-center gap-2 cursor-pointer"
+                    >
+                      <CreditCard className="w-3.5 h-3.5 text-[var(--muted)]" />
+                      Paket & Billing
+                    </button>
+                    <hr className="my-1 border-[var(--line)]" />
+                    <button
+                      onClick={() => signOut({ callbackUrl: "/login" })}
+                      className="w-full text-left px-3 py-2 rounded-xl hover:bg-rose-500/10 text-rose-600 dark:text-rose-400 font-semibold transition flex items-center gap-2 cursor-pointer"
+                    >
+                      <LogOut className="w-3.5 h-3.5" />
+                      Keluar Akun
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
+          </header>
+
+          {/* MAIN CONTENT AREA */}
+          <main className="client-main px-4 md:px-8 py-6 md:py-8">
+            {children}
+          </main>
+        </div>
+      </div>
+    </div>
+  );
+}

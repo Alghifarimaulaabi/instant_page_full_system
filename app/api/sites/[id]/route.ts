@@ -3,12 +3,21 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { requireSiteOwner } from "@/lib/auth/require-site-owner";
 import { successResponse, errorResponse } from "@/lib/api-response";
+import { logActivity } from "@/lib/activity-logger";
 
 const updateSiteSchema = z.object({
   title: z.string().optional(),
   themeId: z.string().optional(),
   themeOverrides: z.record(z.string(), z.unknown()).optional(),
   draftData: z.record(z.string(), z.unknown()).optional(),
+  // SEO Fields
+  seoTitle: z.string().max(60, "SEO Title maksimal 60 karakter").optional().nullable(),
+  seoDescription: z.string().max(160, "Meta description maksimal 160 karakter").optional().nullable(),
+  seoKeywords: z.string().optional().nullable(),
+  seoOgImage: z.string().url("URL gambar OG harus valid").optional().nullable().or(z.literal("")),
+  // Social media
+  socialWhatsapp: z.string().optional().nullable(),
+  socialInstagram: z.string().optional().nullable(),
 });
 
 // GET /api/sites/:id - Get single site details (owner only)
@@ -56,7 +65,7 @@ export async function PUT(
       );
     }
 
-    const { title, themeId, themeOverrides, draftData } = validation.data;
+    const { title, themeId, themeOverrides, draftData, seoTitle, seoDescription, seoKeywords, seoOgImage, socialWhatsapp, socialInstagram } = validation.data;
 
     const updateData: Record<string, unknown> = {};
     if (title !== undefined) updateData.title = title;
@@ -65,6 +74,13 @@ export async function PUT(
       updateData.themeOverrides = JSON.parse(JSON.stringify(themeOverrides));
     if (draftData !== undefined)
       updateData.draftData = JSON.parse(JSON.stringify(draftData));
+    // SEO fields
+    if (seoTitle !== undefined) updateData.seoTitle = seoTitle;
+    if (seoDescription !== undefined) updateData.seoDescription = seoDescription;
+    if (seoKeywords !== undefined) updateData.seoKeywords = seoKeywords;
+    if (seoOgImage !== undefined) updateData.seoOgImage = seoOgImage || null;
+    if (socialWhatsapp !== undefined) updateData.socialWhatsapp = socialWhatsapp;
+    if (socialInstagram !== undefined) updateData.socialInstagram = socialInstagram;
 
     const updatedSite = await prisma.site.update({
       where: { id },
@@ -77,3 +93,36 @@ export async function PUT(
     return errorResponse("SERVER_ERROR", "Gagal memperbarui situs", 500);
   }
 }
+
+// DELETE /api/sites/:id - Delete site and associated media (owner only)
+export async function DELETE(
+  _req: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  try {
+    const { id } = await params;
+    const authCheck = await requireSiteOwner(id);
+
+    if (!authCheck.authorized) {
+      return authCheck.response;
+    }
+
+    // Delete associated media records first
+    await prisma.media.deleteMany({
+      where: { siteId: id },
+    });
+
+    // Delete site record
+    await prisma.site.delete({
+      where: { id },
+    });
+
+    await logActivity(authCheck.user!.id, "DELETE_SITE", { siteId: id });
+
+    return successResponse({ deleted: true, id });
+  } catch (error) {
+    console.error("DELETE /api/sites/:id error:", error);
+    return errorResponse("SERVER_ERROR", "Gagal menghapus situs", 500);
+  }
+}
+

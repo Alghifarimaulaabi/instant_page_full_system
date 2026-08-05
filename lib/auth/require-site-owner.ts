@@ -20,6 +20,7 @@ export async function requireSiteOwner(siteId: string) {
 
   if (!site) {
     return {
+      
       authorized: false as const,
       site: null,
       user: session.user,
