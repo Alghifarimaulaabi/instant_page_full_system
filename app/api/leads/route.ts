@@ -23,69 +23,90 @@ const leadSchema = z.object({
 
 // GET /api/leads — fetch semua leads dari semua situs user (untuk dashboard utama)
 export async function GET(req: NextRequest) {
-  const session = await auth();
-  if (!session?.user?.id) {
-    return errorResponse("UNAUTHORIZED", "Sesi tidak valid", 401);
-  }
+  try {
+    const session = await auth();
+    if (!session?.user?.id) {
+      return errorResponse("UNAUTHORIZED", "Sesi tidak valid", 401);
+    }
 
-  const { searchParams } = new URL(req.url);
-  const status = searchParams.get("status");
-  const format = searchParams.get("format");
-  const search = searchParams.get("search")?.toLowerCase() || "";
+    const { searchParams } = new URL(req.url);
+    const status = searchParams.get("status");
+    const format = searchParams.get("format");
+    const search = searchParams.get("search")?.toLowerCase() || "";
 
-  const userSites = await prisma.site.findMany({
-    where: { userId: session.user.id },
-    select: { id: true },
-  });
-
-  const siteIds = userSites.map((s) => s.id);
-
-  const leads = await prisma.lead.findMany({
-    where: {
-      siteId: { in: siteIds },
-      ...(status && status !== "all" ? { status } : {}),
-    },
-    include: {
-      site: { select: { title: true, slug: true } },
-    },
-    orderBy: { createdAt: "desc" },
-    take: 500,
-  });
-
-  // Filter by search on server side
-  const filtered = search
-    ? leads.filter(
-        (l) =>
-          l.name?.toLowerCase().includes(search) ||
-          l.phone?.toLowerCase().includes(search) ||
-          l.site?.title?.toLowerCase().includes(search)
-      )
-    : leads;
-
-  // Export CSV
-  if (format === "csv") {
-    const headers = ["ID", "Nama", "Telepon", "Pesan", "Landing Page", "Status", "Tanggal"];
-    const rows = filtered.map((l) => [
-      l.id,
-      `"${l.name || ""}"`,
-      `"${l.phone || ""}"`,
-      `"${(l.message || "").replace(/"/g, '""')}"`,
-      `"${l.site?.title || ""}"`,
-      l.status,
-      new Date(l.createdAt).toLocaleString("id-ID"),
-    ]);
-    const csv = [headers.join(","), ...rows.map((r) => r.join(","))].join("\n");
-    return new Response(csv, {
-      status: 200,
-      headers: {
-        "Content-Type": "text/csv",
-        "Content-Disposition": `attachment; filename="leads_semua_${Date.now()}.csv"`,
-      },
+    const userSites = await prisma.site.findMany({
+      where: { userId: session.user.id },
+      select: { id: true },
     });
-  }
 
-  return successResponse(filtered);
+    const siteIds = userSites.map((s) => s.id);
+
+    // Early return jika user belum punya situs
+    if (siteIds.length === 0) {
+      if (format === "csv") {
+        const headers = ["ID", "Nama", "Telepon", "Pesan", "Landing Page", "Status", "Tanggal"];
+        return new Response(headers.join(","), {
+          status: 200,
+          headers: {
+            "Content-Type": "text/csv",
+            "Content-Disposition": `attachment; filename="leads_semua_${Date.now()}.csv"`,
+          },
+        });
+      }
+      return successResponse([]);
+    }
+
+    const leads = await prisma.lead.findMany({
+      where: {
+        siteId: { in: siteIds },
+        ...(status && status !== "all" ? { status } : {}),
+      },
+      include: {
+        site: { select: { title: true, slug: true } },
+      },
+      orderBy: { createdAt: "desc" },
+      take: 500,
+    });
+
+    // Filter by search on server side
+    const filtered = search
+      ? leads.filter(
+          (l) =>
+            l.name?.toLowerCase().includes(search) ||
+            l.phone?.toLowerCase().includes(search) ||
+            l.site?.title?.toLowerCase().includes(search)
+        )
+      : leads;
+
+    // Export CSV
+    if (format === "csv") {
+      const headers = ["ID", "Nama", "Telepon", "Pesan", "Landing Page", "Status", "Tanggal"];
+      const rows = filtered.map((l) => [
+        l.id,
+        `"${l.name || ""}"`,
+        `"${l.phone || ""}"`,
+        `"${(l.message || "").replace(/"/g, '""')}"`,
+        `"${l.site?.title || ""}"`,
+        l.status,
+        new Date(l.createdAt).toLocaleString("id-ID"),
+      ]);
+      const csv = [headers.join(","), ...rows.map((r) => r.join(","))].join("\n");
+      return new Response(csv, {
+        status: 200,
+        headers: {
+          "Content-Type": "text/csv",
+          "Content-Disposition": `attachment; filename="leads_semua_${Date.now()}.csv"`,
+        },
+      });
+    }
+
+    return successResponse(filtered);
+  } catch (error) {
+    console.error("[GET_LEADS_ERROR]", error);
+    return errorResponse("SERVER_ERROR", "Gagal mengambil data leads", 500);
+  }
 }
+
 
 // POST /api/leads — submit lead dari halaman publik (form kontak)
 export async function POST(req: Request) {
