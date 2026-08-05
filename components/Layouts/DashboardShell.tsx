@@ -160,12 +160,10 @@ export default function DashboardShell({
               className={!isBillingRoute && activeView === "overview" ? "active" : ""}
               onClick={() => handleNavClick("overview")}
             >
-              <div>
-                <span>
-                  <LayoutDashboard className="w-4 h-4" />
-                </span>
-                <b>Overview</b>
-              </div>
+              <span>
+                <LayoutDashboard className="w-4 h-4" />
+              </span>
+              <b className="whitespace-nowrap">Overview</b>
             </button>
 
             <button
@@ -173,12 +171,10 @@ export default function DashboardShell({
               className={!isBillingRoute && activeView === "pages" ? "active" : ""}
               onClick={() => handleNavClick("pages")}
             >
-              <div>
-                <span>
-                  <Globe className="w-4 h-4" />
-                </span>
-                <b>Landing Pages</b>
-              </div>
+              <span>
+                <Globe className="w-4 h-4" />
+              </span>
+              <b className="whitespace-nowrap">Landing Pages</b>
             </button>
 
             <button
@@ -186,12 +182,10 @@ export default function DashboardShell({
               className={!isBillingRoute && activeView === "leads" ? "active" : ""}
               onClick={() => handleNavClick("leads")}
             >
-              <div>
-                <span>
-                  <Users className="w-4 h-4" />
-                </span>
-                <b>Leads & WA</b>
-              </div>
+              <span>
+                <Users className="w-4 h-4" />
+              </span>
+              <b className="whitespace-nowrap">Leads & WA</b>
             </button>
 
             <button
@@ -199,12 +193,10 @@ export default function DashboardShell({
               className={!isBillingRoute && activeView === "templates" ? "active" : ""}
               onClick={() => handleNavClick("templates")}
             >
-              <div>
-                <span>
-                  <LayoutTemplate className="w-4 h-4" />
-                </span>
-                <b>Template Library</b>
-              </div>
+              <span>
+                <LayoutTemplate className="w-4 h-4" />
+              </span>
+              <b className="whitespace-nowrap">Template Library</b>
             </button>
 
             <button
@@ -212,12 +204,10 @@ export default function DashboardShell({
               className={isBillingRoute || activeView === "billing" ? "active" : ""}
               onClick={() => handleNavClick("billing", "/dashboard/billing")}
             >
-              <div>
-                <span>
-                  <CreditCard className="w-4 h-4" />
-                </span>
-                <b>Paket & Billing</b>
-              </div>
+              <span>
+                <CreditCard className="w-4 h-4" />
+              </span>
+              <b className="whitespace-nowrap">Paket & Billing</b>
             </button>
 
             <button
@@ -225,12 +215,10 @@ export default function DashboardShell({
               className={!isBillingRoute && activeView === "settings" ? "active" : ""}
               onClick={() => handleNavClick("settings")}
             >
-              <div>
-                <span>
-                  <Settings className="w-4 h-4" />
-                </span>
-                <b>Pengaturan Akun</b>
-              </div>
+              <span>
+                <Settings className="w-4 h-4" />
+              </span>
+              <b className="whitespace-nowrap">Pengaturan Akun</b>
             </button>
 
             <button
@@ -238,24 +226,22 @@ export default function DashboardShell({
               className={!isBillingRoute && activeView === "logs" ? "active" : ""}
               onClick={() => handleNavClick("logs")}
             >
-              <div>
-                <span>
-                  <Activity className="w-4 h-4" />
-                </span>
-                <b>Activity Logs</b>
-              </div>
+              <span>
+                <Activity className="w-4 h-4" />
+              </span>
+              <b className="whitespace-nowrap">Activity Logs</b>
             </button>
 
             {session?.user?.role === "superadmin" && (
               <Link
                 href="/admin"
-                className="flex items-center justify-between px-3.5 py-2.5 text-xs font-bold text-amber-800 dark:text-amber-300 bg-amber-500/10 border border-amber-500/20 rounded-xl hover:bg-amber-500/20 transition mt-3"
+                className="flex items-center justify-between px-3.5 py-2.5 text-xs font-bold text-amber-800 dark:text-amber-300 bg-amber-500/10 border border-amber-500/20 rounded-xl hover:bg-amber-500/20 transition mt-3 whitespace-nowrap"
               >
                 <div className="flex items-center gap-2">
-                  <Shield className="w-4 h-4 text-amber-600 dark:text-amber-400" />
-                  <span>Superadmin Panel</span>
+                  <Shield className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
+                  <span className="whitespace-nowrap">Superadmin Panel</span>
                 </div>
-                <ChevronRight className="w-3.5 h-3.5" />
+                <ChevronRight className="w-3.5 h-3.5 shrink-0" />
               </Link>
             )}
           </nav>

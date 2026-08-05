@@ -3277,6 +3277,20 @@ footer {
   padding: 26px 20px 22px;
   border-right: 1px solid var(--line);
   background: var(--surface);
+  overflow-y: auto;
+  max-height: 100vh;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.client-sidebar::-webkit-scrollbar {
+  width: 5px;
+}
+.client-sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.client-sidebar::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 10px;
 }
 .client-sidebar-head {
   display: flex;
@@ -3329,6 +3343,7 @@ footer {
 .client-sidebar-nav button b {
   font-size: 13px;
   font-weight: 700;
+  white-space: nowrap;
 }
 .client-sidebar-nav button i {
   min-width: 23px;
