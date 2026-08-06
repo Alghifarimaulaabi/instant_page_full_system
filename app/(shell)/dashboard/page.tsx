@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, Suspense } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import DashboardShell from "@/components/Layouts/DashboardShell";
 import Toast from "@/components/ui/Toast";
 
@@ -18,9 +19,39 @@ import SettingsSection from "./_components/SettingsSection";
 import LogsSection from "./_components/LogsSection";
 import SiteModals from "./_components/SiteModals";
 
-export default function DashboardPage() {
-  const [activeView, setActiveView] = useState<DashboardView>("overview");
+const validViews: DashboardView[] = ["overview", "pages", "leads", "templates", "settings", "logs"];
+
+function DashboardPageInner() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
+  // Baca ?view= dari URL, fallback ke "overview"
+  const viewFromUrl = searchParams.get("view") as DashboardView | null;
+  const initialView: DashboardView =
+    viewFromUrl && validViews.includes(viewFromUrl) ? viewFromUrl : "overview";
+
+  const [activeView, setActiveView] = useState<DashboardView>(initialView);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  // Sinkronkan activeView saat URL berubah (misal: navigasi dari billing)
+  useEffect(() => {
+    const v = searchParams.get("view") as DashboardView | null;
+    if (v && validViews.includes(v)) {
+      setActiveView(v);
+    } else if (!v) {
+      setActiveView("overview");
+    }
+  }, [searchParams]);
+
+  // Update URL ketika view berubah secara programatik (klik menu di sidebar)
+  const handleViewChange = (view: DashboardView) => {
+    setActiveView(view);
+    if (view === "overview") {
+      router.replace("/dashboard", { scroll: false });
+    } else {
+      router.replace(`/dashboard?view=${view}`, { scroll: false });
+    }
+  };
 
   const showToast = (msg: string) => setToastMessage(msg);
 
@@ -55,7 +86,7 @@ export default function DashboardPage() {
   }, [leadStatusFilter, leadSearch, status]);
 
   return (
-    <DashboardShell activeView={activeView} onViewChange={setActiveView}>
+    <DashboardShell activeView={activeView} onViewChange={handleViewChange}>
       <Toast message={toastMessage} onClose={() => setToastMessage(null)} />
 
       {activeView === "overview" && (
@@ -66,7 +97,7 @@ export default function DashboardPage() {
           loading={loading}
           activePlan={activePlan}
           onCreateClick={() => siteActions.setIsCreateModalOpen(true)}
-          onViewChange={setActiveView}
+          onViewChange={handleViewChange}
         />
       )}
 
@@ -175,5 +206,13 @@ export default function DashboardPage() {
         }}
       />
     </DashboardShell>
+  );
+}
+
+export default function DashboardPage() {
+  return (
+    <Suspense fallback={null}>
+      <DashboardPageInner />
+    </Suspense>
   );
 }

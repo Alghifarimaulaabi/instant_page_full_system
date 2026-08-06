@@ -119,15 +119,18 @@ export default function DashboardShell({
 
   const handleNavClick = (view: "overview" | "pages" | "leads" | "templates" | "billing" | "settings" | "logs", targetHref?: string) => {
     setSidebarOpen(false);
-    if (onViewChange) {
-      onViewChange(view);
-    }
     if (targetHref) {
       router.push(targetHref);
     } else if (view === "billing") {
       router.push("/dashboard/billing");
     } else if (pathname !== "/dashboard") {
-      router.push("/dashboard");
+      // Navigasi dari halaman lain (misal: /dashboard/billing) ke view tertentu
+      router.push(`/dashboard?view=${view}`);
+    } else {
+      // Sudah di /dashboard, cukup update state
+      if (onViewChange) {
+        onViewChange(view);
+      }
     }
   };
 
