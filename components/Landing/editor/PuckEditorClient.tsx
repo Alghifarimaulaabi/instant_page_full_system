@@ -189,7 +189,7 @@ export default function PuckEditorClient({
                 value={title}
                 onChange={handleTitleChange}
                 placeholder="Judul Situs..."
-                className="font-bold text-sm bg-transparent border-b border-dashed border-gray-300 hover:border-emerald-600 focus:border-emerald-600 focus:outline-none px-1.5 py-0.5 text-gray-900 transition-colors max-w-[200px] sm:max-w-[300px] truncate"
+                className="font-bold text-sm bg-transparent border-b border-dashed border-gray-300 hover:border-emerald-600 focus:border-emerald-600 focus:outline-none px-1.5 py-0.5 text-gray-900 transition-colors max-w-50 sm:max-w-75 truncate"
               />
               <span className="text-gray-400 text-xs ml-1 hover:text-gray-600 cursor-pointer">
                 <Pencil className="w-3.5 h-3.5 inline" />

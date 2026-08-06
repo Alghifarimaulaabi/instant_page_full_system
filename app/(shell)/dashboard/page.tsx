@@ -67,6 +67,13 @@ function DashboardPageInner() {
     fetchSites, fetchLeads, fetchActivityLogs,
   } = useDashboardData();
 
+  // Redirect ke login jika session habis / unauthenticated
+  useEffect(() => {
+    if (status === "unauthenticated") {
+      router.push("/login");
+    }
+  }, [status, router]);
+
   const siteActions = useSiteActions({ fetchSites, showToast });
   const { updateLeadStatus, deleteLead } = useLeadActions({ setLeads, showToast });
   const settings = useSettings({ showToast });

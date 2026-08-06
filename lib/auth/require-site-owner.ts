@@ -33,7 +33,7 @@ export async function requireSiteOwner(siteId: string) {
       authorized: false as const,
       site: null,
       user: session.user,
-      response: errorResponse("FORBIDDEN", "Anda tidak memiliki akses ke situs ini", 403),
+      response: errorResponse("NOT_FOUND", "Situs tidak ditemukan", 404),
     };
   }
 

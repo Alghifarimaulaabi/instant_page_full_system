@@ -29,11 +29,11 @@ afterAll(async () => {
 });
 
 describe("Site ownership authorization", () => {
-  it("User B tidak bisa GET situs milik User A -> 403", async () => {
+  it("User B tidak bisa GET situs milik User A -> 404", async () => {
     vi.doMock("@/auth", () => ({ auth: async () => ({ user: { id: userB.id } }) }));
     const { GET } = await import("@/app/api/sites/[id]/route");
     const res = await GET(new NextRequest("http://localhost/api/sites/" + siteA.id), { params: Promise.resolve({ id: siteA.id }) });
-    expect(res.status).toBe(403);
+    expect(res.status).toBe(404);
     vi.resetModules();
   });
 

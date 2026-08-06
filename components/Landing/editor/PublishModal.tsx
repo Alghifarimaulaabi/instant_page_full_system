@@ -44,6 +44,9 @@ export default function PublishModal({
   const [publishedUrl, setPublishedUrl] = useState<string | null>(null);
 
   const debounceTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const slugInputRef = useRef<HTMLInputElement>(null);
+  const confirmButtonRef = useRef<HTMLButtonElement>(null);
+  const successActionRef = useRef<HTMLButtonElement>(null);
 
   // Helper to sanitize slug on input
   const formatSlug = (value: string) => {
@@ -118,10 +121,12 @@ export default function PublishModal({
     [siteId, currentSlug]
   );
 
-  // Sync initial slug when modal opens
+  // Sync initial slug when modal opens and restore focus to the slug field
   useEffect(() => {
-    if (open) {
-      const initial = currentSlug || "";
+    if (!open) return;
+
+    const initial = currentSlug || "";
+    const timer = window.setTimeout(() => {
       setSlug(initial);
       setStep("edit");
       setPublishError(null);
@@ -133,8 +138,31 @@ export default function PublishModal({
         setSlugState("idle");
         setReason(null);
       }
-    }
+
+      window.setTimeout(() => {
+        slugInputRef.current?.focus();
+        slugInputRef.current?.select();
+      }, 60);
+    }, 0);
+
+    return () => window.clearTimeout(timer);
   }, [open, currentSlug]);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const focusTimer = window.setTimeout(() => {
+      if (step === "edit") {
+        slugInputRef.current?.focus();
+      } else if (step === "confirm") {
+        confirmButtonRef.current?.focus();
+      } else {
+        successActionRef.current?.focus();
+      }
+    }, 80);
+
+    return () => window.clearTimeout(focusTimer);
+  }, [open, step]);
 
   // Handle slug text input change with debounce
   const handleSlugChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -207,119 +235,153 @@ export default function PublishModal({
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150">
-      <div className="w-full max-w-lg p-6 rounded-2xl shadow-2xl border space-y-6 bg-[var(--surface)] text-[var(--ink)] border-[var(--line)] animate-in zoom-in-95 duration-150">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 sm:p-4 backdrop-blur-xs animate-in fade-in duration-150">
+      <div
+        className="w-full max-w-lg max-h-[min(90vh,760px)] overflow-y-auto rounded-[28px] border border-(--line) bg-(--surface) p-4 text-left shadow-[0_24px_70px_rgba(7,26,23,0.12)] text-(--ink) sm:p-6 animate-in zoom-in-95 duration-150"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="publish-modal-title"
+        aria-describedby="publish-modal-description"
+        aria-busy={isPublishing}
+      >
         {/* Modal Header */}
-        <div className="flex justify-between items-center pb-3 border-b border-[var(--line)]">
-          <div className="flex items-center gap-2">
-            <Globe className="w-5 h-5 text-emerald-500" />
-            <h2 className="text-base font-extrabold text-[var(--ink)]">
-              {step === "success"
-                ? "Situs Berhasil Dipublikasikan!"
-                : step === "confirm"
-                ? "Konfirmasi Publikasi Situs"
-                : "Pengaturan Pre-Publish"}
-            </h2>
+        <div className="flex items-start justify-between gap-3 border-b border-(--line) pb-4 sm:pb-5">
+          <div className="flex min-w-0 items-start gap-2.5">
+            <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+              <Globe className="h-5 w-5" />
+            </div>
+            <div className="min-w-0">
+              <h2 id="publish-modal-title" className="text-base font-extrabold leading-6 tracking-tight text-(--ink)">
+                {step === "success"
+                  ? "Situs Berhasil Dipublikasikan!"
+                  : step === "confirm"
+                  ? "Konfirmasi Publikasi Situs"
+                  : "Pengaturan Pre-Publish"}
+              </h2>
+              <p id="publish-modal-description" className="mt-1 text-sm text-(--muted)">
+                {step === "success"
+                  ? "Situs Anda kini siap dibagikan dan dapat diakses publik."
+                  : step === "confirm"
+                  ? "Periksa URL publik sebelum Anda mengirimkan situs ke live."
+                  : "Tentukan slug publik yang rapi dan mudah diingat."}
+              </p>
+            </div>
           </div>
           <button
             onClick={onClose}
             disabled={isPublishing}
-            className="p-1.5 rounded-xl text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-soft)] transition cursor-pointer"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-(--line) bg-(--surface-soft) text-(--muted) transition hover:text-(--ink) focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:outline-hidden disabled:cursor-not-allowed"
             aria-label="Tutup"
           >
-            <X className="w-4 h-4" />
+            <X className="h-4 w-4" />
           </button>
         </div>
 
         {/* Global Publish Error Banner */}
         {publishError && (
-          <div className="p-3.5 rounded-xl text-xs font-semibold bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400 flex items-center gap-2">
-            <AlertTriangle className="w-4 h-4 shrink-0" />
-            <span>{publishError}</span>
+          <div
+            className="rounded-2xl border border-rose-200/80 bg-rose-50/90 p-3.5 text-sm text-rose-700 shadow-[0_10px_30px_rgba(190,24,93,0.08)] dark:border-rose-400/20 dark:bg-rose-500/10 dark:text-rose-300"
+            role="alert"
+          >
+            <div className="flex items-start gap-2">
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+              <div className="space-y-1">
+                <p className="font-semibold">Tidak dapat mempublikasikan situs</p>
+                <p className="text-xs leading-5">{publishError}</p>
+              </div>
+            </div>
           </div>
         )}
 
         {/* STEP 1: Edit Slug Form */}
         {step === "edit" && (
-          <div className="space-y-5">
-            <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[var(--muted)] mb-1.5">
-                Judul Situs
-              </label>
-              <div className="p-3 bg-[var(--surface-soft)] rounded-xl border border-[var(--line)] text-xs font-semibold text-[var(--ink)] truncate">
-                {siteTitle || "Tanpa Judul"}
-              </div>
-            </div>
-
-            <div>
-              <div className="flex justify-between items-center mb-1.5">
-                <label className="block text-xs font-bold uppercase tracking-wider text-[var(--muted)]">
-                  URL / Slug Publik
+          <div className="space-y-4 sm:space-y-5">
+            <div className="space-y-3">
+              <div>
+                <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.2em] text-(--muted)">
+                  Judul Situs
                 </label>
-                {slugState === "checking" && (
-                  <span className="text-xs text-amber-500 font-medium flex items-center gap-1">
-                    <Loader2 className="w-3 h-3 animate-spin" />
-                    Memeriksa...
-                  </span>
-                )}
-                {slugState === "available" && (
-                  <span className="text-xs text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
-                    <Check className="w-3 h-3" /> Slug tersedia
-                  </span>
-                )}
-                {slugState === "unavailable" && (
-                  <span className="text-xs text-rose-600 dark:text-rose-400 font-bold flex items-center gap-1 bg-rose-500/10 px-2 py-0.5 rounded-full border border-rose-500/20">
-                    <X className="w-3 h-3" /> Slug tidak tersedia
-                  </span>
-                )}
+                <div className="truncate rounded-2xl border border-(--line) bg-(--surface-soft) px-3.5 py-3 text-sm font-semibold text-(--ink)">
+                  {siteTitle || "Tanpa Judul"}
+                </div>
               </div>
 
-              <div className="relative flex items-center">
-                <span className="absolute left-3 text-xs font-mono text-[var(--muted)] select-none">
-                  instan.page/
-                </span>
-                <input
-                  type="text"
-                  value={slug}
-                  onChange={handleSlugChange}
-                  placeholder="slug-situs-anda"
-                  className={`w-full pl-[92px] pr-3 py-2.5 rounded-xl border text-xs font-mono bg-[var(--surface)] text-[var(--ink)] focus:outline-none transition-all ${
-                    slugState === "available"
-                      ? "border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
-                      : slugState === "unavailable"
-                      ? "border-rose-500 focus:ring-2 focus:ring-rose-500/20"
-                      : "border-[var(--line)] focus:border-emerald-500"
-                  }`}
-                />
-              </div>
+              <div>
+                <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                  <label className="block text-[11px] font-bold uppercase tracking-[0.2em] text-(--muted)">
+                    URL / Slug Publik
+                  </label>
+                  <div className="flex min-h-6 items-center">
+                    {slugState === "checking" && (
+                      <span className="flex items-center gap-1 text-xs font-medium text-amber-600 dark:text-amber-400">
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                        Memeriksa...
+                      </span>
+                    )}
+                    {slugState === "available" && (
+                      <span className="flex items-center gap-1 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+                        <Check className="h-3.5 w-3.5" /> Slug tersedia
+                      </span>
+                    )}
+                    {slugState === "unavailable" && (
+                      <span className="flex items-center gap-1 rounded-full border border-rose-500/20 bg-rose-500/10 px-2.5 py-1 text-xs font-semibold text-rose-700 dark:text-rose-300">
+                        <X className="h-3.5 w-3.5" /> Slug tidak tersedia
+                      </span>
+                    )}
+                  </div>
+                </div>
 
-              {reason ? (
-                <p className="text-xs text-rose-600 dark:text-rose-400 font-medium mt-1.5 flex items-center gap-1">
-                  <AlertTriangle className="w-3.5 h-3.5 shrink-0" /> {reason}
-                </p>
-              ) : (
-                <p className="text-[11px] text-[var(--muted)] mt-1.5">
-                  Hanya huruf kecil, angka, dan tanda hubung (-). Contoh: <code className="font-mono">klinik-gigi-permata</code>
-                </p>
-              )}
+                <div className="relative flex items-center">
+                  <span className="pointer-events-none absolute left-3 text-xs font-mono text-(--muted) select-none">
+                    instan.page/
+                  </span>
+                  <input
+                    ref={slugInputRef}
+                    type="text"
+                    value={slug}
+                    onChange={handleSlugChange}
+                    placeholder="slug-situs-anda"
+                    className={`w-full rounded-2xl border bg-(--surface) py-2.75 pl-23 pr-3 text-sm font-mono text-(--ink) transition-all focus:outline-none ${
+                      slugState === "available"
+                        ? "border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
+                        : slugState === "unavailable"
+                        ? "border-rose-500 focus:ring-2 focus:ring-rose-500/20"
+                        : "border-(--line) focus:border-emerald-500"
+                    }`}
+                    inputMode="text"
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                  />
+                </div>
+
+                <div className="min-h-5 pt-1.5">
+                  {reason ? (
+                    <p className="flex items-start gap-1 text-xs font-medium text-rose-700 dark:text-rose-300">
+                      <AlertTriangle className="mt-px h-3.5 w-3.5 shrink-0" /> {reason}
+                    </p>
+                  ) : (
+                    <p className="text-[11px] leading-5 text-(--muted)">
+                      Hanya huruf kecil, angka, dan tanda hubung (-). Contoh: <code className="font-mono">klinik-gigi-permata</code>
+                    </p>
+                  )}
+                </div>
+              </div>
             </div>
 
-            {/* Live Preview Card */}
-            <div className="p-3.5 bg-emerald-500/10 rounded-xl border border-emerald-500/20 space-y-1">
-              <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-300 uppercase tracking-wide">
-                Preview URL Publik:
+            <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/10 p-3.5 sm:p-4">
+              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-300">
+                Preview URL Publik
               </span>
-              <p className="text-xs font-mono text-emerald-800 dark:text-emerald-200 font-semibold truncate">
+              <p className="mt-1 break-all text-sm font-mono font-semibold text-emerald-800 dark:text-emerald-200">
                 https://instan.page/{slug || "slug-situs"}
               </p>
             </div>
 
-            {/* Modal Actions */}
-            <div className="flex items-center justify-end gap-3 pt-3 border-t border-[var(--line)]">
+            <div className="flex flex-col-reverse gap-2.5 border-t border-(--line) pt-4 sm:flex-row sm:items-center sm:justify-end sm:gap-3">
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 rounded-xl text-xs font-semibold text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-soft)] transition border border-[var(--line)] cursor-pointer"
+                className="inline-flex min-h-11 items-center justify-center rounded-2xl border border-(--line) px-4 py-2.5 text-sm font-semibold text-(--muted) transition hover:bg-(--surface-soft) hover:text-(--ink)"
               >
                 Batal
               </button>
@@ -327,10 +389,10 @@ export default function PublishModal({
                 type="button"
                 disabled={slugState !== "available" || !slug}
                 onClick={() => setStep("confirm")}
-                className="px-5 py-2 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 transition disabled:opacity-40 disabled:cursor-not-allowed shadow-xs cursor-pointer flex items-center gap-1.5"
+                className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-2xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <span>Lanjutkan Konfirmasi</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="h-3.5 w-3.5" />
               </button>
             </div>
           </div>
@@ -338,50 +400,57 @@ export default function PublishModal({
 
         {/* STEP 2: Confirmation Dialog */}
         {step === "confirm" && (
-          <div className="space-y-5">
-            <div className="p-4 bg-amber-500/10 rounded-2xl border border-amber-500/20 space-y-2">
-              <div className="flex items-center gap-2 text-amber-700 dark:text-amber-300 font-bold text-xs">
-                <Rocket className="w-4 h-4 text-amber-500" />
+          <div className="space-y-4 sm:space-y-5">
+            <div className="rounded-2xl border border-amber-500/20 bg-amber-500/10 p-4 sm:p-4.5">
+              <div className="flex items-start gap-2 text-xs font-bold uppercase tracking-[0.2em] text-amber-700 dark:text-amber-300">
+                <Rocket className="mt-0.5 h-4 w-4 text-amber-500" />
                 <span>Situs Siap Dipublikasikan</span>
               </div>
-              <p className="text-xs text-[var(--muted)] leading-relaxed">
-                Situs Anda <strong>"{siteTitle}"</strong> akan dapat diakses publik secara online melalui alamat URL:
+              <p className="mt-2 text-sm leading-6 text-(--muted)">
+                Situs Anda <strong>&quot;{siteTitle}&quot;</strong> akan dapat diakses publik secara online melalui alamat URL berikut.
               </p>
-              <div className="p-2.5 bg-[var(--surface)] rounded-xl border border-amber-500/30 text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 truncate">
+              <div className="mt-3 rounded-2xl border border-amber-500/30 bg-(--surface) px-3 py-2.5 text-sm font-mono font-semibold break-all text-emerald-700 dark:text-emerald-300">
                 https://instan.page/{slug}
               </div>
             </div>
 
-            <p className="text-xs text-[var(--muted)] leading-relaxed">
+            <div className="rounded-2xl border border-(--line) bg-(--surface-soft) p-3.5 text-sm leading-6 text-(--muted)">
               Setelah dipublikasikan, pengunjung internet dapat melihat konten terbaru dari draft situs Anda. Anda dapat melakukan pembaruan konten kapan saja di editor.
-            </p>
+            </div>
 
-            {/* Confirmation Actions */}
-            <div className="flex items-center justify-end gap-3 pt-3 border-t border-[var(--line)]">
+            {isPublishing && (
+              <div className="flex items-center gap-2 rounded-2xl border border-emerald-500/20 bg-emerald-500/10 px-3.5 py-2.5 text-sm font-medium text-emerald-700 dark:text-emerald-300" role="status" aria-live="polite">
+                <Loader2 className="h-4 w-4 animate-spin" />
+                <span>Memproses publikasi, harap tunggu...</span>
+              </div>
+            )}
+
+            <div className="flex flex-col-reverse gap-2.5 border-t border-(--line) pt-4 sm:flex-row sm:items-center sm:justify-end sm:gap-3">
               <button
                 type="button"
                 onClick={() => setStep("edit")}
                 disabled={isPublishing}
-                className="px-4 py-2 rounded-xl text-xs font-semibold text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-soft)] transition border border-[var(--line)] cursor-pointer flex items-center gap-1.5"
+                className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-2xl border border-(--line) px-4 py-2.5 text-sm font-semibold text-(--muted) transition hover:bg-(--surface-soft) hover:text-(--ink) disabled:cursor-not-allowed"
               >
-                <ArrowLeft className="w-3.5 h-3.5" />
+                <ArrowLeft className="h-3.5 w-3.5" />
                 <span>Kembali Edit Slug</span>
               </button>
               <button
+                ref={confirmButtonRef}
                 type="button"
                 onClick={handlePublish}
                 disabled={isPublishing}
-                className="px-5 py-2 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 transition disabled:opacity-50 shadow-xs cursor-pointer flex items-center gap-2"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {isPublishing ? (
                   <>
-                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
                     <span>Mempublikasikan...</span>
                   </>
                 ) : (
                   <>
                     <span>Ya, Publikasikan Sekarang</span>
-                    <Check className="w-3.5 h-3.5" />
+                    <Check className="h-3.5 w-3.5" />
                   </>
                 )}
               </button>
@@ -391,40 +460,45 @@ export default function PublishModal({
 
         {/* STEP 3: Success View */}
         {step === "success" && (
-          <div className="space-y-5 text-center py-2">
-            <div className="w-14 h-14 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-full flex items-center justify-center mx-auto border border-emerald-500/20 shadow-xs">
-              <Sparkles className="w-7 h-7" />
+          <div className="space-y-4 py-1 text-center sm:space-y-5">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-emerald-500/20 bg-emerald-500/10 text-emerald-600 shadow-xs dark:text-emerald-400">
+              <Sparkles className="h-7 w-7" />
             </div>
 
-            <div>
-              <h3 className="text-base font-bold text-[var(--ink)] mb-1">
+            <div className="space-y-1">
+              <h3 className="text-base font-bold text-(--ink)">
                 Selamat! Situs Anda Telah Live
               </h3>
-              <p className="text-xs text-[var(--muted)]">
-                Situs <strong>"{siteTitle}"</strong> sekarang aktif dan siap dikunjungi.
+              <p className="text-sm leading-6 text-(--muted)">
+                Situs <strong>&quot;{siteTitle}&quot;</strong> sekarang aktif dan siap dikunjungi.
               </p>
             </div>
 
-            <div className="p-3 bg-[var(--surface-soft)] rounded-xl border border-[var(--line)] text-xs font-mono font-semibold text-[var(--ink)] truncate">
+            <div className="rounded-2xl border border-(--line) bg-(--surface-soft) px-3.5 py-3 text-sm font-mono font-semibold break-all text-(--ink)" role="status" aria-live="polite">
               {publishedUrl || `https://instan.page/${slug}`}
             </div>
 
-            <div className="flex items-center justify-center gap-3 pt-3">
+            <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/10 px-3.5 py-2.5 text-sm font-medium text-emerald-700 dark:text-emerald-300">
+              URL siap dibagikan dan dapat diakses publik sekarang.
+            </div>
+
+            <div className="flex flex-col gap-2.5 border-t border-(--line) pt-4 sm:flex-row sm:items-center sm:justify-center sm:gap-3">
               {publishedUrl && (
                 <a
                   href={publishedUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 transition shadow-xs flex items-center gap-1.5"
+                  className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-2xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700"
                 >
                   <span>Lihat Situs Live</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
+                  <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               )}
               <button
+                ref={successActionRef}
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 rounded-xl text-xs font-semibold text-[var(--ink)] bg-[var(--surface-soft)] hover:bg-[var(--line)] transition cursor-pointer"
+                className="inline-flex min-h-11 items-center justify-center rounded-2xl border border-(--line) bg-(--surface-soft) px-4 py-2.5 text-sm font-semibold text-(--ink) transition hover:bg-(--line)"
               >
                 Tutup Modal
               </button>
