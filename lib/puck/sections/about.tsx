@@ -1,4 +1,5 @@
 import type { Config } from "@puckeditor/core";
+import { InlineText } from "../InlineText";
 
 export const aboutSections: Config["components"] = {
     PassionSection: {
@@ -57,7 +58,10 @@ export const aboutSections: Config["components"] = {
         description,
         doctorName,
         ratingText,
-      }) => {
+        puck,
+        id,
+      }: any) => {
+        const componentId = id || puck?.id;
         const imgOrder = imagePosition === "left" ? 1 : 2;
         const textOrder = imagePosition === "left" ? 2 : 1;
 
@@ -70,24 +74,36 @@ export const aboutSections: Config["components"] = {
                 </div>
 
                 <div className="passion-right" style={{ order: textOrder, textAlign: textAlign }}>
-                  <span className="section-subtitle">{subtitle}</span>
-                  <h2 className="section-title">{title}</h2>
+                  <span className="section-subtitle">
+                    <InlineText id={componentId} propName="subtitle" value={subtitle} tag="span" />
+                  </span>
+                  <h2 className="section-title">
+                    <InlineText id={componentId} propName="title" value={title} tag="span" />
+                  </h2>
 
                   <div className="experience-card-group">
                     <div className="experience-badge">
                       <div className="exp-years">
-                        {expYears}
+                        <InlineText id={componentId} propName="expYears" value={expYears} tag="span" />
                         <span>Yr</span>
                       </div>
-                      <div className="exp-text">{expText}</div>
+                      <div className="exp-text">
+                        <InlineText id={componentId} propName="expText" value={expText} tag="span" />
+                      </div>
                     </div>
-                    <p className="experience-desc">{expDesc}</p>
+                    <p className="experience-desc">
+                      <InlineText id={componentId} propName="expDesc" value={expDesc} tag="span" multiline />
+                    </p>
                   </div>
 
-                  <p className="passion-description">{description}</p>
+                  <p className="passion-description">
+                    <InlineText id={componentId} propName="description" value={description} tag="span" multiline />
+                  </p>
 
                   <div className="doctor-rating-row" style={{ justifyContent: textAlign === "center" ? "center" : "flex-start" }}>
-                    <div className="signature-box">{doctorName}</div>
+                    <div className="signature-box">
+                      <InlineText id={componentId} propName="doctorName" value={doctorName} tag="span" />
+                    </div>
 
                     <div className="user-avatar-stack">
                       <div className="avatar-group">
@@ -106,7 +122,9 @@ export const aboutSections: Config["components"] = {
                         <i className="fa-solid fa-star" />
                         <i className="fa-regular fa-star" />
                       </div>
-                      <span className="rating-text">{ratingText}</span>
+                      <span className="rating-text">
+                        <InlineText id={componentId} propName="ratingText" value={ratingText} tag="span" />
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -137,27 +155,44 @@ export const aboutSections: Config["components"] = {
         stat2Val: "99.8%",
         stat2Lbl: "Satisfaction Rate",
       },
-      render: ({ subtitle, title, text, stat1Val, stat1Lbl, stat2Val, stat2Lbl }) => (
-        <section className="section" style={{ background: "var(--bg-cream-darker)", padding: "70px 0" }}>
-          <div className="container" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 50, alignItems: "center" }}>
-            <div>
-              <span className="section-subtitle">{subtitle}</span>
-              <h2 className="section-title">{title}</h2>
-              <p style={{ color: "var(--text-muted)", lineHeight: 1.7, marginBottom: 24 }}>{text}</p>
-              <button className="btn btn-primary open-booking-modal">Learn More About Us</button>
-            </div>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
-              <div style={{ background: "#ffffff", padding: 30, borderRadius: "24px", textAlign: "center", boxShadow: "var(--shadow-sm)" }}>
-                <div style={{ fontSize: "2.4rem", fontWeight: 900, color: "var(--primary-gold)" }}>{stat1Val}</div>
-                <div style={{ fontWeight: 700, color: "var(--dark-brown)", marginTop: 6 }}>{stat1Lbl}</div>
+      render: ({ subtitle, title, text, stat1Val, stat1Lbl, stat2Val, stat2Lbl, puck, id }: any) => {
+        const componentId = id || puck?.id;
+        return (
+          <section className="section" style={{ background: "var(--bg-cream-darker)", padding: "70px 0" }}>
+            <div className="container" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 50, alignItems: "center" }}>
+              <div>
+                <span className="section-subtitle">
+                  <InlineText id={componentId} propName="subtitle" value={subtitle} tag="span" />
+                </span>
+                <h2 className="section-title">
+                  <InlineText id={componentId} propName="title" value={title} tag="span" />
+                </h2>
+                <p style={{ color: "var(--text-muted)", lineHeight: 1.7, marginBottom: 24 }}>
+                  <InlineText id={componentId} propName="text" value={text} tag="span" multiline />
+                </p>
+                <button className="btn btn-primary open-booking-modal">Learn More About Us</button>
               </div>
-              <div style={{ background: "#ffffff", padding: 30, borderRadius: "24px", textAlign: "center", boxShadow: "var(--shadow-sm)" }}>
-                <div style={{ fontSize: "2.4rem", fontWeight: 900, color: "var(--primary-gold)" }}>{stat2Val}</div>
-                <div style={{ fontWeight: 700, color: "var(--dark-brown)", marginTop: 6 }}>{stat2Lbl}</div>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
+                <div style={{ background: "#ffffff", padding: 30, borderRadius: "24px", textAlign: "center", boxShadow: "var(--shadow-sm)" }}>
+                  <div style={{ fontSize: "2.4rem", fontWeight: 900, color: "var(--primary-gold)" }}>
+                    <InlineText id={componentId} propName="stat1Val" value={stat1Val} tag="span" />
+                  </div>
+                  <div style={{ fontWeight: 700, color: "var(--dark-brown)", marginTop: 6 }}>
+                    <InlineText id={componentId} propName="stat1Lbl" value={stat1Lbl} tag="span" />
+                  </div>
+                </div>
+                <div style={{ background: "#ffffff", padding: 30, borderRadius: "24px", textAlign: "center", boxShadow: "var(--shadow-sm)" }}>
+                  <div style={{ fontSize: "2.4rem", fontWeight: 900, color: "var(--primary-gold)" }}>
+                    <InlineText id={componentId} propName="stat2Val" value={stat2Val} tag="span" />
+                  </div>
+                  <div style={{ fontWeight: 700, color: "var(--dark-brown)", marginTop: 6 }}>
+                    <InlineText id={componentId} propName="stat2Lbl" value={stat2Lbl} tag="span" />
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
-        </section>
-      ),
+          </section>
+        );
+      },
     },
 };

@@ -5,7 +5,7 @@ import { usePuck } from "@puckeditor/core";
 
 interface InlineTextProps {
   id?: string;
-  propName?: string;
+  propName: string;
   value: string;
   onChange?: (newValue: string) => void;
   tag?: any;
@@ -13,6 +13,7 @@ interface InlineTextProps {
   style?: React.CSSProperties;
   placeholder?: string;
   multiline?: boolean;
+  children?: React.ReactNode;
 }
 
 function updateItemInArray(items: any[], targetId: string, propName: string, newValue: string): any[] {
@@ -85,7 +86,15 @@ export function InlineText({
   const isEditing = Boolean(puck?.appState);
   const elementRef = useRef<HTMLElement | null>(null);
 
-  // Keep element content synced with prop value if not currently focused
+  // Resolve target ID from explicit prop, selected item, or itemSelector
+  const targetId =
+    id ||
+    puck?.id ||
+    puck?.selectedItem?.props?.id ||
+    puck?.selectedItem?.id ||
+    puck?.appState?.ui?.itemSelector?.id;
+
+  // Sync element content when value changes from outside (e.g. sidebar prop change)
   useEffect(() => {
     if (elementRef.current && document.activeElement !== elementRef.current) {
       if (elementRef.current.innerText !== value) {
@@ -109,13 +118,13 @@ export function InlineText({
       onChange(newText);
     }
 
-    if (id && propName && puck?.dispatch) {
+    if (targetId && propName && puck?.dispatch) {
       puck.dispatch({
         type: "setData",
         data: (prevData: any) => {
           if (!prevData) return prevData;
-          const updatedContent = updateItemInArray(prevData.content || [], id, propName, newText);
-          const updatedZones = updateItemInZones(prevData.zones, id, propName, newText);
+          const updatedContent = updateItemInArray(prevData.content || [], targetId, propName, newText);
+          const updatedZones = updateItemInZones(prevData.zones, targetId, propName, newText);
 
           return {
             ...prevData,
@@ -128,10 +137,27 @@ export function InlineText({
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLElement>) => {
+    // Crucial: Stop keydown event propagation so Puck's hotkeys (e.g. Backspace to delete component) aren't triggered
+    e.stopPropagation();
+    if (e.nativeEvent) {
+      e.nativeEvent.stopImmediatePropagation();
+    }
+
     if (!multiline && e.key === "Enter") {
       e.preventDefault();
       e.currentTarget.blur();
     }
+  };
+
+  const handleClick = (e: React.MouseEvent<HTMLElement>) => {
+    e.stopPropagation();
+    if (elementRef.current && document.activeElement !== elementRef.current) {
+      elementRef.current.focus();
+    }
+  };
+
+  const handleMouseDown = (e: React.MouseEvent<HTMLElement>) => {
+    e.stopPropagation();
   };
 
   return (
@@ -139,16 +165,24 @@ export function InlineText({
       ref={elementRef as any}
       contentEditable
       suppressContentEditableWarning
-      className={`${className} outline-none transition-all cursor-text rounded hover:ring-2 hover:ring-emerald-400/60 focus:ring-2 focus:ring-emerald-500 focus:bg-emerald-500/10 focus:px-1`}
+      className={`${className} outline-none transition-all cursor-text rounded hover:ring-2 hover:ring-emerald-400 focus:ring-2 focus:ring-emerald-500 focus:bg-emerald-500/10 focus:px-1`}
       style={{
         ...style,
         minWidth: "1ch",
+        position: style?.position || "relative",
+        zIndex: style?.zIndex || 20,
+        pointerEvents: "auto",
         display: style?.display || (Tag === "span" ? "inline-block" : undefined),
       }}
       onPointerDown={(e: React.PointerEvent) => e.stopPropagation()}
-      onClick={(e: React.MouseEvent) => e.stopPropagation()}
+      onMouseDown={handleMouseDown}
+      onClick={handleClick}
       onBlur={handleBlur}
       onKeyDown={handleKeyDown}
+      onKeyUp={(e: React.KeyboardEvent) => {
+        e.stopPropagation();
+        if (e.nativeEvent) e.nativeEvent.stopImmediatePropagation();
+      }}
       data-placeholder={placeholder}
     >
       {value || ""}
@@ -157,3 +191,5 @@ export function InlineText({
 }
 
 export default InlineText;
+
+
