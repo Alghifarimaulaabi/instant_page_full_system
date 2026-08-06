@@ -268,7 +268,7 @@ export default function PuckEditorClient({
           <button
             onClick={handleManualSave}
             disabled={saveStatus === "saving"}
-            className="px-4 py-1.5 rounded-lg bg-[#12352A] hover:bg-[#0E2B22] active:bg-[#0A201A] text-white font-bold text-xs shadow-sm hover:shadow transition-all disabled:opacity-50 flex items-center gap-1.5 cursor-pointer border border-[#12352A]"
+            className="px-4 py-1.5 rounded-lg bg-blue-500 hover:bg-blue-600 active:bg-blue-700 text-white font-bold text-xs shadow-sm hover:shadow transition-all disabled:opacity-50 flex items-center gap-1.5 cursor-pointer border border-[#12352A]"
           >
             <Save className="w-3.5 h-3.5" /> <span>Simpan Draft</span>
           </button>
