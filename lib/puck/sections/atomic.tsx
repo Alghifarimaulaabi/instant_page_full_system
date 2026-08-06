@@ -1,4 +1,5 @@
 import type { Config } from "@puckeditor/core";
+import { InlineText } from "../InlineText";
 
 export const atomicSections: Config["components"] = {
     CustomColumns: {
@@ -36,7 +37,8 @@ export const atomicSections: Config["components"] = {
         rightText: "Masukkan teks atau deskripsi bebas untuk kolom kanan di sini.",
         rightImgSrc: "/assets/cat-glasses3.png",
       },
-      render: ({ columnLayout, background, leftText, leftImgSrc, rightText, rightImgSrc }) => {
+      render: ({ columnLayout, background, leftText, leftImgSrc, rightText, rightImgSrc, puck, id }: any) => {
+        const componentId = id || puck?.id;
         let gridCols = "1fr 1fr";
         if (columnLayout === "60-40") gridCols = "1.5fr 1fr";
         if (columnLayout === "40-60") gridCols = "1fr 1.5fr";
@@ -51,11 +53,29 @@ export const atomicSections: Config["components"] = {
               <div style={{ display: "grid", gridTemplateColumns: gridCols, gap: 30, alignItems: "center" }}>
                 <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
                   {leftImgSrc && <img src={leftImgSrc} alt="Left Col Image" style={{ borderRadius: 20, maxHeight: 350, objectFit: "contain" }} />}
-                  {leftText && <p style={{ fontSize: "1.05rem", lineHeight: 1.6 }}>{leftText}</p>}
+                  {leftText && (
+                    <InlineText
+                      id={componentId}
+                      propName="leftText"
+                      value={leftText}
+                      tag="p"
+                      multiline
+                      style={{ fontSize: "1.05rem", lineHeight: 1.6 }}
+                    />
+                  )}
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
                   {rightImgSrc && <img src={rightImgSrc} alt="Right Col Image" style={{ borderRadius: 20, maxHeight: 350, objectFit: "contain" }} />}
-                  {rightText && <p style={{ fontSize: "1.05rem", lineHeight: 1.6 }}>{rightText}</p>}
+                  {rightText && (
+                    <InlineText
+                      id={componentId}
+                      propName="rightText"
+                      value={rightText}
+                      tag="p"
+                      multiline
+                      style={{ fontSize: "1.05rem", lineHeight: 1.6 }}
+                    />
+                  )}
                 </div>
               </div>
             </div>
@@ -102,13 +122,16 @@ export const atomicSections: Config["components"] = {
         fontSize: "2.2rem",
         color: "var(--dark-brown)",
       },
-      render: ({ text, textAlign, fontSize, color }) => (
-        <div className="container" style={{ padding: "20px 0" }}>
-          <h2 style={{ fontSize: fontSize, textAlign: textAlign, color: color, fontWeight: 800, lineHeight: 1.2 }}>
-            {text}
-          </h2>
-        </div>
-      ),
+      render: ({ text, textAlign, fontSize, color, puck, id }: any) => {
+        const componentId = id || puck?.id;
+        return (
+          <div className="container" style={{ padding: "20px 0" }}>
+            <h2 style={{ fontSize: fontSize, textAlign: textAlign, color: color, fontWeight: 800, lineHeight: 1.2 }}>
+              <InlineText id={componentId} propName="text" value={text} tag="span" />
+            </h2>
+          </div>
+        );
+      },
     },
 
     CustomText: {
@@ -129,13 +152,21 @@ export const atomicSections: Config["components"] = {
         content: "Tuliskan deskripsi atau konten paragraf bebas di sini untuk memberikan informasi tambahan pada tata letak halaman Anda.",
         textAlign: "left",
       },
-      render: ({ content, textAlign }) => (
-        <div className="container" style={{ padding: "10px 0" }}>
-          <p style={{ textAlign: textAlign, color: "var(--text-muted)", fontSize: "1rem", lineHeight: 1.7 }}>
-            {content}
-          </p>
-        </div>
-      ),
+      render: ({ content, textAlign, puck, id }: any) => {
+        const componentId = id || puck?.id;
+        return (
+          <div className="container" style={{ padding: "10px 0" }}>
+            <InlineText
+              id={componentId}
+              propName="content"
+              value={content}
+              tag="p"
+              multiline
+              style={{ textAlign: textAlign, color: "var(--text-muted)", fontSize: "1rem", lineHeight: 1.7 }}
+            />
+          </div>
+        );
+      },
     },
 
     CustomImage: {
@@ -200,10 +231,15 @@ export const atomicSections: Config["components"] = {
         variant: "btn-primary",
         alignment: "center",
       },
-      render: ({ text, variant, alignment }) => (
-        <div className="container" style={{ display: "flex", justifyContent: alignment, padding: "16px 0" }}>
-          <button className={`btn ${variant} open-booking-modal`}>{text}</button>
-        </div>
-      ),
+      render: ({ text, variant, alignment, puck, id }: any) => {
+        const componentId = id || puck?.id;
+        return (
+          <div className="container" style={{ display: "flex", justifyContent: alignment, padding: "16px 0" }}>
+            <button className={`btn ${variant} open-booking-modal`}>
+              <InlineText id={componentId} propName="text" value={text} tag="span" />
+            </button>
+          </div>
+        );
+      },
     },
 };

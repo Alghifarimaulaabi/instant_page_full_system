@@ -40,7 +40,7 @@ describe("Alur registrasi", () => {
 
 describe("Alur forgot password (OTP)", () => {
   it("Forgot -> generate OTP di VerificationToken", async () => {
-    const req = new Request("http://localhost/api/auth/forgot", {
+    const req = new NextRequest("http://localhost/api/auth/forgot", {
       method: "POST",
       body: JSON.stringify({ email: testEmail }),
     });
@@ -52,7 +52,7 @@ describe("Alur forgot password (OTP)", () => {
   });
 
   it("Verify OTP salah -> 400", async () => {
-    const req = new Request("http://localhost/api/auth/verify-otp", {
+    const req = new NextRequest("http://localhost/api/auth/verify-otp", {
       method: "POST",
       body: JSON.stringify({ email: testEmail, otp: "000000" }),
     });
@@ -62,7 +62,7 @@ describe("Alur forgot password (OTP)", () => {
 
   it("Reset password dengan OTP benar -> sukses & password berubah", async () => {
     const token = await prisma.verificationToken.findFirst({ where: { identifier: testEmail } });
-    const req = new Request("http://localhost/api/auth/reset-password", {
+    const req = new NextRequest("http://localhost/api/auth/reset-password", {
       method: "POST",
       body: JSON.stringify({ email: testEmail, otp: token!.token, password: "newpassword456" }),
     });

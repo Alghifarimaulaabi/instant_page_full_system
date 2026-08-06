@@ -533,7 +533,7 @@ export default function DashboardShell({
                     </button>
                     <hr className="my-1 border-[var(--line)]" />
                     <button
-                      onClick={() => signOut({ callbackUrl: "/login" })}
+                      onClick={() => signOut({ callbackUrl: window.location.origin + "/login" })}
                       className="w-full text-left px-3 py-2 rounded-xl hover:bg-rose-500/10 text-rose-600 dark:text-rose-400 font-semibold transition flex items-center gap-2 cursor-pointer"
                     >
                       <LogOut className="w-3.5 h-3.5" />
