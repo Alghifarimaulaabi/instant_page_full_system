@@ -675,8 +675,8 @@ export default function BillingDashboardPage() {
 
         {/* MODAL 1: PERBANDINGAN & PEMILIHAN PAKET (UPGRADE / DOWNGRADE) */}
         {showPlanModal && (
-          <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-md flex items-center justify-center p-4">
-            <div className="bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6 md:p-8 shadow-2xl relative">
+          <div className="fixed inset-0 z-[200] bg-black/60 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto animate-in fade-in duration-200">
+            <div className="bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6 md:p-8 shadow-2xl relative my-auto animate-in zoom-in-95 duration-200">
               <button
                 onClick={() => setShowPlanModal(false)}
                 className="absolute top-6 right-6 text-[var(--muted)] hover:text-[var(--ink)] p-2 rounded-full hover:bg-[var(--surface-soft)] transition"
@@ -792,8 +792,8 @@ export default function BillingDashboardPage() {
 
         {/* MODAL 2: DOWNGRADE SITE SELECTION (FR-12) */}
         {showDowngradeModal && targetDowngradePlan && (
-          <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-md flex items-center justify-center p-4">
-            <div className="bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] rounded-3xl max-w-xl w-full p-6 md:p-8 shadow-2xl relative">
+          <div className="fixed inset-0 z-[200] bg-black/60 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto animate-in fade-in duration-200">
+            <div className="bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 md:p-8 shadow-2xl relative my-auto animate-in zoom-in-95 duration-200">
               <button
                 onClick={() => setShowDowngradeModal(false)}
                 className="absolute top-6 right-6 text-[var(--muted)] hover:text-[var(--ink)] p-2 rounded-full hover:bg-[var(--surface-soft)] transition"

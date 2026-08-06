@@ -3266,10 +3266,14 @@ footer {
   display: grid;
   min-height: 100vh;
   grid-template-columns: 270px minmax(0, 1fr);
+  transition: grid-template-columns 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.client-dashboard-shell.collapsed {
+  grid-template-columns: 76px minmax(0, 1fr);
 }
 .client-sidebar {
   position: fixed;
-  z-index: 120;
+  z-index: 30;
   inset: 0 auto 0 0;
   display: flex;
   width: 270px;
@@ -3281,6 +3285,68 @@ footer {
   max-height: 100vh;
   scrollbar-width: thin;
   scrollbar-color: var(--line) transparent;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), padding 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.client-sidebar.collapsed {
+  width: 76px;
+  padding: 24px 8px 20px;
+}
+.client-sidebar.collapsed .brand-full {
+  display: none !important;
+}
+.client-sidebar.collapsed .brand-compact {
+  display: flex !important;
+  margin: 0 auto;
+}
+.client-sidebar.collapsed .client-sidebar-head {
+  padding: 0;
+  justify-content: center;
+}
+.client-sidebar.collapsed .client-sidebar-nav button {
+  grid-template-columns: 1fr;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  height: 44px;
+  min-height: 44px;
+  width: 100%;
+}
+.client-sidebar.collapsed .client-sidebar-nav button > span.nav-icon {
+  margin: 0 auto;
+}
+.client-sidebar.collapsed .sidebar-label {
+  display: none !important;
+}
+.client-sidebar.collapsed .superadmin-nav-item {
+  padding: 10px 0;
+  justify-content: center;
+}
+.client-sidebar.collapsed .client-sidebar-preferences {
+  padding: 10px 0;
+  margin-top: 14px;
+}
+.client-sidebar.collapsed .client-sidebar-preferences-title {
+  display: none !important;
+}
+.client-sidebar.collapsed .preferences-wrapper {
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.client-sidebar.collapsed .preferences-wrapper button {
+  width: 40px;
+  height: 36px;
+  padding: 0;
+  justify-content: center;
+}
+.client-sidebar.collapsed .client-sidebar-plan {
+  /* no extra padding needed - card handles it */
+}
+.client-sidebar.collapsed .client-sidebar-plan-full {
+  display: none !important;
+}
+.client-sidebar.collapsed .client-sidebar-plan-compact {
+  display: flex !important;
 }
 .client-sidebar::-webkit-scrollbar {
   width: 5px;
@@ -3414,57 +3480,10 @@ footer {
   font-weight: 700;
 }
 .client-sidebar-plan {
-  display: grid;
-  grid-template-columns: 50px 1fr;
-  align-items: center;
-  gap: 12px;
   margin-top: auto;
-  padding: 15px;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  background: var(--surface-soft);
 }
 .client-plan-ring {
-  display: flex;
-  width: 50px;
-  height: 50px;
-  align-items: baseline;
-  justify-content: center;
-  padding-top: 12px;
-  border: 4px solid var(--accent);
-  border-right-color: var(--line);
-  border-radius: 50%;
-  color: var(--ink);
-}
-.client-plan-ring span {
-  font-size: 17px;
-  font-weight: 800;
-}
-.client-plan-ring small {
-  color: var(--muted);
-  font-size: 9px;
-}
-.client-sidebar-plan > div:nth-child(2) {
-  display: grid;
-  gap: 2px;
-}
-.client-sidebar-plan strong {
-  font-size: 12px;
-}
-.client-sidebar-plan span {
-  color: var(--muted);
-  font-size: 10px;
-}
-.client-sidebar-plan button {
-  grid-column: 1 / -1;
-  padding: 8px;
-  border: 0;
-  border-radius: 10px;
-  color: #071a17;
-  background: var(--accent);
-  cursor: pointer;
-  font-size: 11px;
-  font-weight: 800;
+  /* handled inline via conic-gradient style */
 }
 .client-sidebar-help {
   display: flex;
@@ -4566,15 +4585,70 @@ footer {
 }
 
 @media (max-width: 980px) {
-  .client-dashboard-shell {
+  .client-dashboard-shell,
+  .client-dashboard-shell.collapsed {
     display: block;
+    grid-template-columns: none;
   }
-  .client-sidebar {
+  .client-sidebar,
+  .client-sidebar.collapsed {
+    width: 270px !important;
+    padding: 26px 20px 22px !important;
+    z-index: 120;
     transform: translateX(-100%);
     transition: transform 0.25s ease;
   }
   .client-sidebar.open {
-    transform: none;
+    transform: none !important;
+  }
+  /* Force full text & labels on mobile drawer even if collapsed state was set on desktop */
+  .client-sidebar.collapsed .brand-full {
+    display: flex !important;
+  }
+  .client-sidebar.collapsed .brand-compact {
+    display: none !important;
+  }
+  .client-sidebar.collapsed .client-sidebar-head {
+    justify-content: space-between !important;
+    padding: 0 9px !important;
+  }
+  .client-sidebar.collapsed .client-sidebar-nav button {
+    grid-template-columns: 28px 1fr auto !important;
+    justify-content: flex-start !important;
+    padding: 0 14px !important;
+    height: 48px !important;
+  }
+  .client-sidebar.collapsed .sidebar-label {
+    display: inline !important;
+  }
+  .client-sidebar.collapsed .superadmin-nav-item {
+    padding: 10px 14px !important;
+    justify-content: space-between !important;
+  }
+  .client-sidebar.collapsed .client-sidebar-preferences {
+    padding: 14px !important;
+    margin-top: 20px !important;
+  }
+  .client-sidebar.collapsed .client-sidebar-preferences-title {
+    display: block !important;
+  }
+  .client-sidebar.collapsed .preferences-wrapper {
+    flex-direction: row !important;
+    justify-content: space-between !important;
+  }
+  .client-sidebar.collapsed .preferences-wrapper button {
+    width: auto !important;
+    height: auto !important;
+    padding: 6px 12px !important;
+  }
+  .client-sidebar.collapsed .client-sidebar-plan {
+    /* On mobile: show full plan card even if desktop is collapsed */
+  }
+  .client-sidebar.collapsed .client-sidebar-plan-full {
+    display: block !important;
+  }
+  .client-sidebar.collapsed .client-sidebar-plan-compact {
+    display: none !important;
   }
   .client-sidebar-close,
   .client-menu-toggle {

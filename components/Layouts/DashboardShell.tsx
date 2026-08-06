@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter, usePathname } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
 import {
@@ -25,6 +26,7 @@ import {
   ChevronRight,
   Pin,
   HelpCircle,
+  ArrowUp,
 } from "lucide-react";
 
 interface DashboardShellProps {
@@ -44,11 +46,26 @@ export default function DashboardShell({
 
   // Layout & Theme State
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [isCollapsed, setIsCollapsed] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const [notifMenuOpen, setNotifMenuOpen] = useState(false);
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [language, setLanguage] = useState<"id" | "en">("id");
   const [globalSearch, setGlobalSearch] = useState("");
+
+  // Restore sidebar collapse state from localStorage
+  useEffect(() => {
+    const savedCollapsed = localStorage.getItem("ip-sidebar-collapsed");
+    if (savedCollapsed === "true") {
+      setIsCollapsed(true);
+    }
+  }, []);
+
+  const toggleCollapse = () => {
+    const nextState = !isCollapsed;
+    setIsCollapsed(nextState);
+    localStorage.setItem("ip-sidebar-collapsed", String(nextState));
+  };
 
   // Plan Quota State
   const [activePlan, setActivePlan] = useState<{
@@ -138,17 +155,39 @@ export default function DashboardShell({
 
   return (
     <div className="dashboard-app min-h-screen bg-[var(--bg)] text-[var(--ink)] font-sans antialiased">
-      <div className="client-dashboard-shell">
+      <div className={`client-dashboard-shell ${isCollapsed ? "collapsed" : ""}`}>
         {/* SIDEBAR PERSISTEN */}
-        <aside className={`client-sidebar ${sidebarOpen ? "open" : ""} bg-[var(--surface)] border-r border-[var(--line)]`}>
-          <div className="client-sidebar-head">
-            <Link href="/dashboard" className="brand flex items-center gap-2 group">
-              <span className="text-xl font-black tracking-tight text-[var(--ink)] group-hover:text-emerald-600 transition">
-                instan<span className="text-emerald-500">.page</span>
-              </span>
+        <aside className={`client-sidebar ${sidebarOpen ? "open" : ""} ${isCollapsed ? "collapsed" : ""} bg-[var(--surface)] border-r border-[var(--line)]`}>
+          <div className="client-sidebar-head flex items-center justify-between">
+            <Link href="/dashboard" className="brand flex items-center group" title="instan.page">
+              {/* Logo penuh saat expanded */}
+              <div className="brand-full flex items-center">
+                {/* Light mode logo */}
+                <Image
+                  src="/assets/logo/logo-light.svg"
+                  alt="instan.page"
+                  width={130}
+                  height={30}
+                  className="h-7 w-auto object-contain"
+                  priority
+                />
+              </div>
+              {/* Logo ikon saat collapsed */}
+              <div className="brand-compact items-center justify-center hidden">
+                <Image
+                  src="/assets/logo/fav-icon.svg"
+                  alt="instan.page"
+                  width={36}
+                  height={36}
+                  className="w-9 h-9 object-contain"
+                  priority
+                />
+              </div>
             </Link>
+
+            {/* Close Button Mobile */}
             <button
-              className="client-sidebar-close flex items-center justify-center p-2 rounded-xl text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-soft)] transition focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:outline-hidden"
+              className="md:hidden client-sidebar-close flex items-center justify-center p-2 rounded-xl text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-soft)] transition focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:outline-hidden"
               type="button"
               onClick={() => setSidebarOpen(false)}
               aria-label="Tutup menu"
@@ -162,123 +201,133 @@ export default function DashboardShell({
               type="button"
               className={!isBillingRoute && activeView === "overview" ? "active" : ""}
               onClick={() => handleNavClick("overview")}
+              title="Overview"
             >
-              <span>
+              <span className="nav-icon">
                 <LayoutDashboard className="w-4 h-4" />
               </span>
-              <b className="whitespace-nowrap">Overview</b>
+              <b className="sidebar-label whitespace-nowrap">Overview</b>
             </button>
 
             <button
               type="button"
               className={!isBillingRoute && activeView === "pages" ? "active" : ""}
               onClick={() => handleNavClick("pages")}
+              title="Landing Pages"
             >
-              <span>
+              <span className="nav-icon">
                 <Globe className="w-4 h-4" />
               </span>
-              <b className="whitespace-nowrap">Landing Pages</b>
+              <b className="sidebar-label whitespace-nowrap">Landing Pages</b>
             </button>
 
             <button
               type="button"
               className={!isBillingRoute && activeView === "leads" ? "active" : ""}
               onClick={() => handleNavClick("leads")}
+              title="Leads & WA"
             >
-              <span>
+              <span className="nav-icon">
                 <Users className="w-4 h-4" />
               </span>
-              <b className="whitespace-nowrap">Leads & WA</b>
+              <b className="sidebar-label whitespace-nowrap">Leads & WA</b>
             </button>
 
             <button
               type="button"
               className={!isBillingRoute && activeView === "templates" ? "active" : ""}
               onClick={() => handleNavClick("templates")}
+              title="Template Library"
             >
-              <span>
+              <span className="nav-icon">
                 <LayoutTemplate className="w-4 h-4" />
               </span>
-              <b className="whitespace-nowrap">Template Library</b>
+              <b className="sidebar-label whitespace-nowrap">Template Library</b>
             </button>
 
             <button
               type="button"
               className={isBillingRoute || activeView === "billing" ? "active" : ""}
               onClick={() => handleNavClick("billing", "/dashboard/billing")}
+              title="Paket & Billing"
             >
-              <span>
+              <span className="nav-icon">
                 <CreditCard className="w-4 h-4" />
               </span>
-              <b className="whitespace-nowrap">Paket & Billing</b>
+              <b className="sidebar-label whitespace-nowrap">Paket & Billing</b>
             </button>
 
             <button
               type="button"
               className={!isBillingRoute && activeView === "settings" ? "active" : ""}
               onClick={() => handleNavClick("settings")}
+              title="Pengaturan Akun"
             >
-              <span>
+              <span className="nav-icon">
                 <Settings className="w-4 h-4" />
               </span>
-              <b className="whitespace-nowrap">Pengaturan Akun</b>
+              <b className="sidebar-label whitespace-nowrap">Pengaturan Akun</b>
             </button>
 
             <button
               type="button"
               className={!isBillingRoute && activeView === "logs" ? "active" : ""}
               onClick={() => handleNavClick("logs")}
+              title="Activity Logs"
             >
-              <span>
+              <span className="nav-icon">
                 <Activity className="w-4 h-4" />
               </span>
-              <b className="whitespace-nowrap">Activity Logs</b>
+              <b className="sidebar-label whitespace-nowrap">Activity Logs</b>
             </button>
 
             {session?.user?.role === "superadmin" && (
               <Link
                 href="/admin"
-                className="flex items-center justify-between px-3.5 py-2.5 text-xs font-bold text-amber-800 dark:text-amber-300 bg-amber-500/10 border border-amber-500/20 rounded-xl hover:bg-amber-500/20 transition mt-3 whitespace-nowrap"
+                className="superadmin-nav-item flex items-center justify-between px-3.5 py-2.5 text-xs font-bold text-amber-800 dark:text-amber-300 bg-amber-500/10 border border-amber-500/20 rounded-xl hover:bg-amber-500/20 transition mt-3"
+                title="Superadmin Panel"
               >
                 <div className="flex items-center gap-2">
                   <Shield className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
-                  <span className="whitespace-nowrap">Superadmin Panel</span>
+                  <span className="sidebar-label whitespace-nowrap">Superadmin Panel</span>
                 </div>
-                <ChevronRight className="w-3.5 h-3.5 shrink-0" />
+                <ChevronRight className="w-3.5 h-3.5 shrink-0 sidebar-label" />
               </Link>
             )}
           </nav>
 
           {/* SIDEBAR PREFERENCES */}
           <div className="client-sidebar-preferences mt-6 pt-4 border-t border-[var(--line)]">
-            <span className="text-[10px] font-extrabold uppercase tracking-wider text-[var(--muted)] block mb-2">
+            <span className="client-sidebar-preferences-title text-[10px] font-extrabold uppercase tracking-wider text-[var(--muted)] block mb-2">
               Preferensi Tampilan
             </span>
-            <div className="flex items-center justify-between gap-2">
+            <div className="preferences-wrapper flex items-center justify-between gap-2">
               <button
-                className="language-toggle flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--line)] bg-[var(--surface-soft)] text-xs font-bold text-[var(--ink)] hover:border-emerald-500 transition cursor-pointer"
+                className="language-toggle flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--line)] bg-[var(--surface-soft)] text-xs font-bold text-[var(--ink)] hover:border-emerald-500 transition cursor-pointer"
                 type="button"
                 onClick={() => setLanguage(language === "id" ? "en" : "id")}
                 aria-label="Ubah Bahasa"
+                title={`Bahasa: ${language.toUpperCase()}`}
               >
                 <span>{language.toUpperCase()}</span>
               </button>
 
               <button
-                className="client-sidebar-theme flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--line)] bg-[var(--surface-soft)] text-xs font-semibold text-[var(--ink)] hover:border-emerald-500 transition cursor-pointer"
+                className="client-sidebar-theme flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--line)] bg-[var(--surface-soft)] text-xs font-semibold text-[var(--ink)] hover:border-emerald-500 transition cursor-pointer"
                 type="button"
                 onClick={toggleTheme}
                 aria-label="Toggle tema"
+                title={`Tema: ${theme}`}
               >
                 {theme === "light" ? (
                   <>
-                    <Sun className="w-3.5 h-3.5 text-amber-500" />
-                    <span>Light</span>
+                    <Sun className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                    <span className="sidebar-label">Light</span>
                   </>
                 ) : (
                   <>
-                    <Moon className="w-3.5 h-3.5 text-emerald-400" />
-                    <span>Dark</span>
+                    <Moon className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                    <span className="sidebar-label">Dark</span>
                   </>
                 )}
               </button>
@@ -286,29 +335,84 @@ export default function DashboardShell({
           </div>
 
           {/* PLAN QUOTA WIDGET */}
-          <div className="client-sidebar-plan border border-[var(--line)] bg-[var(--surface-soft)] rounded-2xl p-3.5 mt-auto">
-            <div className="flex items-center gap-3">
-              <div className="client-plan-ring w-11 h-11 rounded-full border-3 border-emerald-500 border-r-[var(--line)] flex items-center justify-center font-extrabold text-xs text-[var(--ink)] shrink-0">
-                <span>{activePlan.currentSites}</span>
-                <small className="text-[9px] text-[var(--muted)]">/{activePlan.maxSites}</small>
+          <div className="client-sidebar-plan mt-auto">
+            {/* ---- EXPANDED VIEW ---- */}
+            <div className="client-sidebar-plan-full border border-[var(--line)] bg-[var(--surface-soft)] rounded-2xl p-4 space-y-3">
+              {/* Plan info row */}
+              <div className="flex items-center gap-3">
+                {/* Ring progress */}
+                <div
+                  className="client-plan-ring shrink-0 w-11 h-11 rounded-full flex items-center justify-center font-extrabold text-xs text-[var(--ink)]"
+                  style={{
+                    background: `conic-gradient(#10b981 ${
+                      Math.round((activePlan.currentSites / Math.max(activePlan.maxSites, 1)) * 360)
+                    }deg, var(--line) 0deg)`,
+                    padding: "2px",
+                  }}
+                >
+                  <div className="w-full h-full rounded-full bg-[var(--surface-soft)] flex items-center justify-center flex-col">
+                    <span className="text-[11px] font-black leading-none text-[var(--ink)]">{activePlan.currentSites}</span>
+                    <span className="text-[9px] text-[var(--muted)] leading-none">/{activePlan.maxSites}</span>
+                  </div>
+                </div>
+                {/* Label */}
+                <div className="min-w-0 flex-1">
+                  <strong className="block text-xs font-bold text-[var(--ink)] truncate leading-tight">
+                    Paket {activePlan.name}
+                  </strong>
+                  <span className="text-[10px] text-[var(--muted)] block truncate mt-0.5">
+                    {activePlan.currentSites}/{activePlan.maxSites} halaman aktif
+                  </span>
+                  {/* Progress bar */}
+                  <div className="mt-1.5 h-1.5 rounded-full bg-[var(--line)] overflow-hidden">
+                    <div
+                      className="h-full rounded-full bg-emerald-500 transition-all"
+                      style={{ width: `${Math.min(100, Math.round((activePlan.currentSites / Math.max(activePlan.maxSites, 1)) * 100))}%` }}
+                    />
+                  </div>
+                </div>
               </div>
-              <div className="min-w-0 flex-1">
-                <strong className="block text-xs font-bold text-[var(--ink)] truncate">
-                  Paket {activePlan.name}
-                </strong>
-                <span className="text-[10px] text-[var(--muted)] block truncate">
-                  {activePlan.currentSites} dari {activePlan.maxSites} slot aktif
-                </span>
-              </div>
+
+              {/* Upgrade button */}
+              <button
+                type="button"
+                onClick={() => handleNavClick("billing", "/dashboard/billing")}
+                className="w-full py-2 px-3 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold text-xs rounded-xl shadow-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:outline-hidden"
+              >
+                <ArrowUp className="w-3.5 h-3.5" />
+                Tingkatkan Paket
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={() => handleNavClick("billing", "/dashboard/billing")}
-              className="w-full mt-3 py-2 px-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:outline-hidden"
-            >
-              <Sparkles className="w-3.5 h-3.5" />
-              Tingkatkan Paket
-            </button>
+
+            {/* ---- COLLAPSED VIEW (icon column) ---- */}
+            <div className="client-sidebar-plan-compact hidden border border-[var(--line)] bg-[var(--surface-soft)] rounded-2xl py-3 px-1.5">
+              <button
+                type="button"
+                onClick={() => handleNavClick("billing", "/dashboard/billing")}
+                className="w-full flex flex-col items-center justify-center gap-2.5 group cursor-pointer"
+                title={`Paket ${activePlan.name}: ${activePlan.currentSites}/${activePlan.maxSites} halaman. Klik untuk tingkatkan.`}
+              >
+                {/* Mini ring */}
+                <div
+                  className="w-9 h-9 rounded-full flex items-center justify-center text-[10px] font-black text-[var(--ink)] group-hover:scale-105 transition shrink-0"
+                  style={{
+                    background: `conic-gradient(#10b981 ${
+                      Math.round((activePlan.currentSites / Math.max(activePlan.maxSites, 1)) * 360)
+                    }deg, var(--line) 0deg)`,
+                    padding: "2px",
+                  }}
+                >
+                  <div className="w-full h-full rounded-full bg-[var(--surface-soft)] flex items-center justify-center">
+                    <span className="text-[10px] font-black text-[var(--ink)]">{activePlan.currentSites}</span>
+                  </div>
+                </div>
+
+                {/* Arrow up upgrade button */}
+                <div className="w-8 h-8 rounded-xl bg-emerald-600 group-hover:bg-emerald-700 flex items-center justify-center transition shadow-sm">
+                  <ArrowUp className="w-4 h-4 text-white" />
+                </div>
+              </button>
+            </div>
           </div>
         </aside>
 
@@ -324,14 +428,26 @@ export default function DashboardShell({
         <div className="client-dashboard-content min-w-0">
           {/* TOPBAR HEADER */}
           <header className="client-topbar sticky top-0 z-40 bg-[var(--surface)]/90 backdrop-blur-md border-b border-[var(--line)] px-4 md:px-8 py-3.5 flex items-center justify-between gap-4">
-            <button
-              className="md:hidden p-2 rounded-xl border border-[var(--line)] text-[var(--ink)] bg-[var(--surface-soft)] hover:bg-[var(--line)] transition cursor-pointer"
-              type="button"
-              onClick={() => setSidebarOpen(!sidebarOpen)}
-              aria-label="Buka menu navigasi"
-            >
-              <Menu className="w-5 h-5" />
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                className="md:hidden p-2 rounded-xl border border-[var(--line)] text-[var(--ink)] bg-[var(--surface-soft)] hover:bg-[var(--line)] transition cursor-pointer"
+                type="button"
+                onClick={() => setSidebarOpen(!sidebarOpen)}
+                aria-label="Buka menu navigasi"
+              >
+                <Menu className="w-5 h-5" />
+              </button>
+
+              <button
+                className="hidden md:flex p-2 rounded-xl border border-[var(--line)] text-[var(--ink)] bg-[var(--surface-soft)] hover:bg-emerald-500/10 hover:border-emerald-500 transition cursor-pointer"
+                type="button"
+                onClick={toggleCollapse}
+                aria-label={isCollapsed ? "Perluas Sidebar" : "Perkecil Sidebar"}
+                title={isCollapsed ? "Perluas Sidebar" : "Perkecil Sidebar"}
+              >
+                <Menu className="w-4 h-4 text-[var(--ink)]" />
+              </button>
+            </div>
 
             {/* Global Search Input */}
             <div className="client-search flex-1 max-w-md bg-[var(--surface-soft)] border border-[var(--line)] rounded-xl px-3 py-2 flex items-center gap-2 focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-500/20 transition">
