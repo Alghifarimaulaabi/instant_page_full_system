@@ -1,103 +1,103 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useMemo } from "react";
 import { useSession } from "next-auth/react";
+import useSWR from "swr";
 import { Site, Lead, ActivityLogItem, ActivePlan } from "../_types";
+
+interface DashboardOverviewData {
+  sites: Site[];
+  leads: Lead[];
+  activePlan: ActivePlan;
+}
 
 export function useDashboardData() {
   const { data: session, status } = useSession();
-
-  const [sites, setSites] = useState<Site[]>([]);
-  const [leads, setLeads] = useState<Lead[]>([]);
-  const [activityLogs, setActivityLogs] = useState<ActivityLogItem[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [loadingLogs, setLoadingLogs] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [activePlan, setActivePlan] = useState<ActivePlan>({
-    name: "Starter",
-    maxSites: 1,
-    maxPublishedSites: 1,
-  });
 
   // Lead filter state
   const [leadStatusFilter, setLeadStatusFilter] = useState("all");
   const [leadSearch, setLeadSearch] = useState("");
 
-  const fetchSites = async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const res = await fetch("/api/sites");
-      const data = await res.json();
-      if (res.ok && data.success) {
-        setSites(data.data || []);
-      } else {
-        setError(data.error?.message || "Gagal memuat daftar situs");
-      }
-    } catch (err) {
-      console.error(err);
-      setError("Terjadi kesalahan koneksi saat memuat situs");
-    } finally {
-      setLoading(false);
+  const isAuth = status === "authenticated";
+
+  // SWR for primary dashboard data (sites, leads, subscription plan) in 1 request
+  const {
+    data: overviewData,
+    error: overviewError,
+    isLoading: loadingOverview,
+    mutate: mutateOverview,
+  } = useSWR<DashboardOverviewData>(
+    isAuth ? "/api/dashboard/overview" : null,
+    {
+      revalidateOnFocus: false,
+      dedupingInterval: 5000,
     }
+  );
+
+  // SWR for activity logs
+  const {
+    data: logsData,
+    isLoading: loadingLogs,
+    mutate: mutateLogs,
+  } = useSWR<ActivityLogItem[]>(
+    isAuth ? "/api/activity-logs" : null,
+    {
+      revalidateOnFocus: false,
+      dedupingInterval: 10000,
+    }
+  );
+
+  const sites = overviewData?.sites || [];
+  const rawLeads = overviewData?.leads || [];
+  const activePlan = overviewData?.activePlan || {
+    name: "Starter",
+    maxSites: 1,
+    maxPublishedSites: 1,
+  };
+  const activityLogs = logsData || [];
+
+  // Filter leads client-side instantaneously without refetching from server
+  const leads = useMemo(() => {
+    return rawLeads.filter((l) => {
+      const matchStatus =
+        leadStatusFilter === "all" || l.status === leadStatusFilter;
+      const query = leadSearch.toLowerCase().trim();
+      const matchSearch =
+        !query ||
+        (l.name && l.name.toLowerCase().includes(query)) ||
+        (l.phone && l.phone.toLowerCase().includes(query)) ||
+        (l.site?.title && l.site.title.toLowerCase().includes(query));
+      return matchStatus && matchSearch;
+    });
+  }, [rawLeads, leadStatusFilter, leadSearch]);
+
+  const setSites = (newSites: Site[] | ((prev: Site[]) => Site[])) => {
+    mutateOverview(
+      (prev) => {
+        if (!prev) return prev;
+        const updated =
+          typeof newSites === "function" ? newSites(prev.sites) : newSites;
+        return { ...prev, sites: updated };
+      },
+      { revalidate: false }
+    );
   };
 
-  const fetchLeads = async () => {
-    try {
-      const query = new URLSearchParams();
-      if (leadStatusFilter && leadStatusFilter !== "all")
-        query.set("status", leadStatusFilter);
-      if (leadSearch) query.set("search", leadSearch);
-
-      const res = await fetch(`/api/leads?${query.toString()}`);
-      const data = await res.json();
-      if (res.ok && data.success) {
-        setLeads(data.data || []);
-      }
-    } catch (err) {
-      console.error(err);
-    }
+  const setLeads = (newLeads: Lead[] | ((prev: Lead[]) => Lead[])) => {
+    mutateOverview(
+      (prev) => {
+        if (!prev) return prev;
+        const updated =
+          typeof newLeads === "function" ? newLeads(prev.leads) : newLeads;
+        return { ...prev, leads: updated };
+      },
+      { revalidate: false }
+    );
   };
 
-  const fetchActivityLogs = async () => {
-    setLoadingLogs(true);
-    try {
-      const res = await fetch("/api/activity-logs");
-      const data = await res.json();
-      if (res.ok && data.success) {
-        setActivityLogs(data.data || []);
-      }
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setLoadingLogs(false);
-    }
-  };
-
-  const fetchSubscription = async () => {
-    try {
-      const res = await fetch("/api/billing/subscription");
-      const data = await res.json();
-      if (res.ok && data.success && data.data?.plan) {
-        setActivePlan({
-          name: data.data.plan.name,
-          maxSites: data.data.plan.maxSites,
-          maxPublishedSites: data.data.plan.maxPublishedSites,
-        });
-      }
-    } catch (err) {
-      console.error("Gagal memuat paket langganan:", err);
-    }
-  };
-
-  useEffect(() => {
-    if (status === "authenticated") {
-      fetchSites();
-      fetchLeads();
-      fetchSubscription();
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [status]);
+  const fetchSites = () => mutateOverview();
+  const fetchLeads = () => mutateOverview();
+  const fetchActivityLogs = () => mutateLogs();
 
   return {
     session,
@@ -107,9 +107,9 @@ export function useDashboardData() {
     leads,
     setLeads,
     activityLogs,
-    loading,
+    loading: loadingOverview,
     loadingLogs,
-    error,
+    error: overviewError ? overviewError.message || "Gagal memuat data" : null,
     activePlan,
     leadStatusFilter,
     setLeadStatusFilter,

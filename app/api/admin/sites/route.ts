@@ -10,7 +10,18 @@ export async function GET() {
     }
 
     const sites = await prisma.site.findMany({
-      include: {
+      select: {
+        id: true,
+        slug: true,
+        title: true,
+        status: true,
+        suspendedReason: true,
+        suspendedAt: true,
+        businessTypeId: true,
+        layoutId: true,
+        themeId: true,
+        createdAt: true,
+        updatedAt: true,
         user: {
           select: {
             id: true,
@@ -22,6 +33,7 @@ export async function GET() {
       orderBy: {
         updatedAt: "desc",
       },
+      take: 300,
     });
 
     return successResponse(sites);

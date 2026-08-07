@@ -1,13 +1,10 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import useSWR from "swr";
 import { AdminUser } from "../_types";
 
 export function useAdminUsers() {
-  const [users, setUsers] = useState<AdminUser[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
   // Filters
   const [search, setSearch] = useState("");
   const [roleFilter, setRoleFilter] = useState<string>("all");
@@ -16,36 +13,25 @@ export function useAdminUsers() {
   const [userToEdit, setUserToEdit] = useState<AdminUser | null>(null);
   const [actionLoading, setActionLoading] = useState(false);
 
-  const fetchUsers = async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const query = new URLSearchParams();
-      if (search) query.set("search", search);
-      if (roleFilter !== "all") query.set("role", roleFilter);
+  // Construct SWR Key dynamically
+  const queryParams = new URLSearchParams();
+  if (search) queryParams.set("search", search);
+  if (roleFilter !== "all") queryParams.set("role", roleFilter);
+  const swrKey = `/api/admin/users?${queryParams.toString()}`;
 
-      const res = await fetch(`/api/admin/users?${query.toString()}`);
-      const data = await res.json();
-      if (res.ok && data.success) {
-        setUsers(data.data || []);
-      } else {
-        setError(data.error?.message || "Gagal memuat daftar pengguna");
-      }
-    } catch (err) {
-      console.error(err);
-      setError("Terjadi kesalahan jaringan saat memuat daftar pengguna");
-    } finally {
-      setLoading(false);
+  const { data: usersData, error, isLoading, mutate } = useSWR<AdminUser[]>(
+    swrKey,
+    {
+      revalidateOnFocus: false,
+      dedupingInterval: 5000,
     }
-  };
+  );
 
-  useEffect(() => {
-    fetchUsers();
-  }, [roleFilter]);
+  const users = usersData || [];
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    fetchUsers();
+    mutate();
   };
 
   const handleToggleRole = async (userId: string, currentRole: string) => {
@@ -61,7 +47,7 @@ export function useAdminUsers() {
       });
       const data = await res.json();
       if (res.ok && data.success) {
-        fetchUsers();
+        mutate();
       } else {
         alert(data.error?.message || "Gagal mengubah peran pengguna");
       }
@@ -88,7 +74,7 @@ export function useAdminUsers() {
       });
       const data = await res.json();
       if (res.ok && data.success) {
-        fetchUsers();
+        mutate();
       } else {
         alert(data.error?.message || "Gagal menghapus pengguna");
       }
@@ -102,13 +88,13 @@ export function useAdminUsers() {
 
   return {
     users,
-    loading,
-    error,
+    loading: isLoading,
+    error: error ? error.message || "Gagal memuat daftar pengguna" : null,
     search, setSearch,
     roleFilter, setRoleFilter,
     userToEdit, setUserToEdit,
     actionLoading,
-    fetchUsers,
+    fetchUsers: () => mutate(),
     handleSearchSubmit,
     handleToggleRole,
     handleDeleteUser,

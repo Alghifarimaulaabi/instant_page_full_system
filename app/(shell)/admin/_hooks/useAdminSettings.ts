@@ -1,37 +1,25 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import useSWR from "swr";
 import { AdminSettingsData } from "../_types";
 
 export function useAdminSettings() {
-  const [settingsData, setSettingsData] = useState<AdminSettingsData | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const { data: settingsData, error, isLoading, mutate } = useSWR<AdminSettingsData>(
+    "/api/admin/settings",
+    {
+      revalidateOnFocus: false,
+      dedupingInterval: 10000,
+    }
+  );
+
   const [maintenanceMode, setMaintenanceMode] = useState(false);
 
-  const fetchSettings = async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const res = await fetch("/api/admin/settings");
-      const data = await res.json();
-      if (res.ok && data.success) {
-        setSettingsData(data.data);
-        setMaintenanceMode(data.data.system.maintenanceMode);
-      } else {
-        setError(data.error?.message || "Gagal memuat pengaturan admin");
-      }
-    } catch (err) {
-      console.error(err);
-      setError("Terjadi kesalahan jaringan saat memuat pengaturan");
-    } finally {
-      setLoading(false);
-    }
-  };
-
   useEffect(() => {
-    fetchSettings();
-  }, []);
+    if (settingsData?.system?.maintenanceMode !== undefined) {
+      setMaintenanceMode(settingsData.system.maintenanceMode);
+    }
+  }, [settingsData]);
 
   const toggleMaintenanceMode = () => {
     setMaintenanceMode(!maintenanceMode);
@@ -39,11 +27,11 @@ export function useAdminSettings() {
   };
 
   return {
-    settingsData,
-    loading,
-    error,
+    settingsData: settingsData || null,
+    loading: isLoading,
+    error: error ? error.message || "Gagal memuat pengaturan admin" : null,
     maintenanceMode,
     toggleMaintenanceMode,
-    refreshSettings: fetchSettings,
+    refreshSettings: () => mutate(),
   };
 }

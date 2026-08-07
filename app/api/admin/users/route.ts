@@ -54,6 +54,7 @@ export async function GET(req: NextRequest) {
       orderBy: {
         createdAt: "desc",
       },
+      take: 200,
     });
 
     const formattedUsers = users.map((u) => ({

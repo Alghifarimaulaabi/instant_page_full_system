@@ -1,12 +1,17 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useMemo } from "react";
+import useSWR from "swr";
 import { AdminSite } from "../_types";
 
 export function useAdminSites() {
-  const [sites, setSites] = useState<AdminSite[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const { data: rawSites, error, isLoading, mutate } = useSWR<AdminSite[]>(
+    "/api/admin/sites",
+    {
+      revalidateOnFocus: false,
+      dedupingInterval: 5000,
+    }
+  );
 
   // Filters
   const [search, setSearch] = useState("");
@@ -21,28 +26,7 @@ export function useAdminSites() {
   const [purgeSlug, setPurgeSlug] = useState("");
   const [purgeStatus, setPurgeStatus] = useState<string | null>(null);
 
-  const fetchAdminSites = async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const res = await fetch("/api/admin/sites");
-      const data = await res.json();
-      if (res.ok && data.success) {
-        setSites(data.data || []);
-      } else {
-        setError(data.error?.message || "Gagal memuat daftar situs admin");
-      }
-    } catch (err) {
-      console.error(err);
-      setError("Terjadi kesalahan koneksi saat memuat situs admin");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchAdminSites();
-  }, []);
+  const fetchAdminSites = () => mutate();
 
   const handleSuspend = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -58,7 +42,7 @@ export function useAdminSites() {
       if (res.ok && data.success) {
         setSiteToSuspend(null);
         setSuspendReason("");
-        fetchAdminSites();
+        mutate();
       } else {
         alert(data.error?.message || "Gagal menangguhkan situs");
       }
@@ -78,7 +62,7 @@ export function useAdminSites() {
       });
       const data = await res.json();
       if (res.ok && data.success) {
-        fetchAdminSites();
+        mutate();
       } else {
         alert(data.error?.message || "Gagal membatalkan penangguhan");
       }
@@ -100,7 +84,7 @@ export function useAdminSites() {
       });
       const data = await res.json();
       if (res.ok && data.success) {
-        fetchAdminSites();
+        mutate();
       } else {
         alert(data.error?.message || "Gagal takedown situs");
       }
@@ -131,26 +115,30 @@ export function useAdminSites() {
     }
   };
 
-  // Filtered sites list
-  const filteredSites = sites.filter((site) => {
-    const matchesSearch =
-      search === "" ||
-      site.title.toLowerCase().includes(search.toLowerCase()) ||
-      site.slug.toLowerCase().includes(search.toLowerCase()) ||
-      site.user.email.toLowerCase().includes(search.toLowerCase()) ||
-      (site.user.name && site.user.name.toLowerCase().includes(search.toLowerCase()));
+  const sites = rawSites || [];
 
-    const matchesStatus =
-      statusFilter === "all" || site.status === statusFilter;
+  // Filtered sites list using useMemo for performance
+  const filteredSites = useMemo(() => {
+    return sites.filter((site) => {
+      const matchesSearch =
+        search === "" ||
+        site.title.toLowerCase().includes(search.toLowerCase()) ||
+        site.slug.toLowerCase().includes(search.toLowerCase()) ||
+        site.user.email.toLowerCase().includes(search.toLowerCase()) ||
+        (site.user.name && site.user.name.toLowerCase().includes(search.toLowerCase()));
 
-    return matchesSearch && matchesStatus;
-  });
+      const matchesStatus =
+        statusFilter === "all" || site.status === statusFilter;
+
+      return matchesSearch && matchesStatus;
+    });
+  }, [sites, search, statusFilter]);
 
   return {
     sites: filteredSites,
     totalCount: sites.length,
-    loading,
-    error,
+    loading: isLoading,
+    error: error ? error.message || "Gagal memuat daftar situs admin" : null,
     search, setSearch,
     statusFilter, setStatusFilter,
     siteToSuspend, setSiteToSuspend,
