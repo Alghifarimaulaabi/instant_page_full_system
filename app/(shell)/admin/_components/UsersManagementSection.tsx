@@ -11,10 +11,12 @@ import {
   Globe,
   Loader2,
   RefreshCw,
+  Eye,
 } from "lucide-react";
 import Badge from "@/components/ui/Badge";
 import LoadingState from "@/components/ui/LoadingState";
 import { useAdminUsers } from "../_hooks/useAdminUsers";
+import UserDetailModal from "./UserDetailModal";
 
 export default function UsersManagementSection() {
   const {
@@ -23,6 +25,7 @@ export default function UsersManagementSection() {
     error,
     search, setSearch,
     roleFilter, setRoleFilter,
+    selectedUserDetail, setSelectedUserDetail,
     actionLoading,
     fetchUsers,
     handleSearchSubmit,
@@ -40,7 +43,7 @@ export default function UsersManagementSection() {
             Kelola User & Hak Akses
           </h1>
           <p className="text-xs text-[var(--muted)] mt-1">
-            Manajemen seluruh pengguna terdaftar, tingkatkan hak akses ke Superadmin, atau hapus akun pengguna.
+            Manajemen seluruh pengguna terdaftar, lihat detail invoice/tagihan, ubah paket/status pembayaran, atau hapus akun pengguna.
           </p>
         </div>
 
@@ -164,6 +167,16 @@ export default function UsersManagementSection() {
 
                     <td className="p-4 text-right">
                       <div className="flex items-center justify-end gap-2">
+                        {/* Lihat Detail Button */}
+                        <button
+                          onClick={() => setSelectedUserDetail(u.id)}
+                          className="px-3 py-1.5 rounded-lg text-xs font-bold border border-emerald-500/30 bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-500/25 transition cursor-pointer inline-flex items-center gap-1"
+                          title="Lihat Detail & Kelola Pembayaran/Invoice"
+                        >
+                          <Eye className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                          <span>Lihat Detail</span>
+                        </button>
+
                         <button
                           onClick={() => handleToggleRole(u.id, u.role)}
                           disabled={actionLoading}
@@ -174,7 +187,7 @@ export default function UsersManagementSection() {
                           }`}
                           title={isSuperAdmin ? "Jadikan User Biasa" : "Jadikan Super Admin"}
                         >
-                          {isSuperAdmin ? "Demote to User" : "Make Superadmin"}
+                          {isSuperAdmin ? "Demote" : "Make Admin"}
                         </button>
 
                         <button
@@ -193,6 +206,15 @@ export default function UsersManagementSection() {
             </tbody>
           </table>
         </div>
+      )}
+
+      {/* User Detail Modal */}
+      {selectedUserDetail && (
+        <UserDetailModal
+          userId={selectedUserDetail}
+          onClose={() => setSelectedUserDetail(null)}
+          onRefreshParent={fetchUsers}
+        />
       )}
     </div>
   );

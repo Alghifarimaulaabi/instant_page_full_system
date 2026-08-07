@@ -9,7 +9,8 @@ export function useAdminUsers() {
   const [search, setSearch] = useState("");
   const [roleFilter, setRoleFilter] = useState<string>("all");
 
-  // User Edit Modal State
+  // User Detail & Edit Modal State
+  const [selectedUserDetail, setSelectedUserDetail] = useState<string | null>(null);
   const [userToEdit, setUserToEdit] = useState<AdminUser | null>(null);
   const [actionLoading, setActionLoading] = useState(false);
 
@@ -92,6 +93,7 @@ export function useAdminUsers() {
     error: error ? error.message || "Gagal memuat daftar pengguna" : null,
     search, setSearch,
     roleFilter, setRoleFilter,
+    selectedUserDetail, setSelectedUserDetail,
     userToEdit, setUserToEdit,
     actionLoading,
     fetchUsers: () => mutate(),
