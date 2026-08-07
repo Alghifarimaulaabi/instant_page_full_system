@@ -95,9 +95,15 @@ export function useDashboardData() {
     );
   };
 
-  const fetchSites = () => mutateOverview();
-  const fetchLeads = () => mutateOverview();
-  const fetchActivityLogs = () => mutateLogs();
+  const fetchSites = async () => {
+    await mutateOverview();
+  };
+  const fetchLeads = async () => {
+    await mutateOverview();
+  };
+  const fetchActivityLogs = async () => {
+    await mutateLogs();
+  };
 
   return {
     session,
