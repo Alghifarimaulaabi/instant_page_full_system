@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import {
   X,
   Search,
@@ -17,6 +17,11 @@ import {
   Save,
   Share2,
   Lightbulb,
+  Globe,
+  ShieldCheck,
+  Trash2,
+  Copy,
+  ArrowUpRight,
 } from "lucide-react";
 
 interface SiteSettingsModalProps {
@@ -52,7 +57,107 @@ export default function SiteSettingsModal({
   const [saving, setSaving] = useState(false);
   const [saveStatus, setSaveStatus] = useState<"idle" | "success" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [activeTab, setActiveTab] = useState<"seo" | "social">("seo");
+  const [activeTab, setActiveTab] = useState<"seo" | "social" | "domain">("seo");
+
+  // === Custom Domain State ===
+  const [domainInput, setDomainInput] = useState("");
+  const [domainData, setDomainData] = useState<any>(null);
+  const [domainLoading, setDomainLoading] = useState(false);
+  const [domainSaving, setDomainSaving] = useState(false);
+  const [domainVerifying, setDomainVerifying] = useState(false);
+  const [domainMsg, setDomainMsg] = useState<{ type: "success" | "error" | "info"; text: string } | null>(null);
+  const [copied, setCopied] = useState<string | null>(null);
+
+  const fetchDomain = useCallback(async () => {
+    setDomainLoading(true);
+    try {
+      const res = await fetch(`/api/sites/${site.id}/domain`);
+      const json = await res.json();
+      if (res.ok && json.data) {
+        setDomainData(json.data);
+        setDomainInput(json.data.domain || "");
+      } else {
+        setDomainData(null);
+        setDomainInput("");
+      }
+    } catch {
+      setDomainData(null);
+    } finally {
+      setDomainLoading(false);
+    }
+  }, [site.id]);
+
+  useEffect(() => {
+    if (open) fetchDomain();
+  }, [open, fetchDomain]);
+
+  const handleSaveDomain = async () => {
+    setDomainSaving(true);
+    setDomainMsg(null);
+    try {
+      const res = await fetch(`/api/sites/${site.id}/domain`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ domain: domainInput.trim().toLowerCase() }),
+      });
+      const json = await res.json();
+      if (res.ok && json.data) {
+        setDomainData(json.data);
+        setDomainMsg({ type: "success", text: "Domain berhasil didaftarkan! Silakan konfigurasi DNS lalu klik Verifikasi." });
+      } else {
+        setDomainMsg({ type: "error", text: json.error?.message || "Gagal menyimpan domain." });
+      }
+    } catch {
+      setDomainMsg({ type: "error", text: "Kesalahan koneksi jaringan." });
+    } finally {
+      setDomainSaving(false);
+    }
+  };
+
+  const handleVerifyDomain = async () => {
+    setDomainVerifying(true);
+    setDomainMsg(null);
+    try {
+      const res = await fetch(`/api/sites/${site.id}/domain/verify`, { method: "POST" });
+      const json = await res.json();
+      if (res.ok && json.data?.verified) {
+        setDomainData({ ...domainData, status: "active", verifiedAt: json.data.verifiedAt });
+        setDomainMsg({ type: "success", text: "Domain berhasil diverifikasi dan sekarang aktif!" });
+      } else if (res.ok && !json.data?.verified) {
+        setDomainMsg({ type: "error", text: json.data?.message || "Verifikasi DNS belum berhasil." });
+      } else {
+        setDomainMsg({ type: "error", text: json.error?.message || "Gagal memverifikasi domain." });
+      }
+    } catch {
+      setDomainMsg({ type: "error", text: "Kesalahan koneksi jaringan." });
+    } finally {
+      setDomainVerifying(false);
+    }
+  };
+
+  const handleDeleteDomain = async () => {
+    if (!confirm("Yakin ingin menghapus custom domain ini?")) return;
+    setDomainSaving(true);
+    setDomainMsg(null);
+    try {
+      const res = await fetch(`/api/sites/${site.id}/domain`, { method: "DELETE" });
+      if (res.ok) {
+        setDomainData(null);
+        setDomainInput("");
+        setDomainMsg({ type: "info", text: "Custom domain telah dihapus." });
+      }
+    } catch {
+      setDomainMsg({ type: "error", text: "Gagal menghapus domain." });
+    } finally {
+      setDomainSaving(false);
+    }
+  };
+
+  const copyToClipboard = (text: string, key: string) => {
+    navigator.clipboard.writeText(text);
+    setCopied(key);
+    setTimeout(() => setCopied(null), 2000);
+  };
 
   // Sync state when site changes
   useEffect(() => {
@@ -153,6 +258,17 @@ export default function SiteSettingsModal({
           >
             <Share2 className="w-3.5 h-3.5" />
             <span>Media Sosial</span>
+          </button>
+          <button
+            onClick={() => setActiveTab("domain")}
+            className={`px-4 py-2.5 text-xs font-bold rounded-t-xl border-b-2 transition flex items-center gap-2 cursor-pointer ${
+              activeTab === "domain"
+                ? "border-emerald-500 text-emerald-600 dark:text-emerald-400 bg-[var(--surface)]"
+                : "border-transparent text-[var(--muted)] hover:text-[var(--ink)]"
+            }`}
+          >
+            <Globe className="w-3.5 h-3.5" />
+            <span>Domain Kustom</span>
           </button>
         </div>
 
@@ -343,6 +459,168 @@ export default function SiteSettingsModal({
                 </p>
                 <p>Data WhatsApp dan Instagram yang Anda isi akan otomatis tersedia di komponen tombol CTA Puck Editor sehingga halaman publik dapat menampilkan link kontak yang benar.</p>
               </div>
+            </>
+          )}
+
+          {activeTab === "domain" && (
+            <>
+              {domainLoading ? (
+                <div className="flex items-center justify-center py-10">
+                  <Loader2 className="w-5 h-5 animate-spin text-emerald-500" />
+                </div>
+              ) : (
+                <>
+                  {/* Domain Status Badge */}
+                  {domainData && (
+                    <div className={`flex items-center gap-2 px-3.5 py-2.5 rounded-xl border text-xs font-bold ${
+                      domainData.status === "active"
+                        ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-700 dark:text-emerald-300"
+                        : "bg-amber-500/10 border-amber-500/20 text-amber-700 dark:text-amber-300"
+                    }`}>
+                      {domainData.status === "active" ? (
+                        <><ShieldCheck className="w-4 h-4" /> Domain aktif dan terverifikasi</>
+                      ) : (
+                        <><AlertCircle className="w-4 h-4" /> Menunggu verifikasi DNS</>
+                      )}
+                    </div>
+                  )}
+
+                  {/* Domain Input */}
+                  <div>
+                    <label className="block mb-1.5">
+                      <span className="text-xs font-bold text-[var(--ink)] flex items-center gap-1.5">
+                        <Globe className="w-3.5 h-3.5 text-emerald-500" />
+                        Custom Domain
+                      </span>
+                    </label>
+                    <div className="flex gap-2">
+                      <input
+                        type="text"
+                        value={domainInput}
+                        onChange={(e) => setDomainInput(e.target.value)}
+                        placeholder="bisnis-saya.com"
+                        disabled={domainData?.status === "active"}
+                        className="flex-1 px-3.5 py-2.5 text-xs font-medium border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] rounded-xl focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition placeholder:text-[var(--muted)] disabled:opacity-50"
+                      />
+                      {domainData?.status !== "active" && (
+                        <button
+                          onClick={handleSaveDomain}
+                          disabled={domainSaving || !domainInput.trim()}
+                          className="px-4 py-2.5 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl transition shadow-xs disabled:opacity-60 flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+                        >
+                          {domainSaving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
+                          Simpan
+                        </button>
+                      )}
+                    </div>
+                    <p className="text-[11px] text-[var(--muted)] mt-1">Masukkan domain tanpa http:// atau www. Contoh: bisnis-saya.com</p>
+                  </div>
+
+                  {/* DNS Instructions */}
+                  {domainData && (
+                    <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-soft)] p-4 space-y-4">
+                      <p className="text-xs font-bold text-[var(--ink)] flex items-center gap-1.5">
+                        <Lightbulb className="w-3.5 h-3.5 text-amber-500" />
+                        Konfigurasi DNS
+                      </p>
+                      <p className="text-[11px] text-[var(--muted)] leading-relaxed">
+                        Buka panel DNS di penyedia domain Anda dan buat salah satu (atau kedua) record berikut:
+                      </p>
+
+                      {/* CNAME Record */}
+                      <div className="space-y-1">
+                        <p className="text-[11px] font-bold text-[var(--ink)]">Opsi 1: CNAME Record</p>
+                        <div className="flex items-center gap-2">
+                          <code className="flex-1 px-3 py-2 bg-[var(--surface)] border border-[var(--line)] rounded-lg text-[11px] font-mono text-[var(--ink)] truncate">
+                            {domainData.domain} → cname.instan.page
+                          </code>
+                          <button
+                            onClick={() => copyToClipboard("cname.instan.page", "cname")}
+                            className="p-2 rounded-lg hover:bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] transition cursor-pointer"
+                            title="Salin"
+                          >
+                            {copied === "cname" ? <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
+                          </button>
+                        </div>
+                      </div>
+
+                      {/* TXT Record */}
+                      <div className="space-y-1">
+                        <p className="text-[11px] font-bold text-[var(--ink)]">Opsi 2: TXT Record (Verifikasi Kepemilikan)</p>
+                        <div className="space-y-1.5">
+                          <div className="flex items-center gap-2">
+                            <span className="text-[11px] text-[var(--muted)] w-12 shrink-0">Host:</span>
+                            <code className="flex-1 px-3 py-2 bg-[var(--surface)] border border-[var(--line)] rounded-lg text-[11px] font-mono text-[var(--ink)] truncate">
+                              _instanpage-challenge.{domainData.domain}
+                            </code>
+                            <button
+                              onClick={() => copyToClipboard(`_instanpage-challenge.${domainData.domain}`, "txt-host")}
+                              className="p-2 rounded-lg hover:bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] transition cursor-pointer"
+                            >
+                              {copied === "txt-host" ? <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
+                            </button>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <span className="text-[11px] text-[var(--muted)] w-12 shrink-0">Value:</span>
+                            <code className="flex-1 px-3 py-2 bg-[var(--surface)] border border-[var(--line)] rounded-lg text-[11px] font-mono text-[var(--ink)] truncate">
+                              {domainData.verifyToken}
+                            </code>
+                            <button
+                              onClick={() => copyToClipboard(domainData.verifyToken, "txt-val")}
+                              className="p-2 rounded-lg hover:bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] transition cursor-pointer"
+                            >
+                              {copied === "txt-val" ? <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Action Buttons */}
+                      <div className="flex items-center gap-2 pt-2 border-t border-[var(--line)]">
+                        <button
+                          onClick={handleVerifyDomain}
+                          disabled={domainVerifying}
+                          className="px-4 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl transition shadow-xs disabled:opacity-60 flex items-center gap-1.5 cursor-pointer"
+                        >
+                          {domainVerifying ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <ShieldCheck className="w-3.5 h-3.5" />}
+                          Verifikasi Sekarang
+                        </button>
+                        <button
+                          onClick={handleDeleteDomain}
+                          disabled={domainSaving}
+                          className="px-4 py-2 text-xs font-bold text-rose-600 hover:text-white border border-rose-500/30 hover:bg-rose-600 rounded-xl transition flex items-center gap-1.5 cursor-pointer"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                          Hapus Domain
+                        </button>
+                        {domainData.status === "active" && (
+                          <a
+                            href={`https://${domainData.domain}`}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="px-4 py-2 text-xs font-bold text-emerald-600 hover:text-emerald-700 border border-emerald-500/30 rounded-xl transition flex items-center gap-1.5 ml-auto"
+                          >
+                            <ArrowUpRight className="w-3.5 h-3.5" />
+                            Buka
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Domain messages */}
+                  {domainMsg && (
+                    <div className={`px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 ${
+                      domainMsg.type === "success" ? "bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-300" :
+                      domainMsg.type === "error" ? "bg-rose-500/10 border border-rose-500/20 text-rose-600" :
+                      "bg-blue-500/10 border border-blue-500/20 text-blue-600 dark:text-blue-300"
+                    }`}>
+                      {domainMsg.type === "success" ? <CheckCircle2 className="w-4 h-4" /> : <AlertCircle className="w-4 h-4" />}
+                      {domainMsg.text}
+                    </div>
+                  )}
+                </>
+              )}
             </>
           )}
         </div>

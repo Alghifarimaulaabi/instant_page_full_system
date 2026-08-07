@@ -52,7 +52,7 @@ export default function LeadsSection({
               onClick={() => onStatusFilterChange(tab.id)}
               className={`px-3 py-1.5 text-xs font-bold rounded-xl transition cursor-pointer whitespace-nowrap ${
                 leadStatusFilter === tab.id
-                  ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30"
+                  ? "bg-emerald-600 text-white border border-emerald-600 shadow-xs"
                   : "text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-soft)]"
               }`}
             >

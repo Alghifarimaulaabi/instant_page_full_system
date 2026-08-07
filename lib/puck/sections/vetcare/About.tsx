@@ -1,0 +1,161 @@
+"use client";
+import React from "react";
+import type { Config } from "@puckeditor/core";
+
+// ==========================================================================
+// AboutSection — section badge + heading, two overlay image cards (left:
+// wellness CTA card, right: personalized-care tabs card), and a 3-column
+// stats divider row. Uses original classes: about-section, about-grid,
+// about-card-custom, about-card-overlay, stats-grid, stat-item ...
+// ==========================================================================
+
+type StatItem = { number: string; unit: string; description: string };
+
+export type AboutSectionProps = {
+  badge: string;
+  headingMain: string;
+  headingMuted: string;
+  leftImageUrl: string;
+  leftFeatures: { label: string }[];
+  leftOverlayDesc: string;
+  leftOverlayHeading: string;
+  leftCtaLabel: string;
+  leftCtaHref: string;
+  rightImageUrl: string;
+  rightOverlayDesc: string;
+  stats: StatItem[];
+};
+
+export const aboutComponents: Config["components"] = {
+  AboutSection: {
+    label: "About Us (Dual Card + Stats)",
+    fields: {
+      badge: { type: "text", label: "Section Badge" },
+      headingMain: { type: "text", label: "Heading (bold part)" },
+      headingMuted: { type: "text", label: "Heading (muted part)" },
+      leftImageUrl: { type: "text", label: "Left Card Image URL" },
+      leftFeatures: {
+        type: "array",
+        label: "Left Card Feature Tags",
+        arrayFields: { label: { type: "text", label: "Feature" } },
+        getItemSummary: (item: { label: string }) => item.label || "Feature",
+        defaultItemProps: { label: "Preventive Care" },
+        max: 4,
+      },
+      leftOverlayDesc: { type: "textarea", label: "Left Card Overlay Description" },
+      leftOverlayHeading: { type: "text", label: "Left Card Bottom Heading" },
+      leftCtaLabel: { type: "text", label: "Left Card CTA Label" },
+      leftCtaHref: { type: "text", label: "Left Card CTA Link" },
+      rightImageUrl: { type: "text", label: "Right Card Image URL" },
+      rightOverlayDesc: { type: "textarea", label: "Right Card Overlay Description" },
+      stats: {
+        type: "array",
+        label: "Stats",
+        arrayFields: {
+          number: { type: "text", label: "Number" },
+          unit: { type: "text", label: "Unit (%, /5, etc)" },
+          description: { type: "textarea", label: "Description" },
+        },
+        getItemSummary: (item: StatItem) => `${item.number}${item.unit}`,
+        defaultItemProps: { number: "92", unit: "%", description: "of pet owners report feeling more at ease." },
+        max: 4,
+      },
+    },
+    defaultProps: {
+      badge: "[ About Us ]",
+      headingMain: "Pet Care Built",
+      headingMuted: "Around Your City",
+      leftImageUrl: "/assets/about_card_left.png",
+      leftFeatures: [{ label: "Preventive Care" }, { label: "Advanced Diagnostics" }, { label: "Holistic Wellness" }],
+      leftOverlayDesc:
+        "Our comprehensive assessments help identify subtle factors affecting your pet's health, vitality, and well-being.",
+      leftOverlayHeading: "Caring for the Companion That Brings You Joy",
+      leftCtaLabel: "Start Their Wellness Journey",
+      leftCtaHref: "#contact",
+      rightImageUrl: "/assets/about_card_right.png",
+      rightOverlayDesc:
+        "Receive expert guidance, personalized treatment, and continuous support that adapts as your pet's health needs change.",
+      stats: [
+        { number: "92", unit: "%", description: "of pet owners report feeling more at ease about their pets' health." },
+        { number: "4.9", unit: "/5", description: "Average pet owner satisfaction with routine and preventive care." },
+        { number: "87", unit: "%", description: "of pet owners remain compliant with their personalized preventive care plans." },
+      ],
+    },
+    render: ({
+      badge,
+      headingMain,
+      headingMuted,
+      leftImageUrl,
+      leftFeatures = [],
+      leftOverlayDesc,
+      leftOverlayHeading,
+      leftCtaLabel,
+      leftCtaHref,
+      rightImageUrl,
+      rightOverlayDesc,
+      stats = [],
+    }: AboutSectionProps) => (
+      <section className="about-section container" id="about">
+        <div className="section-badge">{badge}</div>
+        <h2 className="section-heading">
+          <span>{headingMain}</span> <span className="muted-text">{headingMuted}</span>
+        </h2>
+
+        <div className="about-grid">
+          <div className="about-card-custom left-custom-card">
+            <img src={leftImageUrl} alt={leftOverlayHeading} className="about-full-img" />
+            <div className="about-card-overlay">
+              <div className="overlay-top">
+                <ul className="overlay-feature-list">
+                  {leftFeatures.map((f, i) => (
+                    <li key={i}>
+                      <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 5.5A2.5 2.5 0 1 0 12 10.5 2.5 2.5 0 1 0 12 5.5Z" />
+                        <path d="M6 8A2 2 0 1 0 6 12 2 2 0 1 0 6 8Z" />
+                        <path d="M18 8A2 2 0 1 0 18 12 2 2 0 1 0 18 8Z" />
+                      </svg>
+                      <span>{f.label}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="overlay-desc-text">{leftOverlayDesc}</p>
+              </div>
+
+              <div className="overlay-bottom">
+                <h3 className="overlay-heading">{leftOverlayHeading}</h3>
+                <a className="btn-primary-orange overlay-cta open-booking-modal" href={leftCtaHref}>
+                  {leftCtaLabel}
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div className="about-card-custom right-custom-card">
+            <img src={rightImageUrl} alt="About VetCare" className="about-full-img" />
+            <div className="about-card-overlay">
+              <div className="overlay-bottom-right">
+                <p className="overlay-desc-text">{rightOverlayDesc}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="stats-grid">
+          {stats.map((s, i) => (
+            <React.Fragment key={i}>
+              <div className="stat-item">
+                <div className="stat-number">
+                  {s.number}
+                  <span className="unit">{s.unit}</span>
+                </div>
+                <p className="stat-desc">{s.description}</p>
+              </div>
+              {i < stats.length - 1 && <div className="stat-divider" />}
+            </React.Fragment>
+          ))}
+        </div>
+      </section>
+    ),
+  },
+};
+

@@ -1,5 +1,5 @@
 import type { Config } from "@puckeditor/core";
-import { allSections } from "./sections";
+import { allSections, petcareKeys, vetcareKeys } from "./sections";
 
 export const config: Config = {
   root: {
@@ -20,6 +20,8 @@ export const config: Config = {
     social: { title: "Reviews, FAQ & Extras", components: ["TestimonialsSection", "FAQSection", "TickerRibbon"] },
     atomic: { title: "Custom Layout Builders (Freeform)", components: ["CustomColumns", "CustomHeading", "CustomText", "CustomImage", "CustomButton"] },
     forms: { title: "Lead Generation", components: ["LeadForm"] },
+    petcareTemplate: { title: "Template: Petcare 🐾", components: petcareKeys },
+    vetcareTemplate: { title: "Template: Vetcare 🩺", components: vetcareKeys },
   },
   components: allSections,
 };

@@ -3397,6 +3397,7 @@ footer {
   background: transparent;
   cursor: pointer;
   text-align: left;
+  transition: background 0.15s, color 0.15s;
 }
 .client-sidebar-nav button > span {
   display: grid;
@@ -3422,19 +3423,31 @@ footer {
   font-weight: 800;
   text-align: center;
 }
-.client-sidebar-nav button:hover,
+.client-sidebar-nav button:hover {
+  color: white !important;
+  background: #059669;
+}
+.client-sidebar-nav button:hover b,
+.client-sidebar-nav button:hover > span,
+.client-sidebar-nav button:hover * {
+  color: white !important;
+}
 .client-sidebar-nav button.active {
-  color: var(--ink);
-  background: var(--accent-soft);
+  color: white !important;
+  background: #059669;
 }
 .client-sidebar-nav button.active > span {
-  color: #071a17;
-  background: var(--accent);
+  color: white !important;
+  background: rgba(255,255,255,0.15);
+}
+.client-sidebar-nav button.active b,
+.client-sidebar-nav button.active * {
+  color: white !important;
 }
 .client-sidebar-nav button.active i {
-  color: #071a17;
-  background: rgba(52, 211, 153, 0.45);
+  background: rgba(255,255,255,0.2);
 }
+
 .client-sidebar-preferences {
   display: grid;
   gap: 9px;
@@ -5567,4 +5580,51 @@ body.pub {
     padding: 30px 22px;
   }
 }
+
+/* Force text-white and hover:text-white to render white text across all buttons, icons, and text elements */
+.text-white,
+button.text-white,
+a.text-white,
+.text-white *,
+button.text-white *,
+a.text-white * {
+  color: #ffffff !important;
+}
+
+.hover\:text-white:hover,
+button.hover\:text-white:hover,
+a.hover\:text-white:hover,
+.hover\:text-white:hover *,
+button.hover\:text-white:hover *,
+a.hover\:text-white:hover * {
+  color: #ffffff !important;
+}
+
+/* Force white text inside emerald background buttons and their icons/children */
+.bg-emerald-600,
+.bg-emerald-700,
+.hover\:bg-emerald-600:hover,
+.hover\:bg-emerald-700:hover {
+  color: #ffffff !important;
+}
+
+.bg-emerald-600 *,
+.bg-emerald-700 *,
+.hover\:bg-emerald-600:hover *,
+.hover\:bg-emerald-700:hover * {
+  color: #ffffff !important;
+}
+
+/* Force toggle button icon color to follow dark/light theme ink variable */
+.client-sidebar-toggle-btn {
+  color: var(--ink) !important;
+}
+
+.client-sidebar-toggle-btn * {
+  color: var(--ink) !important;
+}
+
+
+
+
 

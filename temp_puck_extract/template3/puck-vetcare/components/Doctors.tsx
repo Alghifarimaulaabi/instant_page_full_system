@@ -1,0 +1,85 @@
+import React from "react";
+import type { Config } from "@puckeditor/core";
+
+// ==========================================================================
+// DoctorsGrid — section badge + heading, grid of doctor/service cards.
+// Uses original classes: doctors-section, doctors-grid, doctor-card ...
+// ==========================================================================
+
+type Doctor = { name: string; description: string; imageUrl: string };
+
+export type DoctorsGridProps = {
+  badge: string;
+  headingMain: string;
+  headingMuted: string;
+  doctors: Doctor[];
+};
+
+export const doctorsComponents: Config["components"] = {
+  DoctorsGrid: {
+    label: "Doctors / Service Cards",
+    fields: {
+      badge: { type: "text", label: "Section Badge" },
+      headingMain: { type: "text", label: "Heading (bold part)" },
+      headingMuted: { type: "text", label: "Heading (muted part)" },
+      doctors: {
+        type: "array",
+        label: "Doctors",
+        arrayFields: {
+          name: { type: "text", label: "Name" },
+          description: { type: "textarea", label: "Description" },
+          imageUrl: { type: "text", label: "Photo URL" },
+        },
+        getItemSummary: (item: Doctor) => item.name || "Doctor",
+        defaultItemProps: {
+          name: "Dr. Name",
+          description: "Short description of the doctor's specialty.",
+          imageUrl: "assets/doctor_risa.jpg",
+        },
+        max: 6,
+      },
+    },
+    defaultProps: {
+      badge: "[ Our Professional ]",
+      headingMain: "Better health start with",
+      headingMuted: "better doctor",
+      doctors: [
+        {
+          name: "Dr. Risa",
+          description: "Dedicated veterinary care specialist committed to preventive health and compassionate treatments.",
+          imageUrl: "assets/doctor_risa.jpg",
+        },
+        {
+          name: "Dr. Josh",
+          description: "Experienced veterinary surgeon focusing on advanced diagnostics and complex procedures.",
+          imageUrl: "assets/doctor_josh.jpg",
+        },
+        {
+          name: "Dr. Ken",
+          description: "Expert in animal wellness, nutrition plans, and routine healthcare monitoring.",
+          imageUrl: "assets/doctor_ken.jpg",
+        },
+      ],
+    },
+    render: ({ badge, headingMain, headingMuted, doctors }: DoctorsGridProps) => (
+      <section className="doctors-section container" id="service">
+        <div className="section-badge">{badge}</div>
+        <h2 className="section-heading">
+          <span>{headingMain}</span> <span className="muted-text">{headingMuted}</span>
+        </h2>
+
+        <div className="doctors-grid">
+          {doctors.map((d, i) => (
+            <div className="doctor-card" key={i}>
+              <div className="doctor-img-wrapper">
+                <img src={d.imageUrl} alt={d.name} />
+              </div>
+              <h3 className="doctor-name">{d.name}</h3>
+              <p className="doctor-desc">{d.description}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    ),
+  },
+};

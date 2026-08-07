@@ -102,7 +102,7 @@ export default function PagesSection({
               onClick={() => setPageFilter(tab.id)}
               className={`px-3 py-1.5 text-xs font-bold rounded-xl transition cursor-pointer whitespace-nowrap ${
                 pageFilter === tab.id
-                  ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30"
+                  ? "bg-emerald-600 text-white border border-emerald-600 shadow-xs"
                   : "text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-soft)]"
               }`}
             >
@@ -179,7 +179,7 @@ export default function PagesSection({
               <div className="p-3 border-t border-[var(--line)] bg-[var(--surface-soft)]/50 grid grid-cols-2 gap-2">
                 <Link
                   href={`/editor/${site.id}`}
-                  className="px-3 py-2 bg-[var(--ip-primary)] hover:bg-[#0e2b22] text-white text-xs font-bold rounded-xl transition text-center flex items-center justify-center gap-1.5"
+                  className="px-3 py-2 border border-[var(--line)] bg-[var(--surface)] hover:bg-emerald-600 hover:border-emerald-600 text-[var(--ink)] hover:text-white text-xs font-bold rounded-xl transition text-center flex items-center justify-center gap-1.5"
                 >
                   <Pencil className="w-3.5 h-3.5" /> Edit Page
                 </Link>
@@ -204,21 +204,21 @@ export default function PagesSection({
                 <div className="col-span-2 flex items-center justify-between pt-2 border-t border-[var(--line)]/50 text-[11px]">
                   <button
                     onClick={() => onSettings(site)}
-                    className="text-[var(--muted)] hover:text-[var(--ink)] font-semibold flex items-center gap-1"
+                    className="text-[var(--muted)] hover:text-[var(--ink)] hover:opacity-75 hover:underline font-semibold flex items-center gap-1 transition"
                   >
                     <Settings className="w-3 h-3" /> SEO
                   </button>
 
                   <button
                     onClick={() => onDuplicate(site)}
-                    className="text-[var(--muted)] hover:text-[var(--ink)] font-semibold flex items-center gap-1"
+                    className="text-[var(--muted)] hover:text-[var(--ink)] hover:opacity-75 hover:underline font-semibold flex items-center gap-1 transition"
                   >
                     <Copy className="w-3 h-3" /> Duplikat
                   </button>
 
                   <button
                     onClick={() => onDelete(site)}
-                    className="text-rose-600 dark:text-rose-400 font-semibold flex items-center gap-1 hover:underline"
+                    className="text-rose-600 dark:text-rose-400 hover:opacity-75 hover:underline font-semibold flex items-center gap-1 transition"
                   >
                     <Trash2 className="w-3 h-3" /> Hapus
                   </button>

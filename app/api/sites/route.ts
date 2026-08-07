@@ -53,6 +53,12 @@ export async function GET() {
         publishedAt: true,
         createdAt: true,
         updatedAt: true,
+        seoTitle: true,
+        seoDescription: true,
+        seoKeywords: true,
+        seoOgImage: true,
+        socialWhatsapp: true,
+        socialInstagram: true,
       },
       orderBy: {
         updatedAt: "desc",

@@ -163,7 +163,7 @@ export default function ClientDashboardShell({
               <Link href="/dashboard" className="brand flex items-center group" title="instan.page">
                 <div className="brand-full flex items-center">
                   <Image
-                    src="/assets/logo/logo-light.svg"
+                    src={theme === "dark" ? "/assets/logo/logo-light.svg" : "/assets/logo/logo-dark.svg"}
                     alt="instan.page"
                     width={130}
                     height={30}
@@ -428,13 +428,13 @@ export default function ClientDashboardShell({
               </button>
 
               <button
-                className="hidden md:flex p-2 rounded-xl border border-[var(--line)] text-[var(--ink)] bg-[var(--surface-soft)] hover:bg-emerald-500/10 hover:border-emerald-500 transition cursor-pointer"
+                className="hidden md:flex p-2 rounded-xl border border-[var(--line)] client-sidebar-toggle-btn bg-[var(--surface-soft)] hover:bg-emerald-500/10 hover:border-emerald-500 transition cursor-pointer"
                 type="button"
                 onClick={toggleCollapse}
                 aria-label={isCollapsed ? "Perluas Sidebar" : "Perkecil Sidebar"}
                 title={isCollapsed ? "Perluas Sidebar" : "Perkecil Sidebar"}
               >
-                <Menu className="w-4 h-4 text-[var(--ink)]" />
+                <Menu className="w-4 h-4" />
               </button>
             </div>
 

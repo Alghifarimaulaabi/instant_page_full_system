@@ -118,7 +118,7 @@ export default function SettingsSection({
             disabled={notifToggleLoading}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${
               leadNotifEnabled
-                ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30"
+                ? "bg-emerald-600 text-white border border-emerald-600 shadow-xs"
                 : "bg-[var(--surface-soft)] text-[var(--muted)] border border-[var(--line)]"
             }`}
           >

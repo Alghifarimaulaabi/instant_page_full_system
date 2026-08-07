@@ -1,0 +1,20 @@
+{
+	# On-demand TLS: hanya terbitkan sertifikat jika domain diizinkan
+	on_demand_tls {
+		ask http://app:3000/api/domains/check
+	}
+}
+
+# Catch-all: menerima semua domain yang masuk
+:443 {
+	tls {
+		on_demand
+	}
+
+	reverse_proxy app:3000
+}
+
+# HTTP fallback (redirect ke HTTPS)
+:80 {
+	reverse_proxy app:3000
+}

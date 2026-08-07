@@ -60,63 +60,22 @@ export default function PublishModal({
   // Check slug availability against GET /api/sites/check-slug
   const checkSlugAvailability = useCallback(
     async (targetSlug: string) => {
-      if (!targetSlug) {
-        setSlugState("unavailable");
-        setReason("Slug tidak boleh kosong");
-        return;
-      }
-
-      if (targetSlug.length < 3) {
-        setSlugState("unavailable");
-        setReason("Slug minimal 3 karakter");
-        return;
-      }
-
-      if (targetSlug.length > 63) {
-        setSlugState("unavailable");
-        setReason("Slug maksimal 63 karakter");
-        return;
-      }
-
-      if (!SLUG_REGEX.test(targetSlug)) {
-        setSlugState("unavailable");
-        setReason("Slug hanya boleh huruf kecil, angka, dan strip (tidak boleh diawali/diakhiri strip)");
-        return;
-      }
-
-      // If user hasn't changed the slug from original, it's valid for this site
-      if (targetSlug === currentSlug) {
-        setSlugState("available");
-        setReason(null);
-        return;
-      }
+      if (!targetSlug) { setSlugState("unavailable"); setReason("Slug tidak boleh kosong"); return; }
+      if (targetSlug.length < 3) { setSlugState("unavailable"); setReason("Slug minimal 3 karakter"); return; }
+      if (targetSlug.length > 63) { setSlugState("unavailable"); setReason("Slug maksimal 63 karakter"); return; }
+      if (!SLUG_REGEX.test(targetSlug)) { setSlugState("unavailable"); setReason("Slug hanya boleh huruf kecil, angka, dan strip"); return; }
+      if (targetSlug === currentSlug) { setSlugState("available"); setReason(null); return; }
 
       setSlugState("checking");
       setReason(null);
-
       try {
-        const res = await fetch(
-          `/api/sites/check-slug?slug=${encodeURIComponent(targetSlug)}&siteId=${encodeURIComponent(siteId)}`
-        );
+        const res = await fetch(`/api/sites/check-slug?slug=${encodeURIComponent(targetSlug)}&siteId=${encodeURIComponent(siteId)}`);
         const json = await res.json();
-
         if (res.ok && json.success) {
-          if (json.data.available) {
-            setSlugState("available");
-            setReason(null);
-          } else {
-            setSlugState("unavailable");
-            setReason(json.data.reason || "Slug sudah digunakan");
-          }
-        } else {
-          setSlugState("unavailable");
-          setReason(json.error?.message || "Gagal memeriksa slug");
-        }
-      } catch (err) {
-        console.error("Error checking slug:", err);
-        setSlugState("unavailable");
-        setReason("Kesalahan koneksi saat memeriksa slug");
-      }
+          if (json.data.available) { setSlugState("available"); setReason(null); }
+          else { setSlugState("unavailable"); setReason(json.data.reason || "Slug sudah digunakan"); }
+        } else { setSlugState("unavailable"); setReason(json.error?.message || "Gagal memeriksa slug"); }
+      } catch { setSlugState("unavailable"); setReason("Kesalahan koneksi saat memeriksa slug"); }
     },
     [siteId, currentSlug]
   );
@@ -169,31 +128,18 @@ export default function PublishModal({
     const formatted = formatSlug(e.target.value);
     setSlug(formatted);
     setPublishError(null);
-
-    if (debounceTimerRef.current) {
-      clearTimeout(debounceTimerRef.current);
-    }
-
+    if (debounceTimerRef.current) clearTimeout(debounceTimerRef.current);
     setSlugState("checking");
-    debounceTimerRef.current = setTimeout(() => {
-      checkSlugAvailability(formatted);
-    }, 400);
+    debounceTimerRef.current = setTimeout(() => checkSlugAvailability(formatted), 400);
   };
 
-  // Cleanup timer on unmount
   useEffect(() => {
-    return () => {
-      if (debounceTimerRef.current) {
-        clearTimeout(debounceTimerRef.current);
-      }
-    };
+    return () => { if (debounceTimerRef.current) clearTimeout(debounceTimerRef.current); };
   }, []);
 
-  // Perform actual publishing API call
   const handlePublish = async () => {
     setIsPublishing(true);
     setPublishError(null);
-
     try {
       let res = await fetch(`/api/sites/${siteId}/publish`, {
         method: "POST",
@@ -208,24 +154,17 @@ export default function PublishModal({
           body: JSON.stringify({ slug, status: "published" }),
         });
       }
-
       const json = await res.json();
-
       if (res.ok && json.success) {
         const finalSlug = json.data?.slug || slug;
         const siteUrl = json.data?.url || `${window.location.origin}/${finalSlug}`;
         setPublishedUrl(siteUrl);
         setStep("success");
-        onPublished({
-          slug: finalSlug,
-          status: "published",
-          publishedAt: json.data?.publishedAt || new Date().toISOString(),
-        });
+        onPublished({ slug: finalSlug, status: "published", publishedAt: json.data?.publishedAt || new Date().toISOString() });
       } else {
         setPublishError(json.error?.message || "Gagal mempublikasikan situs. Silakan coba lagi.");
       }
-    } catch (err) {
-      console.error("Publish error:", err);
+    } catch {
       setPublishError("Terjadi kesalahan jaringan saat mempublikasikan situs.");
     } finally {
       setIsPublishing(false);
@@ -233,6 +172,41 @@ export default function PublishModal({
   };
 
   if (!open) return null;
+
+  // All styles are inline to prevent template CSS (petcare/vetcare) from bleeding in
+  const modal: React.CSSProperties = {
+    backgroundColor: "#ffffff",
+    border: "1px solid #e5e7eb",
+    color: "#111827",
+    fontFamily: "Inter, -apple-system, BlinkMacSystemFont, sans-serif",
+    fontSize: "14px",
+    lineHeight: "1.5",
+    boxSizing: "border-box",
+    isolation: "isolate",
+    padding: "1.5rem",
+    borderRadius: "1rem",
+    boxShadow: "0 25px 50px -12px rgba(0,0,0,0.3)",
+    width: "100%",
+    maxWidth: "32rem",
+  };
+
+  const btn = (variant: "primary" | "secondary" | "danger" | "disabled"): React.CSSProperties => ({
+    padding: "8px 18px",
+    borderRadius: "10px",
+    fontSize: "12px",
+    fontWeight: 700,
+    border: "none",
+    cursor: variant === "disabled" ? "not-allowed" : "pointer",
+    color: variant === "secondary" ? "#374151" : "#ffffff",
+    backgroundColor:
+      variant === "primary" ? "#12352A"
+      : variant === "danger" ? "#059669"
+      : variant === "disabled" ? "#9ca3af"
+      : "#f3f4f6",
+    display: "flex",
+    alignItems: "center",
+    gap: "6px",
+  });
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 sm:p-4 backdrop-blur-xs animate-in fade-in duration-150">
@@ -277,7 +251,7 @@ export default function PublishModal({
           </button>
         </div>
 
-        {/* Global Publish Error Banner */}
+        {/* Error Banner */}
         {publishError && (
           <div
             className="rounded-2xl border border-rose-200/80 bg-rose-50/90 p-3.5 text-sm text-rose-700 shadow-[0_10px_30px_rgba(190,24,93,0.08)] dark:border-rose-400/20 dark:bg-rose-500/10 dark:text-rose-300"
@@ -293,7 +267,7 @@ export default function PublishModal({
           </div>
         )}
 
-        {/* STEP 1: Edit Slug Form */}
+        {/* STEP 1: Edit Slug */}
         {step === "edit" && (
           <div className="space-y-4 sm:space-y-5">
             <div className="space-y-3">
@@ -398,7 +372,7 @@ export default function PublishModal({
           </div>
         )}
 
-        {/* STEP 2: Confirmation Dialog */}
+        {/* STEP 2: Confirm */}
         {step === "confirm" && (
           <div className="space-y-4 sm:space-y-5">
             <div className="rounded-2xl border border-amber-500/20 bg-amber-500/10 p-4 sm:p-4.5">
@@ -458,7 +432,7 @@ export default function PublishModal({
           </div>
         )}
 
-        {/* STEP 3: Success View */}
+        {/* STEP 3: Success */}
         {step === "success" && (
           <div className="space-y-4 py-1 text-center sm:space-y-5">
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-emerald-500/20 bg-emerald-500/10 text-emerald-600 shadow-xs dark:text-emerald-400">

@@ -14,6 +14,7 @@ import {
 import Badge, { BadgeVariant } from "@/components/ui/Badge";
 import EmptyState from "@/components/ui/EmptyState";
 import LoadingState from "@/components/ui/LoadingState";
+import LeadsAnalyticsChart from "./LeadsAnalyticsChart";
 import { Site, Lead, ActivePlan, DashboardView } from "../_types";
 
 interface OverviewSectionProps {
@@ -123,6 +124,9 @@ export default function OverviewSection({
         </div>
       </div>
 
+      {/* Analytics Chart */}
+      <LeadsAnalyticsChart />
+
       {/* Main Overview Panels */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Quick Sites Panel */}
@@ -174,7 +178,7 @@ export default function OverviewSection({
                   <div className="flex items-center gap-2 shrink-0">
                     <Link
                       href={`/editor/${site.id}`}
-                      className="px-3 py-1.5 bg-[var(--ip-primary)] hover:bg-[#0e2b22] text-white text-xs font-bold rounded-lg transition flex items-center gap-1"
+                      className="px-3 py-1.5 border border-[var(--line)] bg-[var(--surface)] hover:bg-emerald-600 hover:border-emerald-600 text-[var(--ink)] hover:text-white text-xs font-bold rounded-lg transition flex items-center gap-1"
                     >
                       <Pencil className="w-3 h-3" /> Edit
                     </Link>

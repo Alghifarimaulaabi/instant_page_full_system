@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VetCare - Premium Pet Health & Clinic</title>
+    <meta name="description" content="Klinik hewan profesional dengan perawatan terbaik, dokter hewan berpengalaman, dan layanan kesehatan hewan terpadu.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- 1. Header / Hero Section -->
+    <header class="hero-section" id="home">
+        <div class="hero-bg" style="background-image: url('assets/hero_cat.jpg');"></div>
+        <div class="hero-overlay"></div>
+
+        <!-- Navigation Bar -->
+        <nav class="navbar container">
+            <div class="nav-left-group">
+                <a href="#home" class="logo">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 5.5A2.5 2.5 0 1 0 12 10.5 2.5 2.5 0 1 0 12 5.5Z"/>
+                        <path d="M6 8A2 2 0 1 0 6 12 2 2 0 1 0 6 8Z"/>
+                        <path d="M18 8A2 2 0 1 0 18 12 2 2 0 1 0 18 8Z"/>
+                        <path d="M4 14.5A2 2 0 1 0 4 18.5 2 2 0 1 0 4 14.5Z"/>
+                        <path d="M20 14.5A2 2 0 1 0 20 18.5 2 2 0 1 0 20 14.5Z"/>
+                        <path d="M12 13c-3.5 0-6.5 2-6.5 5 0 1.5 1.5 2.5 3.5 2.5h6c2 0 3.5-1 3.5-2.5 0-3-3-5-6.5-5Z"/>
+                    </svg>
+                    <span>VetCare</span>
+                </a>
+
+                <!-- Vertical Divider Line -->
+                <div class="nav-divider"></div>
+
+                <div class="nav-pill-menu" id="navPillMenu">
+                    <a href="#home" class="nav-link active" data-i18n="nav_home">Home</a>
+                    <a href="#about" class="nav-link" data-i18n="nav_about">About Us</a>
+                    <a href="#gallery" class="nav-link" data-i18n="nav_gallery">Gallery</a>
+                    <a href="#service" class="nav-link" data-i18n="nav_service">Service</a>
+                </div>
+            </div>
+
+            <div class="nav-right-group">
+                <a href="#contact" class="btn-contact-us" data-i18n="nav_contact">Contact Us</a>
+
+                <!-- Globe Language Dropdown Switcher (Right Next to Contact Us) -->
+                <div class="lang-dropdown-wrapper">
+                    <button class="nav-icon-btn lang-dropdown-toggle" id="langToggle" aria-label="Change Language" title="Change Language" aria-expanded="false">
+                        <svg class="globe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="2" y1="12" x2="22" y2="12"/>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10z"/>
+                        </svg>
+                    </button>
+                    <div class="lang-dropdown-menu" id="langDropdown">
+                        <div class="lang-dropdown-header" data-i18n="lang_header">CHANGE LANGUAGE</div>
+                        <ul class="lang-options-list">
+                            <li class="lang-option" data-lang="id">
+                                <span class="flag-icon">
+                                    <svg viewBox="0 0 640 480">
+                                        <rect width="640" height="240" fill="#E70011"/>
+                                        <rect y="240" width="640" height="240" fill="#FFFFFF"/>
+                                    </svg>
+                                </span>
+                                <span class="lang-name">Bahasa Indonesia</span>
+                                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </li>
+                            <li class="lang-option active" data-lang="en">
+                                <span class="flag-icon">
+                                    <svg viewBox="0 0 640 480">
+                                        <path fill="#012169" d="M0 0h640v480H0z"/>
+                                        <path fill="#FFF" d="m75 0 245 180L565 0h75v55L395 240l245 185v55h-75L320 295 75 480H0v-55l245-185L0 55V0h75z"/>
+                                        <path fill="#C8102E" d="m424 288 216 162v30h-40L370 322l54-34zM640 0v18L456 156l-50-36L596 0h44zM0 480v-18l184-138 50 36L44 480H0zM0 0v18l184 138-54 34L0 30V0z"/>
+                                        <path fill="#FFF" d="M240 0v480h160V0H240zM0 160v160h640V160H0z"/>
+                                        <path fill="#C8102E" d="M267 0v480h106V0H267zM0 187v106h640V187H0z"/>
+                                    </svg>
+                                </span>
+                                <span class="lang-name">English</span>
+                                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navPillMenu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Hero Content -->
+        <div class="hero-content container">
+            <div class="hero-left">
+                <!-- Clickable Dots Indicator -->
+                <div class="hero-dots">
+                    <span class="dot active" data-hero-index="0" title="Slide 1"></span>
+                    <span class="dot" data-hero-index="1" title="Slide 2"></span>
+                </div>
+
+                <!-- Hero Slide Track Container -->
+                <div class="hero-slides-wrapper">
+                    <!-- Hero Slide 1 -->
+                    <div class="hero-slide-item active" data-hero-slide="0">
+                        <h1 class="hero-title" data-i18n="hero_title_1">Give your fur-friend the care they deserve</h1>
+
+                        <!-- Floating Video Card 1 -->
+                        <div class="video-glass-card">
+                            <div class="video-thumb">
+                                <img src="assets/doctor_risa.jpg" alt="Superior Pet Care Video Thumbnail">
+                                <button class="play-btn openVideoModalBtn" data-video-url="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1" aria-label="Play Video">
+                                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                                </button>
+                            </div>
+                            <div class="video-info">
+                                <h3 data-i18n="hero_video_title_1">Superior Pet Care</h3>
+                                <p data-i18n="hero_video_desc_1">Complete consult services with high standards in every detail.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hero Slide 2 -->
+                    <div class="hero-slide-item" data-hero-slide="1">
+                        <h1 class="hero-title" data-i18n="hero_title_2">Professional Medical & Surgical Expertise</h1>
+
+                        <!-- Floating Video Card 2 -->
+                        <div class="video-glass-card">
+                            <div class="video-thumb">
+                                <img src="assets/doctor_josh.jpg" alt="Advanced Diagnostics Video Thumbnail">
+                                <button class="play-btn openVideoModalBtn" data-video-url="https://www.youtube-nocookie.com/embed/L_LUpnjgPso?autoplay=1" aria-label="Play Video">
+                                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                                </button>
+                            </div>
+                            <div class="video-info">
+                                <h3 data-i18n="hero_video_title_2">Advanced Diagnostics</h3>
+                                <p data-i18n="hero_video_desc_2">State-of-the-art laboratory testing & digital X-ray diagnostics.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Button -->
+                <div class="hero-cta-group">
+                    <button class="btn-book-consult open-consult-modal" id="bookConsultBtn">
+                        <span data-i18n="hero_cta_btn">Book Consult Now</span>
+                        <span class="arrow-circle">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <p class="hero-side-desc" data-i18n="hero_side_desc">We make consult a fun, loving, and stress-free experience both human & animal</p>
+            </div>
+        </div>
+
+        <!-- Bottom Tags -->
+        <div class="hero-bottom-bar container">
+            <div class="tag-pills">
+                <span class="tag-pill" data-i18n="tag_loving">Loving</span>
+                <span class="tag-pill" data-i18n="tag_trusted">Trusted</span>
+                <span class="tag-pill" data-i18n="tag_caring">Caring</span>
+                <span class="tag-pill" data-i18n="tag_comfort">Comfort</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. About Us Section -->
+    <section class="about-section container" id="about">
+        <div class="section-badge" data-i18n="about_badge">[ About Us ]</div>
+        <h2 class="section-heading"><span data-i18n="about_heading_main">Pet Care Built</span> <span class="muted-text" data-i18n="about_heading_span">Around Your City</span></h2>
+
+        <div class="about-grid">
+            <!-- Left Card -->
+            <div class="about-card-custom left-custom-card">
+                <img src="assets/about_card_left.png" alt="Preventive Pet Care - Caring for the Companion" class="about-full-img">
+
+                <div class="about-card-overlay">
+                    <div class="overlay-top">
+                        <ul class="overlay-feature-list">
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 5.5A2.5 2.5 0 1 0 12 10.5 2.5 2.5 0 1 0 12 5.5Z"/><path d="M6 8A2 2 0 1 0 6 12 2 2 0 1 0 6 8Z"/><path d="M18 8A2 2 0 1 0 18 12 2 2 0 1 0 18 8Z"/><path d="M4 14.5A2 2 0 1 0 4 18.5 2 2 0 1 0 4 14.5Z"/><path d="M20 14.5A2 2 0 1 0 20 18.5 2 2 0 1 0 20 14.5Z"/><path d="M12 13c-3.5 0-6.5 2-6.5 5 0 1.5 1.5 2.5 3.5 2.5h6c2 0 3.5-1 3.5-2.5 0-3-3-5-6.5-5Z"/></svg>
+                                <span data-i18n="about_feat_1">Preventive Care</span>
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4v6a5 5 0 0 0 10 0V4"/><path d="M14 8h3a3 3 0 0 1 3 3v2a5 5 0 0 1-10 0"/><circle cx="20" cy="8" r="2"/></svg>
+                                <span data-i18n="about_feat_2">Advanced Diagnostics</span>
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 4 13c0-6 7-11 11-11 0 4-1 9-4 12"/><path d="M4 13c4 0 8 2 8 7"/></svg>
+                                <span data-i18n="about_feat_3">Holistic Wellness</span>
+                            </li>
+                        </ul>
+                        <p class="overlay-desc-text" data-i18n="about_overlay_desc_1">Our comprehensive assessments help identify subtle factors affecting your pet's health, vitality, and well-being.</p>
+                    </div>
+
+                    <div class="overlay-bottom">
+                        <h3 class="overlay-heading" data-i18n="about_overlay_heading_1">Caring for the Companion That Brings You Joy</h3>
+                        <button class="btn-primary-orange overlay-cta open-consult-modal" data-i18n="about_overlay_cta_1">Start Their Wellness Journey</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Card -->
+            <div class="about-card-custom right-custom-card">
+                <img src="assets/about_card_right.png" alt="AnimaCare Tailored Supplements" class="about-full-img">
+
+                <div class="about-card-overlay">
+                    <div class="overlay-pill-tabs">
+                        <span data-i18n="about_tab_1">Guidance</span>
+                        <span class="pill-active" data-i18n="about_tab_2">Personalized</span>
+                        <span data-i18n="about_tab_3">Support</span>
+                    </div>
+
+                    <div class="overlay-pill-tabs overlay-pill-tabs-mid">
+                        <span data-i18n="about_tab_mid_1">Follow</span>
+                        <span data-i18n="about_tab_mid_2">A Care Plan</span>
+                        <span data-i18n="about_tab_mid_3">Designed</span>
+                        <span data-i18n="about_tab_mid_4">For Your Pet</span>
+                    </div>
+
+                    <div class="overlay-bottom-right">
+                        <p class="overlay-desc-text" data-i18n="about_overlay_desc_2">Receive expert guidance, personalized treatment, and continuous support that adapts as your pet's health needs change.</p>
+                        <span class="overlay-dna-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5.5A2.5 2.5 0 1 0 12 10.5 2.5 2.5 0 1 0 12 5.5Z"/><path d="M6 8A2 2 0 1 0 6 12 2 2 0 1 0 6 8Z"/><path d="M18 8A2 2 0 1 0 18 12 2 2 0 1 0 18 8Z"/><path d="M4 14.5A2 2 0 1 0 4 18.5 2 2 0 1 0 4 14.5Z"/><path d="M20 14.5A2 2 0 1 0 20 18.5 2 2 0 1 0 20 14.5Z"/><path d="M12 13c-3.5 0-6.5 2-6.5 5 0 1.5 1.5 2.5 3.5 2.5h6c2 0 3.5-1 3.5-2.5 0-3-3-5-6.5-5Z"/></svg>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Statistics Divider Grid -->
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number">92<span class="unit">%</span></div>
+                <p class="stat-desc" data-i18n="stat_desc_1">of pet owners report feeling more at ease about their pets' health.</p>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+                <div class="stat-number">4.9<span class="unit">/5</span></div>
+                <p class="stat-desc" data-i18n="stat_desc_2">Average pet owner satisfaction with routine and preventive care.</p>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+                <div class="stat-number">87<span class="unit">%</span></div>
+                <p class="stat-desc" data-i18n="stat_desc_3">of pet owners remain compliant with their personalized preventive care plans.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Gallery / Horizontal Slide Carousel Section -->
+    <section class="banner-section container" id="gallery">
+        <div class="gallery-carousel-wrapper">
+            <div class="gallery-track-container">
+                <div class="gallery-track">
+
+                    <!-- Slide 1 -->
+                    <div class="banner-card slide-item" data-slide="1">
+                        <div class="banner-bg" style="background-image: url('assets/banner_golden.jpg');"></div>
+                        <div class="banner-overlay"></div>
+
+                        <div class="banner-header-content">
+                            <span class="category-tag" data-i18n="gal_tag_1">Veterinary Clinic</span>
+                            <h2 class="banner-title" data-i18n="gal_title_1">Premium pet health start with the best care</h2>
+                            <button class="btn-primary-orange open-consult-modal" data-i18n="gal_btn_1">Book a Consultant</button>
+                        </div>
+
+                        <p class="banner-description" data-i18n="gal_desc_1">
+                            Whether you want to improve your pet's diet, increase their activity, optimize grooming, or ensure they get the right vaccinations, our programs are tailored to meet your pet's individual needs.
+                        </p>
+
+                        <!-- Top Right Inset Image -->
+                        <div class="inset-surgery-card">
+                            <img src="assets/doctor_josh.jpg" alt="Veterinary Clinic Care">
+                        </div>
+
+                        <!-- Bottom Right Floating Glass Card -->
+                        <div class="inset-glass-card">
+                            <svg class="card-paw-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 5.5A2.5 2.5 0 1 0 12 10.5 2.5 2.5 0 1 0 12 5.5Z"/>
+                                <path d="M6 8A2 2 0 1 0 6 12 2 2 0 1 0 6 8Z"/>
+                                <path d="M18 8A2 2 0 1 0 18 12 2 2 0 1 0 18 8Z"/>
+                                <path d="M4 14.5A2 2 0 1 0 4 18.5 2 2 0 1 0 4 14.5Z"/>
+                                <path d="M20 14.5A2 2 0 1 0 20 18.5 2 2 0 1 0 20 14.5Z"/>
+                                <path d="M12 13c-3.5 0-6.5 2-6.5 5 0 1.5 1.5 2.5 3.5 2.5h6c2 0 3.5-1 3.5-2.5 0-3-3-5-6.5-5Z"/>
+                            </svg>
+                            <h4 data-i18n="gal_card_title_1">Complete Animal Care</h4>
+                            <p data-i18n="gal_card_desc_1">Comprehensive care guided by professional veterinarians, designed to support your pet's vitality, happiness, and long-term well-being.</p>
+                            <a href="#service" class="learn-more-link" data-i18n="gal_card_link_1">Learn More &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="banner-card slide-item" data-slide="2">
+                        <div class="banner-bg" style="background-image: url('assets/hero_cat.jpg');"></div>
+                        <div class="banner-overlay"></div>
+
+                        <div class="banner-header-content">
+                            <span class="category-tag" data-i18n="gal_tag_2">Advanced Surgery</span>
+                            <h2 class="banner-title" data-i18n="gal_title_2">Modern Facilities for Stress-Free Treatment</h2>
+                            <button class="btn-primary-orange open-consult-modal" data-i18n="gal_btn_2">Schedule Surgery</button>
+                        </div>
+
+                        <p class="banner-description" data-i18n="gal_desc_2">
+                            Equipped with sterile surgical suites, modern anesthesia monitoring, and experienced surgical teams to safeguard your pet at every single moment.
+                        </p>
+
+                        <!-- Top Right Inset Image -->
+                        <div class="inset-surgery-card">
+                            <img src="assets/doctor_ken.jpg" alt="Pet Diagnostics">
+                        </div>
+
+                        <!-- Bottom Right Floating Glass Card -->
+                        <div class="inset-glass-card">
+                            <svg class="card-paw-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                            </svg>
+                            <h4 data-i18n="gal_card_title_2">24/7 Emergency Support</h4>
+                            <p data-i18n="gal_card_desc_2">Immediate response team dedicated to non-stop monitoring and critical medical treatment whenever your pets need emergency assistance.</p>
+                            <a href="#contact" class="learn-more-link" data-i18n="gal_card_link_2">Contact Emergency &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div class="banner-card slide-item" data-slide="3">
+                        <div class="banner-bg" style="background-image: url('assets/doctor_risa.jpg');"></div>
+                        <div class="banner-overlay"></div>
+
+                        <div class="banner-header-content">
+                            <span class="category-tag" data-i18n="gal_tag_3">Wellness & Vaccine</span>
+                            <h2 class="banner-title" data-i18n="gal_title_3">Tailored Nutrition & Routine Immunization</h2>
+                            <button class="btn-primary-orange open-consult-modal" data-i18n="gal_btn_3">Get Wellness Plan</button>
+                        </div>
+
+                        <p class="banner-description" data-i18n="gal_desc_3">
+                            Preventive health schedules designed specifically for puppies, kittens, adult pets, and senior animals to keep them energetic throughout their life.
+                        </p>
+
+                        <!-- Top Right Inset Image -->
+                        <div class="inset-surgery-card">
+                            <img src="assets/about_card_left.png" alt="Pet Wellness">
+                        </div>
+
+                        <!-- Bottom Right Floating Glass Card -->
+                        <div class="inset-glass-card">
+                            <svg class="card-paw-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                            </svg>
+                            <h4 data-i18n="gal_card_title_3">Certified Vaccination</h4>
+                            <p data-i18n="gal_card_desc_3">Full protection against common viruses and pathogens with official health certificates provided by certified veterinarians.</p>
+                            <a href="#service" class="learn-more-link" data-i18n="gal_card_link_3">Learn More &rarr;</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Progress Bar Slider Navigation -->
+            <div class="banner-slider-bar">
+                <div class="slider-segments">
+                    <div class="segment active" data-index="0"></div>
+                    <div class="segment" data-index="1"></div>
+                    <div class="segment" data-index="2"></div>
+                </div>
+                <span class="slider-counter">1/3</span>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 4. Service / Doctors Section -->
+    <section class="doctors-section container" id="service">
+        <div class="section-badge" data-i18n="doc_badge">[ Our Professional ]</div>
+        <h2 class="section-heading"><span data-i18n="doc_heading_main">Better health start with</span> <span class="muted-text" data-i18n="doc_heading_span">better doctor</span></h2>
+
+        <div class="doctors-grid">
+            <!-- Doctor 1 -->
+            <div class="doctor-card">
+                <div class="doctor-img-wrapper">
+                    <img src="assets/doctor_risa.jpg" alt="Dr. Risa">
+                </div>
+                <h3 class="doctor-name">Dr. Risa</h3>
+                <p class="doctor-desc" data-i18n="doc_desc_1">Dedicated veterinary care specialist committed to preventive health and compassionate treatments.</p>
+            </div>
+
+            <!-- Doctor 2 -->
+            <div class="doctor-card">
+                <div class="doctor-img-wrapper">
+                    <img src="assets/doctor_josh.jpg" alt="Dr. Josh">
+                </div>
+                <h3 class="doctor-name">Dr. Josh</h3>
+                <p class="doctor-desc" data-i18n="doc_desc_2">Experienced veterinary surgeon focusing on advanced diagnostics and complex procedures.</p>
+            </div>
+
+            <!-- Doctor 3 -->
+            <div class="doctor-card">
+                <div class="doctor-img-wrapper">
+                    <img src="assets/doctor_ken.jpg" alt="Dr. Ken">
+                </div>
+                <h3 class="doctor-name">Dr. Ken</h3>
+                <p class="doctor-desc" data-i18n="doc_desc_3">Expert in animal wellness, nutrition plans, and routine healthcare monitoring.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Footer Section -->
+    <footer class="main-footer" id="contact">
+        <div class="footer-top container">
+            <!-- Column 1: Logo & About -->
+            <div class="footer-col col-brand">
+                <div class="footer-logo">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="#E5983B" stroke-width="2">
+                        <path d="M12 5.5A2.5 2.5 0 1 0 12 10.5 2.5 2.5 0 1 0 12 5.5Z"/>
+                        <path d="M6 8A2 2 0 1 0 6 12 2 2 0 1 0 6 8Z"/>
+                        <path d="M18 8A2 2 0 1 0 18 12 2 2 0 1 0 18 8Z"/>
+                        <path d="M4 14.5A2 2 0 1 0 4 18.5 2 2 0 1 0 4 14.5Z"/>
+                        <path d="M20 14.5A2 2 0 1 0 20 18.5 2 2 0 1 0 20 14.5Z"/>
+                        <path d="M12 13c-3.5 0-6.5 2-6.5 5 0 1.5 1.5 2.5 3.5 2.5h6c2 0 3.5-1 3.5-2.5 0-3-3-5-6.5-5Z"/>
+                    </svg>
+                    <span>VetCare</span>
+                </div>
+                <p class="footer-about-text" data-i18n="foot_about">We are committed to providing compassionate care and advanced veterinary services for your beloved pets.</p>
+                <div class="social-links">
+                    <a href="#" class="social-circle" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                    </a>
+                    <a href="#" class="social-circle" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                    </a>
+                    <a href="#" class="social-circle" aria-label="YouTube">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+                    </a>
+                    <a href="#" class="social-circle" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Column 2: Quick Links -->
+            <div class="footer-col">
+                <h4 class="footer-heading" data-i18n="foot_quick_links">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#home" data-i18n="nav_home">Home</a></li>
+                    <li><a href="#about" data-i18n="nav_about">About Us</a></li>
+                    <li><a href="#gallery" data-i18n="nav_gallery">Gallery</a></li>
+                    <li><a href="#service" data-i18n="nav_service">Services</a></li>
+                    <li><a href="#contact" data-i18n="nav_contact">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3: Our Services -->
+            <div class="footer-col">
+                <h4 class="footer-heading" data-i18n="foot_our_services">Our Services</h4>
+                <ul class="footer-services">
+                    <li>
+                        <svg class="service-paw" viewBox="0 0 24 24" fill="currentColor"><path d="M12 5.5A2.5 2.5 0 1 0 12 10.5 2.5 2.5 0 1 0 12 5.5Z"/><path d="M6 8A2 2 0 1 0 6 12 2 2 0 1 0 6 8Z"/><path d="M18 8A2 2 0 1 0 18 12 2 2 0 1 0 18 8Z"/><path d="M4 14.5A2 2 0 1 0 4 18.5 2 2 0 1 0 4 14.5Z"/><path d="M20 14.5A2 2 0 1 0 20 18.5 2 2 0 1 0 20 14.5Z"/><path d="M12 13c-3.5 0-6.5 2-6.5 5 0 1.5 1.5 2.5 3.5 2.5h6c2 0 3.5-1 3.5-2.5 0-3-3-5-6.5-5Z"/></svg>
+                        <span data-i18n="srv_1">General Checkup</span>
+                    </li>
+                    <li>
+                        <svg class="service-paw" viewBox="0 0 24 24" fill="currentColor"><path d="M12 5.5A2.5 2.5 0 1 0 12 10.5 2.5 2.5 0 1 0 12 5.5Z"/><path d="M6 8A2 2 0 1 0 6 12 2 2 0 1 0 6 8Z"/><path d="M18 8A2 2 0 1 0 18 12 2 2 0 1 0 18 8Z"/><path d="M4 14.5A2 2 0 1 0 4 18.5 2 2 0 1 0 4 14.5Z"/><path d="M20 14.5A2 2 0 1 0 20 18.5 2 2 0 1 0 20 14.5Z"/><path d="M12 13c-3.5 0-6.5 2-6.5 5 0 1.5 1.5 2.5 3.5 2.5h6c2 0 3.5-1 3.5-2.5 0-3-3-5-6.5-5Z"/></svg>
+                        <span data-i18n="srv_2">Vaccination</span>
+                    </li>
+                    <li>
+                        <svg class="service-paw" viewBox="0 0 24 24" fill="currentColor"><path d="M12 5.5A2.5 2.5 0 1 0 12 10.5 2.5 2.5 0 1 0 12 5.5Z"/><path d="M6 8A2 2 0 1 0 6 12 2 2 0 1 0 6 8Z"/><path d="M18 8A2 2 0 1 0 18 12 2 2 0 1 0 18 8Z"/><path d="M4 14.5A2 2 0 1 0 4 18.5 2 2 0 1 0 4 14.5Z"/><path d="M20 14.5A2 2 0 1 0 20 18.5 2 2 0 1 0 20 14.5Z"/><path d="M12 13c-3.5 0-6.5 2-6.5 5 0 1.5 1.5 2.5 3.5 2.5h6c2 0 3.5-1 3.5-2.5 0-3-3-5-6.5-5Z"/></svg>
+                        <span data-i18n="srv_3">Dental Care</span>
+                    </li>
+                    <li>
+                        <svg class="service-paw" viewBox="0 0 24 24" fill="currentColor"><path d="M12 5.5A2.5 2.5 0 1 0 12 10.5 2.5 2.5 0 1 0 12 5.5Z"/><path d="M6 8A2 2 0 1 0 6 12 2 2 0 1 0 6 8Z"/><path d="M18 8A2 2 0 1 0 18 12 2 2 0 1 0 18 8Z"/><path d="M4 14.5A2 2 0 1 0 4 18.5 2 2 0 1 0 4 14.5Z"/><path d="M20 14.5A2 2 0 1 0 20 18.5 2 2 0 1 0 20 14.5Z"/><path d="M12 13c-3.5 0-6.5 2-6.5 5 0 1.5 1.5 2.5 3.5 2.5h6c2 0 3.5-1 3.5-2.5 0-3-3-5-6.5-5Z"/></svg>
+                        <span data-i18n="srv_4">Surgery</span>
+                    </li>
+                    <li>
+                        <svg class="service-paw" viewBox="0 0 24 24" fill="currentColor"><path d="M12 5.5A2.5 2.5 0 1 0 12 10.5 2.5 2.5 0 1 0 12 5.5Z"/><path d="M6 8A2 2 0 1 0 6 12 2 2 0 1 0 6 8Z"/><path d="M18 8A2 2 0 1 0 18 12 2 2 0 1 0 18 8Z"/><path d="M4 14.5A2 2 0 1 0 4 18.5 2 2 0 1 0 4 14.5Z"/><path d="M20 14.5A2 2 0 1 0 20 18.5 2 2 0 1 0 20 14.5Z"/><path d="M12 13c-3.5 0-6.5 2-6.5 5 0 1.5 1.5 2.5 3.5 2.5h6c2 0 3.5-1 3.5-2.5 0-3-3-5-6.5-5Z"/></svg>
+                        <span data-i18n="srv_5">Pet Grooming</span>
+                    </li>
+                    <li>
+                        <svg class="service-paw" viewBox="0 0 24 24" fill="currentColor"><path d="M12 5.5A2.5 2.5 0 1 0 12 10.5 2.5 2.5 0 1 0 12 5.5Z"/><path d="M6 8A2 2 0 1 0 6 12 2 2 0 1 0 6 8Z"/><path d="M18 8A2 2 0 1 0 18 12 2 2 0 1 0 18 8Z"/><path d="M4 14.5A2 2 0 1 0 4 18.5 2 2 0 1 0 4 14.5Z"/><path d="M20 14.5A2 2 0 1 0 20 18.5 2 2 0 1 0 20 14.5Z"/><path d="M12 13c-3.5 0-6.5 2-6.5 5 0 1.5 1.5 2.5 3.5 2.5h6c2 0 3.5-1 3.5-2.5 0-3-3-5-6.5-5Z"/></svg>
+                        <span data-i18n="srv_6">Laboratory</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Column 4: Contact Us -->
+            <div class="footer-col">
+                <h4 class="footer-heading" data-i18n="foot_contact_us">Contact Us</h4>
+                <ul class="footer-contact-list">
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#E5983B" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        <span data-i18n="foot_addr">123 Pet Avenue<br>Jakarta, Indonesia</span>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#E5983B" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        <span>+62 812 3456 7890</span>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#E5983B" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        <span>info@vetcare.com</span>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#E5983B" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        <span data-i18n="foot_hours">Mon - Sat: 09.00 - 18.00<br>Sunday: Closed</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Column 5: Right Photo Card -->
+            <div class="footer-col col-image">
+                <div class="footer-img-card">
+                    <img src="assets/banner_golden.jpg" alt="Doctor examining pet dog">
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Feature Items -->
+        <div class="footer-features-bar container">
+            <div class="feature-item">
+                <div class="feature-icon-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#E5983B" stroke-width="2"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>
+                </div>
+                <span data-i18n="foot_feat_1">Experienced Veterinarians</span>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#E5983B" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                </div>
+                <span data-i18n="foot_feat_2">Advanced Facilities</span>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#E5983B" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </div>
+                <span data-i18n="foot_feat_3">Compassionate Care</span>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#E5983B" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>
+                </div>
+                <span data-i18n="foot_feat_4">Personalized Treatment</span>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#E5983B" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><circle cx="12" cy="15" r="2"/></svg>
+                </div>
+                <span data-i18n="foot_feat_5">Continuity of Care</span>
+            </div>
+        </div>
+
+        <div class="footer-copyright">
+            <p data-i18n="foot_copy">&copy; 2026 VetCare (Klinik Hewan 3). All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div class="modal" id="consultModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeConsultModal">&times;</span>
+            <div class="modal-header">
+                <h3 data-i18n="modal_title">Konsultasi Dokter Hewan VetCare</h3>
+                <p data-i18n="modal_subtitle">Isi formulir berikut untuk menjadwalkan konsultasi dengan dokter hewan pilihan Anda.</p>
+            </div>
+            <form class="booking-form" id="bookingForm">
+                <div class="form-group">
+                    <label for="ownerName" data-i18n="form_owner">Nama Pemilik</label>
+                    <input type="text" id="ownerName" placeholder="Masukkan nama Anda" required>
+                </div>
+                <div class="form-group">
+                    <label for="petName" data-i18n="form_pet">Nama & Jenis Hewan</label>
+                    <input type="text" id="petName" placeholder="Contoh: Milo (Kucing Persian)" required>
+                </div>
+                <div class="form-group">
+                    <label for="serviceType" data-i18n="form_service">Layanan</label>
+                    <select id="serviceType">
+                        <option value="checkup">General Checkup</option>
+                        <option value="vaccine">Vaksinasi</option>
+                        <option value="dental">Dental Care</option>
+                        <option value="surgery">Operasi / Surgery</option>
+                        <option value="grooming">Pet Grooming</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="doctorSelect" data-i18n="form_doctor">Dokter Pilihan</label>
+                    <select id="doctorSelect">
+                        <option value="dr-risa">Dr. Risa</option>
+                        <option value="dr-josh">Dr. Josh</option>
+                        <option value="dr-ken">Dr. Ken</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary-orange btn-full" data-i18n="form_submit">Send Consultation Request</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dynamic Video Modal -->
+    <div class="modal" id="videoModal">
+        <div class="modal-content video-modal-content">
+            <span class="close-modal" id="closeVideoModal">&times;</span>
+            <div class="video-responsive">
+                <iframe id="youtubeIframe" width="560" height="315" src="" title="VetCare Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
