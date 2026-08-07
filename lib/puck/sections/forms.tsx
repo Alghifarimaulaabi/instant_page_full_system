@@ -2,6 +2,7 @@
 
 import type { Config } from "@puckeditor/core";
 import { useState } from "react";
+import { InlineText } from "../InlineText";
 
 export type FormProps = {
   title: string;
@@ -24,7 +25,8 @@ export const formSections: Config["components"] = {
       buttonText: "Kirim Pesan",
       successMessage: "Terima kasih! Pesan Anda telah terkirim.",
     },
-    render: ({ title, description, buttonText, successMessage }) => {
+    render: ({ title, description, buttonText, successMessage, puck, id }: any) => {
+      const componentId = id || puck?.id;
       const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
       const [errorMsg, setErrorMsg] = useState("");
 
@@ -34,14 +36,6 @@ export const formSections: Config["components"] = {
         
         const formData = new FormData(e.currentTarget);
         
-        // This is a bit tricky: in a real Puck component rendered on the public page, 
-        // we need the siteId. We can inject siteId globally or extract it from window path,
-        // but it's easier to grab it from a global variable set by the page renderer,
-        // or just let the API infer it if possible. Let's assume we can get it.
-        // Actually, for the public site, the best way is to fetch the siteId.
-        // But for this component, we can just POST to /api/leads and the API could infer
-        // it from the slug/domain. However, our API needs siteId.
-        // Let's just try to extract it from the DOM if we rendered a meta tag.
         let siteId = "";
         const metaTag = document.querySelector('meta[name="site-id"]');
         if (metaTag) {
@@ -53,7 +47,7 @@ export const formSections: Config["components"] = {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-              siteId: siteId || "00000000-0000-0000-0000-000000000000", // Fallback for editor mode
+              siteId: siteId || "00000000-0000-0000-0000-000000000000",
               name: formData.get("name"),
               phone: formData.get("phone"),
               message: formData.get("message"),
@@ -77,8 +71,12 @@ export const formSections: Config["components"] = {
       return (
         <section className="py-16 px-4 md:px-8 bg-white" id="contact-form">
           <div className="max-w-2xl mx-auto text-center mb-10">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">{title}</h2>
-            <p className="text-gray-600">{description}</p>
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">
+              <InlineText id={componentId} propName="title" value={title} tag="span" />
+            </h2>
+            <p className="text-gray-600">
+              <InlineText id={componentId} propName="description" value={description} tag="span" multiline />
+            </p>
           </div>
           
           <div className="max-w-xl mx-auto bg-gray-50 p-8 rounded-2xl shadow-sm border border-gray-100">
@@ -118,9 +116,11 @@ export const formSections: Config["components"] = {
                 <button 
                   type="submit" 
                   disabled={status === "loading"}
-                  className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-6 rounded-lg transition-colors shadow-sm disabled:opacity-70 flex justify-center items-center"
+                  className="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg shadow transition-colors disabled:opacity-50"
                 >
-                  {status === "loading" ? "Mengirim..." : buttonText}
+                  {status === "loading" ? "Mengirim..." : (
+                    <InlineText id={componentId} propName="buttonText" value={buttonText} tag="span" />
+                  )}
                 </button>
               </form>
             )}

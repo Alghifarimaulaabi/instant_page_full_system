@@ -4,14 +4,23 @@ import { prisma } from "@/lib/prisma";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.AUTH_URL || "https://instan.page";
 
-  const staticEntries: MetadataRoute.Sitemap = [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: "daily",
-      priority: 1.0,
-    },
+  const marketingRoutes = [
+    "",
+    "/fitur",
+    "/harga",
+    "/tentang",
+    "/faq",
+    "/kontak",
+    "/privacy-policy",
+    "/terms-of-service",
   ];
+
+  const staticEntries: MetadataRoute.Sitemap = marketingRoutes.map((route) => ({
+    url: `${baseUrl}${route}`,
+    lastModified: new Date(),
+    changeFrequency: route === "" ? "daily" : "weekly",
+    priority: route === "" ? 1.0 : 0.8,
+  }));
 
   try {
     const publishedSites = await prisma.site.findMany({

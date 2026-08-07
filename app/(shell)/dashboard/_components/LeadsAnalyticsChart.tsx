@@ -1,0 +1,319 @@
+"use client";
+
+import { useState, useEffect, useCallback } from "react";
+import {
+  LineChart,
+  Line,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+  Area,
+  AreaChart,
+} from "recharts";
+import {
+  TrendingUp,
+  Users,
+  Calendar,
+  BarChart2,
+  Activity,
+  Star,
+  ChevronDown,
+} from "lucide-react";
+
+type Period = "today" | "week" | "month" | "year";
+type ChartType = "area" | "line" | "bar";
+
+interface ChartDataPoint {
+  label: string;
+  leads: number;
+}
+
+interface Summary {
+  total: number;
+  todayCount: number;
+  thisWeekCount: number;
+  thisMonthCount: number;
+  topSite: { title: string; slug: string; count: number } | null;
+}
+
+const PERIOD_OPTIONS: { value: Period; label: string }[] = [
+  { value: "today", label: "Hari Ini" },
+  { value: "week", label: "7 Hari" },
+  { value: "month", label: "Bulan Ini" },
+  { value: "year", label: "Tahun Ini" },
+];
+
+const CHART_OPTIONS: { value: ChartType; label: string; Icon: React.ElementType }[] = [
+  { value: "area", label: "Area", Icon: Activity },
+  { value: "line", label: "Garis", Icon: TrendingUp },
+  { value: "bar", label: "Batang", Icon: BarChart2 },
+];
+
+// Custom tooltip
+const CustomTooltip = ({ active, payload, label }: any) => {
+  if (active && payload && payload.length) {
+    return (
+      <div className="bg-[var(--surface)] border border-[var(--line)] rounded-xl px-3 py-2 shadow-lg text-xs">
+        <p className="text-[var(--muted)] mb-0.5">{label}</p>
+        <p className="font-bold text-emerald-600">
+          {payload[0].value} <span className="font-normal text-[var(--muted)]">lead</span>
+        </p>
+      </div>
+    );
+  }
+  return null;
+};
+
+export default function LeadsAnalyticsChart() {
+  const [period, setPeriod] = useState<Period>("month");
+  const [chartType, setChartType] = useState<ChartType>("area");
+  const [data, setData] = useState<ChartDataPoint[]>([]);
+  const [summary, setSummary] = useState<Summary | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  const fetchData = useCallback(async () => {
+    setLoading(true);
+    try {
+      const res = await fetch(`/api/analytics/leads?period=${period}`);
+      const json = await res.json();
+      if (res.ok && json.data) {
+        setData(json.data.chart);
+        setSummary(json.data.summary);
+      }
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setLoading(false);
+    }
+  }, [period]);
+
+  useEffect(() => {
+    fetchData();
+  }, [fetchData]);
+
+  const currentPeriodCount =
+    period === "today"
+      ? summary?.todayCount
+      : period === "week"
+      ? summary?.thisWeekCount
+      : period === "month"
+      ? summary?.thisMonthCount
+      : summary?.total;
+
+  const renderChart = () => {
+    const commonProps = {
+      data,
+      margin: { top: 4, right: 4, left: -20, bottom: 0 },
+    };
+    const strokeColor = "#10b981";
+    const fillColor = "#10b98120";
+
+    if (chartType === "bar") {
+      return (
+        <BarChart {...commonProps}>
+          <CartesianGrid strokeDasharray="3 3" stroke="var(--line)" vertical={false} />
+          <XAxis
+            dataKey="label"
+            tick={{ fontSize: 10, fill: "var(--muted-fg, #888)" }}
+            axisLine={false}
+            tickLine={false}
+            interval="preserveStartEnd"
+          />
+          <YAxis
+            allowDecimals={false}
+            tick={{ fontSize: 10, fill: "var(--muted-fg, #888)" }}
+            axisLine={false}
+            tickLine={false}
+          />
+          <Tooltip content={<CustomTooltip />} />
+          <Bar
+            dataKey="leads"
+            fill={strokeColor}
+            radius={[6, 6, 0, 0]}
+            maxBarSize={40}
+          />
+        </BarChart>
+      );
+    }
+
+    if (chartType === "line") {
+      return (
+        <LineChart {...commonProps}>
+          <CartesianGrid strokeDasharray="3 3" stroke="var(--line)" vertical={false} />
+          <XAxis
+            dataKey="label"
+            tick={{ fontSize: 10, fill: "var(--muted-fg, #888)" }}
+            axisLine={false}
+            tickLine={false}
+            interval="preserveStartEnd"
+          />
+          <YAxis
+            allowDecimals={false}
+            tick={{ fontSize: 10, fill: "var(--muted-fg, #888)" }}
+            axisLine={false}
+            tickLine={false}
+          />
+          <Tooltip content={<CustomTooltip />} />
+          <Line
+            type="monotone"
+            dataKey="leads"
+            stroke={strokeColor}
+            strokeWidth={2.5}
+            dot={{ fill: strokeColor, r: 3, strokeWidth: 0 }}
+            activeDot={{ r: 5, fill: strokeColor }}
+          />
+        </LineChart>
+      );
+    }
+
+    // Area (default)
+    return (
+      <AreaChart {...commonProps}>
+        <defs>
+          <linearGradient id="leadsGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="5%" stopColor={strokeColor} stopOpacity={0.18} />
+            <stop offset="95%" stopColor={strokeColor} stopOpacity={0} />
+          </linearGradient>
+        </defs>
+        <CartesianGrid strokeDasharray="3 3" stroke="var(--line)" vertical={false} />
+        <XAxis
+          dataKey="label"
+          tick={{ fontSize: 10, fill: "var(--muted-fg, #888)" }}
+          axisLine={false}
+          tickLine={false}
+          interval="preserveStartEnd"
+        />
+        <YAxis
+          allowDecimals={false}
+          tick={{ fontSize: 10, fill: "var(--muted-fg, #888)" }}
+          axisLine={false}
+          tickLine={false}
+        />
+        <Tooltip content={<CustomTooltip />} />
+        <Area
+          type="monotone"
+          dataKey="leads"
+          stroke={strokeColor}
+          strokeWidth={2.5}
+          fill="url(#leadsGrad)"
+          dot={{ fill: strokeColor, r: 3, strokeWidth: 0 }}
+          activeDot={{ r: 5, fill: strokeColor }}
+        />
+      </AreaChart>
+    );
+  };
+
+  return (
+    <div className="border border-[var(--line)] rounded-2xl bg-[var(--surface)] overflow-hidden shadow-xs">
+      {/* Header */}
+      <div className="px-5 pt-5 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)]">
+        <div>
+          <h3 className="text-sm font-extrabold text-[var(--ink)] flex items-center gap-2">
+            <TrendingUp className="w-4 h-4 text-emerald-500" />
+            Analitik Leads
+          </h3>
+          <p className="text-[11px] text-[var(--muted)] mt-0.5">
+            Pantau pertumbuhan prospek bisnis kamu
+          </p>
+        </div>
+
+        {/* Controls */}
+        <div className="flex items-center gap-2 flex-wrap">
+          {/* Period Switcher */}
+          <div className="flex items-center gap-1 bg-[var(--surface-soft)] border border-[var(--line)] rounded-xl p-1">
+            {PERIOD_OPTIONS.map((opt) => (
+              <button
+                key={opt.value}
+                onClick={() => setPeriod(opt.value)}
+                className={`px-2.5 py-1 text-[11px] font-bold rounded-lg transition cursor-pointer ${
+                  period === opt.value
+                    ? "bg-emerald-600 text-white shadow-xs"
+                    : "text-[var(--muted)] hover:text-[var(--ink)]"
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+
+          {/* Chart Type Switcher */}
+          <div className="flex items-center gap-1 bg-[var(--surface-soft)] border border-[var(--line)] rounded-xl p-1">
+            {CHART_OPTIONS.map(({ value, label, Icon }) => (
+              <button
+                key={value}
+                onClick={() => setChartType(value)}
+                title={label}
+                className={`p-1.5 rounded-lg transition cursor-pointer ${
+                  chartType === value
+                    ? "bg-emerald-600 text-white shadow-xs"
+                    : "text-[var(--muted)] hover:text-[var(--ink)]"
+                }`}
+              >
+                <Icon className="w-3.5 h-3.5" />
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Summary Pills */}
+      {summary && (
+        <div className="px-5 py-3 flex items-center gap-4 flex-wrap border-b border-[var(--line)] bg-[var(--surface-soft)]/50">
+          <div className="flex items-center gap-1.5">
+            <span className="text-[11px] text-[var(--muted)] font-medium">Periode ini:</span>
+            <span className="text-sm font-black text-emerald-600">{currentPeriodCount}</span>
+          </div>
+          <div className="w-px h-4 bg-[var(--line)]" />
+          <div className="flex items-center gap-1.5">
+            <span className="text-[11px] text-[var(--muted)] font-medium">Hari ini:</span>
+            <span className="text-sm font-black text-[var(--ink)]">{summary.todayCount}</span>
+          </div>
+          <div className="w-px h-4 bg-[var(--line)]" />
+          <div className="flex items-center gap-1.5">
+            <span className="text-[11px] text-[var(--muted)] font-medium">Total:</span>
+            <span className="text-sm font-black text-[var(--ink)]">{summary.total}</span>
+          </div>
+          {summary.topSite && (
+            <>
+              <div className="w-px h-4 bg-[var(--line)]" />
+              <div className="flex items-center gap-1.5">
+                <Star className="w-3 h-3 text-amber-500" />
+                <span className="text-[11px] text-[var(--muted)] font-medium">Top situs:</span>
+                <span className="text-[11px] font-bold text-[var(--ink)] truncate max-w-[120px]">
+                  {summary.topSite.title}
+                </span>
+                <span className="text-[11px] text-emerald-600 font-bold">({summary.topSite.count})</span>
+              </div>
+            </>
+          )}
+        </div>
+      )}
+
+      {/* Chart */}
+      <div className="px-2 pt-4 pb-3">
+        {loading ? (
+          <div className="h-52 flex items-center justify-center">
+            <div className="flex flex-col items-center gap-2">
+              <div className="w-6 h-6 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin" />
+              <span className="text-xs text-[var(--muted)]">Memuat data...</span>
+            </div>
+          </div>
+        ) : data.length === 0 || data.every((d) => d.leads === 0) ? (
+          <div className="h-52 flex flex-col items-center justify-center gap-2 text-center">
+            <Users className="w-8 h-8 text-[var(--muted)] opacity-40" />
+            <p className="text-xs font-semibold text-[var(--muted)]">Belum ada lead di periode ini</p>
+            <p className="text-[11px] text-[var(--muted)] opacity-70">Lead akan muncul saat ada yang mengisi form di landing page kamu</p>
+          </div>
+        ) : (
+          <ResponsiveContainer width="100%" height={210}>
+            {renderChart()}
+          </ResponsiveContainer>
+        )}
+      </div>
+    </div>
+  );
+}

@@ -144,7 +144,7 @@ async function runFullPhase2Verification() {
   console.log("[Test 5] Site Ownership Security Boundary (Task 2.6)");
   const checkOwnershipGuard = (siteOwnerId: string, currentUserId: string) => {
     if (siteOwnerId !== currentUserId) {
-      return { authorized: false, code: "FORBIDDEN", status: 403, message: "Anda tidak memiliki akses ke situs ini" };
+      return { authorized: false, code: "NOT_FOUND", status: 404, message: "Situs tidak ditemukan" };
     }
     return { authorized: true, code: null, status: 200, message: null };
   };
@@ -153,7 +153,7 @@ async function runFullPhase2Verification() {
   if (!checkUserA.authorized) throw new Error("❌ Owner check failed for User A!");
 
   const checkUserB = checkOwnershipGuard(siteA.userId, userB.id);
-  if (checkUserB.authorized || checkUserB.status !== 403) {
+  if (checkUserB.authorized || checkUserB.status !== 404) {
     throw new Error("❌ SECURITY FAILURE: User B was improperly authorized for User A's site!");
   }
   console.log(`  ✔ Owner Check User A: AUTHORIZED (200 OK)`);

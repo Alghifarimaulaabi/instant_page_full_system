@@ -1,0 +1,393 @@
+"use client";
+
+import React, { useState, useEffect, useRef } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { useRouter, usePathname } from "next/navigation";
+import { useSession, signOut } from "next-auth/react";
+import {
+  LayoutDashboard,
+  Users,
+  Globe,
+  Settings,
+  Shield,
+  Menu,
+  X,
+  Search,
+  Bell,
+  User,
+  LogOut,
+  Sun,
+  Moon,
+  ArrowLeft,
+} from "lucide-react";
+
+export type AdminViewType = "dashboard" | "users" | "website" | "settings";
+
+interface AdminDashboardShellProps {
+  children: React.ReactNode;
+  activeView?: AdminViewType;
+  onViewChange?: (view: AdminViewType) => void;
+}
+
+export default function AdminDashboardShell({
+  children,
+  activeView = "dashboard",
+  onViewChange,
+}: AdminDashboardShellProps) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const { data: session } = useSession();
+
+  // Layout & Theme State
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [isCollapsed, setIsCollapsed] = useState(false);
+  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
+  const [notifMenuOpen, setNotifMenuOpen] = useState(false);
+  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [language, setLanguage] = useState<"id" | "en">("id");
+  const [globalSearch, setGlobalSearch] = useState("");
+
+  const accountMenuRef = useRef<HTMLDivElement>(null);
+  const notifMenuRef = useRef<HTMLDivElement>(null);
+
+  // Restore sidebar collapse state from localStorage
+  useEffect(() => {
+    const savedCollapsed = localStorage.getItem("ip-admin-sidebar-collapsed");
+    if (savedCollapsed === "true") {
+      setIsCollapsed(true);
+    }
+  }, []);
+
+  const toggleCollapse = () => {
+    const nextState = !isCollapsed;
+    setIsCollapsed(nextState);
+    localStorage.setItem("ip-admin-sidebar-collapsed", String(nextState));
+  };
+
+  // Close dropdowns on outside click
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (accountMenuRef.current && !accountMenuRef.current.contains(e.target as Node)) {
+        setAccountMenuOpen(false);
+      }
+      if (notifMenuRef.current && !notifMenuRef.current.contains(e.target as Node)) {
+        setNotifMenuOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  // Theme Sync
+  useEffect(() => {
+    const savedTheme = localStorage.getItem("ip-theme") as "light" | "dark" | null;
+    if (savedTheme) {
+      setTheme(savedTheme);
+      document.documentElement.setAttribute("data-theme", savedTheme);
+    } else {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+  }, []);
+
+  const toggleTheme = () => {
+    const nextTheme = theme === "light" ? "dark" : "light";
+    setTheme(nextTheme);
+    localStorage.setItem("ip-theme", nextTheme);
+    document.documentElement.setAttribute("data-theme", nextTheme);
+  };
+
+  const handleNavClick = (view: AdminViewType) => {
+    setSidebarOpen(false);
+    if (onViewChange) {
+      onViewChange(view);
+    } else {
+      router.push(`/admin?view=${view}`);
+    }
+  };
+
+  return (
+    <div className="admin-app min-h-screen bg-[var(--bg)] text-[var(--ink)] font-sans antialiased">
+      <div className={`client-dashboard-shell ${isCollapsed ? "collapsed" : ""}`}>
+        {/* SUPER ADMIN SIDEBAR */}
+        <aside className={`client-sidebar ${sidebarOpen ? "open" : ""} ${isCollapsed ? "collapsed" : ""} bg-[var(--surface)] border-r border-[var(--line)] flex flex-col justify-between`}>
+          <div>
+            <div className="client-sidebar-head flex items-center justify-between">
+              <Link href="/admin" className="brand flex items-center group" title="instan.page Admin">
+                {/* Logo penuh saat expanded */}
+                <div className="brand-full flex items-center gap-2">
+                  <Image
+                    src="/assets/logo/logo-light.svg"
+                    alt="instan.page"
+                    width={110}
+                    height={26}
+                    className="h-6 w-auto object-contain"
+                    priority
+                  />
+                  <span className="px-2 py-0.5 text-[9px] font-extrabold tracking-wider uppercase bg-amber-500/15 border border-amber-500/30 text-amber-700 dark:text-amber-300 rounded-md shrink-0 flex items-center gap-1">
+                    <Shield className="w-2.5 h-2.5 text-amber-500" />
+                    Admin
+                  </span>
+                </div>
+                {/* Logo ikon saat collapsed */}
+                <div className="brand-compact items-center justify-center hidden">
+                  <Image
+                    src="/assets/logo/fav-icon.svg"
+                    alt="instan.page"
+                    width={32}
+                    height={32}
+                    className="w-8 h-8 object-contain"
+                    priority
+                  />
+                </div>
+              </Link>
+
+              {/* Close Button Mobile */}
+              <button
+                className="md:hidden client-sidebar-close flex items-center justify-center p-2 rounded-xl text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-soft)] transition focus-visible:ring-2 focus-visible:ring-emerald-500"
+                type="button"
+                onClick={() => setSidebarOpen(false)}
+                aria-label="Tutup menu"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* SUPER ADMIN NAVIGATION ITEMS ONLY: Dashboard, Kelola User, Website, Settings */}
+            <nav className="client-sidebar-nav space-y-1">
+              <button
+                type="button"
+                className={activeView === "dashboard" ? "active" : ""}
+                onClick={() => handleNavClick("dashboard")}
+                title="Dashboard"
+              >
+                <span className="nav-icon">
+                  <LayoutDashboard className="w-4 h-4" />
+                </span>
+                <b className="sidebar-label whitespace-nowrap">Dashboard</b>
+              </button>
+
+              <button
+                type="button"
+                className={activeView === "users" ? "active" : ""}
+                onClick={() => handleNavClick("users")}
+                title="Kelola User"
+              >
+                <span className="nav-icon">
+                  <Users className="w-4 h-4" />
+                </span>
+                <b className="sidebar-label whitespace-nowrap">Kelola User</b>
+              </button>
+
+              <button
+                type="button"
+                className={activeView === "website" ? "active" : ""}
+                onClick={() => handleNavClick("website")}
+                title="Website"
+              >
+                <span className="nav-icon">
+                  <Globe className="w-4 h-4" />
+                </span>
+                <b className="sidebar-label whitespace-nowrap">Website</b>
+              </button>
+
+              <button
+                type="button"
+                className={activeView === "settings" ? "active" : ""}
+                onClick={() => handleNavClick("settings")}
+                title="Settings"
+              >
+                <span className="nav-icon">
+                  <Settings className="w-4 h-4" />
+                </span>
+                <b className="sidebar-label whitespace-nowrap">Settings</b>
+              </button>
+            </nav>
+          </div>
+
+          <div>
+            {/* LINK BACK TO CLIENT DASHBOARD */}
+            <div className="px-3 mb-4">
+              <Link
+                href="/dashboard"
+                className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl border border-[var(--line)] bg-[var(--surface-soft)] text-xs font-bold text-[var(--ink)] hover:border-emerald-500 hover:text-emerald-600 transition"
+                title="Ke Client Dashboard"
+              >
+                <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
+                <span className="sidebar-label whitespace-nowrap">Ke Client Dashboard</span>
+              </Link>
+            </div>
+
+            {/* PREFERENCES */}
+            <div className="client-sidebar-preferences pt-4 border-t border-[var(--line)]">
+              <span className="client-sidebar-preferences-title text-[10px] font-extrabold uppercase tracking-wider text-[var(--muted)] block mb-2">
+                Preferensi
+              </span>
+              <div className="preferences-wrapper flex items-center justify-between gap-2">
+                <button
+                  className="language-toggle flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--line)] bg-[var(--surface-soft)] text-xs font-bold text-[var(--ink)] hover:border-emerald-500 transition cursor-pointer"
+                  type="button"
+                  onClick={() => setLanguage(language === "id" ? "en" : "id")}
+                  title={`Bahasa: ${language.toUpperCase()}`}
+                >
+                  <span>{language.toUpperCase()}</span>
+                </button>
+
+                <button
+                  className="client-sidebar-theme flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--line)] bg-[var(--surface-soft)] text-xs font-semibold text-[var(--ink)] hover:border-emerald-500 transition cursor-pointer"
+                  type="button"
+                  onClick={toggleTheme}
+                  title={`Tema: ${theme}`}
+                >
+                  {theme === "light" ? (
+                    <>
+                      <Sun className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                      <span className="sidebar-label">Light</span>
+                    </>
+                  ) : (
+                    <>
+                      <Moon className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                      <span className="sidebar-label">Dark</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        {/* MOBILE BACKDROP */}
+        {sidebarOpen && (
+          <div
+            className="fixed inset-0 z-[110] bg-black/60 backdrop-blur-xs md:hidden"
+            onClick={() => setSidebarOpen(false)}
+          />
+        )}
+
+        {/* MAIN DASHBOARD CONTENT */}
+        <div className="client-dashboard-content min-w-0">
+          {/* TOPBAR HEADER */}
+          <header className="client-topbar sticky top-0 z-40 bg-[var(--surface)]/90 backdrop-blur-md border-b border-[var(--line)] px-4 md:px-8 py-3.5 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-2">
+              <button
+                className="md:hidden p-2 rounded-xl border border-[var(--line)] text-[var(--ink)] bg-[var(--surface-soft)] hover:bg-[var(--line)] transition cursor-pointer"
+                type="button"
+                onClick={() => setSidebarOpen(!sidebarOpen)}
+                aria-label="Buka menu navigasi"
+              >
+                <Menu className="w-5 h-5" />
+              </button>
+
+              <button
+                className="hidden md:flex p-2 rounded-xl border border-[var(--line)] text-[var(--ink)] bg-[var(--surface-soft)] hover:bg-emerald-500/10 hover:border-emerald-500 transition cursor-pointer"
+                type="button"
+                onClick={toggleCollapse}
+                aria-label={isCollapsed ? "Perluas Sidebar" : "Perkecil Sidebar"}
+                title={isCollapsed ? "Perluas Sidebar" : "Perkecil Sidebar"}
+              >
+                <Menu className="w-4 h-4 text-[var(--ink)]" />
+              </button>
+            </div>
+
+            {/* Global Search Input */}
+            <div className="client-search flex-1 max-w-md bg-[var(--surface-soft)] border border-[var(--line)] rounded-xl px-3 py-2 flex items-center gap-2 focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-500/20 transition">
+              <Search className="w-4 h-4 text-[var(--muted)] shrink-0" />
+              <input
+                type="search"
+                placeholder="Cari user, email, atau website..."
+                value={globalSearch}
+                onChange={(e) => setGlobalSearch(e.target.value)}
+                className="w-full bg-transparent text-xs text-[var(--ink)] outline-none placeholder:text-[var(--muted)]"
+              />
+            </div>
+
+            <div className="client-topbar-actions flex items-center gap-3">
+              {/* Notification Menu */}
+              <div className="relative" ref={notifMenuRef}>
+                <button
+                  className="p-2.5 rounded-xl border border-[var(--line)] text-[var(--ink)] bg-[var(--surface-soft)] hover:bg-emerald-500/10 transition relative cursor-pointer"
+                  type="button"
+                  onClick={() => setNotifMenuOpen(!notifMenuOpen)}
+                  aria-label="Notifikasi Super Admin"
+                >
+                  <Bell className="w-4 h-4 text-[var(--ink)]" />
+                  <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-amber-500 rounded-full" />
+                </button>
+
+                {notifMenuOpen && (
+                  <div className="absolute right-0 top-full mt-2 w-72 bg-[var(--surface)] border border-[var(--line)] rounded-2xl shadow-xl p-4 z-50 text-xs space-y-3 animate-in zoom-in-95 duration-150">
+                    <div className="flex justify-between items-center border-b border-[var(--line)] pb-2">
+                      <strong className="text-[var(--ink)] font-bold">Notifikasi Superadmin</strong>
+                      <span className="text-[10px] text-[var(--muted)]">Sistem Log</span>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="p-2.5 rounded-xl bg-amber-500/10 text-amber-900 dark:text-amber-200 border border-amber-500/20 flex items-start gap-2">
+                        <Shield className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+                        <div>
+                          <strong>Mode Superadmin Aktif</strong> Akses penuh ke manajemen user dan moderasi website.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* User Account Menu */}
+              <div className="client-account relative" ref={accountMenuRef}>
+                <button
+                  className="client-account-button flex items-center gap-2 px-3 py-1.5 rounded-xl border border-amber-500/30 bg-amber-500/10 text-[var(--ink)] text-xs font-semibold hover:border-amber-500 transition cursor-pointer"
+                  type="button"
+                  onClick={() => setAccountMenuOpen(!accountMenuOpen)}
+                >
+                  <div className="w-7 h-7 rounded-lg bg-amber-600 text-white flex items-center justify-center font-extrabold text-xs shrink-0">
+                    {session?.user?.name?.[0]?.toUpperCase() || "A"}
+                  </div>
+                  <div className="hidden sm:flex flex-col text-left">
+                    <span className="max-w-[100px] truncate text-xs font-bold leading-tight">{session?.user?.name || "Admin"}</span>
+                    <span className="text-[9px] text-amber-700 dark:text-amber-400 font-extrabold uppercase leading-none">Superadmin</span>
+                  </div>
+                </button>
+
+                {accountMenuOpen && (
+                  <div className="client-account-menu absolute right-0 top-full mt-2 w-48 bg-[var(--surface)] border border-[var(--line)] rounded-2xl shadow-xl p-2 z-50 text-xs space-y-1 animate-in zoom-in-95 duration-150">
+                    <button
+                      onClick={() => {
+                        setAccountMenuOpen(false);
+                        handleNavClick("settings");
+                      }}
+                      className="w-full text-left px-3 py-2 rounded-xl hover:bg-[var(--surface-soft)] text-[var(--ink)] font-medium transition flex items-center gap-2 cursor-pointer"
+                    >
+                      <Settings className="w-3.5 h-3.5 text-[var(--muted)]" />
+                      Pengaturan Admin
+                    </button>
+                    <Link
+                      href="/dashboard"
+                      onClick={() => setAccountMenuOpen(false)}
+                      className="w-full text-left px-3 py-2 rounded-xl hover:bg-[var(--surface-soft)] text-[var(--ink)] font-medium transition flex items-center gap-2 cursor-pointer"
+                    >
+                      <User className="w-3.5 h-3.5 text-[var(--muted)]" />
+                      Client Dashboard
+                    </Link>
+                    <hr className="my-1 border-[var(--line)]" />
+                    <button
+                      onClick={() => signOut({ callbackUrl: window.location.origin + "/login" })}
+                      className="w-full text-left px-3 py-2 rounded-xl hover:bg-rose-500/10 text-rose-600 dark:text-rose-400 font-semibold transition flex items-center gap-2 cursor-pointer"
+                    >
+                      <LogOut className="w-3.5 h-3.5" />
+                      Keluar Akun
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
+          </header>
+
+          {/* MAIN CONTENT AREA */}
+          <main className="client-main px-4 md:px-8 py-6 md:py-8">
+            {children}
+          </main>
+        </div>
+      </div>
+    </div>
+  );
+}

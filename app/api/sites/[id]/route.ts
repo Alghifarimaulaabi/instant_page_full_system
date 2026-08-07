@@ -10,6 +10,14 @@ const updateSiteSchema = z.object({
   themeId: z.string().optional(),
   themeOverrides: z.record(z.string(), z.unknown()).optional(),
   draftData: z.record(z.string(), z.unknown()).optional(),
+  // SEO Fields
+  seoTitle: z.string().max(60, "SEO Title maksimal 60 karakter").optional().nullable(),
+  seoDescription: z.string().max(160, "Meta description maksimal 160 karakter").optional().nullable(),
+  seoKeywords: z.string().optional().nullable(),
+  seoOgImage: z.string().url("URL gambar OG harus valid").optional().nullable().or(z.literal("")),
+  // Social media
+  socialWhatsapp: z.string().optional().nullable(),
+  socialInstagram: z.string().optional().nullable(),
 });
 
 // GET /api/sites/:id - Get single site details (owner only)
@@ -57,7 +65,7 @@ export async function PUT(
       );
     }
 
-    const { title, themeId, themeOverrides, draftData } = validation.data;
+    const { title, themeId, themeOverrides, draftData, seoTitle, seoDescription, seoKeywords, seoOgImage, socialWhatsapp, socialInstagram } = validation.data;
 
     const updateData: Record<string, unknown> = {};
     if (title !== undefined) updateData.title = title;
@@ -66,6 +74,13 @@ export async function PUT(
       updateData.themeOverrides = JSON.parse(JSON.stringify(themeOverrides));
     if (draftData !== undefined)
       updateData.draftData = JSON.parse(JSON.stringify(draftData));
+    // SEO fields
+    if (seoTitle !== undefined) updateData.seoTitle = seoTitle;
+    if (seoDescription !== undefined) updateData.seoDescription = seoDescription;
+    if (seoKeywords !== undefined) updateData.seoKeywords = seoKeywords;
+    if (seoOgImage !== undefined) updateData.seoOgImage = seoOgImage || null;
+    if (socialWhatsapp !== undefined) updateData.socialWhatsapp = socialWhatsapp;
+    if (socialInstagram !== undefined) updateData.socialInstagram = socialInstagram;
 
     const updatedSite = await prisma.site.update({
       where: { id },

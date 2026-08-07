@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect, use } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useSession } from "next-auth/react";
 import PuckEditorClient from "@/components/Landing/editor/PuckEditorClient";
 
 interface Site {
@@ -21,11 +23,20 @@ export default function EditorPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  const router = useRouter();
+  const { status } = useSession();
   const { id } = use(params);
 
   const [site, setSite] = useState<Site | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  // Redirect if unauthenticated
+  useEffect(() => {
+    if (status === "unauthenticated") {
+      router.push("/login");
+    }
+  }, [status, router]);
 
   // Fetch site details from GET /api/sites/:id
   useEffect(() => {

@@ -67,6 +67,7 @@ services:
       - MINIO_ACCESS_KEY=admin
       - MINIO_SECRET_KEY=password123
       - MINIO_BUCKET=instanpage
+      - INTERNAL_API_SECRET=dev-secret-key-32-chars-minimum-length
     depends_on:
       postgres:
         condition: service_healthy
@@ -75,6 +76,26 @@ services:
     profiles:
       - fullstack
 
+  caddy:
+    image: caddy:2-alpine
+    container_name: instanpage-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - app
+    profiles:
+      - fullstack
+
 volumes:
   postgres_data:
   minio_data:
+  caddy_data:
+  caddy_config:
+
