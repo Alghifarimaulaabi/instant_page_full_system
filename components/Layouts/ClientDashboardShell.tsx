@@ -48,6 +48,7 @@ export default function ClientDashboardShell({
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const [notifMenuOpen, setNotifMenuOpen] = useState(false);
+  const [showLogoutModal, setShowLogoutModal] = useState(false);
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [language, setLanguage] = useState<"id" | "en">("id");
   const [globalSearch, setGlobalSearch] = useState("");
@@ -519,7 +520,10 @@ export default function ClientDashboardShell({
                     </button>
                     <hr className="my-1 border-[var(--line)]" />
                     <button
-                      onClick={() => signOut({ callbackUrl: window.location.origin + "/login" })}
+                      onClick={() => {
+                        setAccountMenuOpen(false);
+                        setShowLogoutModal(true);
+                      }}
                       className="w-full text-left px-3 py-2 rounded-xl hover:bg-rose-500/10 text-rose-600 dark:text-rose-400 font-semibold transition flex items-center gap-2 cursor-pointer"
                     >
                       <LogOut className="w-3.5 h-3.5" />
@@ -536,6 +540,46 @@ export default function ClientDashboardShell({
           </main>
         </div>
       </div>
+
+      {/* MODAL POPUP KONFIRMASI LOGOUT */}
+      {showLogoutModal && (
+        <div className="fixed inset-0 z-[200] bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-150">
+          <div className="bg-[var(--surface)] border border-[var(--line)] w-full max-w-md rounded-2xl p-6 shadow-2xl space-y-4 text-left">
+            <div className="flex items-center gap-3 text-rose-600 dark:text-rose-400">
+              <div className="p-2 rounded-xl bg-rose-500/10 border border-rose-500/20">
+                <LogOut className="w-5 h-5" />
+              </div>
+              <h3 className="text-base font-black text-[var(--ink)] tracking-tight">
+                Konfirmasi Keluar Akun
+              </h3>
+            </div>
+
+            <p className="text-xs text-[var(--muted)] leading-relaxed font-medium">
+              Apakah Anda yakin ingin keluar dari akun InstanPage Anda? Anda perlu login kembali untuk mengakses dashboard.
+            </p>
+
+            <div className="flex items-center justify-end gap-2 pt-3 border-t border-[var(--line)]">
+              <button
+                type="button"
+                onClick={() => setShowLogoutModal(false)}
+                className="px-4 py-2 text-xs font-bold border border-[var(--line)] rounded-xl text-[var(--ink)] bg-[var(--surface-soft)] hover:bg-[var(--line)] transition cursor-pointer"
+              >
+                Batal
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setShowLogoutModal(false);
+                  signOut({ redirectTo: "/login" });
+                }}
+                className="px-4 py-2 text-xs font-bold rounded-xl text-white bg-rose-600 hover:bg-rose-700 transition cursor-pointer"
+              >
+                Ya, Keluar
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

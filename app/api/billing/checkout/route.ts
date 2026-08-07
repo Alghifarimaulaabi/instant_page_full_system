@@ -63,12 +63,23 @@ export async function POST(req: NextRequest) {
       },
     });
 
+    const originHeader = req.headers.get("origin") || req.headers.get("referer");
+    let originUrl: string | undefined;
+    if (originHeader) {
+      try {
+        originUrl = new URL(originHeader).origin;
+      } catch (e) {
+        /* ignore invalid url */
+      }
+    }
+
     // Panggil Midtrans Snap SDK untuk membuat token transaksi
     const { snapToken, snapUrl } = await createSnapTransaction({
       orderId: midtransOrderId,
       amount: planConfig.price,
       customerName: session.user.name || session.user.email,
       customerEmail: session.user.email,
+      originUrl,
       itemDetails: [
         {
           id: planConfig.id,

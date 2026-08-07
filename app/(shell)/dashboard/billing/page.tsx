@@ -158,8 +158,16 @@ export default function BillingDashboardPage() {
       const orderId = urlParams.get("order_id");
       const status = urlParams.get("status");
 
-      if (orderId || status === "success" || status === "finish") {
-        syncStatusAndRefresh(orderId || undefined, "Pembayaran berhasil diproses!");
+      if (orderId || status) {
+        if (status === "unfinish") {
+          syncStatusAndRefresh(orderId || undefined);
+          setErrorMessage("Pembayaran belum diselesaikan. Silakan lanjutkan pembayaran Anda.");
+        } else if (status === "error") {
+          syncStatusAndRefresh(orderId || undefined);
+          setErrorMessage("Pembayaran gagal atau dibatalkan.");
+        } else if (status === "success" || status === "finish" || orderId) {
+          syncStatusAndRefresh(orderId || undefined, "Pembayaran berhasil diproses dan paket langganan aktif!");
+        }
         window.history.replaceState({}, "", window.location.pathname);
       }
     }

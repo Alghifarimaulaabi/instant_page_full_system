@@ -32,6 +32,7 @@ export interface CreateSnapTransactionParams {
   customerName?: string | null;
   customerEmail: string;
   itemDetails: SnapTransactionItem[];
+  originUrl?: string;
 }
 
 export async function createSnapTransaction(params: CreateSnapTransactionParams): Promise<{
@@ -39,10 +40,16 @@ export async function createSnapTransaction(params: CreateSnapTransactionParams)
   snapUrl: string;
 }> {
   const snap = getMidtransSnap();
-  const baseUrl =
-    process.env.AUTH_URL ||
+
+  // Dynamic Base URL detection (Prioritize originUrl from request header, then NEXT_PUBLIC_APP_URL / VERCEL_URL)
+  const rawBaseUrl =
+    params.originUrl ||
     process.env.NEXT_PUBLIC_APP_URL ||
+    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : null) ||
+    (process.env.AUTH_URL && !process.env.AUTH_URL.includes("localhost") ? process.env.AUTH_URL : null) ||
     "http://localhost:3000";
+
+  const baseUrl = rawBaseUrl.replace(/\/$/, "");
 
   const parameter = {
     transaction_details: {
@@ -59,6 +66,8 @@ export async function createSnapTransaction(params: CreateSnapTransactionParams)
     item_details: params.itemDetails,
     callbacks: {
       finish: `${baseUrl}/dashboard/billing?status=success&order_id=${params.orderId}`,
+      unfinish: `${baseUrl}/dashboard/billing?status=unfinish&order_id=${params.orderId}`,
+      error: `${baseUrl}/dashboard/billing?status=error&order_id=${params.orderId}`,
     },
   };
 
