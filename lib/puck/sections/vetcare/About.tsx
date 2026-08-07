@@ -123,7 +123,7 @@ export const aboutComponents: Config["components"] = {
 
               <div className="overlay-bottom">
                 <h3 className="overlay-heading">{leftOverlayHeading}</h3>
-                <a className="btn-primary-orange overlay-cta" href={leftCtaHref}>
+                <a className="btn-primary-orange overlay-cta open-booking-modal" href={leftCtaHref}>
                   {leftCtaLabel}
                 </a>
               </div>

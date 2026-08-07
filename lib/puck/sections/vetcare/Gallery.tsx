@@ -149,7 +149,7 @@ export const galleryComponents: Config["components"] = {
                     <div className="banner-header-content">
                       <span className="category-tag">{slide.categoryTag}</span>
                       <h2 className="banner-title">{slide.title}</h2>
-                      <a className="btn-primary-orange" href={slide.buttonHref}>
+                      <a className="btn-primary-orange open-booking-modal" href={slide.buttonHref}>
                         {slide.buttonLabel}
                       </a>
                     </div>

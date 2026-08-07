@@ -82,7 +82,7 @@ export const heroComponents: Config["components"] = {
         {
           title: "Professional Medical & Surgical Expertise",
           videoThumbUrl: "/assets/doctor_josh.jpg",
-          videoUrl: "https://www.youtube-nocookie.com/embed/L_LUpnjgPso",
+          videoUrl: "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ",
           videoTitle: "Advanced Diagnostics",
           videoDesc: "State-of-the-art laboratory testing & digital X-ray diagnostics.",
         },
@@ -121,31 +121,33 @@ export const heroComponents: Config["components"] = {
 
               <div className="hero-slides-wrapper">
                 <div className="hero-slide-item active" data-hero-slide={activeIndex}>
-                  <h1 className="hero-title">{current?.title}</h1>
+                  {current?.title && <h1 className="hero-title">{current.title}</h1>}
 
-                  <div className="video-glass-card">
-                    <div className="video-thumb">
-                      <img src={current?.videoThumbUrl} alt={current?.videoTitle} />
-                      <button
-                        className="play-btn openVideoModalBtn"
-                        aria-label="Play Video"
-                        onClick={() => setVideoSrc(`${current?.videoUrl}?autoplay=1`)}
-                      >
-                        <svg viewBox="0 0 24 24" fill="currentColor">
-                          <path d="M8 5v14l11-7z" />
-                        </svg>
-                      </button>
+                  {current?.videoUrl && current?.videoThumbUrl && (
+                    <div className="video-glass-card">
+                      <div className="video-thumb">
+                        <img src={current.videoThumbUrl} alt={current.videoTitle} />
+                        <button
+                          className="play-btn openVideoModalBtn"
+                          aria-label="Play Video"
+                          onClick={() => setVideoSrc(`${current.videoUrl}?autoplay=1`)}
+                        >
+                          <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M8 5v14l11-7z" />
+                          </svg>
+                        </button>
+                      </div>
+                      <div className="video-info">
+                        <h3>{current.videoTitle}</h3>
+                        <p>{current.videoDesc}</p>
+                      </div>
                     </div>
-                    <div className="video-info">
-                      <h3>{current?.videoTitle}</h3>
-                      <p>{current?.videoDesc}</p>
-                    </div>
-                  </div>
+                  )}
                 </div>
               </div>
 
               <div className="hero-cta-group">
-                <a className="btn-book-consult" href={ctaHref}>
+                <a className="btn-book-consult open-booking-modal" href={ctaHref}>
                   <span>{ctaLabel}</span>
                   <span className="arrow-circle">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
