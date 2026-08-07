@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma";
 import type { Data } from "@puckeditor/core";
 import PuckRenderClient from "@/components/public/PuckRenderClient";
 import SiteSuspendedTakedown from "@/components/public/SiteSuspendedTakedown";
+import GlobalLeadModal from "@/components/public/GlobalLeadModal";
 
 interface PublicPageProps {
   params: Promise<{ slug: string }>;
@@ -29,6 +30,11 @@ const getPublicSiteBySlug = async (slug: string) => {
           publishedData: true,
           publishedAt: true,
           updatedAt: true,
+          // SEO fields
+          seoTitle: true,
+          seoDescription: true,
+          seoKeywords: true,
+          seoOgImage: true,
         },
       });
     },
@@ -67,17 +73,21 @@ export async function generateMetadata({ params }: PublicPageProps): Promise<Met
   }
 
   const baseUrl = getBaseUrl();
-  const pageTitle = site.title || "InstanPage Site";
+  const pageTitle = site.seoTitle || site.title || "InstanPage Site";
   const puckData = site.publishedData as unknown as Data | null;
   const rootProps = puckData?.root?.props as { title?: string; description?: string } | undefined;
   const description =
+    site.seoDescription ||
     rootProps?.description ||
-    `Landing page resmi ${pageTitle}. Dibuat dan dipublikasikan dengan InstanPage.`;
+    `Landing page resmi ${site.title}. Dibuat dan dipublikasikan dengan InstanPage.`;
+  const keywords = site.seoKeywords || undefined;
+  const ogImage = site.seoOgImage || undefined;
 
   return {
     metadataBase: new URL(baseUrl),
     title: pageTitle,
     description,
+    keywords,
     alternates: {
       canonical: `/${site.slug}`,
     },
@@ -88,11 +98,13 @@ export async function generateMetadata({ params }: PublicPageProps): Promise<Met
       siteName: "InstanPage",
       locale: "id_ID",
       type: "website",
+      ...(ogImage ? { images: [{ url: ogImage, width: 1200, height: 630, alt: pageTitle }] } : {}),
     },
     twitter: {
       card: "summary_large_image",
       title: pageTitle,
       description,
+      ...(ogImage ? { images: [ogImage] } : {}),
     },
     robots: {
       index: true,
@@ -136,5 +148,10 @@ export default async function PublicSlugPage({ params }: PublicPageProps) {
 
   const publishedData = site.publishedData as unknown as Data;
 
-  return <PuckRenderClient data={publishedData} />;
+  return (
+    <>
+      <PuckRenderClient data={publishedData} />
+      <GlobalLeadModal siteId={site.id} />
+    </>
+  );
 }

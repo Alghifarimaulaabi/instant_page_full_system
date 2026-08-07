@@ -1,4 +1,5 @@
 import type { Config } from "@puckeditor/core";
+import { InlineText } from "../InlineText";
 
 export const extrasSections: Config["components"] = {
     TestimonialsSection: {
@@ -21,36 +22,53 @@ export const extrasSections: Config["components"] = {
         name2: "David Miller",
         pet2: "Owner of Luna (Dog)",
       },
-      render: ({ title, quote1, name1, pet1, quote2, name2, pet2 }) => (
-        <section className="section" style={{ background: "#ffffff", padding: "80px 0" }}>
-          <div className="container">
-            <h2 className="section-title" style={{ textAlign: "center", marginBottom: 50 }}>{title}</h2>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 30 }}>
-              <div style={{ background: "var(--bg-cream)", padding: 32, borderRadius: "28px", border: "1px dashed var(--border-dashed)" }}>
-                <div className="stars" style={{ marginBottom: 14 }}>
-                  <i className="fa-solid fa-star" /><i className="fa-solid fa-star" /><i className="fa-solid fa-star" /><i className="fa-solid fa-star" /><i className="fa-solid fa-star" />
+      render: ({ title, quote1, name1, pet1, quote2, name2, pet2, puck, id }: any) => {
+        const componentId = id || puck?.id;
+        return (
+          <section className="section" style={{ background: "#ffffff", padding: "80px 0" }}>
+            <div className="container">
+              <h2 className="section-title" style={{ textAlign: "center", marginBottom: 50 }}>
+                <InlineText id={componentId} propName="title" value={title} tag="span" />
+              </h2>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 30 }}>
+                <div style={{ background: "var(--bg-cream)", padding: 32, borderRadius: "28px", border: "1px dashed var(--border-dashed)" }}>
+                  <div className="stars" style={{ marginBottom: 14 }}>
+                    <i className="fa-solid fa-star" /><i className="fa-solid fa-star" /><i className="fa-solid fa-star" /><i className="fa-solid fa-star" /><i className="fa-solid fa-star" />
+                  </div>
+                  <p style={{ fontSize: "1rem", color: "var(--dark-brown)", fontStyle: "italic", lineHeight: 1.6, marginBottom: 20 }}>
+                    "<InlineText id={componentId} propName="quote1" value={quote1} tag="span" multiline />"
+                  </p>
+                  <div>
+                    <h4 style={{ fontWeight: 800, color: "var(--dark-brown)" }}>
+                      <InlineText id={componentId} propName="name1" value={name1} tag="span" />
+                    </h4>
+                    <span style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>
+                      <InlineText id={componentId} propName="pet1" value={pet1} tag="span" />
+                    </span>
+                  </div>
                 </div>
-                <p style={{ fontSize: "1rem", color: "var(--dark-brown)", fontStyle: "italic", lineHeight: 1.6, marginBottom: 20 }}>"{quote1}"</p>
-                <div>
-                  <h4 style={{ fontWeight: 800, color: "var(--dark-brown)" }}>{name1}</h4>
-                  <span style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>{pet1}</span>
-                </div>
-              </div>
 
-              <div style={{ background: "var(--bg-cream)", padding: 32, borderRadius: "28px", border: "1px dashed var(--border-dashed)" }}>
-                <div className="stars" style={{ marginBottom: 14 }}>
-                  <i className="fa-solid fa-star" /><i className="fa-solid fa-star" /><i className="fa-solid fa-star" /><i className="fa-solid fa-star" /><i className="fa-solid fa-star" />
-                </div>
-                <p style={{ fontSize: "1rem", color: "var(--dark-brown)", fontStyle: "italic", lineHeight: 1.6, marginBottom: 20 }}>"{quote2}"</p>
-                <div>
-                  <h4 style={{ fontWeight: 800, color: "var(--dark-brown)" }}>{name2}</h4>
-                  <span style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>{pet2}</span>
+                <div style={{ background: "var(--bg-cream)", padding: 32, borderRadius: "28px", border: "1px dashed var(--border-dashed)" }}>
+                  <div className="stars" style={{ marginBottom: 14 }}>
+                    <i className="fa-solid fa-star" /><i className="fa-solid fa-star" /><i className="fa-solid fa-star" /><i className="fa-solid fa-star" /><i className="fa-solid fa-star" />
+                  </div>
+                  <p style={{ fontSize: "1rem", color: "var(--dark-brown)", fontStyle: "italic", lineHeight: 1.6, marginBottom: 20 }}>
+                    "<InlineText id={componentId} propName="quote2" value={quote2} tag="span" multiline />"
+                  </p>
+                  <div>
+                    <h4 style={{ fontWeight: 800, color: "var(--dark-brown)" }}>
+                      <InlineText id={componentId} propName="name2" value={name2} tag="span" />
+                    </h4>
+                    <span style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>
+                      <InlineText id={componentId} propName="pet2" value={pet2} tag="span" />
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        </section>
-      ),
+          </section>
+        );
+      },
     },
 
     FAQSection: {
@@ -73,38 +91,49 @@ export const extrasSections: Config["components"] = {
         q3: "What vaccinations does my new puppy or kitten need?",
         a3: "Puppies and kittens require a series of core vaccinations starting at 6-8 weeks of age, followed by booster shots.",
       },
-      render: ({ title, q1, a1, q2, a2, q3, a3 }) => (
-        <section className="section" style={{ background: "var(--bg-cream-darker)", padding: "80px 0" }}>
-          <div className="container" style={{ maxWidth: 800 }}>
-            <h2 className="section-title" style={{ textAlign: "center", marginBottom: 40 }}>{title}</h2>
-            <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-              <div style={{ background: "#ffffff", padding: 24, borderRadius: "20px", boxShadow: "var(--shadow-sm)" }}>
-                <h4 style={{ fontSize: "1.1rem", fontWeight: 800, color: "var(--dark-brown)", marginBottom: 8 }}>
-                  <i className="fa-solid fa-circle-question" style={{ color: "var(--primary-gold)", marginRight: 10 }} />
-                  {q1}
-                </h4>
-                <p style={{ color: "var(--text-muted)", fontSize: "0.95rem", lineHeight: 1.5, paddingLeft: 28 }}>{a1}</p>
-              </div>
+      render: ({ title, q1, a1, q2, a2, q3, a3, puck, id }: any) => {
+        const componentId = id || puck?.id;
+        return (
+          <section className="section" style={{ background: "var(--bg-cream-darker)", padding: "80px 0" }}>
+            <div className="container" style={{ maxWidth: 800 }}>
+              <h2 className="section-title" style={{ textAlign: "center", marginBottom: 40 }}>
+                <InlineText id={componentId} propName="title" value={title} tag="span" />
+              </h2>
+              <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+                <div style={{ background: "#ffffff", padding: 24, borderRadius: "20px", boxShadow: "var(--shadow-sm)" }}>
+                  <h4 style={{ fontSize: "1.1rem", fontWeight: 800, color: "var(--dark-brown)", marginBottom: 8 }}>
+                    <i className="fa-solid fa-circle-question" style={{ color: "var(--primary-gold)", marginRight: 10 }} />
+                    <InlineText id={componentId} propName="q1" value={q1} tag="span" />
+                  </h4>
+                  <p style={{ color: "var(--text-muted)", fontSize: "0.95rem", lineHeight: 1.5, paddingLeft: 28 }}>
+                    <InlineText id={componentId} propName="a1" value={a1} tag="span" multiline />
+                  </p>
+                </div>
 
-              <div style={{ background: "#ffffff", padding: 24, borderRadius: "20px", boxShadow: "var(--shadow-sm)" }}>
-                <h4 style={{ fontSize: "1.1rem", fontWeight: 800, color: "var(--dark-brown)", marginBottom: 8 }}>
-                  <i className="fa-solid fa-circle-question" style={{ color: "var(--primary-gold)", marginRight: 10 }} />
-                  {q2}
-                </h4>
-                <p style={{ color: "var(--text-muted)", fontSize: "0.95rem", lineHeight: 1.5, paddingLeft: 28 }}>{a2}</p>
-              </div>
+                <div style={{ background: "#ffffff", padding: 24, borderRadius: "20px", boxShadow: "var(--shadow-sm)" }}>
+                  <h4 style={{ fontSize: "1.1rem", fontWeight: 800, color: "var(--dark-brown)", marginBottom: 8 }}>
+                    <i className="fa-solid fa-circle-question" style={{ color: "var(--primary-gold)", marginRight: 10 }} />
+                    <InlineText id={componentId} propName="q2" value={q2} tag="span" />
+                  </h4>
+                  <p style={{ color: "var(--text-muted)", fontSize: "0.95rem", lineHeight: 1.5, paddingLeft: 28 }}>
+                    <InlineText id={componentId} propName="a2" value={a2} tag="span" multiline />
+                  </p>
+                </div>
 
-              <div style={{ background: "#ffffff", padding: 24, borderRadius: "20px", boxShadow: "var(--shadow-sm)" }}>
-                <h4 style={{ fontSize: "1.1rem", fontWeight: 800, color: "var(--dark-brown)", marginBottom: 8 }}>
-                  <i className="fa-solid fa-circle-question" style={{ color: "var(--primary-gold)", marginRight: 10 }} />
-                  {q3}
-                </h4>
-                <p style={{ color: "var(--text-muted)", fontSize: "0.95rem", lineHeight: 1.5, paddingLeft: 28 }}>{a3}</p>
+                <div style={{ background: "#ffffff", padding: 24, borderRadius: "20px", boxShadow: "var(--shadow-sm)" }}>
+                  <h4 style={{ fontSize: "1.1rem", fontWeight: 800, color: "var(--dark-brown)", marginBottom: 8 }}>
+                    <i className="fa-solid fa-circle-question" style={{ color: "var(--primary-gold)", marginRight: 10 }} />
+                    <InlineText id={componentId} propName="q3" value={q3} tag="span" />
+                  </h4>
+                  <p style={{ color: "var(--text-muted)", fontSize: "0.95rem", lineHeight: 1.5, paddingLeft: 28 }}>
+                    <InlineText id={componentId} propName="a3" value={a3} tag="span" multiline />
+                  </p>
+                </div>
               </div>
             </div>
-          </div>
-        </section>
-      ),
+          </section>
+        );
+      },
     },
 
     TickerRibbon: {
@@ -115,23 +144,26 @@ export const extrasSections: Config["components"] = {
       defaultProps: {
         text: "BOOK FOR ONLINE APPOINTMENT",
       },
-      render: ({ text }) => (
-        <div className="ticker-ribbon">
-          <div className="ticker-track">
-            <div className="ticker-item">
-              <span>{text}</span> <span className="star">✦</span>
-              <span>{text}</span> <span className="star">✦</span>
-              <span>{text}</span> <span className="star">✦</span>
-              <span>{text}</span> <span className="star">✦</span>
-            </div>
-            <div className="ticker-item">
-              <span>{text}</span> <span className="star">✦</span>
-              <span>{text}</span> <span className="star">✦</span>
-              <span>{text}</span> <span className="star">✦</span>
-              <span>{text}</span> <span className="star">✦</span>
+      render: ({ text, puck, id }: any) => {
+        const componentId = id || puck?.id;
+        return (
+          <div className="ticker-ribbon">
+            <div className="ticker-track">
+              <div className="ticker-item">
+                <InlineText id={componentId} propName="text" value={text} tag="span" /> <span className="star">✦</span>
+                <span>{text}</span> <span className="star">✦</span>
+                <span>{text}</span> <span className="star">✦</span>
+                <span>{text}</span> <span className="star">✦</span>
+              </div>
+              <div className="ticker-item">
+                <span>{text}</span> <span className="star">✦</span>
+                <span>{text}</span> <span className="star">✦</span>
+                <span>{text}</span> <span className="star">✦</span>
+                <span>{text}</span> <span className="star">✦</span>
+              </div>
             </div>
           </div>
-        </div>
-      ),
+        );
+      },
     },
 };

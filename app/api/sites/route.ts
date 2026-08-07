@@ -6,6 +6,7 @@ import { prisma } from "@/lib/prisma";
 import { successResponse, errorResponse } from "@/lib/api-response";
 import { buildInitialPuckData } from "@/lib/domain/content-packs";
 import { logActivity } from "@/lib/activity-logger";
+import { checkSiteQuota } from "@/lib/domain/plans";
 
 const createSiteSchema = z.object({
   title: z.string().min(1, "Judul situs wajib diisi"),
@@ -72,6 +73,15 @@ export async function POST(req: NextRequest) {
 
     if (!session?.user?.id) {
       return errorResponse("UNAUTHORIZED", "Anda harus login terlebih dahulu", 401);
+    }
+
+    const quotaCheck = await checkSiteQuota(session.user.id);
+    if (!quotaCheck.allowed) {
+      return errorResponse(
+        "QUOTA_EXCEEDED",
+        `Batas jumlah pembuatan situs untuk paket Anda (${quotaCheck.plan.name}) telah tercapai (maksimal ${quotaCheck.limit} situs). Silakan tingkatkan paket langganan Anda.`,
+        402
+      );
     }
 
     const body = await req.json();

@@ -1,4 +1,5 @@
 import type { Config } from "@puckeditor/core";
+import { InlineText } from "../InlineText";
 
 export const layoutSections: Config["components"] = {
     Header: {
@@ -47,41 +48,50 @@ export const layoutSections: Config["components"] = {
         navLink5Href,
         contactLabel,
         cartBadgeCount,
-      }) => (
-        <header className="header" id="header">
-          <div className="container navbar">
-            <a href="#" className="logo" id="site-logo">
-              <div className="logo-paw">
-                <i className="fa-solid fa-paw" />
+        puck,
+        id,
+      }: any) => {
+        const componentId = id || puck?.id;
+        return (
+          <header className="header" id="header">
+            <div className="container navbar">
+              <a href="#" className="logo" id="site-logo">
+                <div className="logo-paw">
+                  <i className="fa-solid fa-paw" />
+                </div>
+                <span>
+                  <InlineText id={componentId} propName="logoText" value={logoText} tag="span" />
+                </span>
+              </a>
+
+              <ul className="nav-links" id="nav-menu">
+                <li><a href={navLink1Href} className="nav-link active"><InlineText id={componentId} propName="navLink1" value={navLink1} tag="span" /></a></li>
+                <li><a href={navLink2Href} className="nav-link"><InlineText id={componentId} propName="navLink2" value={navLink2} tag="span" /></a></li>
+                <li><a href={navLink3Href} className="nav-link"><InlineText id={componentId} propName="navLink3" value={navLink3} tag="span" /></a></li>
+                <li><a href={navLink4Href} className="nav-link"><InlineText id={componentId} propName="navLink4" value={navLink4} tag="span" /></a></li>
+                <li><a href={navLink5Href} className="nav-link"><InlineText id={componentId} propName="navLink5" value={navLink5} tag="span" /></a></li>
+              </ul>
+
+              <div className="nav-actions">
+                <button className="btn btn-primary open-booking-modal" id="contact-btn">
+                  <InlineText id={componentId} propName="contactLabel" value={contactLabel} tag="span" />
+                </button>
+
+                <button className="icon-btn" id="cart-btn" aria-label="Keranjang">
+                  <i className="fa-solid fa-cart-shopping" />
+                  <span className="cart-badge">
+                    <InlineText id={componentId} propName="cartBadgeCount" value={cartBadgeCount} tag="span" />
+                  </span>
+                </button>
+
+                <button className="icon-btn" id="search-btn" aria-label="Cari">
+                  <i className="fa-solid fa-magnifying-glass" />
+                </button>
               </div>
-              <span>{logoText}</span>
-            </a>
-
-            <ul className="nav-links" id="nav-menu">
-              <li><a href={navLink1Href} className="nav-link active">{navLink1}</a></li>
-              <li><a href={navLink2Href} className="nav-link">{navLink2}</a></li>
-              <li><a href={navLink3Href} className="nav-link">{navLink3}</a></li>
-              <li><a href={navLink4Href} className="nav-link">{navLink4}</a></li>
-              <li><a href={navLink5Href} className="nav-link">{navLink5}</a></li>
-            </ul>
-
-            <div className="nav-actions">
-              <button className="btn btn-primary open-booking-modal" id="contact-btn">
-                {contactLabel}
-              </button>
-
-              <button className="icon-btn" id="cart-btn" aria-label="Keranjang">
-                <i className="fa-solid fa-cart-shopping" />
-                <span className="cart-badge">{cartBadgeCount}</span>
-              </button>
-
-              <button className="icon-btn" id="search-btn" aria-label="Cari">
-                <i className="fa-solid fa-magnifying-glass" />
-              </button>
             </div>
-          </div>
-        </header>
-      ),
+          </header>
+        );
+      },
     },
 
     HeaderCentered: {
@@ -106,35 +116,46 @@ export const layoutSections: Config["components"] = {
         link4: "Contact Us",
         ctaText: "Emergency Call",
       },
-      render: ({ phoneText, hoursText, logoText, link1, link2, link3, link4, ctaText }) => (
-        <header className="header-centered-wrapper">
-          <div style={{ background: "var(--dark-brown)", color: "#fff", padding: "8px 0", fontSize: "0.85rem" }}>
-            <div className="container" style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <div><i className="fa-solid fa-phone" style={{ marginRight: 6, color: "var(--primary-gold)" }} />{phoneText}</div>
-              <div><i className="fa-solid fa-clock" style={{ marginRight: 6, color: "var(--primary-gold)" }} />{hoursText}</div>
-            </div>
-          </div>
-          <div className="header" style={{ position: "relative" }}>
-            <div className="container navbar" style={{ justifyContent: "space-between" }}>
-              <ul className="nav-links" style={{ display: "flex", gap: 24 }}>
-                <li><a href="#" className="nav-link active">{link1}</a></li>
-                <li><a href="#services" className="nav-link">{link2}</a></li>
-              </ul>
-              <a href="#" className="logo">
-                <div className="logo-paw"><i className="fa-solid fa-paw" /></div>
-                <span>{logoText}</span>
-              </a>
-              <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-                <ul className="nav-links" style={{ display: "flex", gap: 24 }}>
-                  <li><a href="#doctors" className="nav-link">{link3}</a></li>
-                  <li><a href="#contact" className="nav-link">{link4}</a></li>
-                </ul>
-                <button className="btn btn-outline open-booking-modal">{ctaText}</button>
+      render: ({ phoneText, hoursText, logoText, link1, link2, link3, link4, ctaText, puck, id }: any) => {
+        const componentId = id || puck?.id;
+        return (
+          <header className="header-centered-wrapper">
+            <div style={{ background: "var(--dark-brown)", color: "#fff", padding: "8px 0", fontSize: "0.85rem" }}>
+              <div className="container" style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <div>
+                  <i className="fa-solid fa-phone" style={{ marginRight: 6, color: "var(--primary-gold)" }} />
+                  <InlineText id={componentId} propName="phoneText" value={phoneText} tag="span" />
+                </div>
+                <div>
+                  <i className="fa-solid fa-clock" style={{ marginRight: 6, color: "var(--primary-gold)" }} />
+                  <InlineText id={componentId} propName="hoursText" value={hoursText} tag="span" />
+                </div>
               </div>
             </div>
-          </div>
-        </header>
-      ),
+            <div className="header" style={{ position: "relative" }}>
+              <div className="container navbar" style={{ justifyContent: "space-between" }}>
+                <ul className="nav-links" style={{ display: "flex", gap: 24 }}>
+                  <li><a href="#" className="nav-link active"><InlineText id={componentId} propName="link1" value={link1} tag="span" /></a></li>
+                  <li><a href="#services" className="nav-link"><InlineText id={componentId} propName="link2" value={link2} tag="span" /></a></li>
+                </ul>
+                <a href="#" className="logo">
+                  <div className="logo-paw"><i className="fa-solid fa-paw" /></div>
+                  <span><InlineText id={componentId} propName="logoText" value={logoText} tag="span" /></span>
+                </a>
+                <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+                  <ul className="nav-links" style={{ display: "flex", gap: 24 }}>
+                    <li><a href="#doctors" className="nav-link"><InlineText id={componentId} propName="link3" value={link3} tag="span" /></a></li>
+                    <li><a href="#contact" className="nav-link"><InlineText id={componentId} propName="link4" value={link4} tag="span" /></a></li>
+                  </ul>
+                  <button className="btn btn-outline open-booking-modal">
+                    <InlineText id={componentId} propName="ctaText" value={ctaText} tag="span" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </header>
+        );
+      },
     },
 
     FooterSection: {
@@ -225,72 +246,91 @@ export const layoutSections: Config["components"] = {
         newsletterPlaceholder,
         newsletterBtnText,
         copyright,
-      }) => (
-        <footer className="footer" id="contact">
-          <div className="container">
-            <div className="footer-grid">
-              <div className="footer-col-about">
-                <a href="#" className="logo">
-                  <div className="logo-paw"><i className="fa-solid fa-paw" /></div>
-                  <span>{logoText}</span>
-                </a>
-                <p className="footer-address">{address}</p>
-                <p className="footer-contact">{phone}</p>
-                <p className="footer-contact">{email}</p>
+        puck,
+        id,
+      }: any) => {
+        const componentId = id || puck?.id;
+        return (
+          <footer className="footer" id="contact">
+            <div className="container">
+              <div className="footer-grid">
+                <div className="footer-col-about">
+                  <a href="#" className="logo">
+                    <div className="logo-paw"><i className="fa-solid fa-paw" /></div>
+                    <span><InlineText id={componentId} propName="logoText" value={logoText} tag="span" /></span>
+                  </a>
+                  <p className="footer-address">
+                    <InlineText id={componentId} propName="address" value={address} tag="span" multiline />
+                  </p>
+                  <p className="footer-contact">
+                    <InlineText id={componentId} propName="phone" value={phone} tag="span" />
+                  </p>
+                  <p className="footer-contact">
+                    <InlineText id={componentId} propName="email" value={email} tag="span" />
+                  </p>
 
-                <div className="footer-socials">
-                  <a href={facebookUrl} className="social-icon" aria-label="Facebook"><i className="fa-brands fa-facebook-f" /></a>
-                  <a href={twitterUrl} className="social-icon" aria-label="Twitter"><i className="fa-brands fa-twitter" /></a>
-                  <a href={whatsappUrl} className="social-icon" aria-label="WhatsApp"><i className="fa-brands fa-whatsapp" /></a>
-                  <a href={instagramUrl} className="social-icon" aria-label="Instagram"><i className="fa-brands fa-instagram" /></a>
-                  <a href={youtubeUrl} className="social-icon" aria-label="YouTube"><i className="fa-brands fa-youtube" /></a>
+                  <div className="footer-socials">
+                    <a href={facebookUrl} className="social-icon" aria-label="Facebook"><i className="fa-brands fa-facebook-f" /></a>
+                    <a href={twitterUrl} className="social-icon" aria-label="Twitter"><i className="fa-brands fa-twitter" /></a>
+                    <a href={whatsappUrl} className="social-icon" aria-label="WhatsApp"><i className="fa-brands fa-whatsapp" /></a>
+                    <a href={instagramUrl} className="social-icon" aria-label="Instagram"><i className="fa-brands fa-instagram" /></a>
+                    <a href={youtubeUrl} className="social-icon" aria-label="YouTube"><i className="fa-brands fa-youtube" /></a>
+                  </div>
+                </div>
+
+                <div>
+                  <h4 className="footer-col-title">
+                    <InlineText id={componentId} propName="quickLinksTitle" value={quickLinksTitle} tag="span" />
+                  </h4>
+                  <ul className="footer-links">
+                    <li><a href="#"><InlineText id={componentId} propName="link1Text" value={link1Text} tag="span" /></a></li>
+                    <li><a href="#"><InlineText id={componentId} propName="link2Text" value={link2Text} tag="span" /></a></li>
+                    <li><a href="#"><InlineText id={componentId} propName="link3Text" value={link3Text} tag="span" /></a></li>
+                    <li><a href="#"><InlineText id={componentId} propName="link4Text" value={link4Text} tag="span" /></a></li>
+                    <li><a href="#"><InlineText id={componentId} propName="link5Text" value={link5Text} tag="span" /></a></li>
+                    <li><a href="#"><InlineText id={componentId} propName="link6Text" value={link6Text} tag="span" /></a></li>
+                  </ul>
+                </div>
+
+                <div>
+                  <h4 className="footer-col-title">
+                    <InlineText id={componentId} propName="openingHoursTitle" value={openingHoursTitle} tag="span" />
+                  </h4>
+                  <ul className="opening-hours-list">
+                    <li className="opening-hours-item"><span className="day">Monday</span> <span><InlineText id={componentId} propName="mondayHours" value={mondayHours} tag="span" /></span></li>
+                    <li className="opening-hours-item"><span className="day">Tuesday</span> <span><InlineText id={componentId} propName="tuesdayHours" value={tuesdayHours} tag="span" /></span></li>
+                    <li className="opening-hours-item"><span className="day">Thursday</span> <span><InlineText id={componentId} propName="thursdayHours" value={thursdayHours} tag="span" /></span></li>
+                    <li className="opening-hours-item"><span className="day">Friday</span> <span><InlineText id={componentId} propName="fridayHours" value={fridayHours} tag="span" /></span></li>
+                    <li className="opening-hours-item"><span className="day">Saturday</span> <span><InlineText id={componentId} propName="saturdayHours" value={saturdayHours} tag="span" /></span></li>
+                    <li className="opening-hours-item"><span className="day">Sunday</span> <span><InlineText id={componentId} propName="sundayHours" value={sundayHours} tag="span" /></span></li>
+                  </ul>
+                </div>
+
+                <div>
+                  <div className="newsletter-box">
+                    <h4 className="newsletter-title" dangerouslySetInnerHTML={{ __html: newsletterTitleHtml }} />
+                    <form className="newsletter-form" onSubmit={(e) => e.preventDefault()}>
+                      <input type="email" className="newsletter-input" placeholder={newsletterPlaceholder} required />
+                      <button type="submit" className="newsletter-btn">
+                        <InlineText id={componentId} propName="newsletterBtnText" value={newsletterBtnText} tag="span" />
+                      </button>
+                    </form>
+                  </div>
                 </div>
               </div>
 
-              <div>
-                <h4 className="footer-col-title">{quickLinksTitle}</h4>
-                <ul className="footer-links">
-                  <li><a href="#">{link1Text}</a></li>
-                  <li><a href="#">{link2Text}</a></li>
-                  <li><a href="#">{link3Text}</a></li>
-                  <li><a href="#">{link4Text}</a></li>
-                  <li><a href="#">{link5Text}</a></li>
-                  <li><a href="#">{link6Text}</a></li>
-                </ul>
-              </div>
-
-              <div>
-                <h4 className="footer-col-title">{openingHoursTitle}</h4>
-                <ul className="opening-hours-list">
-                  <li className="opening-hours-item"><span className="day">Monday</span> <span>{mondayHours}</span></li>
-                  <li className="opening-hours-item"><span className="day">Tuesday</span> <span>{tuesdayHours}</span></li>
-                  <li className="opening-hours-item"><span className="day">Thursday</span> <span>{thursdayHours}</span></li>
-                  <li className="opening-hours-item"><span className="day">Friday</span> <span>{fridayHours}</span></li>
-                  <li className="opening-hours-item"><span className="day">Saturday</span> <span>{saturdayHours}</span></li>
-                  <li className="opening-hours-item"><span className="day">Sunday</span> <span>{sundayHours}</span></li>
-                </ul>
-              </div>
-
-              <div>
-                <div className="newsletter-box">
-                  <h4 className="newsletter-title" dangerouslySetInnerHTML={{ __html: newsletterTitleHtml }} />
-                  <form className="newsletter-form" onSubmit={(e) => e.preventDefault()}>
-                    <input type="email" className="newsletter-input" placeholder={newsletterPlaceholder} required />
-                    <button type="submit" className="newsletter-btn">{newsletterBtnText}</button>
-                  </form>
+              <div className="footer-bottom">
+                <div className="footer-bottom-links">
+                  <a href="#">Support</a> / <a href="#">Terms &amp; Conditions</a> / <a href="#">Privacy Policy</a> / <a href="#">Career</a>
+                </div>
+                <div>
+                  <InlineText id={componentId} propName="copyright" value={copyright} tag="span" />
                 </div>
               </div>
             </div>
-
-            <div className="footer-bottom">
-              <div className="footer-bottom-links">
-                <a href="#">Support</a> / <a href="#">Terms &amp; Conditions</a> / <a href="#">Privacy Policy</a> / <a href="#">Career</a>
-              </div>
-              <div>{copyright}</div>
-            </div>
-          </div>
-        </footer>
-      ),
+          </footer>
+        );
+      },
     },
 
     FooterMinimal: {
@@ -305,24 +345,29 @@ export const layoutSections: Config["components"] = {
         tagline: "Providing world class healthcare for your pets since 2020.",
         copyright: "© 2025 VetPet. All rights reserved.",
       },
-      render: ({ logoText, tagline, copyright }) => (
-        <footer style={{ background: "var(--dark-footer)", color: "#fff", padding: "40px 0 20px" }}>
-          <div className="container" style={{ textAlign: "center" }}>
-            <a href="#" className="logo" style={{ justifyContent: "center", marginBottom: 12 }}>
-              <div className="logo-paw"><i className="fa-solid fa-paw" /></div>
-              <span>{logoText}</span>
-            </a>
-            <p style={{ color: "#C2B6AE", fontSize: "0.95rem", marginBottom: 20 }}>{tagline}</p>
-            <div className="footer-socials" style={{ justifyContent: "center", marginBottom: 24 }}>
-              <a href="#" className="social-icon"><i className="fa-brands fa-facebook-f" /></a>
-              <a href="#" className="social-icon"><i className="fa-brands fa-instagram" /></a>
-              <a href="#" className="social-icon"><i className="fa-brands fa-whatsapp" /></a>
+      render: ({ logoText, tagline, copyright, puck, id }: any) => {
+        const componentId = id || puck?.id;
+        return (
+          <footer style={{ background: "var(--dark-footer)", color: "#fff", padding: "40px 0 20px" }}>
+            <div className="container" style={{ textAlign: "center" }}>
+              <a href="#" className="logo" style={{ justifyContent: "center", marginBottom: 12 }}>
+                <div className="logo-paw"><i className="fa-solid fa-paw" /></div>
+                <span><InlineText id={componentId} propName="logoText" value={logoText} tag="span" /></span>
+              </a>
+              <p style={{ color: "#C2B6AE", fontSize: "0.95rem", marginBottom: 20 }}>
+                <InlineText id={componentId} propName="tagline" value={tagline} tag="span" multiline />
+              </p>
+              <div className="footer-socials" style={{ justifyContent: "center", marginBottom: 24 }}>
+                <a href="#" className="social-icon"><i className="fa-brands fa-facebook-f" /></a>
+                <a href="#" className="social-icon"><i className="fa-brands fa-instagram" /></a>
+                <a href="#" className="social-icon"><i className="fa-brands fa-whatsapp" /></a>
+              </div>
+              <div style={{ borderTop: "1px solid rgba(255,255,255,0.1)", paddingTop: 16, fontSize: "0.85rem", color: "#8C7D75" }}>
+                <InlineText id={componentId} propName="copyright" value={copyright} tag="span" />
+              </div>
             </div>
-            <div style={{ borderTop: "1px solid rgba(255,255,255,0.1)", paddingTop: 16, fontSize: "0.85rem", color: "#8C7D75" }}>
-              {copyright}
-            </div>
-          </div>
-        </footer>
-      ),
+          </footer>
+        );
+      },
     },
 };

@@ -4,6 +4,17 @@ import React, { useState, useCallback, useEffect, useRef } from "react";
 import { Puck } from "@puckeditor/core";
 import type { Data } from "@puckeditor/core";
 import "@puckeditor/core/dist/index.css";
+import {
+  Pencil,
+  Check,
+  AlertCircle,
+  Save,
+  Trash2,
+  AlertOctagon,
+  Globe,
+  ArrowLeft,
+  Loader2,
+} from "lucide-react";
 import { config } from "@/lib/puck/config";
 import PublishModal from "./PublishModal";
 import UnpublishModal from "./UnpublishModal";
@@ -178,9 +189,11 @@ export default function PuckEditorClient({
                 value={title}
                 onChange={handleTitleChange}
                 placeholder="Judul Situs..."
-                className="font-bold text-sm bg-transparent border-b border-dashed border-gray-300 hover:border-emerald-600 focus:border-emerald-600 focus:outline-none px-1.5 py-0.5 text-gray-900 transition-colors max-w-[200px] sm:max-w-[300px] truncate"
+                className="font-bold text-sm bg-transparent border-b border-dashed border-gray-300 hover:border-emerald-600 focus:border-emerald-600 focus:outline-none px-1.5 py-0.5 text-gray-900 transition-colors max-w-50 sm:max-w-75 truncate"
               />
-              <span className="text-gray-400 text-xs ml-1 hover:text-gray-600 cursor-pointer">✏️</span>
+              <span className="text-gray-400 text-xs ml-1 hover:text-gray-600 cursor-pointer">
+                <Pencil className="w-3.5 h-3.5 inline" />
+              </span>
             </div>
 
             <span
@@ -199,23 +212,23 @@ export default function PuckEditorClient({
         <div className="hidden md:flex items-center text-xs font-medium px-3 py-1 rounded-md bg-gray-50 border border-gray-100">
           {saveStatus === "saving" && (
             <span className="text-amber-600 font-semibold flex items-center gap-1.5">
-              <span className="animate-spin inline-block w-3.5 h-3.5 border-2 border-amber-600 border-t-transparent rounded-full" />
+              <Loader2 className="w-3.5 h-3.5 animate-spin" />
               Menyimpan perubahan...
             </span>
           )}
           {saveStatus === "saved" && (
             <span className="text-emerald-600 font-semibold flex items-center gap-1.5">
-              <span>✓</span> Autosave Tersimpan ke DB
+              <Check className="w-3.5 h-3.5" /> Autosave Tersimpan ke DB
             </span>
           )}
           {saveStatus === "error" && (
             <span className="text-red-600 font-semibold flex items-center gap-1.5">
-              ⚠️ {errorMessage || "Gagal menyimpan"}
+              <AlertCircle className="w-3.5 h-3.5" /> {errorMessage || "Gagal menyimpan"}
             </span>
           )}
           {saveStatus === "idle" && (
             <span className="text-gray-500 flex items-center gap-1">
-              <span>💾</span> Auto-Draft Aktif
+              <Save className="w-3.5 h-3.5" /> Auto-Draft Aktif
             </span>
           )}
         </div>
@@ -228,7 +241,7 @@ export default function PuckEditorClient({
             className="px-2.5 py-1.5 rounded-lg border border-red-200 text-red-600 hover:bg-red-50 text-xs font-semibold transition-all flex items-center gap-1 cursor-pointer"
             title="Hapus draft situs ini"
           >
-            <span>🗑️</span> <span>Hapus Draft</span>
+            <Trash2 className="w-3.5 h-3.5" /> <span>Hapus Draft</span>
           </button>
 
           {/* Action: Unpublish Button (visible when published) */}
@@ -238,7 +251,7 @@ export default function PuckEditorClient({
               className="px-3 py-1.5 rounded-lg border border-amber-500 text-amber-700 hover:bg-amber-50 text-xs font-semibold transition-all flex items-center gap-1 cursor-pointer"
               title="Batalkan publikasi situs ini"
             >
-              <span>🚫</span> <span>Unpublish</span>
+              <AlertOctagon className="w-3.5 h-3.5" /> <span>Unpublish</span>
             </button>
           )}
 
@@ -248,16 +261,16 @@ export default function PuckEditorClient({
             className="px-3 py-1.5 rounded-lg border border-sky-600 text-sky-700 hover:bg-sky-50 text-xs font-semibold transition-all flex items-center gap-1 cursor-pointer"
             title={status === "published" ? "Perbarui publikasi situs" : "Publikasikan situs ke publik"}
           >
-            <span>🌐</span> <span>{status === "published" ? "Republish" : "Publikasikan"}</span>
+            <Globe className="w-3.5 h-3.5" /> <span>{status === "published" ? "Republish" : "Publikasikan"}</span>
           </button>
 
           {/* PRIMARY UTAMA: Simpan Draft Button (Highlighted Emerald/Forest Green) */}
           <button
             onClick={handleManualSave}
             disabled={saveStatus === "saving"}
-            className="px-4 py-1.5 rounded-lg bg-[#12352A] hover:bg-[#0E2B22] active:bg-[#0A201A] text-white font-bold text-xs shadow-sm hover:shadow transition-all disabled:opacity-50 flex items-center gap-1.5 cursor-pointer border border-[#12352A]"
+            className="px-4 py-1.5 rounded-lg bg-blue-500 hover:bg-blue-600 active:bg-blue-700 text-white font-bold text-xs shadow-sm hover:shadow transition-all disabled:opacity-50 flex items-center gap-1.5 cursor-pointer border border-[#12352A]"
           >
-            <span>💾</span> <span>Simpan Draft</span>
+            <Save className="w-3.5 h-3.5" /> <span>Simpan Draft</span>
           </button>
         </div>
       </header>
@@ -278,7 +291,7 @@ export default function PuckEditorClient({
           <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-100 space-y-4">
             <div className="flex items-center gap-3 text-red-600">
               <div className="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center text-xl font-bold">
-                🗑️
+                <Trash2 className="w-5 h-5 text-rose-600" />
               </div>
               <div>
                 <h3 className="text-base font-bold text-gray-900">Hapus Draft Situs Ini?</h3>

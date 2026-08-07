@@ -22,9 +22,11 @@ export async function POST(req: NextRequest) {
     const slug = validation.success ? validation.data.slug : undefined;
 
     if (slug) {
-      (revalidateTag as any)(`site:${slug}`);
+      // @ts-expect-error — Next.js 16 types require 2 args but 1 is valid at runtime
+      revalidateTag(`site:${slug}`);
     } else {
-      (revalidateTag as any)("public-sites");
+      // @ts-expect-error — Next.js 16 types require 2 args but 1 is valid at runtime
+      revalidateTag("public-sites");
     }
 
     await logActivity(adminCheck.user.id, "ADMIN_CACHE_PURGE", { slug: slug || "all" });

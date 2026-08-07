@@ -1,4 +1,5 @@
 import type { Config } from "@puckeditor/core";
+import { InlineText } from "../InlineText";
 
 export const whySections: Config["components"] = {
     WhySection: {
@@ -65,7 +66,10 @@ export const whySections: Config["components"] = {
         feature3Desc,
         feature4Title,
         feature4Desc,
-      }) => {
+        puck,
+        id,
+      }: any) => {
+        const componentId = id || puck?.id;
         const imgOrder = imagePosition === "left" ? 1 : 2;
         const textOrder = imagePosition === "left" ? 2 : 1;
 
@@ -78,40 +82,60 @@ export const whySections: Config["components"] = {
                 </div>
 
                 <div className="why-right" style={{ order: textOrder, textAlign: textAlign }}>
-                  <span className="section-subtitle">{subtitle}</span>
+                  <span className="section-subtitle">
+                    <InlineText id={componentId} propName="subtitle" value={subtitle} tag="span" />
+                  </span>
                   <h2 className="section-title" dangerouslySetInnerHTML={{ __html: titleHtml }} />
-                  <p className="passion-description">{description}</p>
+                  <p className="passion-description">
+                    <InlineText id={componentId} propName="description" value={description} tag="span" multiline />
+                  </p>
 
                   <div className="why-features-grid">
                     <div className="feature-item">
                       <div className="feature-check-icon"><i className="fa-solid fa-check" /></div>
                       <div>
-                        <h4 className="feature-title">{feature1Title}</h4>
-                        <p className="feature-desc">{feature1Desc}</p>
+                        <h4 className="feature-title">
+                          <InlineText id={componentId} propName="feature1Title" value={feature1Title} tag="span" />
+                        </h4>
+                        <p className="feature-desc">
+                          <InlineText id={componentId} propName="feature1Desc" value={feature1Desc} tag="span" multiline />
+                        </p>
                       </div>
                     </div>
 
                     <div className="feature-item">
                       <div className="feature-check-icon"><i className="fa-solid fa-check" /></div>
                       <div>
-                        <h4 className="feature-title">{feature2Title}</h4>
-                        <p className="feature-desc">{feature2Desc}</p>
+                        <h4 className="feature-title">
+                          <InlineText id={componentId} propName="feature2Title" value={feature2Title} tag="span" />
+                        </h4>
+                        <p className="feature-desc">
+                          <InlineText id={componentId} propName="feature2Desc" value={feature2Desc} tag="span" multiline />
+                        </p>
                       </div>
                     </div>
 
                     <div className="feature-item">
                       <div className="feature-check-icon"><i className="fa-solid fa-check" /></div>
                       <div>
-                        <h4 className="feature-title">{feature3Title}</h4>
-                        <p className="feature-desc">{feature3Desc}</p>
+                        <h4 className="feature-title">
+                          <InlineText id={componentId} propName="feature3Title" value={feature3Title} tag="span" />
+                        </h4>
+                        <p className="feature-desc">
+                          <InlineText id={componentId} propName="feature3Desc" value={feature3Desc} tag="span" multiline />
+                        </p>
                       </div>
                     </div>
 
                     <div className="feature-item">
                       <div className="feature-check-icon"><i className="fa-solid fa-check" /></div>
                       <div>
-                        <h4 className="feature-title">{feature4Title}</h4>
-                        <p className="feature-desc">{feature4Desc}</p>
+                        <h4 className="feature-title">
+                          <InlineText id={componentId} propName="feature4Title" value={feature4Title} tag="span" />
+                        </h4>
+                        <p className="feature-desc">
+                          <InlineText id={componentId} propName="feature4Desc" value={feature4Desc} tag="span" multiline />
+                        </p>
                       </div>
                     </div>
                   </div>
@@ -139,45 +163,58 @@ export const whySections: Config["components"] = {
         box3Title: "Transparent Pricing",
         box4Title: "Loving Pet Handling",
       },
-      render: ({ title, box1Title, box2Title, box3Title, box4Title }) => (
-        <section className="section" style={{ background: "#ffffff", padding: "80px 0" }}>
-          <div className="container">
-            <h2 className="section-title" style={{ textAlign: "center", marginBottom: 50 }}>{title}</h2>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 24 }}>
-              <div style={{ background: "var(--bg-cream)", padding: 28, borderRadius: "24px", textAlign: "center" }}>
-                <div className="capsule-icon orange" style={{ margin: "0 auto 16px", width: 54, height: 54, fontSize: "1.4rem" }}>
-                  <i className="fa-solid fa-user-doctor" />
+      render: ({ title, box1Title, box2Title, box3Title, box4Title, puck, id }: any) => {
+        const componentId = id || puck?.id;
+        return (
+          <section className="section" style={{ background: "#ffffff", padding: "80px 0" }}>
+            <div className="container">
+              <h2 className="section-title" style={{ textAlign: "center", marginBottom: 50 }}>
+                <InlineText id={componentId} propName="title" value={title} tag="span" />
+              </h2>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 24 }}>
+                <div style={{ background: "var(--bg-cream)", padding: 28, borderRadius: "24px", textAlign: "center" }}>
+                  <div className="capsule-icon orange" style={{ margin: "0 auto 16px", width: 54, height: 54, fontSize: "1.4rem" }}>
+                    <i className="fa-solid fa-user-doctor" />
+                  </div>
+                  <h4 style={{ fontSize: "1.1rem", fontWeight: 800, color: "var(--dark-brown)", marginBottom: 8 }}>
+                    <InlineText id={componentId} propName="box1Title" value={box1Title} tag="span" />
+                  </h4>
+                  <p style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>Licensed veterinarians with over 10+ years expertise.</p>
                 </div>
-                <h4 style={{ fontSize: "1.1rem", fontWeight: 800, color: "var(--dark-brown)", marginBottom: 8 }}>{box1Title}</h4>
-                <p style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>Licensed veterinarians with over 10+ years expertise.</p>
-              </div>
 
-              <div style={{ background: "var(--bg-cream)", padding: 28, borderRadius: "24px", textAlign: "center" }}>
-                <div className="capsule-icon green" style={{ margin: "0 auto 16px", width: 54, height: 54, fontSize: "1.4rem" }}>
-                  <i className="fa-solid fa-sparkles" />
+                <div style={{ background: "var(--bg-cream)", padding: 28, borderRadius: "24px", textAlign: "center" }}>
+                  <div className="capsule-icon green" style={{ margin: "0 auto 16px", width: 54, height: 54, fontSize: "1.4rem" }}>
+                    <i className="fa-solid fa-sparkles" />
+                  </div>
+                  <h4 style={{ fontSize: "1.1rem", fontWeight: 800, color: "var(--dark-brown)", marginBottom: 8 }}>
+                    <InlineText id={componentId} propName="box2Title" value={box2Title} tag="span" />
+                  </h4>
+                  <p style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>Fully sterilized wards and stress-free waiting areas.</p>
                 </div>
-                <h4 style={{ fontSize: "1.1rem", fontWeight: 800, color: "var(--dark-brown)", marginBottom: 8 }}>{box2Title}</h4>
-                <p style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>Fully sterilized wards and stress-free waiting areas.</p>
-              </div>
 
-              <div style={{ background: "var(--bg-cream)", padding: 28, borderRadius: "24px", textAlign: "center" }}>
-                <div className="capsule-icon teal" style={{ margin: "0 auto 16px", width: 54, height: 54, fontSize: "1.4rem" }}>
-                  <i className="fa-solid fa-receipt" />
+                <div style={{ background: "var(--bg-cream)", padding: 28, borderRadius: "24px", textAlign: "center" }}>
+                  <div className="capsule-icon teal" style={{ margin: "0 auto 16px", width: 54, height: 54, fontSize: "1.4rem" }}>
+                    <i className="fa-solid fa-receipt" />
+                  </div>
+                  <h4 style={{ fontSize: "1.1rem", fontWeight: 800, color: "var(--dark-brown)", marginBottom: 8 }}>
+                    <InlineText id={componentId} propName="box3Title" value={box3Title} tag="span" />
+                  </h4>
+                  <p style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>No hidden fees or unexpected treatment costs.</p>
                 </div>
-                <h4 style={{ fontSize: "1.1rem", fontWeight: 800, color: "var(--dark-brown)", marginBottom: 8 }}>{box3Title}</h4>
-                <p style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>No hidden fees or unexpected treatment costs.</p>
-              </div>
 
-              <div style={{ background: "var(--bg-cream)", padding: 28, borderRadius: "24px", textAlign: "center" }}>
-                <div className="capsule-icon orange" style={{ margin: "0 auto 16px", width: 54, height: 54, fontSize: "1.4rem" }}>
-                  <i className="fa-solid fa-heart-pulse" />
+                <div style={{ background: "var(--bg-cream)", padding: 28, borderRadius: "24px", textAlign: "center" }}>
+                  <div className="capsule-icon orange" style={{ margin: "0 auto 16px", width: 54, height: 54, fontSize: "1.4rem" }}>
+                    <i className="fa-solid fa-heart-pulse" />
+                  </div>
+                  <h4 style={{ fontSize: "1.1rem", fontWeight: 800, color: "var(--dark-brown)", marginBottom: 8 }}>
+                    <InlineText id={componentId} propName="box4Title" value={box4Title} tag="span" />
+                  </h4>
+                  <p style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>Fear-free medical techniques for comfortable visits.</p>
                 </div>
-                <h4 style={{ fontSize: "1.1rem", fontWeight: 800, color: "var(--dark-brown)", marginBottom: 8 }}>{box4Title}</h4>
-                <p style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>Fear-free medical techniques for comfortable visits.</p>
               </div>
             </div>
-          </div>
-        </section>
-      ),
+          </section>
+        );
+      },
     },
 };

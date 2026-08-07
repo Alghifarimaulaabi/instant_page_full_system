@@ -5,6 +5,7 @@ import Navbar from "@/components/Layouts/navbar/Navbar";
 import Hero from "@/components/Landing/hero/Hero";
 import WhyLandingPage from "@/components/Landing/why-landing-page/WhyLandingPage";
 import HowItWorks from "@/components/Landing/how-it-works/HowItWorks";
+import TemplateShowcase from "@/components/Landing/template-showcase/TemplateShowcase";
 
 export default function HomePage() {
   return (
@@ -17,6 +18,7 @@ export default function HomePage() {
         <Hero />
         <WhyLandingPage />
         <HowItWorks />
+        <TemplateShowcase />
       </main>
     </div>
   );

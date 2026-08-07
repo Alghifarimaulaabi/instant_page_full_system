@@ -24,7 +24,8 @@ export async function DELETE(
 
     // Revalidate public tag cache immediately
     try {
-      (revalidateTag as any)(`site:${site.slug}`);
+      // @ts-expect-error — Next.js 16 types require 2 args but 1 is valid at runtime
+      revalidateTag(`site:${site.slug}`);
     } catch (e) {
       console.warn("Revalidate tag warning during takedown:", e);
     }

@@ -1,4 +1,5 @@
 import type { Config } from "@puckeditor/core";
+import { InlineText } from "../InlineText";
 
 export const servicesSections: Config["components"] = {
     ServicesSection: {
@@ -64,49 +65,74 @@ export const servicesSections: Config["components"] = {
         service4Icon,
         service4Title,
         service4Desc,
-      }) => (
-        <section className="section services-section" id="services">
-          <div className="container">
-            <div className="services-header">
-              <div>
-                <span className="section-subtitle">{subtitle}</span>
-                <h2 className="section-title" dangerouslySetInnerHTML={{ __html: titleHtml }} />
+        puck,
+        id,
+      }: any) => {
+        const componentId = id || puck?.id;
+        return (
+          <section className="section services-section" id="services">
+            <div className="container">
+              <div className="services-header">
+                <div>
+                  <span className="section-subtitle">
+                    <InlineText id={componentId} propName="subtitle" value={subtitle} tag="span" />
+                  </span>
+                  <h2 className="section-title" dangerouslySetInnerHTML={{ __html: titleHtml }} />
+                </div>
+                <button className="btn btn-outline">
+                  <InlineText id={componentId} propName="seeAllLabel" value={seeAllLabel} tag="span" />
+                </button>
               </div>
-              <button className="btn btn-outline">{seeAllLabel}</button>
+
+              <div style={{ display: "grid", gridTemplateColumns: `repeat(${columnsCount}, 1fr)`, gap: 24 }}>
+                <div className="service-card">
+                  <div className="service-icon-wrapper"><i className={`fa-solid ${service1Icon}`} /></div>
+                  <h3 className="service-title">
+                    <InlineText id={componentId} propName="service1Title" value={service1Title} tag="span" />
+                  </h3>
+                  <p className="service-desc">
+                    <InlineText id={componentId} propName="service1Desc" value={service1Desc} tag="span" multiline />
+                  </p>
+                  <button className="service-btn open-booking-modal">See Details →</button>
+                </div>
+
+                <div className="service-card">
+                  <div className="service-icon-wrapper"><i className={`fa-solid ${service2Icon}`} /></div>
+                  <h3 className="service-title">
+                    <InlineText id={componentId} propName="service2Title" value={service2Title} tag="span" />
+                  </h3>
+                  <p className="service-desc">
+                    <InlineText id={componentId} propName="service2Desc" value={service2Desc} tag="span" multiline />
+                  </p>
+                  <button className="service-btn open-booking-modal">See Details →</button>
+                </div>
+
+                <div className="service-card">
+                  <div className="service-icon-wrapper"><i className={`fa-solid ${service3Icon}`} /></div>
+                  <h3 className="service-title">
+                    <InlineText id={componentId} propName="service3Title" value={service3Title} tag="span" />
+                  </h3>
+                  <p className="service-desc">
+                    <InlineText id={componentId} propName="service3Desc" value={service3Desc} tag="span" multiline />
+                  </p>
+                  <button className="service-btn open-booking-modal">See Details →</button>
+                </div>
+
+                <div className="service-card">
+                  <div className="service-icon-wrapper"><i className={`fa-solid ${service4Icon}`} /></div>
+                  <h3 className="service-title">
+                    <InlineText id={componentId} propName="service4Title" value={service4Title} tag="span" />
+                  </h3>
+                  <p className="service-desc">
+                    <InlineText id={componentId} propName="service4Desc" value={service4Desc} tag="span" multiline />
+                  </p>
+                  <button className="service-btn open-booking-modal">See Details →</button>
+                </div>
+              </div>
             </div>
-
-            <div style={{ display: "grid", gridTemplateColumns: `repeat(${columnsCount}, 1fr)`, gap: 24 }}>
-              <div className="service-card">
-                <div className="service-icon-wrapper"><i className={`fa-solid ${service1Icon}`} /></div>
-                <h3 className="service-title">{service1Title}</h3>
-                <p className="service-desc">{service1Desc}</p>
-                <button className="service-btn open-booking-modal">See Details →</button>
-              </div>
-
-              <div className="service-card">
-                <div className="service-icon-wrapper"><i className={`fa-solid ${service2Icon}`} /></div>
-                <h3 className="service-title">{service2Title}</h3>
-                <p className="service-desc">{service2Desc}</p>
-                <button className="service-btn open-booking-modal">See Details →</button>
-              </div>
-
-              <div className="service-card">
-                <div className="service-icon-wrapper"><i className={`fa-solid ${service3Icon}`} /></div>
-                <h3 className="service-title">{service3Title}</h3>
-                <p className="service-desc">{service3Desc}</p>
-                <button className="service-btn open-booking-modal">See Details →</button>
-              </div>
-
-              <div className="service-card">
-                <div className="service-icon-wrapper"><i className={`fa-solid ${service4Icon}`} /></div>
-                <h3 className="service-title">{service4Title}</h3>
-                <p className="service-desc">{service4Desc}</p>
-                <button className="service-btn open-booking-modal">See Details →</button>
-              </div>
-            </div>
-          </div>
-        </section>
-      ),
+          </section>
+        );
+      },
     },
 
     ServicesList: {
@@ -129,47 +155,64 @@ export const servicesSections: Config["components"] = {
         service3Name: "Dental Checkup & Teeth Cleaning",
         service3Price: "$85",
       },
-      render: ({ title, service1Name, service1Price, service2Name, service2Price, service3Name, service3Price }) => (
-        <section className="section" style={{ background: "#ffffff", padding: "70px 0" }}>
-          <div className="container" style={{ maxWidth: 900 }}>
-            <h2 className="section-title" style={{ textAlign: "center", marginBottom: 40 }}>{title}</h2>
-            <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "20px 28px", background: "var(--bg-cream)", borderRadius: "20px" }}>
-                <div>
-                  <h4 style={{ fontSize: "1.2rem", fontWeight: 800, color: "var(--dark-brown)" }}>{service1Name}</h4>
-                  <span style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>Includes bath, nail trim, ear cleaning & fur styling</span>
+      render: ({ title, service1Name, service1Price, service2Name, service2Price, service3Name, service3Price, puck, id }: any) => {
+        const componentId = id || puck?.id;
+        return (
+          <section className="section" style={{ background: "#ffffff", padding: "70px 0" }}>
+            <div className="container" style={{ maxWidth: 900 }}>
+              <h2 className="section-title" style={{ textAlign: "center", marginBottom: 40 }}>
+                <InlineText id={componentId} propName="title" value={title} tag="span" />
+              </h2>
+              <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "20px 28px", background: "var(--bg-cream)", borderRadius: "20px" }}>
+                  <div>
+                    <h4 style={{ fontSize: "1.2rem", fontWeight: 800, color: "var(--dark-brown)" }}>
+                      <InlineText id={componentId} propName="service1Name" value={service1Name} tag="span" />
+                    </h4>
+                    <span style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>Includes bath, nail trim, ear cleaning & fur styling</span>
+                  </div>
+                  <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+                    <span style={{ fontSize: "1.5rem", fontWeight: 900, color: "var(--primary-gold)" }}>
+                      <InlineText id={componentId} propName="service1Price" value={service1Price} tag="span" />
+                    </span>
+                    <button className="btn btn-primary open-booking-modal" style={{ padding: "10px 20px" }}>Book</button>
+                  </div>
                 </div>
-                <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-                  <span style={{ fontSize: "1.5rem", fontWeight: 900, color: "var(--primary-gold)" }}>{service1Price}</span>
-                  <button className="btn btn-primary open-booking-modal" style={{ padding: "10px 20px" }}>Book</button>
-                </div>
-              </div>
 
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "20px 28px", background: "var(--bg-cream)", borderRadius: "20px" }}>
-                <div>
-                  <h4 style={{ fontSize: "1.2rem", fontWeight: 800, color: "var(--dark-brown)" }}>{service2Name}</h4>
-                  <span style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>Core vaccines + health report card</span>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "20px 28px", background: "var(--bg-cream)", borderRadius: "20px" }}>
+                  <div>
+                    <h4 style={{ fontSize: "1.2rem", fontWeight: 800, color: "var(--dark-brown)" }}>
+                      <InlineText id={componentId} propName="service2Name" value={service2Name} tag="span" />
+                    </h4>
+                    <span style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>Core vaccines + health report card</span>
+                  </div>
+                  <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+                    <span style={{ fontSize: "1.5rem", fontWeight: 900, color: "var(--primary-gold)" }}>
+                      <InlineText id={componentId} propName="service2Price" value={service2Price} tag="span" />
+                    </span>
+                    <button className="btn btn-primary open-booking-modal" style={{ padding: "10px 20px" }}>Book</button>
+                  </div>
                 </div>
-                <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-                  <span style={{ fontSize: "1.5rem", fontWeight: 900, color: "var(--primary-gold)" }}>{service2Price}</span>
-                  <button className="btn btn-primary open-booking-modal" style={{ padding: "10px 20px" }}>Book</button>
-                </div>
-              </div>
 
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "20px 28px", background: "var(--bg-cream)", borderRadius: "20px" }}>
-                <div>
-                  <h4 style={{ fontSize: "1.2rem", fontWeight: 800, color: "var(--dark-brown)" }}>{service3Name}</h4>
-                  <span style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>Ultrasonic scaling & polishing for healthy gums</span>
-                </div>
-                <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-                  <span style={{ fontSize: "1.5rem", fontWeight: 900, color: "var(--primary-gold)" }}>{service3Price}</span>
-                  <button className="btn btn-primary open-booking-modal" style={{ padding: "10px 20px" }}>Book</button>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "20px 28px", background: "var(--bg-cream)", borderRadius: "20px" }}>
+                  <div>
+                    <h4 style={{ fontSize: "1.2rem", fontWeight: 800, color: "var(--dark-brown)" }}>
+                      <InlineText id={componentId} propName="service3Name" value={service3Name} tag="span" />
+                    </h4>
+                    <span style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>Ultrasonic scaling & polishing for healthy gums</span>
+                  </div>
+                  <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+                    <span style={{ fontSize: "1.5rem", fontWeight: 900, color: "var(--primary-gold)" }}>
+                      <InlineText id={componentId} propName="service3Price" value={service3Price} tag="span" />
+                    </span>
+                    <button className="btn btn-primary open-booking-modal" style={{ padding: "10px 20px" }}>Book</button>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        </section>
-      ),
+          </section>
+        );
+      },
     },
 
     ServicesCardsExpanded: {
@@ -192,38 +235,55 @@ export const servicesSections: Config["components"] = {
         card3Title: "Pet Emergency Care",
         card3Price: "$80 / intake",
       },
-      render: ({ title, card1Title, card1Price, card2Title, card2Price, card3Title, card3Price }) => (
-        <section className="section" style={{ background: "var(--bg-cream)", padding: "80px 0" }}>
-          <div className="container">
-            <h2 className="section-title" style={{ textAlign: "center", marginBottom: 50 }}>{title}</h2>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 30 }}>
-              <div style={{ background: "#ffffff", padding: 32, borderRadius: "28px", border: "1px solid var(--border-dashed)", boxShadow: "var(--shadow-sm)" }}>
-                <i className="fa-solid fa-stethoscope" style={{ fontSize: "2.5rem", color: "var(--primary-gold)", marginBottom: 16 }} />
-                <h3 style={{ fontSize: "1.4rem", fontWeight: 800, marginBottom: 8, color: "var(--dark-brown)" }}>{card1Title}</h3>
-                <div style={{ fontSize: "1.2rem", fontWeight: 800, color: "var(--primary-gold)", marginBottom: 16 }}>{card1Price}</div>
-                <p style={{ fontSize: "0.9rem", color: "var(--text-muted)", lineHeight: 1.5, marginBottom: 20 }}>Comprehensive physical examination for early illness detection.</p>
-                <button className="btn btn-outline open-booking-modal" style={{ width: "100%" }}>Select Package</button>
-              </div>
+      render: ({ title, card1Title, card1Price, card2Title, card2Price, card3Title, card3Price, puck, id }: any) => {
+        const componentId = id || puck?.id;
+        return (
+          <section className="section" style={{ background: "var(--bg-cream)", padding: "80px 0" }}>
+            <div className="container">
+              <h2 className="section-title" style={{ textAlign: "center", marginBottom: 50 }}>
+                <InlineText id={componentId} propName="title" value={title} tag="span" />
+              </h2>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 30 }}>
+                <div style={{ background: "#ffffff", padding: 32, borderRadius: "28px", border: "1px solid var(--border-dashed)", boxShadow: "var(--shadow-sm)" }}>
+                  <i className="fa-solid fa-stethoscope" style={{ fontSize: "2.5rem", color: "var(--primary-gold)", marginBottom: 16 }} />
+                  <h3 style={{ fontSize: "1.4rem", fontWeight: 800, marginBottom: 8, color: "var(--dark-brown)" }}>
+                    <InlineText id={componentId} propName="card1Title" value={card1Title} tag="span" />
+                  </h3>
+                  <div style={{ fontSize: "1.2rem", fontWeight: 800, color: "var(--primary-gold)", marginBottom: 16 }}>
+                    <InlineText id={componentId} propName="card1Price" value={card1Price} tag="span" />
+                  </div>
+                  <p style={{ fontSize: "0.9rem", color: "var(--text-muted)", lineHeight: 1.5, marginBottom: 20 }}>Comprehensive physical examination for early illness detection.</p>
+                  <button className="btn btn-outline open-booking-modal" style={{ width: "100%" }}>Select Package</button>
+                </div>
 
-              <div style={{ background: "#ffffff", padding: 32, borderRadius: "28px", border: "2px solid var(--primary-gold)", boxShadow: "var(--shadow-md)", position: "relative" }}>
-                <span style={{ position: "absolute", top: -12, right: 24, background: "var(--primary-gold)", color: "#fff", padding: "4px 14px", borderRadius: "50px", fontSize: "0.75rem", fontWeight: 800 }}>MOST POPULAR</span>
-                <i className="fa-solid fa-notes-medical" style={{ fontSize: "2.5rem", color: "var(--primary-gold)", marginBottom: 16 }} />
-                <h3 style={{ fontSize: "1.4rem", fontWeight: 800, marginBottom: 8, color: "var(--dark-brown)" }}>{card2Title}</h3>
-                <div style={{ fontSize: "1.2rem", fontWeight: 800, color: "var(--primary-gold)", marginBottom: 16 }}>{card2Price}</div>
-                <p style={{ fontSize: "0.9rem", color: "var(--text-muted)", lineHeight: 1.5, marginBottom: 20 }}>Soft tissue & orthopedic surgeries with full anesthesia monitoring.</p>
-                <button className="btn btn-primary open-booking-modal" style={{ width: "100%" }}>Select Package</button>
-              </div>
+                <div style={{ background: "#ffffff", padding: 32, borderRadius: "28px", border: "2px solid var(--primary-gold)", boxShadow: "var(--shadow-md)", position: "relative" }}>
+                  <span style={{ position: "absolute", top: -12, right: 24, background: "var(--primary-gold)", color: "#fff", padding: "4px 14px", borderRadius: "50px", fontSize: "0.75rem", fontWeight: 800 }}>MOST POPULAR</span>
+                  <i className="fa-solid fa-notes-medical" style={{ fontSize: "2.5rem", color: "var(--primary-gold)", marginBottom: 16 }} />
+                  <h3 style={{ fontSize: "1.4rem", fontWeight: 800, marginBottom: 8, color: "var(--dark-brown)" }}>
+                    <InlineText id={componentId} propName="card2Title" value={card2Title} tag="span" />
+                  </h3>
+                  <div style={{ fontSize: "1.2rem", fontWeight: 800, color: "var(--primary-gold)", marginBottom: 16 }}>
+                    <InlineText id={componentId} propName="card2Price" value={card2Price} tag="span" />
+                  </div>
+                  <p style={{ fontSize: "0.9rem", color: "var(--text-muted)", lineHeight: 1.5, marginBottom: 20 }}>Soft tissue & orthopedic surgeries with full anesthesia monitoring.</p>
+                  <button className="btn btn-primary open-booking-modal" style={{ width: "100%" }}>Select Package</button>
+                </div>
 
-              <div style={{ background: "#ffffff", padding: 32, borderRadius: "28px", border: "1px solid var(--border-dashed)", boxShadow: "var(--shadow-sm)" }}>
-                <i className="fa-solid fa-truck-medical" style={{ fontSize: "2.5rem", color: "var(--primary-gold)", marginBottom: 16 }} />
-                <h3 style={{ fontSize: "1.4rem", fontWeight: 800, marginBottom: 8, color: "var(--dark-brown)" }}>{card3Title}</h3>
-                <div style={{ fontSize: "1.2rem", fontWeight: 800, color: "var(--primary-gold)", marginBottom: 16 }}>{card3Price}</div>
-                <p style={{ fontSize: "0.9rem", color: "var(--text-muted)", lineHeight: 1.5, marginBottom: 20 }}>Immediate critical care and triage for trauma or severe illness.</p>
-                <button className="btn btn-outline open-booking-modal" style={{ width: "100%" }}>Select Package</button>
+                <div style={{ background: "#ffffff", padding: 32, borderRadius: "28px", border: "1px solid var(--border-dashed)", boxShadow: "var(--shadow-sm)" }}>
+                  <i className="fa-solid fa-truck-medical" style={{ fontSize: "2.5rem", color: "var(--primary-gold)", marginBottom: 16 }} />
+                  <h3 style={{ fontSize: "1.4rem", fontWeight: 800, marginBottom: 8, color: "var(--dark-brown)" }}>
+                    <InlineText id={componentId} propName="card3Title" value={card3Title} tag="span" />
+                  </h3>
+                  <div style={{ fontSize: "1.2rem", fontWeight: 800, color: "var(--primary-gold)", marginBottom: 16 }}>
+                    <InlineText id={componentId} propName="card3Price" value={card3Price} tag="span" />
+                  </div>
+                  <p style={{ fontSize: "0.9rem", color: "var(--text-muted)", lineHeight: 1.5, marginBottom: 20 }}>Immediate critical care and triage for trauma or severe illness.</p>
+                  <button className="btn btn-outline open-booking-modal" style={{ width: "100%" }}>Select Package</button>
+                </div>
               </div>
             </div>
-          </div>
-        </section>
-      ),
+          </section>
+        );
+      },
     },
 };

@@ -19,6 +19,7 @@ export const config: Config = {
     doctors: { title: "Doctors & Team", components: ["DoctorsSection", "DoctorsGrid"] },
     social: { title: "Reviews, FAQ & Extras", components: ["TestimonialsSection", "FAQSection", "TickerRibbon"] },
     atomic: { title: "Custom Layout Builders (Freeform)", components: ["CustomColumns", "CustomHeading", "CustomText", "CustomImage", "CustomButton"] },
+    forms: { title: "Lead Generation", components: ["LeadForm"] },
   },
   components: allSections,
 };

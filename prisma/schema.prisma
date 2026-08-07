@@ -17,6 +17,7 @@ model User {
   role                String         @default("user")
   emailVerified       DateTime?
   deletionRequestedAt DateTime?
+  leadNotifEnabled    Boolean        @default(true)
   createdAt           DateTime       @default(now())
   accounts            Account[]
   sessions            Session[]
@@ -74,6 +75,14 @@ model Site {
   draftData       Json
   publishedData   Json?
   publishedAt     DateTime?
+  // SEO Fields
+  seoTitle        String?
+  seoDescription  String?
+  seoKeywords     String?
+  seoOgImage      String?
+  // Social Media Links
+  socialWhatsapp  String?
+  socialInstagram String?
   createdAt       DateTime  @default(now())
   updatedAt       DateTime  @updatedAt
   user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -117,8 +126,13 @@ model Subscription {
   plan             String
   status           String
   currentPeriodEnd DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
   user             User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   invoices         Invoice[]
+
+  @@index([userId])
+  @@index([status])
 }
 
 model Invoice {
@@ -127,8 +141,14 @@ model Invoice {
   midtransOrderId String       @unique
   amount          Int
   status          String
+  snapToken       String?
+  snapUrl         String?
   paidAt          DateTime?
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
   subscription    Subscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+
+  @@index([subscriptionId])
 }
 
 model CustomDomain {

@@ -1,4 +1,5 @@
 import type { Config } from "@puckeditor/core";
+import { InlineText } from "../InlineText";
 
 export const heroSections: Config["components"] = {
     HeroSection: {
@@ -90,8 +91,11 @@ export const heroSections: Config["components"] = {
         stat2Label,
         stat3Number,
         stat3Label,
-      }) => {
-        // Compute grid template columns based on imagePosition
+        puck,
+        id,
+      }: any) => {
+        const componentId = id || puck?.id;
+
         let gridStyle: React.CSSProperties = { display: "grid", gridTemplateColumns: "1fr 1.1fr 1fr", alignItems: "center", gap: 20 };
         if (imagePosition === "left") {
           gridStyle = { display: "grid", gridTemplateColumns: "1.1fr 1fr 1fr", alignItems: "center", gap: 20 };
@@ -124,8 +128,12 @@ export const heroSections: Config["components"] = {
                 )}
 
                 <div className="hero-left" style={{ alignItems: alignCss, textAlign: textAlignCss }}>
-                  <h1 className="hero-title-pet">{titlePet}</h1>
-                  <p className="hero-description" style={{ textAlign: textAlignCss }}>{description}</p>
+                  <h1 className="hero-title-pet">
+                    <InlineText id={componentId} propName="titlePet" value={titlePet} tag="span" />
+                  </h1>
+                  <p className="hero-description" style={{ textAlign: textAlignCss }}>
+                    <InlineText id={componentId} propName="description" value={description} tag="span" multiline />
+                  </p>
 
                   <div className="hero-cta-group">
                     <div className="user-avatar-stack">
@@ -134,10 +142,14 @@ export const heroSections: Config["components"] = {
                         <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&h=120&q=80" alt="R2" className="avatar-img-item" />
                         <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&h=120&q=80" alt="R3" className="avatar-img-item" />
                       </div>
-                      <span className="pet-addict-label">{petAddictLabel}</span>
+                      <span className="pet-addict-label">
+                        <InlineText id={componentId} propName="petAddictLabel" value={petAddictLabel} tag="span" />
+                      </span>
                     </div>
 
-                    <button className="btn btn-primary open-booking-modal">{bookNowLabel}</button>
+                    <button className="btn btn-primary open-booking-modal">
+                      <InlineText id={componentId} propName="bookNowLabel" value={bookNowLabel} tag="span" />
+                    </button>
                   </div>
 
                   <div className="hero-ball-icon" aria-hidden="true">
@@ -157,7 +169,9 @@ export const heroSections: Config["components"] = {
 
                 <div className="hero-right">
                   <img src={squiggleImgSrc} alt="" className="squiggle-doodle" />
-                  <h1 className="hero-title-health">{titleHealth}</h1>
+                  <h1 className="hero-title-health">
+                    <InlineText id={componentId} propName="titleHealth" value={titleHealth} tag="span" />
+                  </h1>
                   <div className="hero-banner-discount" dangerouslySetInnerHTML={{ __html: discountHtml }} />
                 </div>
 
@@ -173,28 +187,42 @@ export const heroSections: Config["components"] = {
                   <div className="achievements-header">
                     <div className="achievements-tag">
                       <i className="fa-solid fa-paw" />
-                      <span>{achievementsTag}</span>
+                      <InlineText id={componentId} propName="achievementsTag" value={achievementsTag} tag="span" />
                     </div>
-                    <h2 className="achievements-title">{achievementsTitle}</h2>
+                    <h2 className="achievements-title">
+                      <InlineText id={componentId} propName="achievementsTitle" value={achievementsTitle} tag="span" />
+                    </h2>
                   </div>
 
                   <div className="achievements-grid">
                     <div className="achievement-capsule">
                       <div className="capsule-icon orange"><i className="fa-solid fa-star" /></div>
-                      <div className="capsule-number">{stat1Number}</div>
-                      <div className="capsule-label">{stat1Label}</div>
+                      <div className="capsule-number">
+                        <InlineText id={componentId} propName="stat1Number" value={stat1Number} tag="span" />
+                      </div>
+                      <div className="capsule-label">
+                        <InlineText id={componentId} propName="stat1Label" value={stat1Label} tag="span" />
+                      </div>
                     </div>
 
                     <div className="achievement-capsule">
                       <div className="capsule-icon green"><i className="fa-solid fa-user" /></div>
-                      <div className="capsule-number">{stat2Number}</div>
-                      <div className="capsule-label">{stat2Label}</div>
+                      <div className="capsule-number">
+                        <InlineText id={componentId} propName="stat2Number" value={stat2Number} tag="span" />
+                      </div>
+                      <div className="capsule-label">
+                        <InlineText id={componentId} propName="stat2Label" value={stat2Label} tag="span" />
+                      </div>
                     </div>
 
                     <div className="achievement-capsule">
                       <div className="capsule-icon teal"><i className="fa-solid fa-map-location-dot" /></div>
-                      <div className="capsule-number">{stat3Number}</div>
-                      <div className="capsule-label">{stat3Label}</div>
+                      <div className="capsule-number">
+                        <InlineText id={componentId} propName="stat3Number" value={stat3Number} tag="span" />
+                      </div>
+                      <div className="capsule-label">
+                        <InlineText id={componentId} propName="stat3Label" value={stat3Label} tag="span" />
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -221,25 +249,32 @@ export const heroSections: Config["components"] = {
         btnPrimary: "Schedule Appointment",
         btnSecondary: "Explore Services",
       },
-      render: ({ badgePill, title, subtitle, btnPrimary, btnSecondary }) => (
-        <section className="section" style={{ padding: "100px 0 60px", background: "linear-gradient(180deg, var(--bg-cream-darker) 0%, var(--bg-cream) 100%)", textAlign: "center" }}>
-          <div className="container" style={{ maxWidth: 850 }}>
-            <span style={{ display: "inline-block", background: "var(--primary-gold-light)", color: "var(--primary-gold)", padding: "8px 20px", borderRadius: "50px", fontWeight: 700, fontSize: "0.9rem", marginBottom: 20 }}>
-              {badgePill}
-            </span>
-            <h1 style={{ fontSize: "3.5rem", fontWeight: 900, color: "var(--dark-brown)", lineHeight: 1.15, marginBottom: 20 }}>
-              {title}
-            </h1>
-            <p style={{ fontSize: "1.15rem", color: "var(--text-muted)", lineHeight: 1.6, marginBottom: 36 }}>
-              {subtitle}
-            </p>
-            <div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}>
-              <button className="btn btn-primary open-booking-modal">{btnPrimary}</button>
-              <a href="#services" className="btn btn-outline">{btnSecondary}</a>
+      render: ({ badgePill, title, subtitle, btnPrimary, btnSecondary, puck, id }: any) => {
+        const componentId = id || puck?.id;
+        return (
+          <section className="section" style={{ padding: "100px 0 60px", background: "linear-gradient(180deg, var(--bg-cream-darker) 0%, var(--bg-cream) 100%)", textAlign: "center" }}>
+            <div className="container" style={{ maxWidth: 850 }}>
+              <span style={{ display: "inline-block", background: "var(--primary-gold-light)", color: "var(--primary-gold)", padding: "8px 20px", borderRadius: "50px", fontWeight: 700, fontSize: "0.9rem", marginBottom: 20 }}>
+                <InlineText id={componentId} propName="badgePill" value={badgePill} tag="span" />
+              </span>
+              <h1 style={{ fontSize: "3.5rem", fontWeight: 900, color: "var(--dark-brown)", lineHeight: 1.15, marginBottom: 20 }}>
+                <InlineText id={componentId} propName="title" value={title} tag="span" />
+              </h1>
+              <p style={{ fontSize: "1.15rem", color: "var(--text-muted)", lineHeight: 1.6, marginBottom: 36 }}>
+                <InlineText id={componentId} propName="subtitle" value={subtitle} tag="span" multiline />
+              </p>
+              <div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}>
+                <button className="btn btn-primary open-booking-modal">
+                  <InlineText id={componentId} propName="btnPrimary" value={btnPrimary} tag="span" />
+                </button>
+                <a href="#services" className="btn btn-outline">
+                  <InlineText id={componentId} propName="btnSecondary" value={btnSecondary} tag="span" />
+                </a>
+              </div>
             </div>
-          </div>
-        </section>
-      ),
+          </section>
+        );
+      },
     },
 
     HeroSplit: {
@@ -280,7 +315,8 @@ export const heroSections: Config["components"] = {
         btnText: "Book Consult Now",
         imgSrc: "/assets/dog-crown.png",
       },
-      render: ({ imagePosition, textAlign, tagline, title, description, feature1, feature2, btnText, imgSrc }) => {
+      render: ({ imagePosition, textAlign, tagline, title, description, feature1, feature2, btnText, imgSrc, puck, id }: any) => {
+        const componentId = id || puck?.id;
         const textOrder = imagePosition === "left" ? 2 : 1;
         const imgOrder = imagePosition === "left" ? 1 : 2;
 
@@ -289,18 +325,28 @@ export const heroSections: Config["components"] = {
             <div className="container">
               <div className="why-grid">
                 <div className="why-right" style={{ order: textOrder, textAlign: textAlign }}>
-                  <span className="section-subtitle">{tagline}</span>
-                  <h2 className="section-title" style={{ fontSize: "3rem" }}>{title}</h2>
-                  <p className="passion-description">{description}</p>
+                  <span className="section-subtitle">
+                    <InlineText id={componentId} propName="tagline" value={tagline} tag="span" />
+                  </span>
+                  <h2 className="section-title" style={{ fontSize: "3rem" }}>
+                    <InlineText id={componentId} propName="title" value={title} tag="span" />
+                  </h2>
+                  <p className="passion-description">
+                    <InlineText id={componentId} propName="description" value={description} tag="span" multiline />
+                  </p>
                   <div style={{ margin: "20px 0", display: "flex", flexDirection: "column", gap: 12, alignItems: textAlign === "center" ? "center" : "flex-start" }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 10, fontWeight: 700, color: "var(--dark-brown)" }}>
-                      <i className="fa-solid fa-circle-check" style={{ color: "var(--primary-gold)" }} /> {feature1}
+                      <i className="fa-solid fa-circle-check" style={{ color: "var(--primary-gold)" }} />
+                      <InlineText id={componentId} propName="feature1" value={feature1} tag="span" />
                     </div>
                     <div style={{ display: "flex", alignItems: "center", gap: 10, fontWeight: 700, color: "var(--dark-brown)" }}>
-                      <i className="fa-solid fa-circle-check" style={{ color: "var(--primary-gold)" }} /> {feature2}
+                      <i className="fa-solid fa-circle-check" style={{ color: "var(--primary-gold)" }} />
+                      <InlineText id={componentId} propName="feature2" value={feature2} tag="span" />
                     </div>
                   </div>
-                  <button className="btn btn-primary open-booking-modal" style={{ marginTop: 10 }}>{btnText}</button>
+                  <button className="btn btn-primary open-booking-modal" style={{ marginTop: 10 }}>
+                    <InlineText id={componentId} propName="btnText" value={btnText} tag="span" />
+                  </button>
                 </div>
                 <div className="why-left" style={{ order: imgOrder }}>
                   <img src={imgSrc} alt="Pet Showcase" style={{ borderRadius: "32px", boxShadow: "var(--shadow-lg)" }} />
@@ -326,21 +372,31 @@ export const heroSections: Config["components"] = {
         btnText: "Book Emergency Appointment",
         phone: "+00 123 456 78 44",
       },
-      render: ({ title, subtitle, btnText, phone }) => (
-        <section className="section" style={{ background: "var(--dark-brown)", color: "#ffffff", padding: "60px 0" }}>
-          <div className="container" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 30 }}>
-            <div style={{ maxWidth: 650 }}>
-              <h2 style={{ fontSize: "2.2rem", fontWeight: 800, marginBottom: 10 }}>{title}</h2>
-              <p style={{ color: "#C2B6AE", fontSize: "1rem" }}>{subtitle}</p>
-            </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 12, alignItems: "flex-start" }}>
-              <button className="btn btn-primary open-booking-modal">{btnText}</button>
-              <div style={{ fontSize: "0.95rem", fontWeight: 700, color: "var(--primary-gold)" }}>
-                <i className="fa-solid fa-phone-volume" style={{ marginRight: 8 }} /> Call: {phone}
+      render: ({ title, subtitle, btnText, phone, puck, id }: any) => {
+        const componentId = id || puck?.id;
+        return (
+          <section className="section" style={{ background: "var(--dark-brown)", color: "#ffffff", padding: "60px 0" }}>
+            <div className="container" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 30 }}>
+              <div style={{ maxWidth: 650 }}>
+                <h2 style={{ fontSize: "2.2rem", fontWeight: 800, marginBottom: 10 }}>
+                  <InlineText id={componentId} propName="title" value={title} tag="span" />
+                </h2>
+                <p style={{ color: "#C2B6AE", fontSize: "1rem" }}>
+                  <InlineText id={componentId} propName="subtitle" value={subtitle} tag="span" multiline />
+                </p>
+              </div>
+              <div style={{ display: "flex", flexDirection: "column", gap: 12, alignItems: "flex-start" }}>
+                <button className="btn btn-primary open-booking-modal">
+                  <InlineText id={componentId} propName="btnText" value={btnText} tag="span" />
+                </button>
+                <div style={{ fontSize: "0.95rem", fontWeight: 700, color: "var(--primary-gold)" }}>
+                  <i className="fa-solid fa-phone-volume" style={{ marginRight: 8 }} /> Call:{" "}
+                  <InlineText id={componentId} propName="phone" value={phone} tag="span" />
+                </div>
               </div>
             </div>
-          </div>
-        </section>
-      ),
+          </section>
+        );
+      },
     },
 };
