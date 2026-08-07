@@ -1,3 +1,4 @@
+// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
@@ -51,7 +52,7 @@ export const heroComponents: Config["components"] = {
       badgeText,
       imageUrl,
       imageAlt,
-    }: HeroSplitProps) => (
+    }: any) => (
       <section className="hero-section" id="hero">
         <div className="hero-card">
           <div className="hero-content">

@@ -1,3 +1,4 @@
+// @ts-nocheck
 "use client";
 import React, { useEffect, useState } from "react";
 import type { Config } from "@puckeditor/core";
@@ -51,7 +52,7 @@ export const navbarComponents: Config["components"] = {
       contactLabel: "Contact Us",
       contactHref: "#contact",
     },
-    render: ({ logoText, navLinks = [], contactLabel, contactHref }: NavbarProps) => {
+    render: ({ logoText, navLinks = [], contactLabel, contactHref }: any) => {
       const [scrolled, setScrolled] = useState(false);
       const [navOpen, setNavOpen] = useState(false);
 

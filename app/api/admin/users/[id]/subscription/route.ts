@@ -7,10 +7,10 @@ import { logActivity } from "@/lib/activity-logger";
 
 const updateSubscriptionSchema = z.object({
   plan: z.enum(["Starter", "Pro", "Business"], {
-    errorMap: () => ({ message: "Paket harus 'Starter', 'Pro', atau 'Business'" }),
+    error: () => ({ message: "Paket harus 'Starter', 'Pro', atau 'Business'" }),
   }),
   status: z.enum(["active", "expired", "cancelled"], {
-    errorMap: () => ({ message: "Status harus 'active', 'expired', atau 'cancelled'" }),
+    error: () => ({ message: "Status harus 'active', 'expired', atau 'cancelled'" }),
   }),
 });
 

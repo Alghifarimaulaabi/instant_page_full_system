@@ -7,7 +7,7 @@ import { logActivity } from "@/lib/activity-logger";
 
 const updateInvoiceSchema = z.object({
   status: z.enum(["pending", "paid", "failed", "cancelled"], {
-    errorMap: () => ({ message: "Status invoice harus 'pending', 'paid', 'failed', atau 'cancelled'" }),
+    error: () => ({ message: "Status invoice harus 'pending', 'paid', 'failed', atau 'cancelled'" }),
   }),
 });
 
