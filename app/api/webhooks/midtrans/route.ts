@@ -3,6 +3,13 @@ import { prisma } from "@/lib/prisma";
 import { verifyMidtransSignature, parseMidtransDate } from "@/lib/midtrans";
 import { logActivity } from "@/lib/activity-logger";
 
+export async function GET() {
+  return NextResponse.json({
+    status: "ok",
+    message: "Midtrans webhook notification endpoint is active",
+  });
+}
+
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json().catch(() => null);
