@@ -30,7 +30,7 @@ export async function GET(req: NextRequest) {
     const users = await prisma.user.findMany({
       where,
       select: {
-        id: String(true),
+        id: true,
         name: true,
         email: true,
         role: true,
