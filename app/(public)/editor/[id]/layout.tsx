@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import "@/lib/puck/klinik-hewan.css"; // CSS klinik dari desainer
 
 export const metadata: Metadata = { title: "Editor — Instan[page]" };
 
@@ -13,4 +12,4 @@ export default function PublicEditorLayout({ children }: { children: React.React
       {children}
     </>
   );
-}
+}

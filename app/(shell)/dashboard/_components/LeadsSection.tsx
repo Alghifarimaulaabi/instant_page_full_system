@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Search, RefreshCw, MessageSquare, Trash2 } from "lucide-react";
+import { Search, RefreshCw, MessageSquare, Trash2, Download } from "lucide-react";
 import Badge, { BadgeVariant } from "@/components/ui/Badge";
 import EmptyState from "@/components/ui/EmptyState";
 import { Lead } from "../_types";
@@ -27,6 +27,27 @@ export default function LeadsSection({
   onDeleteLead,
   onUpdateLeadStatus,
 }: LeadsSectionProps) {
+  const exportCSV = () => {
+    const headers = ["ID", "Nama", "Telepon", "Pesan", "Status", "Tanggal"];
+    const rows = leads.map((l) => [
+      l.id,
+      `"${l.name || ""}"`,
+      `"${l.phone || ""}"`,
+      `"${(l.message || "").replace(/"/g, '""')}"`,
+      l.status,
+      new Date(l.createdAt).toLocaleString("id-ID"),
+    ]);
+    const csvContent =
+      "data:text/csv;charset=utf-8," +
+      [headers.join(","), ...rows.map((e) => e.join(","))].join("\n");
+    const link = document.createElement("a");
+    link.setAttribute("href", encodeURI(csvContent));
+    link.setAttribute("download", `leads_semua_${new Date().toISOString().slice(0, 10)}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
   return (
     <section className="space-y-6 animate-in fade-in duration-200">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--line)] pb-4">
@@ -36,6 +57,14 @@ export default function LeadsSection({
             Daftar pesan & kontak pelanggan yang dikirim via formulir landing page Anda.
           </p>
         </div>
+        <button
+          onClick={exportCSV}
+          disabled={leads.length === 0}
+          className="inline-flex items-center justify-center rounded-xl text-xs font-bold border border-[var(--line)] bg-[var(--surface-soft)] text-[var(--ink)] px-4 py-2 hover:bg-[var(--line)] transition disabled:opacity-50 cursor-pointer shadow-xs"
+        >
+          <Download className="w-3.5 h-3.5 mr-1.5" />
+          Export CSV
+        </button>
       </div>
 
       {/* Filter Bar */}
