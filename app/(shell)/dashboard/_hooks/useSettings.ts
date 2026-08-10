@@ -95,6 +95,59 @@ export function useSettings({ showToast }: UseSettingsProps) {
     }
   };
 
+  const handleExportJSON = async () => {
+    try {
+      const res = await fetch("/api/user/export-data", { method: "POST" });
+      if (res.ok) {
+        const blob = await res.blob();
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `pdp-data-${session?.user?.id || "user"}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast("Data pribadi (JSON) berhasil diekspor!");
+      } else {
+        alert("Gagal mengekspor data.");
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Terjadi kesalahan koneksi saat mengekspor data.");
+    }
+  };
+
+  const handleExportLeadsCSV = () => {
+    window.location.href = "/api/leads?format=csv";
+    showToast("Data prospek (CSV) berhasil diekspor!");
+  };
+
+  const handleDeleteAccount = async (password: string) => {
+    if (!confirm("PERINGATAN SANGAT PENTING: Apakah Anda yakin ingin mengajukan penghapusan akun secara permanen? Seluruh situs dan data Anda akan terhapus selamanya.")) {
+      return false;
+    }
+    try {
+      const res = await fetch("/api/user/delete-request", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ confirmation: true, password }),
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        showToast("Permohonan penghapusan akun telah dikirim.");
+        alert("Permohonan penghapusan akun telah diterima. Akun akan dihapus sesuai ketentuan UU PDP.");
+        return true;
+      } else {
+        alert(`Gagal: ${data.error?.message || "Gagal mengajukan penghapusan akun"}`);
+        return false;
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Terjadi kesalahan koneksi saat mengajukan penghapusan.");
+      return false;
+    }
+  };
+
   return {
     profileName,
     profileEmail,
@@ -106,5 +159,9 @@ export function useSettings({ showToast }: UseSettingsProps) {
     notifToggleLoading,
     handleUpdatePassword,
     handleToggleNotif,
+    handleExportJSON,
+    handleExportLeadsCSV,
+    handleDeleteAccount,
   };
 }
+

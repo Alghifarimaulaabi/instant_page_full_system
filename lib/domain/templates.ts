@@ -15,7 +15,7 @@ export const TEMPLATES: Template[] = [
     description: "Desain profesional dan bersih untuk klinik medis umum atau klinik gigi.",
     categoryId: "klinik-kesehatan",
     categoryName: "Klinik Kesehatan",
-    previewImage: "/assets/about_card_left.png",
+    previewImage: "/assets/themes_thumbs/tema-klinik-gigi-thumbs.jpg",
     sections: [
       "Header",
       "HeroSection",

@@ -31,18 +31,42 @@ export interface TemplateItem {
   imageSrc: string;
   icon: React.ReactNode;
   features: string[];
+  available: boolean;
 }
 
 const TEMPLATES: TemplateItem[] = [
   {
-    id: "klinik-gigi",
-    name: "Klinik Gigi & Spesialis",
+    id: "classic",
+    name: "Classic Clinic (Klinik Gigi & Umum)",
     category: "Klinik",
     badge: "Klinik & Medis",
     desc: "Desain bersih & higienis untuk reservasi jadwal konsultasi spesialis gigi & kesehatan.",
     imageSrc: "/assets/themes_thumbs/tema-klinik-gigi-thumbs.jpg",
     icon: <Shield className="w-4 h-4 text-emerald-500" />,
     features: ["Form Reservasi WA", "Jadwal Dokter", "Tampilan Higienis"],
+    available: true,
+  },
+  {
+    id: "petcare",
+    name: "Petcare Modern (Klinik Hewan)",
+    category: "Klinik",
+    badge: "Pet Care & Vet",
+    desc: "Desain hangat dan ramah khusus untuk klinik hewan, dokter hewan, petshop, & grooming.",
+    imageSrc: "/assets/petcare_preview.jpg",
+    icon: <Heart className="w-4 h-4 text-rose-500" />,
+    features: ["Form Janji Temu Pet", "Layanan Grooming", "Ulasan Owners"],
+    available: true,
+  },
+  {
+    id: "vetcare",
+    name: "Vetcare Pro (Klinik Hewan)",
+    category: "Klinik",
+    badge: "Vet Care & Medis",
+    desc: "Desain elegan dan terpercaya khusus untuk klinik dokter hewan profesional.",
+    imageSrc: "/assets/vetcare_preview.jpg",
+    icon: <Shield className="w-4 h-4 text-emerald-500" />,
+    features: ["Vet About Us", "Vet Doctors Grid", "Gallery Carousel"],
+    available: true,
   },
   {
     id: "kuliner",
@@ -53,6 +77,7 @@ const TEMPLATES: TemplateItem[] = [
     imageSrc: "/assets/themes_thumbs/tema-cafe-thumbs.jpg",
     icon: <Zap className="w-4 h-4 text-amber-500" />,
     features: ["Katalog Menu", "Order Direct WA", "Pemesanan Meja"],
+    available: false,
   },
   {
     id: "fashion",
@@ -63,16 +88,7 @@ const TEMPLATES: TemplateItem[] = [
     imageSrc: "/assets/themes_thumbs/tema-fashion-thumbs.jpg",
     icon: <Sparkles className="w-4 h-4 text-purple-500" />,
     features: ["Grid Photo Lookbook", "Quick Order Chat", "Highlight Promo"],
-  },
-  {
-    id: "klinik-hewan",
-    name: "Klinik Hewan & Pet Care",
-    category: "Klinik",
-    badge: "Pet Care & Vet",
-    desc: "Desain hangat dan ramah khusus untuk klinik hewan, dokter hewan, petshop, & grooming.",
-    imageSrc: "/assets/petcare_preview.jpg",
-    icon: <Heart className="w-4 h-4 text-rose-500" />,
-    features: ["Form Janji Temu Pet", "Layanan Grooming", "Ulasan Owners"],
+    available: false,
   },
   {
     id: "ebook",
@@ -83,6 +99,7 @@ const TEMPLATES: TemplateItem[] = [
     imageSrc: "/assets/themes_thumbs/tema-ebook-thumbs.jpg",
     icon: <BookOpen className="w-4 h-4 text-blue-500" />,
     features: ["Preview Outlines", "Download Sample", "Form Checkout WA"],
+    available: false,
   },
   {
     id: "webinar",
@@ -93,6 +110,7 @@ const TEMPLATES: TemplateItem[] = [
     imageSrc: "/assets/themes_thumbs/tema-webinar-thumbs.jpg",
     icon: <Video className="w-4 h-4 text-indigo-500" />,
     features: ["Profil Speakers", "Silabus Kelas", "Form Pendaftaran"],
+    available: false,
   },
   {
     id: "event",
@@ -103,6 +121,7 @@ const TEMPLATES: TemplateItem[] = [
     imageSrc: "/assets/themes_thumbs/tema-event-thumbs.jpg",
     icon: <Ticket className="w-4 h-4 text-orange-500" />,
     features: ["Line-up Performers", "Widget Countdown", "Peta Lokasi Google Maps"],
+    available: false,
   },
   {
     id: "jasa",
@@ -113,6 +132,7 @@ const TEMPLATES: TemplateItem[] = [
     imageSrc: "/assets/about_card_left.png",
     icon: <CheckCircle2 className="w-4 h-4 text-teal-500" />,
     features: ["Trust-Building Section", "Review Testimoni", "Konsultasi Gratis WA"],
+    available: false,
   },
 ];
 
@@ -226,28 +246,37 @@ export default function TemplatesSection({ onUseTemplate }: TemplatesSectionProp
               />
 
               {/* Badge Tag */}
-              <div className="absolute top-2.5 right-2.5 z-10">
+              <div className="absolute top-2.5 right-2.5 z-10 flex gap-1 items-center">
+                {!tpl.available && (
+                  <span className="px-2 py-0.5 text-[9px] font-extrabold rounded-md bg-rose-600 text-white border border-rose-500 shadow-xs">
+                    Belum Tersedia
+                  </span>
+                )}
                 <span className="px-2.5 py-1 text-[10px] font-extrabold rounded-full bg-black/75 text-white backdrop-blur-md border border-white/20 shadow-xs">
                   {tpl.badge}
                 </span>
               </div>
 
-              {/* Hover Actions Overlay */}
+               {/* Hover Actions Overlay */}
               <div className="absolute inset-0 bg-black/50 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center gap-2 p-3">
                 <button
                   type="button"
                   onClick={() => setPreviewTemplate(tpl)}
-                  className="px-3 py-2 bg-white/90 hover:bg-white text-slate-900 font-bold text-xs rounded-xl shadow-lg transition flex items-center gap-1.5 cursor-pointer backdrop-blur-xs active:scale-95"
+                  className={`px-3 py-2 bg-white/90 hover:bg-white text-slate-900 font-bold text-xs rounded-xl shadow-lg transition flex items-center gap-1.5 cursor-pointer backdrop-blur-xs active:scale-95 ${
+                    !tpl.available ? "w-4/5 justify-center py-2.5" : ""
+                  }`}
                 >
-                  <Eye className="w-3.5 h-3.5 text-black-700" /> Preview
+                  <Eye className="w-3.5 h-3.5 text-black-700" /> {tpl.available ? "Preview" : "Lihat Preview"}
                 </button>
-                <button
-                  type="button"
-                  onClick={() => onUseTemplate(tpl.id)}
-                  className="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-lg transition flex items-center gap-1.5 cursor-pointer active:scale-95"
-                >
-                  <Plus className="w-3.5 h-3.5" /> Gunakan
-                </button>
+                {tpl.available && (
+                  <button
+                    type="button"
+                    onClick={() => onUseTemplate(tpl.id)}
+                    className="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-lg transition flex items-center gap-1.5 cursor-pointer active:scale-95"
+                  >
+                    <Plus className="w-3.5 h-3.5" /> Gunakan
+                  </button>
+                )}
               </div>
             </div>
 
@@ -282,22 +311,34 @@ export default function TemplatesSection({ onUseTemplate }: TemplatesSectionProp
               </div>
 
               {/* Bottom Action Button */}
-              <div className="pt-3 border-t border-[var(--line)] flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setPreviewTemplate(tpl)}
-                  className="p-2 border border-[var(--line)] hover:border-emerald-500 text-[var(--muted)] hover:text-[var(--ink)] rounded-xl transition cursor-pointer"
-                  title="Lihat Gambar Preview"
-                >
-                  <Eye className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onUseTemplate(tpl.id)}
-                  className="flex-1 py-2 px-3 bg-emerald-600 hover:bg-emerald-700 active:scale-98 text-white font-bold text-xs rounded-xl transition shadow-xs flex items-center justify-center gap-1.5 cursor-pointer"
-                >
-                  <Plus className="w-3.5 h-3.5" /> Gunakan Template
-                </button>
+              <div className="pt-3 border-t border-[var(--line)]">
+                {tpl.available ? (
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setPreviewTemplate(tpl)}
+                      className="p-2.5 border border-[var(--line)] hover:border-emerald-500 text-[var(--muted)] hover:text-[var(--ink)] rounded-xl transition cursor-pointer shrink-0"
+                      title="Lihat Gambar Preview"
+                    >
+                      <Eye className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onUseTemplate(tpl.id)}
+                      className="flex-1 py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 active:scale-98 text-white font-bold text-xs rounded-xl transition shadow-xs flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
+                    >
+                      <Plus className="w-3.5 h-3.5" /> Gunakan
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setPreviewTemplate(tpl)}
+                    className="w-full py-2 px-3 border border-[var(--line)] hover:border-[var(--muted)] text-[var(--muted)] hover:text-[var(--ink)] bg-[var(--surface-soft)] rounded-xl transition flex items-center justify-center gap-1.5 font-bold text-xs cursor-pointer"
+                  >
+                    <Eye className="w-3.5 h-3.5" /> Lihat Preview
+                  </button>
+                )}
               </div>
             </div>
           </div>
@@ -369,28 +410,31 @@ export default function TemplatesSection({ onUseTemplate }: TemplatesSectionProp
                 </div>
               </div>
             </div>
-
-            {/* Modal Footer Actions */}
+             {/* Modal Footer Actions */}
             <div className="px-6 py-4 border-t border-[var(--line)] bg-[var(--surface-soft)] flex items-center justify-end gap-3 shrink-0">
               <button
                 type="button"
                 onClick={() => setPreviewTemplate(null)}
-                className="px-4 py-2.5 border border-[var(--line)] rounded-xl text-xs font-semibold text-[var(--muted)] hover:text-[var(--ink)] transition cursor-pointer"
+                className={`px-4 py-2.5 border border-[var(--line)] rounded-xl text-xs font-semibold text-[var(--muted)] hover:text-[var(--ink)] transition cursor-pointer ${
+                  !previewTemplate.available ? "w-full text-center" : ""
+                }`}
               >
                 Tutup Preview
               </button>
-              <button
-                type="button"
-                onClick={() => {
-                  const tplId = previewTemplate.id;
-                  setPreviewTemplate(null);
-                  onUseTemplate(tplId);
-                }}
-                className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-xs transition flex items-center gap-1.5 cursor-pointer"
-              >
-                <Plus className="w-4 h-4" />
-                Gunakan Template Ini
-              </button>
+              {previewTemplate.available && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const tplId = previewTemplate.id;
+                    setPreviewTemplate(null);
+                    onUseTemplate(tplId);
+                  }}
+                  className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-xs transition flex items-center gap-1.5 cursor-pointer"
+                >
+                  <Plus className="w-4 h-4" />
+                  Gunakan Template Ini
+                </button>
+              )}
             </div>
           </div>
         </div>

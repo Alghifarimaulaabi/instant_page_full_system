@@ -85,12 +85,7 @@ function DashboardPageInner() {
     }
   }, [activeView, status]);
 
-  // Re-fetch leads saat filter berubah
-  useEffect(() => {
-    if (status === "authenticated") {
-      fetchLeads();
-    }
-  }, [leadStatusFilter, leadSearch, status]);
+
 
   return (
     <DashboardShell activeView={activeView} onViewChange={handleViewChange}>
@@ -137,8 +132,20 @@ function DashboardPageInner() {
 
       {activeView === "templates" && (
         <TemplatesSection
-          onUseTemplate={(businessTypeId) => {
-            siteActions.setNewBusinessType(businessTypeId);
+          onUseTemplate={(templateId) => {
+            if (templateId === "classic") {
+              siteActions.setNewBusinessType("klinik-gigi");
+              siteActions.setNewLayout("classic");
+            } else if (templateId === "petcare") {
+              siteActions.setNewBusinessType("klinik-hewan");
+              siteActions.setNewLayout("petcare");
+            } else if (templateId === "vetcare") {
+              siteActions.setNewBusinessType("klinik-hewan");
+              siteActions.setNewLayout("vetcare");
+            } else {
+              siteActions.setNewBusinessType(templateId);
+              siteActions.setNewLayout("classic");
+            }
             siteActions.setIsCreateModalOpen(true);
           }}
         />
@@ -158,6 +165,9 @@ function DashboardPageInner() {
           onCurrentPasswordChange={settings.setCurrentPassword}
           onUpdatePassword={settings.handleUpdatePassword}
           onToggleNotif={settings.handleToggleNotif}
+          onExportJSON={settings.handleExportJSON}
+          onExportCSV={settings.handleExportLeadsCSV}
+          onDeleteAccount={settings.handleDeleteAccount}
         />
       )}
 
@@ -174,8 +184,10 @@ function DashboardPageInner() {
         onCloseCreate={() => siteActions.setIsCreateModalOpen(false)}
         newTitle={siteActions.newTitle}
         newBusinessType={siteActions.newBusinessType}
+        newLayout={siteActions.newLayout}
         onNewTitleChange={siteActions.setNewTitle}
         onNewBusinessTypeChange={siteActions.setNewBusinessType}
+        onNewLayoutChange={siteActions.setNewLayout}
         creating={siteActions.creating}
         createError={siteActions.createError}
         onCreateSubmit={siteActions.handleCreateSite}

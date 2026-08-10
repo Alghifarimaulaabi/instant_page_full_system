@@ -142,7 +142,15 @@ export default function LeadsSection({
                       {lead.message || "-"}
                     </td>
                     <td className="p-3.5">
-                      <Badge variant={lead.status as BadgeVariant}>{lead.status.toUpperCase()}</Badge>
+                      <select
+                        value={lead.status}
+                        onChange={(e) => onUpdateLeadStatus(lead.id, e.target.value)}
+                        className="text-xs font-bold px-2 py-1 rounded-xl border border-[var(--line)] bg-[var(--surface-soft)] text-[var(--ink)] cursor-pointer outline-hidden focus:border-emerald-500"
+                      >
+                        <option value="new">Baru</option>
+                        <option value="contacted">Sudah Dihubungi</option>
+                        <option value="closed">Selesai</option>
+                      </select>
                     </td>
                     <td className="p-3.5 text-[var(--muted)] text-[11px]">
                       {new Date(lead.createdAt).toLocaleDateString("id-ID")}
@@ -153,6 +161,11 @@ export default function LeadsSection({
                           href={`https://wa.me/${lead.phone.replace(/\D/g, "").replace(/^0/, "62")}`}
                           target="_blank"
                           rel="noreferrer"
+                          onClick={() => {
+                            if (lead.status === "new") {
+                              onUpdateLeadStatus(lead.id, "contacted");
+                            }
+                          }}
                           className="px-2.5 py-1 bg-emerald-600 text-white font-bold rounded-lg hover:bg-emerald-700 text-[11px] inline-flex items-center gap-1"
                         >
                           <MessageSquare className="w-3 h-3" /> WA

@@ -56,9 +56,13 @@ export default function LeadsPage() {
       });
       if (res.ok) {
         setLeads(leads.map((l) => (l.id === id ? { ...l, status: status as any } : l)));
+        alert("Status prospek berhasil diperbarui!");
+      } else {
+        alert("Gagal memperbarui status prospek.");
       }
     } catch (error) {
       console.error("Gagal update status", error);
+      alert("Terjadi kesalahan koneksi saat memperbarui status.");
     }
   };
 
@@ -68,9 +72,13 @@ export default function LeadsPage() {
       const res = await fetch(`/api/leads/${id}`, { method: "DELETE" });
       if (res.ok) {
         setLeads(leads.filter((l) => l.id !== id));
+        alert("Prospek berhasil dihapus!");
+      } else {
+        alert("Gagal menghapus prospek.");
       }
     } catch (error) {
       console.error("Gagal hapus lead", error);
+      alert("Terjadi kesalahan koneksi saat menghapus.");
     }
   };
 
@@ -181,6 +189,11 @@ export default function LeadsPage() {
                             href={`https://wa.me/${lead.phone.replace(/[^0-9]/g, "")}`}
                             target="_blank"
                             rel="noreferrer"
+                            onClick={() => {
+                              if (lead.status === "new") {
+                                updateStatus(lead.id, "contacted");
+                              }
+                            }}
                             className="inline-flex items-center text-xs text-emerald-600 dark:text-emerald-400 font-semibold hover:underline mt-0.5"
                           >
                             <Phone className="w-3 h-3 mr-1" />
