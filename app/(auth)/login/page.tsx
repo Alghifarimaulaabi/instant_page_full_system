@@ -48,6 +48,8 @@ function LoginFormContent() {
     signIn("google", { callbackUrl });
   };
 
+  const message = searchParams.get("message");
+
   return (
     <>
       <span className="eyebrow">Masuk</span>
@@ -55,6 +57,24 @@ function LoginFormContent() {
       <p className="flow-subtitle">
         Lanjutkan mengelola dan publish landing page kamu.
       </p>
+
+      {message && (
+        <div
+          style={{
+            padding: "12px 16px",
+            borderRadius: "10px",
+            fontSize: "14px",
+            fontWeight: 600,
+            marginTop: "16px",
+            marginBottom: "4px",
+            background: "rgba(16,185,129,0.08)",
+            border: "1px solid rgba(16,185,129,0.3)",
+            color: "#10b981",
+          }}
+        >
+          {message}
+        </div>
+      )}
 
       {error && (
         <div

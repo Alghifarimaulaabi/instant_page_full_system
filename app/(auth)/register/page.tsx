@@ -35,19 +35,8 @@ export default function RegisterPage() {
         return;
       }
 
-      // Auto login setelah berhasil daftar
-      const loginRes = await signIn("credentials", {
-        email,
-        password,
-        redirect: false,
-      });
-
-      if (loginRes?.error) {
-        router.push("/login?message=Akun+berhasil+dibuat,+silakan+login.");
-      } else {
-        router.push("/dashboard");
-        router.refresh();
-      }
+      // Redirect ke halaman login setelah berhasil daftar
+      router.push("/login?message=Pendaftaran+berhasil.+Silakan+masuk.");
     } catch (err) {
       console.error(err);
       setError("Terjadi kesalahan koneksi saat pendaftaran.");
