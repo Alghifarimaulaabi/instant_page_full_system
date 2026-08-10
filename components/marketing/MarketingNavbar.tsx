@@ -63,7 +63,7 @@ export function MarketingNavbar() {
           />
           <img
             className="brand-logo brand-logo-dark"
-            src="/assets/logo/logo-dark.png"
+            src="/assets/logo/logo-dark.svg"
             alt="Instan[page]"
             width="480"
             height="107"

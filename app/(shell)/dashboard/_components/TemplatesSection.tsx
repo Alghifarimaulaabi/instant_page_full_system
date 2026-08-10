@@ -239,7 +239,7 @@ export default function TemplatesSection({ onUseTemplate }: TemplatesSectionProp
                   onClick={() => setPreviewTemplate(tpl)}
                   className="px-3 py-2 bg-white/90 hover:bg-white text-slate-900 font-bold text-xs rounded-xl shadow-lg transition flex items-center gap-1.5 cursor-pointer backdrop-blur-xs active:scale-95"
                 >
-                  <Eye className="w-3.5 h-3.5 text-slate-700" /> Preview
+                  <Eye className="w-3.5 h-3.5 text-black-700" /> Preview
                 </button>
                 <button
                   type="button"
