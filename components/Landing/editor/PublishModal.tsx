@@ -209,7 +209,7 @@ export default function PublishModal({
   });
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 sm:p-4 backdrop-blur-xs animate-in fade-in duration-150">
+    <div className="fixed inset-0 z-[300] flex items-center justify-center bg-black/60 p-3 sm:p-4 backdrop-blur-xs animate-in fade-in duration-150">
       <div
         className="w-full max-w-lg max-h-[min(90vh,760px)] overflow-y-auto rounded-[28px] border border-(--line) bg-(--surface) p-4 text-left shadow-[0_24px_70px_rgba(7,26,23,0.12)] text-(--ink) sm:p-6 animate-in zoom-in-95 duration-150"
         role="dialog"

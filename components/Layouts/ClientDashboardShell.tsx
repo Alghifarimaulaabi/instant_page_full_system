@@ -139,6 +139,8 @@ export default function ClientDashboardShell({
     targetHref?: string
   ) => {
     setSidebarOpen(false);
+    setAccountMenuOpen(false);
+    setNotifMenuOpen(false);
     if (targetHref) {
       router.push(targetHref);
     } else if (view === "billing") {
@@ -455,7 +457,10 @@ export default function ClientDashboardShell({
                 <button
                   className="p-2.5 rounded-xl border border-[var(--line)] text-[var(--ink)] bg-[var(--surface-soft)] hover:bg-emerald-500/10 transition relative cursor-pointer"
                   type="button"
-                  onClick={() => setNotifMenuOpen(!notifMenuOpen)}
+                  onClick={() => {
+                    setAccountMenuOpen(false);
+                    setNotifMenuOpen(!notifMenuOpen);
+                  }}
                   aria-label="Notifikasi"
                 >
                   <Bell className="w-4 h-4 text-[var(--ink)]" />
@@ -488,7 +493,10 @@ export default function ClientDashboardShell({
                 <button
                   className="client-account-button flex items-center gap-2 px-3 py-1.5 rounded-xl border border-[var(--line)] bg-[var(--surface-soft)] text-[var(--ink)] text-xs font-semibold hover:border-emerald-500 transition cursor-pointer"
                   type="button"
-                  onClick={() => setAccountMenuOpen(!accountMenuOpen)}
+                  onClick={() => {
+                    setNotifMenuOpen(false);
+                    setAccountMenuOpen(!accountMenuOpen);
+                  }}
                 >
                   <div className="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-extrabold text-xs shrink-0">
                     {session?.user?.name?.[0]?.toUpperCase() || "U"}
@@ -543,7 +551,7 @@ export default function ClientDashboardShell({
 
       {/* MODAL POPUP KONFIRMASI LOGOUT */}
       {showLogoutModal && (
-        <div className="fixed inset-0 z-[200] bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-150">
+        <div className="fixed inset-0 z-[300] bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-150">
           <div className="bg-[var(--surface)] border border-[var(--line)] w-full max-w-md rounded-2xl p-6 shadow-2xl space-y-4 text-left">
             <div className="flex items-center gap-3 text-rose-600 dark:text-rose-400">
               <div className="p-2 rounded-xl bg-rose-500/10 border border-rose-500/20">

@@ -35,7 +35,7 @@ export default function Toast({
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 px-4 py-3 bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] rounded-xl shadow-2xl animate-in slide-in-from-bottom-5 fade-in duration-200">
+    <div className="fixed bottom-6 right-6 z-[400] flex items-center gap-3 px-4 py-3 bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] rounded-xl shadow-2xl animate-in slide-in-from-bottom-5 fade-in duration-200">
       {icons[type]}
       <span className="text-xs font-bold">{message}</span>
       <button

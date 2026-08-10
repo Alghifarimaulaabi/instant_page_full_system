@@ -96,6 +96,10 @@ export default function SiteModals({
               <option value="kuliner">Restoran & Kuliner</option>
               <option value="fashion">Fashion & Boutique</option>
               <option value="jasa">Jasa & Konsultan</option>
+              <option value="klinik-hewan">Klinik Hewan & Pet Care</option>
+              <option value="ebook">Ebook & Produk Digital</option>
+              <option value="webinar">Webinar & Online Class</option>
+              <option value="event">Tiket Event & Festival</option>
             </select>
           </div>
 
