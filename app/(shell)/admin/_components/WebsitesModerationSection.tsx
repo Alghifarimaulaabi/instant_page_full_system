@@ -48,7 +48,7 @@ export default function WebsitesModerationSection() {
             Website Moderation & Global Management
           </h1>
           <p className="text-xs text-[var(--muted)] mt-1">
-            Pantau seluruh situs publik terdaftar, tangguhkan (suspend) situs bermasalah, takedown, atau lakukan purge cache manual CDN.
+            Pantau seluruh situs publik terdaftar, tangguhkan (Ban) situs bermasalah, takedown, atau lakukan purge cache manual CDN.
           </p>
         </div>
 
