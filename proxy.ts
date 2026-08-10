@@ -13,7 +13,11 @@ const INTERNAL_HOSTS = new Set([
 function isInternalHost(hostname: string): boolean {
   // Strip port jika ada
   const cleanHost = hostname.split(":")[0].toLowerCase();
-  return INTERNAL_HOSTS.has(cleanHost) || cleanHost.endsWith(".instan.page");
+  return (
+    INTERNAL_HOSTS.has(cleanHost) ||
+    cleanHost.endsWith(".instan.page") ||
+    cleanHost.endsWith(".vercel.app")
+  );
 }
 
 export default auth(async (req) => {
