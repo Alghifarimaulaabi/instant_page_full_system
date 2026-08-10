@@ -26,14 +26,14 @@ export function MarketingFooter() {
             <Link href="/" className="brand" aria-label="Instanpage, kembali ke beranda">
               <img
                 className="brand-logo brand-logo-light"
-                src="/assets/logo/logo-light.svg"
+                src="/assets/logo/logo-dark.svg"
                 alt="Instan[page]"
                 width="480"
                 height="107"
               />
               <img
                 className="brand-logo brand-logo-dark"
-                src="/assets/logo/logo-dark.svg"
+                src="/assets/logo/logo-light.svg"
                 alt="Instan[page]"
                 width="480"
                 height="107"
