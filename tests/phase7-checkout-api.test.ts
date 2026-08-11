@@ -58,14 +58,14 @@ describe("Phase 7.2 — POST /api/billing/checkout Endpoint", () => {
     expect(json.error.code).toBe("UNAUTHORIZED");
   });
 
-  it("mengembalikan 400 jika paket tidak valid (misal: 'starter' atau 'unknown')", async () => {
+  it("mengembalikan 400 jika paket tidak valid (misal: 'unknown_plan')", async () => {
     (auth as any).mockResolvedValue({
       user: { id: "user-123", email: "user@example.com" },
     });
 
     const req = new NextRequest("http://localhost:3000/api/billing/checkout", {
       method: "POST",
-      body: JSON.stringify({ plan: "starter" }),
+      body: JSON.stringify({ plan: "unknown_plan" }),
     });
 
     const res = await POST(req);
@@ -76,7 +76,7 @@ describe("Phase 7.2 — POST /api/billing/checkout Endpoint", () => {
     expect(json.error.code).toBe("BAD_REQUEST");
   });
 
-  it("berhasil memproses checkout paket 'growth' dan mengembalikan snapToken & snapUrl", async () => {
+  it("berhasil memproses checkout paket 'starter' (99rb/3bln) dan mengembalikan snapToken & snapUrl", async () => {
     (auth as any).mockResolvedValue({
       user: { id: "user-123", name: "User Test", email: "user@example.com" },
     });
@@ -85,7 +85,7 @@ describe("Phase 7.2 — POST /api/billing/checkout Endpoint", () => {
     (prisma.subscription.create as any).mockResolvedValue({
       id: "sub-123",
       userId: "user-123",
-      plan: "growth",
+      plan: "starter",
       status: "pending",
     });
 
@@ -105,7 +105,7 @@ describe("Phase 7.2 — POST /api/billing/checkout Endpoint", () => {
 
     const req = new NextRequest("http://localhost:3000/api/billing/checkout", {
       method: "POST",
-      body: JSON.stringify({ plan: "growth" }),
+      body: JSON.stringify({ plan: "starter" }),
     });
 
     const res = await POST(req);
@@ -116,6 +116,47 @@ describe("Phase 7.2 — POST /api/billing/checkout Endpoint", () => {
     expect(json.data.snapToken).toBe("mock-snap-token-12345");
     expect(json.data.snapUrl).toContain("mock-snap-token-12345");
     expect(json.data.amount).toBe(99000);
+    expect(json.data.plan.id).toBe("starter");
+  });
+
+  it("berhasil memproses checkout paket 'growth' (249rb/3bln) dan mengembalikan snapToken & snapUrl", async () => {
+    (auth as any).mockResolvedValue({
+      user: { id: "user-123", name: "User Test", email: "user@example.com" },
+    });
+
+    (prisma.subscription.findFirst as any).mockResolvedValue(null);
+    (prisma.subscription.create as any).mockResolvedValue({
+      id: "sub-123",
+      userId: "user-123",
+      plan: "growth",
+      status: "pending",
+    });
+
+    (prisma.invoice.create as any).mockResolvedValue({
+      id: "inv-123",
+      subscriptionId: "sub-123",
+      midtransOrderId: "INV-123456",
+      amount: 249000,
+      status: "pending",
+    });
+
+    (prisma.invoice.update as any).mockResolvedValue({
+      id: "inv-123",
+      snapToken: "mock-snap-token-12345",
+      snapUrl: "https://app.sandbox.midtrans.com/snap/v1/transactions/mock-snap-token-12345",
+    });
+
+    const req = new NextRequest("http://localhost:3000/api/billing/checkout", {
+      method: "POST",
+      body: JSON.stringify({ plan: "growth" }),
+    });
+
+    const res = await POST(req);
+    const json = await res.json();
+
+    expect(res.status).toBe(200);
+    expect(json.success).toBe(true);
+    expect(json.data.amount).toBe(249000);
     expect(json.data.plan.id).toBe("growth");
   });
 });

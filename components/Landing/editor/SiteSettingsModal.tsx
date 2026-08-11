@@ -276,6 +276,29 @@ export default function SiteSettingsModal({
         <div className="flex-1 overflow-y-auto px-6 py-5 space-y-5">
           {activeTab === "seo" && (
             <>
+              {/* SEO Incomplete Warning */}
+              {(!seoTitle || !seoDescription) && (
+                <div
+                  className="flex items-start gap-3 rounded-xl border border-amber-400/50 bg-amber-50 dark:bg-amber-500/10 dark:border-amber-500/30 px-4 py-3"
+                  role="alert"
+                >
+                  <AlertCircle className="w-4 h-4 mt-0.5 shrink-0 text-amber-500" />
+                  <div className="space-y-0.5">
+                    <p className="text-xs font-bold text-amber-700 dark:text-amber-300">
+                      SEO Belum Lengkap
+                    </p>
+                    <p className="text-[11px] leading-relaxed text-amber-600 dark:text-amber-400">
+                      {!seoTitle && !seoDescription
+                        ? "Judul SEO dan Deskripsi Meta belum diisi."
+                        : !seoTitle
+                        ? "Judul SEO (SEO Title) belum diisi."
+                        : "Deskripsi Meta belum diisi."}{" "}
+                      Lengkapi agar situs Anda muncul optimal di hasil pencarian Google.
+                    </p>
+                  </div>
+                </div>
+              )}
+
               {/* SEO Title */}
               <div>
                 <label className="flex items-center justify-between mb-1.5">

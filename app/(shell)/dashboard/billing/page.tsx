@@ -80,21 +80,21 @@ const ALL_PLANS: PlanConfig[] = [
   {
     id: "starter",
     name: "Starter",
-    price: 0,
-    interval: "month",
+    price: 99000,
+    interval: "3 bulan",
     description: "Cocok untuk mencoba dan membangun landing page pertama Anda",
     maxSites: 1,
     maxPublishedSites: 1,
     customDomainAllowed: false,
     leadExportAllowed: false,
     prioritySupport: false,
-    maxMediaStorageMb: 50,
+    maxMediaStorageMb: 100,
   },
   {
     id: "growth",
     name: "Growth",
-    price: 99000,
-    interval: "month",
+    price: 249000,
+    interval: "3 bulan",
     description: "Ideal untuk UMKM dan bisnis berkembang yang butuh beberapa landing page",
     maxSites: 5,
     maxPublishedSites: 5,
@@ -106,8 +106,8 @@ const ALL_PLANS: PlanConfig[] = [
   {
     id: "pro",
     name: "Pro",
-    price: 249000,
-    interval: "month",
+    price: 799000,
+    interval: "tahun",
     description: "Untuk agensi & bisnis profesional tanpa batasan kuota berlebihan",
     maxSites: 20,
     maxPublishedSites: 20,
@@ -247,13 +247,12 @@ export default function BillingDashboardPage() {
 
   const handleSelectPlan = async (plan: PlanConfig) => {
     setErrorMessage(null);
-    if (!data) return;
 
-    const currentPlanId = data.plan.id;
-    if (plan.id === currentPlanId) return;
+    const currentPlanId = data?.plan?.id;
+    if (data?.plan && plan.id === currentPlanId) return;
 
-    // ALUR UPGRADE (Bayar Paket Baru)
-    if (plan.price > data.plan.price) {
+    // ALUR UPGRADE / PEMBELIAN BARU (Jika belum punya paket ATAU paket baru lebih mahal)
+    if (!data?.plan || plan.price > (data.plan?.price || 0)) {
       try {
         setCheckoutLoading(plan.id);
         const res = await fetch("/api/billing/checkout", {
@@ -408,7 +407,7 @@ export default function BillingDashboardPage() {
     }).format(val);
   };
 
-  const currentPlan = data?.plan || ALL_PLANS[0];
+  const currentPlan = data?.plan || null;
 
   return (
     <DashboardShell activeView="billing">
@@ -432,7 +431,7 @@ export default function BillingDashboardPage() {
             className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs md:text-sm font-bold rounded-xl transition shadow-xs hover:shadow-md cursor-pointer"
           >
             <Sparkles className="w-4 h-4" />
-            <span>Ubah / Tingkatkan Paket</span>
+            <span>Pilih / Tingkatkan Paket</span>
           </button>
         </div>
 
@@ -475,14 +474,20 @@ export default function BillingDashboardPage() {
                 <div>
                   <div className="flex items-center justify-between mb-4">
                     <span className="text-[10px] uppercase font-bold tracking-wider px-3 py-1 bg-white/10 text-emerald-300 rounded-full border border-white/20 backdrop-blur-xs">
-                      Paket Aktif
+                      {currentPlan ? "Paket Aktif" : "Belum Berlangganan"}
                     </span>
                     <span className="text-xs text-emerald-200 font-bold">
-                      {currentPlan.price === 0 ? "Gratis" : `${formatRupiah(currentPlan.price)}/bln`}
+                      {currentPlan ? `${formatRupiah(currentPlan.price)} / ${currentPlan.interval === "year" || currentPlan.interval === "tahun" ? "thn" : "3 bln"}` : "-"}
                     </span>
                   </div>
-                  <h3 className="text-3xl font-black text-white tracking-tight mb-2">{currentPlan.name}</h3>
-                  <p className="text-emerald-100/80 text-xs leading-relaxed mb-6">{currentPlan.description}</p>
+                  <h3 className="text-3xl font-black text-white tracking-tight mb-2">
+                    {currentPlan ? currentPlan.name : "Belum Ada Paket"}
+                  </h3>
+                  <p className="text-emerald-100/80 text-xs leading-relaxed mb-6">
+                    {currentPlan
+                      ? currentPlan.description
+                      : "Anda belum berlangganan paket. Pilih paket langganan untuk mulai mengaktifkan situs Anda."}
+                  </p>
                 </div>
 
                 <div className="border-t border-white/10 pt-4 mt-auto">
@@ -495,7 +500,7 @@ export default function BillingDashboardPage() {
                             month: "long",
                             year: "numeric",
                           })
-                        : "Selamanya (Starter)"}
+                        : "Tidak Aktif"}
                     </span>
                   </div>
                 </div>
@@ -706,7 +711,7 @@ export default function BillingDashboardPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {ALL_PLANS.map((plan) => {
-                  const isCurrent = currentPlan.id === plan.id;
+                  const isCurrent = currentPlan?.id === plan.id;
                   const isProcessing = checkoutLoading === plan.id;
 
                   return (
@@ -730,9 +735,11 @@ export default function BillingDashboardPage() {
 
                         <div className="my-4">
                           <span className="text-3xl font-extrabold text-[var(--ink)]">
-                            {plan.price === 0 ? "Rp 0" : formatRupiah(plan.price)}
+                            {formatRupiah(plan.price)}
                           </span>
-                          <span className="text-xs text-[var(--muted)] font-medium"> / bulan</span>
+                          <span className="text-xs text-[var(--muted)] font-medium">
+                            {" "} / {plan.interval === "tahun" || plan.interval === "year" ? "tahun" : "3 bulan"}
+                          </span>
                         </div>
 
                         <ul className="space-y-2.5 text-xs text-[var(--muted)] my-6 border-t border-[var(--line)] pt-4">

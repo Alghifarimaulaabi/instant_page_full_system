@@ -72,7 +72,8 @@ export default function ClientDashboardShell({
     name: string;
     maxSites: number;
     currentSites: number;
-  }>({ name: "Starter", maxSites: 1, currentSites: 0 });
+    hasPlan: boolean;
+  }>({ name: "Belum Berlangganan", maxSites: 0, currentSites: 0, hasPlan: false });
 
   const accountMenuRef = useRef<HTMLDivElement>(null);
   const notifMenuRef = useRef<HTMLDivElement>(null);
@@ -120,11 +121,21 @@ export default function ClientDashboardShell({
         const subJson = await subRes.json();
         const siteJson = await siteRes.json();
 
+        const currentSitesCount = siteJson.success && Array.isArray(siteJson.data) ? siteJson.data.length : 0;
+
         if (subJson.success && subJson.data?.plan) {
           setActivePlan({
             name: subJson.data.plan.name,
             maxSites: subJson.data.plan.maxSites,
-            currentSites: siteJson.success && Array.isArray(siteJson.data) ? siteJson.data.length : 0,
+            currentSites: currentSitesCount,
+            hasPlan: true,
+          });
+        } else {
+          setActivePlan({
+            name: "Belum Berlangganan",
+            maxSites: 0,
+            currentSites: currentSitesCount,
+            hasPlan: false,
           });
         }
       } catch (e) {
@@ -355,7 +366,7 @@ export default function ClientDashboardShell({
                   </div>
                   <div className="min-w-0 flex-1">
                     <strong className="block text-xs font-bold text-[var(--ink)] truncate leading-tight">
-                      Paket {activePlan.name}
+                      {activePlan.hasPlan ? `Paket ${activePlan.name}` : activePlan.name}
                     </strong>
                     <span className="text-[10px] text-[var(--muted)] block truncate mt-0.5">
                       {activePlan.currentSites}/{activePlan.maxSites} halaman aktif
@@ -375,7 +386,7 @@ export default function ClientDashboardShell({
                   className="w-full py-2 px-3 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold text-xs rounded-xl shadow-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <ArrowUp className="w-3.5 h-3.5" />
-                  Tingkatkan Paket
+                  {activePlan.hasPlan ? "Tingkatkan Paket" : "Pilih Paket"}
                 </button>
               </div>
 

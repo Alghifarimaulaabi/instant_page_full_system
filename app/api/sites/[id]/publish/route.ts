@@ -39,9 +39,10 @@ export async function POST(
     // Check publish quota
     const publishQuotaCheck = await checkPublishQuota(authCheck.user!.id, id);
     if (!publishQuotaCheck.allowed) {
+      const planName = publishQuotaCheck.plan?.name || "Belum Berlangganan";
       return errorResponse(
         "QUOTA_EXCEEDED",
-        `Batas jumlah situs dipublikasikan untuk paket Anda (${publishQuotaCheck.plan.name}) telah tercapai (maksimal ${publishQuotaCheck.limit} situs). Silakan upgrade paket langganan Anda.`,
+        `Batas jumlah situs dipublikasikan untuk paket Anda (${planName}) telah tercapai (maksimal ${publishQuotaCheck.limit} situs). Silakan tingkatkan paket langganan Anda.`,
         402
       );
     }

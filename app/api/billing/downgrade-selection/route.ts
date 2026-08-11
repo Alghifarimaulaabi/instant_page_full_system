@@ -28,12 +28,14 @@ export async function POST(req: NextRequest) {
 
     const { activeSiteIds } = parsed.data;
     const plan = await getUserActivePlan(session.user.id);
+    const maxPublishedSites = plan ? plan.maxPublishedSites : 0;
+    const planName = plan ? plan.name : "Belum Berlangganan";
 
     // 1. Validasi: Jumlah situs terpilih tidak boleh melebihi kuota paket aktif
-    if (activeSiteIds.length > plan.maxPublishedSites) {
+    if (activeSiteIds.length > maxPublishedSites) {
       return errorResponse(
         "EXCEEDS_PLAN_LIMIT",
-        `Jumlah situs terpilih (${activeSiteIds.length}) melebihi kuota paket Anda '${plan.name}' (maksimal ${plan.maxPublishedSites} situs).`,
+        `Jumlah situs terpilih (${activeSiteIds.length}) melebihi kuota paket Anda '${planName}' (maksimal ${maxPublishedSites} situs).`,
         400
       );
     }

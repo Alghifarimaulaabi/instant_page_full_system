@@ -3,7 +3,6 @@ import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { successResponse, errorResponse } from "@/lib/api-response";
 import { getUserActivePlan, checkSiteQuota, checkPublishQuota } from "@/lib/domain/plans";
-import { syncUserPendingInvoices } from "@/lib/midtrans";
 
 export async function GET(req: NextRequest) {
   try {
@@ -13,20 +12,24 @@ export async function GET(req: NextRequest) {
     }
 
     const userId = session.user.id;
-    // Sinkronkan status invoice pending milik user dengan Midtrans (non-blocking)
-    try { await syncUserPendingInvoices(userId); } catch (e) { /* ignore sync errors */ }
 
-    const plan = await getUserActivePlan(userId);
-    const siteQuota = await checkSiteQuota(userId);
-    const publishQuota = await checkPublishQuota(userId);
+    // Ambil plan dan subscription aktif secara paralel
+    const [plan, subscription] = await Promise.all([
+      getUserActivePlan(userId),
+      prisma.subscription.findFirst({
+        where: {
+          userId,
+          status: "active",
+        },
+        orderBy: { createdAt: "desc" },
+      }),
+    ]);
 
-    const subscription = await prisma.subscription.findFirst({
-      where: {
-        userId,
-        status: "active",
-      },
-      orderBy: { createdAt: "desc" },
-    });
+    // Ambil kuota situs & kuota publikasi secara paralel dengan menyertakan plan yang sudah ada
+    const [siteQuota, publishQuota] = await Promise.all([
+      checkSiteQuota(userId, plan),
+      checkPublishQuota(userId, undefined, plan),
+    ]);
 
     return successResponse({
       plan,
@@ -55,3 +58,4 @@ export async function GET(req: NextRequest) {
     return errorResponse("SERVER_ERROR", "Gagal mengambil data langganan", 500);
   }
 }
+

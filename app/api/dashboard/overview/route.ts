@@ -55,9 +55,9 @@ export async function GET(req: NextRequest) {
       sites,
       leads,
       activePlan: {
-        name: plan.name,
-        maxSites: plan.maxSites,
-        maxPublishedSites: plan.maxPublishedSites,
+        name: plan ? plan.name : "Belum Berlangganan",
+        maxSites: plan ? plan.maxSites : 0,
+        maxPublishedSites: plan ? plan.maxPublishedSites : 0,
       },
     });
   } catch (error) {

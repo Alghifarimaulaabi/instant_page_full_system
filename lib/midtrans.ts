@@ -2,8 +2,10 @@
 import midtransClient from "midtrans-client";
 import { prisma } from "@/lib/prisma";
 import { logActivity } from "@/lib/activity-logger";
+import { calculateSubscriptionPeriodEnd } from "@/lib/domain/plans";
 
 export function isMidtransProduction(): boolean {
+
   return process.env.MIDTRANS_IS_PRODUCTION === "true";
 }
 
@@ -132,7 +134,7 @@ export async function syncMidtransTransactionStatus(orderId: string) {
 
     if (isSuccess) {
       const paidDate = parseMidtransDate(settlementTime);
-      const currentPeriodEnd = new Date(paidDate.getTime() + 30 * 24 * 60 * 60 * 1000);
+      const currentPeriodEnd = calculateSubscriptionPeriodEnd(paidDate, invoice.subscription.plan);
 
       // Nonaktifkan subscription active lama milik user jika ada
       await prisma.subscription.updateMany({

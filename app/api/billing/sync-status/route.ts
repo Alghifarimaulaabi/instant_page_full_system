@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { successResponse, errorResponse } from "@/lib/api-response";
 import { syncMidtransTransactionStatus, syncUserPendingInvoices } from "@/lib/midtrans";
 import { logActivity } from "@/lib/activity-logger";
+import { calculateSubscriptionPeriodEnd } from "@/lib/domain/plans";
 import { z } from "zod";
 
 const syncSchema = z.object({
@@ -52,7 +53,7 @@ export async function POST(req: NextRequest) {
 
         if (invoice && invoice.status !== "paid") {
           const paidDate = new Date();
-          const currentPeriodEnd = new Date(paidDate.getTime() + 30 * 24 * 60 * 60 * 1000);
+          const currentPeriodEnd = calculateSubscriptionPeriodEnd(paidDate, invoice.subscription.plan);
 
           // Nonaktifkan subscription active lama milik user
           await prisma.subscription.updateMany({

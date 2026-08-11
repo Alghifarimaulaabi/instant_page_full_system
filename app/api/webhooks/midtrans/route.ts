@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { verifyMidtransSignature, parseMidtransDate } from "@/lib/midtrans";
 import { logActivity } from "@/lib/activity-logger";
+import { calculateSubscriptionPeriodEnd } from "@/lib/domain/plans";
 
 export async function GET() {
   return NextResponse.json({
@@ -83,8 +84,7 @@ export async function POST(req: NextRequest) {
 
     if (isSuccess) {
       const paidDate = parseMidtransDate(settlement_time);
-      // Masa aktif langganan: 30 hari dari tanggal pembayaran
-      const currentPeriodEnd = new Date(paidDate.getTime() + 30 * 24 * 60 * 60 * 1000);
+      const currentPeriodEnd = calculateSubscriptionPeriodEnd(paidDate, invoice.subscription.plan);
 
       await prisma.$transaction([
         prisma.invoice.update({

@@ -2,7 +2,6 @@ import { NextRequest } from "next/server";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { successResponse, errorResponse } from "@/lib/api-response";
-import { syncUserPendingInvoices } from "@/lib/midtrans";
 
 export async function GET(req: NextRequest) {
   try {
@@ -10,9 +9,6 @@ export async function GET(req: NextRequest) {
     if (!session?.user?.id) {
       return errorResponse("UNAUTHORIZED", "Anda harus login terlebih dahulu", 401);
     }
-
-    // Sinkronkan status invoice pending milik user dengan Midtrans
-    await syncUserPendingInvoices(session.user.id);
 
     const invoices = await prisma.invoice.findMany({
       where: {
@@ -50,3 +46,4 @@ export async function GET(req: NextRequest) {
     return errorResponse("SERVER_ERROR", "Gagal mengambil riwayat invoice", 500);
   }
 }
+

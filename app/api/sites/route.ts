@@ -83,9 +83,10 @@ export async function POST(req: NextRequest) {
 
     const quotaCheck = await checkSiteQuota(session.user.id);
     if (!quotaCheck.allowed) {
+      const planName = quotaCheck.plan?.name || "Belum Berlangganan";
       return errorResponse(
         "QUOTA_EXCEEDED",
-        `Batas jumlah pembuatan situs untuk paket Anda (${quotaCheck.plan.name}) telah tercapai (maksimal ${quotaCheck.limit} situs). Silakan tingkatkan paket langganan Anda.`,
+        `Batas jumlah pembuatan situs untuk paket Anda (${planName}) telah tercapai (maksimal ${quotaCheck.limit} situs). Silakan tingkatkan paket langganan Anda.`,
         402
       );
     }

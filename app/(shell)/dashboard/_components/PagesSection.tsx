@@ -14,6 +14,7 @@ import {
   Settings,
   Square,
   Rocket,
+  AlertTriangle,
 } from "lucide-react";
 import Badge, { BadgeVariant } from "@/components/ui/Badge";
 import EmptyState from "@/components/ui/EmptyState";
@@ -168,6 +169,18 @@ export default function PagesSection({
                 <p className="text-xs font-mono text-[var(--muted)] truncate bg-[var(--surface-soft)] px-2.5 py-1 rounded-lg border border-[var(--line)]">
                   instan.page/{site.slug}
                 </p>
+
+                {/* SEO Warning Badge */}
+                {(!site.seoTitle || !site.seoDescription) && (
+                  <button
+                    onClick={() => onSettings(site)}
+                    className="w-full flex items-center gap-2 px-3 py-2 rounded-xl border border-amber-400/50 bg-amber-50 dark:bg-amber-500/10 dark:border-amber-500/30 text-amber-700 dark:text-amber-300 text-[11px] font-semibold hover:bg-amber-100 dark:hover:bg-amber-500/20 transition cursor-pointer"
+                    title="Lengkapi pengaturan SEO agar situs mudah ditemukan di Google"
+                  >
+                    <AlertTriangle className="w-3.5 h-3.5 shrink-0 text-amber-500" />
+                    <span>SEO belum diisi — klik untuk lengkapi</span>
+                  </button>
+                )}
 
                 <div className="text-[11px] text-[var(--muted)] flex items-center gap-1 pt-1">
                   <Clock className="w-3 h-3" />

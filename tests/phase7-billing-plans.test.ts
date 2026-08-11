@@ -27,18 +27,21 @@ describe("Phase 7.1 — Subscription Plans & Quota Rules", () => {
     vi.clearAllMocks();
   });
 
-  it("memiliki konfigurasi paket starter, growth, dan pro yang sesuai spesifikasi", () => {
+  it("memiliki konfigurasi paket starter (99rb/3bln), growth (249rb/3bln), dan pro (799rb/thn) yang sesuai spesifikasi", () => {
     expect(PLAN_CONFIGS.starter).toBeDefined();
+    expect(PLAN_CONFIGS.starter.price).toBe(99000);
     expect(PLAN_CONFIGS.starter.maxSites).toBe(1);
     expect(PLAN_CONFIGS.starter.maxPublishedSites).toBe(1);
     expect(PLAN_CONFIGS.starter.customDomainAllowed).toBe(false);
 
     expect(PLAN_CONFIGS.growth).toBeDefined();
+    expect(PLAN_CONFIGS.growth.price).toBe(249000);
     expect(PLAN_CONFIGS.growth.maxSites).toBe(5);
     expect(PLAN_CONFIGS.growth.maxPublishedSites).toBe(5);
     expect(PLAN_CONFIGS.growth.customDomainAllowed).toBe(true);
 
     expect(PLAN_CONFIGS.pro).toBeDefined();
+    expect(PLAN_CONFIGS.pro.price).toBe(799000);
     expect(PLAN_CONFIGS.pro.maxSites).toBe(20);
     expect(PLAN_CONFIGS.pro.maxPublishedSites).toBe(20);
     expect(PLAN_CONFIGS.pro.customDomainAllowed).toBe(true);
@@ -51,11 +54,11 @@ describe("Phase 7.1 — Subscription Plans & Quota Rules", () => {
     expect(getPlanConfig("pro").id).toBe("pro");
   });
 
-  it("getUserActivePlan mengambil paket aktif dari DB dan fallback ke starter jika tidak ada", async () => {
-    // 1. Tanpa subscription -> starter
+  it("getUserActivePlan mengambil paket aktif dari DB dan mengembalikan null jika tidak ada paket aktif", async () => {
+    // 1. Tanpa subscription -> null (Belum berlangganan)
     (prisma.subscription.findFirst as any).mockResolvedValue(null);
     const plan1 = await getUserActivePlan("user-1");
-    expect(plan1.id).toBe("starter");
+    expect(plan1).toBeNull();
 
     // 2. Ada subscription 'growth' aktif -> growth
     (prisma.subscription.findFirst as any).mockResolvedValue({
@@ -66,23 +69,29 @@ describe("Phase 7.1 — Subscription Plans & Quota Rules", () => {
       currentPeriodEnd: new Date(Date.now() + 86400000),
     });
     const plan2 = await getUserActivePlan("user-1");
-    expect(plan2.id).toBe("growth");
+    expect(plan2?.id).toBe("growth");
   });
 
-  it("checkSiteQuota membatasi pembuatan situs sesuai kuota paket", async () => {
-    // User pada paket starter (max 1 site)
+  it("checkSiteQuota membatasi pembuatan situs sesuai kuota paket (allowed false jika tanpa paket)", async () => {
+    // User tanpa subscription -> plan = null
     (prisma.subscription.findFirst as any).mockResolvedValue(null);
 
-    // Belum punya site (count = 0) -> allowed
     (prisma.site.count as any).mockResolvedValue(0);
     const res1 = await checkSiteQuota("user-1");
-    expect(res1.allowed).toBe(true);
-    expect(res1.limit).toBe(1);
+    expect(res1.allowed).toBe(false);
+    expect(res1.limit).toBe(0);
 
-    // Sudah punya 1 site (count = 1) -> not allowed
-    (prisma.site.count as any).mockResolvedValue(1);
+    // User dengan subscription starter
+    (prisma.subscription.findFirst as any).mockResolvedValue({
+      id: "sub-starter",
+      userId: "user-1",
+      plan: "starter",
+      status: "active",
+    });
+    (prisma.site.count as any).mockResolvedValue(0);
     const res2 = await checkSiteQuota("user-1");
-    expect(res2.allowed).toBe(false);
+    expect(res2.allowed).toBe(true);
+    expect(res2.limit).toBe(1);
   });
 
   it("checkPublishQuota membatasi publikasi situs sesuai kuota paket", async () => {

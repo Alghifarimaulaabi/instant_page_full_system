@@ -8,8 +8,8 @@ import { logActivity } from "@/lib/activity-logger";
 import { z } from "zod";
 
 const checkoutSchema = z.object({
-  plan: z.enum(["growth", "pro"], {
-    message: "Paket berbayar yang valid adalah 'growth' atau 'pro'",
+  plan: z.enum(["starter", "growth", "pro"], {
+    message: "Paket berbayar yang valid adalah 'starter', 'growth', atau 'pro'",
   }),
 });
 
