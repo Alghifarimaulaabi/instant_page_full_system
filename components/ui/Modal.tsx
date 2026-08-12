@@ -68,9 +68,13 @@ export default function Modal({
 
       {/* Modal Container */}
       <div
-        className={`relative w-full ${maxWidthClasses} bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] rounded-2xl shadow-2xl overflow-hidden z-10 animate-in zoom-in-95 duration-200 focus:outline-hidden`}
+        className={`relative w-full ${maxWidthClasses} bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] rounded-2xl shadow-2xl overflow-hidden z-10 animate-in zoom-in-95 duration-200 focus:outline-hidden text-sm font-sans`}
         role="dialog"
         aria-modal="true"
+        style={{
+          fontFamily: '"Plus Jakarta Sans", Inter, system-ui, -apple-system, sans-serif',
+          lineHeight: '1.5',
+        }}
       >
         {/* Header */}
         {(title || showCloseButton) && (

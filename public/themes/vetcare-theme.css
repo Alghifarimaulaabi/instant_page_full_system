@@ -35,7 +35,9 @@
 }
 
 /* Reset & Base */
-*, *::before, *::after {
+.puck-canvas *, .puck-canvas *::before, .puck-canvas *::after,
+.vetcare-theme *, .vetcare-theme *::before, .vetcare-theme *::after,
+.rendered-site *, .rendered-site *::before, .rendered-site *::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
