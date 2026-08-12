@@ -309,7 +309,7 @@ export default function PuckEditorClient({
               </span>
             )}
             {saveStatus === "idle" && (
-              <span className="text-slate-300 flex items-center gap-1.5 font-medium">
+              <span className="text-slate-300 flex items-center gap-1.5 font-medium p-2">
                 <Save className="w-3.5 h-3.5 text-slate-400" />
                 Auto-draft aktif
               </span>
@@ -318,7 +318,7 @@ export default function PuckEditorClient({
         </div>
 
         {/* ── Right: Action buttons ── */}
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-2">
           {/* SEO Settings Button */}
           <button
             onClick={() => setShowSeoModal(true)}
@@ -330,7 +330,7 @@ export default function PuckEditorClient({
             title={isSeoIncomplete ? "SEO belum lengkap — klik untuk mengisi" : "Pengaturan SEO & Sosial"}
           >
             <Search className={`w-3.5 h-3.5 ${isSeoIncomplete ? "text-amber-300" : "text-slate-400 group-hover:text-slate-200"}`} />
-            <span>SEO</span>
+            <span className="text-white">SEO</span>
             {isSeoIncomplete && (
               <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-amber-400 rounded-full border-2 border-[#0d1117] shadow-[0_0_8px_rgba(251,191,36,0.9)] animate-pulse" />
             )}
@@ -343,7 +343,7 @@ export default function PuckEditorClient({
             title="Hapus draft situs ini"
           >
             <Trash2 className="w-3.5 h-3.5 text-slate-400 group-hover:text-rose-400" />
-            <span className="hidden sm:inline">Hapus</span>
+            <span className="hidden sm:inline text-white">Hapus</span>
           </button>
 
           {/* Vertical divider */}
