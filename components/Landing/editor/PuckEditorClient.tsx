@@ -238,28 +238,28 @@ export default function PuckEditorClient({
     <div className="flex flex-col h-screen overflow-hidden bg-slate-900">
       {/* Integrated Single Top Navigation Header */}
       <header
-        className="relative px-4 bg-[#0d1117] border-b border-slate-800 flex items-center justify-between z-30 shrink-0"
+        className="relative px-4 bg-[#f5f7fa] border-b border-slate-800 flex items-center justify-between z-30 shrink-0"
         style={{
           height: "52px",
           boxShadow: "0 1px 0 0 rgba(255,255,255,0.05), 0 4px 20px rgba(0,0,0,0.5)",
         }}
       >
-        {/* ── Left: Back · Dot · Title · Badge ── */}
+{/* ── Left: Back · Dot · Title · Badge ── */}
 <div className="flex items-center gap-3 min-w-0">
   {/* Back button */}
   <a
     href="/dashboard"
-    className="group flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-white bg-slate-800/90 hover:bg-slate-700 border border-slate-600 hover:border-slate-500 transition-all duration-150 shrink-0"
+    className="group flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-800 bg-white hover:bg-slate-50 border border-slate-200 hover:border-slate-300 shadow-sm hover:shadow transition-all duration-150 shrink-0"
     title="Kembali ke Dashboard"
   >
-    <ArrowLeft className="w-4 h-4 text-slate-400 group-hover:text-white transition-transform duration-150 group-hover:-translate-x-0.5" />
+    <ArrowLeft className="w-4 h-4 text-slate-400 group-hover:text-slate-600 transition-transform duration-150 group-hover:-translate-x-0.5" />
     <span className="hidden sm:inline">Dashboard</span>
   </a>
 
-  <div className="w-px h-6 bg-slate-600 shrink-0" />
+  <div className="w-px h-6 bg-slate-200 shrink-0" />
 
   {/* Accent dot */}
-  <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0 shadow-[0_0_10px_rgba(52,211,153,0.9)]" />
+  <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0 shadow-[0_0_10px_rgba(16,185,129,0.5)]" />
 
   {/* Editable title + status */}
   <div className="flex items-center gap-3 min-w-0">
@@ -269,19 +269,19 @@ export default function PuckEditorClient({
         value={title}
         onChange={handleTitleChange}
         placeholder="Judul Situs..."
-        className="font-bold text-base bg-transparent text-white placeholder:text-slate-400 border-b-2 border-transparent hover:border-slate-500 focus:border-emerald-400 focus:outline-none px-1 py-1 transition-all duration-150 max-w-44 sm:max-w-72 truncate"
+        className="font-bold text-base bg-transparent text-slate-800 placeholder:text-slate-400 border-b-2 border-transparent hover:border-slate-300 focus:border-emerald-500 focus:outline-none px-1 py-1 transition-all duration-150 max-w-44 sm:max-w-72 truncate"
       />
-      <Pencil className="w-4 h-4 ml-2 text-slate-400 group-hover:text-slate-200 transition-colors shrink-0" />
+      <Pencil className="w-4 h-4 ml-2 text-slate-400 group-hover:text-slate-600 transition-colors shrink-0" />
     </div>
 
     <span
-      className={`shrink-0 inline-flex items-center gap-2 text-[11px] px-3 py-1 rounded-full font-bold uppercase tracking-wider border ${
+      className={`shrink-0 inline-flex items-center gap-2 text-[11px] px-3 py-1 rounded-full font-bold uppercase tracking-wider shadow-sm ${
         status === "published"
-          ? "bg-emerald-500/30 text-emerald-200 border-emerald-400/60"
-          : "bg-amber-500/30 text-amber-200 border-amber-400/60"
+          ? "bg-emerald-100 text-emerald-700 border border-emerald-300"
+          : "bg-amber-100 text-amber-700 border border-amber-300"
       }`}
     >
-      <span className={`w-2 h-2 rounded-full ${status === "published" ? "bg-emerald-400" : "bg-amber-400 animate-pulse"}`} />
+      <span className={`w-2 h-2 rounded-full ${status === "published" ? "bg-emerald-500" : "bg-amber-500 animate-pulse"}`} />
       {status === "published" ? "Live" : "Draft"}
     </span>
   </div>
@@ -289,27 +289,27 @@ export default function PuckEditorClient({
 
 {/* ── Center: Autosave pill ── */}
 <div className="hidden lg:flex items-center absolute left-1/2 -translate-x-1/2">
-  <div className="flex items-center gap-2 text-sm font-semibold px-4 py-2 rounded-full bg-slate-800/95 border border-slate-600/90 shadow-lg justify-center transition-all duration-300">
+  <div className="flex items-center gap-2 text-sm font-semibold px-4 py-2 rounded-full bg-white border border-slate-200 shadow-md justify-center transition-all duration-300">
     {saveStatus === "saving" && (
-      <span className="text-amber-300 flex items-center gap-2 font-semibold">
-        <Loader2 className="w-4 h-4 animate-spin text-amber-400" />
+      <span className="text-amber-600 flex items-center gap-2 font-semibold">
+        <Loader2 className="w-4 h-4 animate-spin text-amber-500" />
         Menyimpan...
       </span>
     )}
     {saveStatus === "saved" && (
-      <span className="text-emerald-300 flex items-center gap-2 font-semibold">
-        <Check className="w-4 h-4 text-emerald-400" />
+      <span className="text-emerald-600 flex items-center gap-2 font-semibold">
+        <Check className="w-4 h-4 text-emerald-500" />
         Autosave Tersimpan
       </span>
     )}
     {saveStatus === "error" && (
-      <span className="text-rose-300 flex items-center gap-2 font-semibold">
-        <AlertCircle className="w-4 h-4 text-rose-400" />
+      <span className="text-rose-600 flex items-center gap-2 font-semibold">
+        <AlertCircle className="w-4 h-4 text-rose-500" />
         {errorMessage || "Gagal menyimpan"}
       </span>
     )}
     {saveStatus === "idle" && (
-      <span className="text-slate-300 flex items-center gap-2 font-medium">
+      <span className="text-slate-500 flex items-center gap-2 font-medium">
         <Save className="w-4 h-4 text-slate-400" />
         Auto-draft aktif
       </span>
@@ -322,41 +322,41 @@ export default function PuckEditorClient({
   {/* SEO Settings Button */}
   <button
     onClick={() => setShowSeoModal(true)}
-    className={`relative group flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold transition-all duration-150 cursor-pointer ${
+    className={`relative group flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold transition-all duration-150 cursor-pointer shadow-sm ${
       isSeoIncomplete
-        ? "text-amber-100 bg-amber-500/30 hover:bg-amber-500/40 border border-amber-400/60 shadow-md"
-        : "text-slate-200 bg-slate-800/90 hover:bg-slate-700 hover:text-white border border-slate-600"
+        ? "text-amber-700 bg-amber-100 hover:bg-amber-200 border border-amber-400 shadow-md"
+        : "text-slate-600 bg-white hover:bg-slate-50 hover:text-slate-800 border border-slate-200 hover:border-slate-300"
     }`}
     title={isSeoIncomplete ? "SEO belum lengkap — klik untuk mengisi" : "Pengaturan SEO & Sosial"}
   >
-    <Search className={`w-4 h-4 ${isSeoIncomplete ? "text-amber-300" : "text-slate-400 group-hover:text-slate-200"}`} />
+    <Search className={`w-4 h-4 ${isSeoIncomplete ? "text-amber-500" : "text-slate-400 group-hover:text-slate-600"}`} />
     <span>SEO</span>
     {isSeoIncomplete && (
-      <span className="absolute -top-1.5 -right-1.5 w-3 h-3 bg-amber-400 rounded-full border-2 border-[#0d1117] shadow-[0_0_10px_rgba(251,191,36,1)] animate-pulse" />
+      <span className="absolute -top-1.5 -right-1.5 w-3 h-3 bg-amber-500 rounded-full border-2 border-white shadow-[0_0_10px_rgba(245,158,11,0.6)] animate-pulse" />
     )}
   </button>
 
   {/* Hapus Button */}
   <button
     onClick={() => setShowDeleteModal(true)}
-    className="group flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:text-rose-200 bg-slate-800/90 hover:bg-rose-950/50 border border-slate-600 hover:border-rose-500/50 transition-all duration-150 cursor-pointer"
+    className="group flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-rose-600 bg-white hover:bg-rose-50 border border-slate-200 hover:border-rose-300 transition-all duration-150 cursor-pointer shadow-sm"
     title="Hapus draft situs ini"
   >
-    <Trash2 className="w-4 h-4 text-slate-400 group-hover:text-rose-400" />
+    <Trash2 className="w-4 h-4 text-slate-400 group-hover:text-rose-500" />
     <span className="hidden sm:inline">Hapus</span>
   </button>
 
   {/* Vertical divider */}
-  <div className="w-px h-6 bg-slate-600 mx-1" />
+  <div className="w-px h-6 bg-slate-200 mx-1" />
 
   {/* Unpublish Button (when published) */}
   {status === "published" && (
     <button
       onClick={() => setShowUnpublishModal(true)}
-      className="flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold text-amber-200 bg-amber-500/30 hover:bg-amber-500/40 border border-amber-400/50 hover:border-amber-400/70 transition-all duration-150 cursor-pointer"
+      className="flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold text-amber-700 bg-amber-100 hover:bg-amber-200 border border-amber-300 hover:border-amber-400 transition-all duration-150 cursor-pointer shadow-sm"
       title="Batalkan publikasi situs ini"
     >
-      <AlertOctagon className="w-4 h-4 text-amber-400" />
+      <AlertOctagon className="w-4 h-4 text-amber-500" />
       <span>Unpublish</span>
     </button>
   )}
@@ -364,14 +364,14 @@ export default function PuckEditorClient({
   {/* Publish / Republish Button */}
   <button
     onClick={() => setShowPublishModal(true)}
-    className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold transition-all duration-150 cursor-pointer ${
+    className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold transition-all duration-150 cursor-pointer shadow-sm ${
       status === "published"
-        ? "text-sky-200 bg-sky-500/30 hover:bg-sky-500/40 border border-sky-400/50 hover:border-sky-400/70"
-        : "text-sky-100 bg-sky-600/40 hover:bg-sky-600/50 border border-sky-400/60 hover:border-sky-300/80"
+        ? "text-sky-700 bg-sky-100 hover:bg-sky-200 border border-sky-300 hover:border-sky-400"
+        : "text-white bg-sky-600 hover:bg-sky-500 active:bg-sky-700 border border-sky-500 shadow-md"
     }`}
     title={status === "published" ? "Perbarui publikasi situs" : "Publikasikan situs ke publik"}
   >
-    <Globe className="w-4 h-4 text-sky-400" />
+    <Globe className={`w-4 h-4 ${status === "published" ? "text-sky-500" : "text-sky-200"}`} />
     <span>{status === "published" ? "Republish" : "Publish"}</span>
   </button>
 
@@ -379,7 +379,7 @@ export default function PuckEditorClient({
   <button
     onClick={handleManualSave}
     disabled={saveStatus === "saving"}
-    className="flex items-center gap-2 px-5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white font-bold text-sm shadow-lg border border-emerald-400/40 transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+    className="flex items-center gap-2 px-5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white font-bold text-sm shadow-md border border-emerald-400 transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
   >
     {saveStatus === "saving" ? (
       <Loader2 className="w-4 h-4 animate-spin text-white" />
@@ -393,10 +393,10 @@ export default function PuckEditorClient({
 
 {/* SEO Warning Banner — visible when seoTitle or seoDescription is missing */}
 {isSeoIncomplete && !seoBannerDismissed && (
-  <div className="flex items-center gap-3 px-5 py-3 bg-amber-950/90 border-b border-amber-500/50 text-amber-100 text-sm font-medium z-20 shadow-md">
-    <AlertCircle className="w-5 h-5 shrink-0 text-amber-400" />
-    <span className="text-amber-200">
-      <strong className="text-amber-100 font-bold">SEO belum lengkap.</strong>{" "}
+  <div className="flex items-center gap-3 px-5 py-3 bg-amber-50 border-b border-amber-300 text-amber-800 text-sm font-medium z-20 shadow-sm">
+    <AlertCircle className="w-5 h-5 shrink-0 text-amber-500" />
+    <span>
+      <strong className="text-amber-900 font-bold">SEO belum lengkap.</strong>{" "}
       {!seoData.seoTitle && !seoData.seoDescription
         ? "SEO Title dan Meta Description belum diisi."
         : !seoData.seoTitle
@@ -406,13 +406,13 @@ export default function PuckEditorClient({
     </span>
     <button
       onClick={() => setShowSeoModal(true)}
-      className="ml-auto shrink-0 px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm transition-all cursor-pointer shadow-md"
+      className="ml-auto shrink-0 px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-white font-extrabold text-sm transition-all cursor-pointer shadow-md"
     >
       Isi Sekarang
     </button>
     <button
       onClick={() => setSeoBannerDismissed(true)}
-      className="p-1.5 rounded-lg hover:bg-amber-900/70 text-amber-300 hover:text-white transition cursor-pointer"
+      className="p-1.5 rounded-lg hover:bg-amber-200 text-amber-600 hover:text-amber-800 transition cursor-pointer"
       title="Tutup peringatan"
     >
       <X className="w-5 h-5" />
