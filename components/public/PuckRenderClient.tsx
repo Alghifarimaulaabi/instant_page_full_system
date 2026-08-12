@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React from "react";
+
 import { Render } from "@puckeditor/core";
 import type { Data } from "@puckeditor/core";
 import { config } from "@/lib/puck/config";
@@ -13,27 +14,6 @@ interface PuckRenderClientProps {
 }
 
 export default function PuckRenderClient({ data, layoutId }: PuckRenderClientProps) {
-  useEffect(() => {
-    if (!layoutId || layoutId === "classic") return;
-    const href = `/themes/${layoutId}-theme.css`;
-    let link = document.querySelector(`link[href="${href}"]`) as HTMLLinkElement | null;
-    let added = false;
-
-    if (!link) {
-      link = document.createElement("link");
-      link.rel = "stylesheet";
-      link.href = href;
-      document.head.appendChild(link);
-      added = true;
-    }
-
-    return () => {
-      if (added && link) {
-        link.remove();
-      }
-    };
-  }, [layoutId]);
-
   if (!data || !data.content) {
     return (
       <div className="min-h-screen flex items-center justify-center p-4 bg-gray-50 text-gray-500 text-sm">
@@ -68,10 +48,9 @@ export default function PuckRenderClient({ data, layoutId }: PuckRenderClientPro
         rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
       />
-      <div className="min-h-screen bg-white">
+      <div className="puck-site-render public-page min-h-screen bg-white">
         <Render config={config} data={hydratedData} />
       </div>
     </>
   );
 }
-

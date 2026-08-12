@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useCallback, useEffect, useRef } from "react";
-import { Puck } from "@puckeditor/core";
+import { Puck, usePuck } from "@puckeditor/core";
 import type { Data } from "@puckeditor/core";
 import "@puckeditor/core/dist/index.css";
 import {
@@ -299,7 +299,7 @@ export default function PuckEditorClient({
           config={config}
           data={data}
           onChange={handlePuckChange}
-          renderHeader={() => <div className="hidden" />}
+          overrides={{ header: () => <div className="hidden" /> }}
         />
       </div>
 

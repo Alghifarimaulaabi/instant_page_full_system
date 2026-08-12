@@ -90,6 +90,6 @@ export const config = {
      * - themes/ (public theme CSS)
      * - api/ routes (handled by their own route handlers)
      */
-    "/((?!_next/static|_next/image|favicon\\.ico|assets/|themes/|api/).*)",
+    "/((?!_next/static|_next/image|_next/webpack-hmr|favicon\\.ico|assets/|themes/|api/).*)",
   ],
 };

@@ -17,6 +17,28 @@ const getBaseUrl = () => {
 
 // Cached database query tagged with site:${slug} and site-${slug} for Task 4.3 revalidateTag integration
 const getPublicSiteBySlug = async (slug: string) => {
+  if (process.env.NODE_ENV === "development") {
+    return prisma.site.findUnique({
+      where: { slug },
+      select: {
+        id: true,
+        title: true,
+        slug: true,
+        status: true,
+        suspendedReason: true,
+        themeId: true,
+        layoutId: true,
+        publishedData: true,
+        publishedAt: true,
+        updatedAt: true,
+        seoTitle: true,
+        seoDescription: true,
+        seoKeywords: true,
+        seoOgImage: true,
+      },
+    });
+  }
+
   return unstable_cache(
     async () => {
       return prisma.site.findUnique({
@@ -32,7 +54,6 @@ const getPublicSiteBySlug = async (slug: string) => {
           publishedData: true,
           publishedAt: true,
           updatedAt: true,
-          // SEO fields
           seoTitle: true,
           seoDescription: true,
           seoKeywords: true,
@@ -152,8 +173,16 @@ export default async function PublicSlugPage({ params }: PublicPageProps) {
 
   const layoutId = site.layoutId || "petcare";
 
+  // Inject theme CSS server-side — lebih reliable dari client-side useEffect injection
+  // Khusus classic tidak butuh file CSS terpisah (pakai globals.css)
+  const themeCssHref =
+    layoutId !== "classic" ? `/themes/${layoutId}-theme.css` : null;
+
   return (
     <>
+      {themeCssHref && (
+        <link rel="stylesheet" href={themeCssHref} precedence="high" />
+      )}
       <PuckRenderClient data={publishedData} layoutId={layoutId} />
       <GlobalLeadModal siteId={site.id} />
     </>

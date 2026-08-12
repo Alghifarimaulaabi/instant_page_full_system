@@ -363,7 +363,8 @@ export default function PublishModal({
                 type="button"
                 disabled={slugState !== "available" || !slug}
                 onClick={() => setStep("confirm")}
-                className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-2xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-40"
+                style={{ background: '#059669', color: '#ffffff' }}
+                className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-2xl px-4 py-2.5 text-sm font-semibold transition hover:brightness-90 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <span>Lanjutkan Konfirmasi</span>
                 <ArrowRight className="h-3.5 w-3.5" />

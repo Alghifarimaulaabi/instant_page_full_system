@@ -28,26 +28,37 @@
 /* --------------------------------------------------------------------------
    2. Base Reset & Typography
    -------------------------------------------------------------------------- */
-* {
+.puck-site-render *,
+.puck-site-render *::before,
+.puck-site-render *::after,
+.public-page *,
+.public-page *::before,
+.public-page *::after,
+[class*="Puck-preview"] *,
+[class*="Puck-preview"] *::before,
+[class*="Puck-preview"] *::after,
+.hero *, .about-section *, .services-section *, .why-section *, .testimonials-section *, .faq-section *, .cta-section *, .footer-section * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
 
-html {
+/* Scoped Base Reset to avoid leaking into Puck Editor UI */
+.puck-site-render,
+.public-page,
+[class*="Puck-preview"] {
     scroll-behavior: smooth;
     font-size: 16px;
     background-color: var(--color-bg);
     color: var(--color-dark);
-}
-
-body {
     font-family: var(--font-body);
     line-height: 1.6;
     overflow-x: hidden;
 }
 
-h1, h2, h3, h4, p, .btn, .lang-toggle, .lang-option {
+.puck-site-render h1, .puck-site-render h2, .puck-site-render h3, .puck-site-render h4,
+.public-page h1, .public-page h2, .public-page h3, .public-page h4,
+h1, h2, h3, h4 {
     overflow-wrap: break-word;
     word-break: break-word;
 }
@@ -65,7 +76,8 @@ a {
     transition: var(--transition-smooth);
 }
 
-button {
+/* Button reset SCOPED only — prevents breaking editor modal buttons */
+.puck-site-render button, .public-page button {
     font-family: inherit;
     border: none;
     background: none;
