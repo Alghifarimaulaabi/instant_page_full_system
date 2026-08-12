@@ -86,7 +86,7 @@ export const doctorsComponents: Config["components"] = {
                 {doctors.map((doctor, i) => (
                   <div className="doctor-card" key={i} style={{ scrollSnapAlign: "start" }}>
                     <div className="doctor-img-wrapper">
-                      <img src={doctor.imageUrl} alt={doctor.name} />
+                      <img loading="lazy" decoding="async" src={doctor.imageUrl} alt={doctor.name} />
                     </div>
                     <h3>{doctor.name}</h3>
                     <p>{doctor.description}</p>

@@ -123,7 +123,7 @@ export const heroSections: Config["components"] = {
               <div style={gridStyle}>
                 {imagePosition === "left" && (
                   <div className="hero-center" style={{ order: -1 }}>
-                    <img src={catImgSrc} alt="Cat VetPet" className="hero-cat-img" />
+                    <img loading="lazy" decoding="async" src={catImgSrc} alt="Cat VetPet" className="hero-cat-img" />
                   </div>
                 )}
 
@@ -138,9 +138,9 @@ export const heroSections: Config["components"] = {
                   <div className="hero-cta-group">
                     <div className="user-avatar-stack">
                       <div className="avatar-group">
-                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&h=120&q=80" alt="R1" className="avatar-img-item" />
-                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&h=120&q=80" alt="R2" className="avatar-img-item" />
-                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&h=120&q=80" alt="R3" className="avatar-img-item" />
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&h=120&q=80" alt="R1" className="avatar-img-item" />
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&h=120&q=80" alt="R2" className="avatar-img-item" />
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&h=120&q=80" alt="R3" className="avatar-img-item" />
                       </div>
                       <span className="pet-addict-label">
                         <InlineText id={componentId} propName="petAddictLabel" value={petAddictLabel} tag="span" />
@@ -163,12 +163,12 @@ export const heroSections: Config["components"] = {
 
                 {imagePosition === "center" && (
                   <div className="hero-center">
-                    <img src={catImgSrc} alt="Cat VetPet" className="hero-cat-img" />
+                    <img loading="lazy" decoding="async" src={catImgSrc} alt="Cat VetPet" className="hero-cat-img" />
                   </div>
                 )}
 
                 <div className="hero-right">
-                  <img src={squiggleImgSrc} alt="" className="squiggle-doodle" />
+                  <img loading="lazy" decoding="async" src={squiggleImgSrc} alt="" className="squiggle-doodle" />
                   <h1 className="hero-title-health">
                     <InlineText id={componentId} propName="titleHealth" value={titleHealth} tag="span" />
                   </h1>
@@ -177,7 +177,7 @@ export const heroSections: Config["components"] = {
 
                 {imagePosition === "right" && (
                   <div className="hero-center" style={{ order: 3 }}>
-                    <img src={catImgSrc} alt="Cat VetPet" className="hero-cat-img" />
+                    <img loading="lazy" decoding="async" src={catImgSrc} alt="Cat VetPet" className="hero-cat-img" />
                   </div>
                 )}
               </div>
@@ -349,7 +349,7 @@ export const heroSections: Config["components"] = {
                   </button>
                 </div>
                 <div className="why-left" style={{ order: imgOrder }}>
-                  <img src={imgSrc} alt="Pet Showcase" style={{ borderRadius: "32px", boxShadow: "var(--shadow-lg)" }} />
+                  <img loading="lazy" decoding="async" src={imgSrc} alt="Pet Showcase" style={{ borderRadius: "32px", boxShadow: "var(--shadow-lg)" }} />
                 </div>
               </div>
             </div>

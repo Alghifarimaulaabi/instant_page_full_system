@@ -14,7 +14,7 @@ export async function GET(req: NextRequest) {
     const userId = session.user.id;
 
     // Fetch sites, leads, and subscription in parallel with Promise.all
-    const [sites, userSites, plan] = await Promise.all([
+    const [sites, plan] = await Promise.all([
       prisma.site.findMany({
         where: { userId },
         select: {
@@ -31,14 +31,11 @@ export async function GET(req: NextRequest) {
         },
         orderBy: { updatedAt: "desc" },
       }),
-      prisma.site.findMany({
-        where: { userId },
-        select: { id: true },
-      }),
       getUserActivePlan(userId),
     ]);
 
-    const siteIds = userSites.map((s) => s.id);
+    // Derive siteIds from existing sites result — no second query needed
+    const siteIds = sites.map((s) => s.id);
 
     const leads = siteIds.length > 0
       ? await prisma.lead.findMany({

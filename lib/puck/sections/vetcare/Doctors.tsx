@@ -74,7 +74,7 @@ export const doctorsComponents: Config["components"] = {
           {doctors.map((d, i) => (
             <div className="doctor-card" key={i}>
               <div className="doctor-img-wrapper">
-                <img src={d.imageUrl} alt={d.name} />
+                <img loading="lazy" decoding="async" src={d.imageUrl} alt={d.name} />
               </div>
               <h3 className="doctor-name">{d.name}</h3>
               <p className="doctor-desc">{d.description}</p>

@@ -52,7 +52,7 @@ export const atomicSections: Config["components"] = {
             <div className="container">
               <div style={{ display: "grid", gridTemplateColumns: gridCols, gap: 30, alignItems: "center" }}>
                 <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-                  {leftImgSrc && <img src={leftImgSrc} alt="Left Col Image" style={{ borderRadius: 20, maxHeight: 350, objectFit: "contain" }} />}
+                  {leftImgSrc && <img loading="lazy" decoding="async" src={leftImgSrc} alt="Left Col Image" style={{ borderRadius: 20, maxHeight: 350, objectFit: "contain" }} />}
                   {leftText && (
                     <InlineText
                       id={componentId}
@@ -65,7 +65,7 @@ export const atomicSections: Config["components"] = {
                   )}
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-                  {rightImgSrc && <img src={rightImgSrc} alt="Right Col Image" style={{ borderRadius: 20, maxHeight: 350, objectFit: "contain" }} />}
+                  {rightImgSrc && <img loading="lazy" decoding="async" src={rightImgSrc} alt="Right Col Image" style={{ borderRadius: 20, maxHeight: 350, objectFit: "contain" }} />}
                   {rightText && (
                     <InlineText
                       id={componentId}
@@ -195,7 +195,7 @@ export const atomicSections: Config["components"] = {
       },
       render: ({ imgSrc, alt, alignment, maxHeight, borderRadius }) => (
         <div className="container" style={{ display: "flex", justifyContent: alignment, padding: "20px 0" }}>
-          <img
+          <img loading="lazy" decoding="async"
             src={imgSrc}
             alt={alt}
             style={{ maxHeight: `${maxHeight}px`, borderRadius: `${borderRadius}px`, objectFit: "contain" }}

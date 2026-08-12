@@ -158,7 +158,7 @@ export const galleryComponents: Config["components"] = {
                     <p className="banner-description">{slide.description}</p>
 
                     <div className="inset-surgery-card">
-                      <img src={slide.insetImageUrl} alt={slide.cardTitle} />
+                      <img loading="lazy" decoding="async" src={slide.insetImageUrl} alt={slide.cardTitle} />
                     </div>
 
                     <div className="inset-glass-card">

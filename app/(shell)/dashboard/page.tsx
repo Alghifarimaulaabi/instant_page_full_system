@@ -11,13 +11,15 @@ import { useSiteActions } from "./_hooks/useSiteActions";
 import { useLeadActions } from "./_hooks/useLeadActions";
 import { useSettings } from "./_hooks/useSettings";
 
-import OverviewSection from "./_components/OverviewSection";
-import PagesSection from "./_components/PagesSection";
-import LeadsSection from "./_components/LeadsSection";
-import TemplatesSection from "./_components/TemplatesSection";
-import SettingsSection from "./_components/SettingsSection";
-import LogsSection from "./_components/LogsSection";
+import dynamic from "next/dynamic";
 import SiteModals from "./_components/SiteModals";
+
+const OverviewSection  = dynamic(() => import("./_components/OverviewSection"),  { ssr: false });
+const PagesSection     = dynamic(() => import("./_components/PagesSection"),     { ssr: false });
+const LeadsSection     = dynamic(() => import("./_components/LeadsSection"),     { ssr: false });
+const TemplatesSection = dynamic(() => import("./_components/TemplatesSection"), { ssr: false });
+const SettingsSection  = dynamic(() => import("./_components/SettingsSection"),  { ssr: false });
+const LogsSection      = dynamic(() => import("./_components/LogsSection"),      { ssr: false });
 
 const validViews: DashboardView[] = ["overview", "pages", "leads", "templates", "settings", "logs"];
 

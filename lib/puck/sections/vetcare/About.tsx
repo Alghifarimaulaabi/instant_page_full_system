@@ -104,7 +104,7 @@ export const aboutComponents: Config["components"] = {
 
         <div className="about-grid">
           <div className="about-card-custom left-custom-card">
-            <img src={leftImageUrl} alt={leftOverlayHeading} className="about-full-img" />
+            <img loading="lazy" decoding="async" src={leftImageUrl} alt={leftOverlayHeading} className="about-full-img" />
             <div className="about-card-overlay">
               <div className="overlay-top">
                 <ul className="overlay-feature-list">
@@ -132,7 +132,7 @@ export const aboutComponents: Config["components"] = {
           </div>
 
           <div className="about-card-custom right-custom-card">
-            <img src={rightImageUrl} alt="About VetCare" className="about-full-img" />
+            <img loading="lazy" decoding="async" src={rightImageUrl} alt="About VetCare" className="about-full-img" />
             <div className="about-card-overlay">
               <div className="overlay-bottom-right">
                 <p className="overlay-desc-text">{rightOverlayDesc}</p>

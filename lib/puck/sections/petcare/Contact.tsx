@@ -123,7 +123,7 @@ export const contactComponents: Config["components"] = {
           </div>
 
           <div className="map-image-wrapper">
-            <img src={mapImageUrl} alt="Service area map" className="map-bg-image" />
+            <img loading="lazy" decoding="async" src={mapImageUrl} alt="Service area map" className="map-bg-image" />
           </div>
         </section>
       );

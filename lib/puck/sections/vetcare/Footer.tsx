@@ -229,7 +229,7 @@ export const footerComponents: Config["components"] = {
 
           <div className="footer-col col-image">
             <div className="footer-img-card">
-              <img src={sideImageUrl} alt="VetCare" />
+              <img loading="lazy" decoding="async" src={sideImageUrl} alt="VetCare" />
             </div>
           </div>
         </div>

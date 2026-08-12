@@ -78,7 +78,7 @@ export const whySections: Config["components"] = {
             <div className="container">
               <div className="why-grid">
                 <div className="why-left" style={{ order: imgOrder }}>
-                  <img src={dogCrownImgSrc} alt="Dog Crown VetPet" className="dog-crown-img" />
+                  <img loading="lazy" decoding="async" src={dogCrownImgSrc} alt="Dog Crown VetPet" className="dog-crown-img" />
                 </div>
 
                 <div className="why-right" style={{ order: textOrder, textAlign: textAlign }}>

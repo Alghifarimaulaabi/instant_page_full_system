@@ -32,7 +32,9 @@ export async function GET(req: NextRequest) {
     const { searchParams } = new URL(req.url);
     const status = searchParams.get("status");
     const format = searchParams.get("format");
-    const search = searchParams.get("search")?.toLowerCase() || "";
+    const search = searchParams.get("search") || "";
+    const page = Math.max(1, parseInt(searchParams.get("page") || "1", 10));
+    const pageSize = Math.min(100, Math.max(10, parseInt(searchParams.get("pageSize") || "50", 10)));
 
     const userSites = await prisma.site.findMany({
       where: { userId: session.user.id },
@@ -53,35 +55,33 @@ export async function GET(req: NextRequest) {
           },
         });
       }
-      return successResponse([]);
+      return successResponse({ leads: [], total: 0, page, pageSize });
     }
 
-    const leads = await prisma.lead.findMany({
-      where: {
-        siteId: { in: siteIds },
-        ...(status && status !== "all" ? { status } : {}),
-      },
-      include: {
-        site: { select: { title: true, slug: true } },
-      },
-      orderBy: { createdAt: "desc" },
-      take: 500,
-    });
+    // Build WHERE dengan filter di database — bukan di memory
+    const where = {
+      siteId: { in: siteIds },
+      ...(status && status !== "all" ? { status } : {}),
+      ...(search
+        ? {
+            OR: [
+              { name: { contains: search, mode: "insensitive" as const } },
+              { phone: { contains: search, mode: "insensitive" as const } },
+              { site: { title: { contains: search, mode: "insensitive" as const } } },
+            ],
+          }
+        : {}),
+    };
 
-    // Filter by search on server side
-    const filtered = search
-      ? leads.filter(
-          (l) =>
-            l.name?.toLowerCase().includes(search) ||
-            l.phone?.toLowerCase().includes(search) ||
-            l.site?.title?.toLowerCase().includes(search)
-        )
-      : leads;
-
-    // Export CSV
+    // Export CSV — ambil semua tanpa paginasi
     if (format === "csv") {
+      const all = await prisma.lead.findMany({
+        where,
+        include: { site: { select: { title: true, slug: true } } },
+        orderBy: { createdAt: "desc" },
+      });
       const headers = ["ID", "Nama", "Telepon", "Pesan", "Landing Page", "Status", "Tanggal"];
-      const rows = filtered.map((l) => [
+      const rows = all.map((l) => [
         l.id,
         `"${l.name || ""}"`,
         `"${l.phone || ""}"`,
@@ -100,12 +100,25 @@ export async function GET(req: NextRequest) {
       });
     }
 
-    return successResponse(filtered);
+    // Paginasi yang benar — count + slice di database
+    const [total, leads] = await Promise.all([
+      prisma.lead.count({ where }),
+      prisma.lead.findMany({
+        where,
+        include: { site: { select: { title: true, slug: true } } },
+        orderBy: { createdAt: "desc" },
+        skip: (page - 1) * pageSize,
+        take: pageSize,
+      }),
+    ]);
+
+    return successResponse({ leads, total, page, pageSize });
   } catch (error) {
     console.error("[GET_LEADS_ERROR]", error);
     return errorResponse("SERVER_ERROR", "Gagal mengambil data leads", 500);
   }
 }
+
 
 
 // POST /api/leads — submit lead dari halaman publik (form kontak)

@@ -59,7 +59,7 @@ export const doctorsSections: Config["components"] = {
               <div className="doctors-grid">
                 <div className="doctor-card">
                   <div className="doctor-img-frame">
-                    <img src={doctor1Img} alt={doctor1Name} className="doctor-img" />
+                    <img loading="lazy" decoding="async" src={doctor1Img} alt={doctor1Name} className="doctor-img" />
                   </div>
                   <h3 className="doctor-name">
                     <InlineText id={componentId} propName="doctor1Name" value={doctor1Name} tag="span" />
@@ -71,7 +71,7 @@ export const doctorsSections: Config["components"] = {
 
                 <div className="doctor-card">
                   <div className="doctor-img-frame">
-                    <img src={doctor2Img} alt={doctor2Name} className="doctor-img" />
+                    <img loading="lazy" decoding="async" src={doctor2Img} alt={doctor2Name} className="doctor-img" />
                   </div>
                   <h3 className="doctor-name">
                     <InlineText id={componentId} propName="doctor2Name" value={doctor2Name} tag="span" />
@@ -83,7 +83,7 @@ export const doctorsSections: Config["components"] = {
 
                 <div className="doctor-card">
                   <div className="doctor-img-frame">
-                    <img src={doctor3Img} alt={doctor3Name} className="doctor-img" />
+                    <img loading="lazy" decoding="async" src={doctor3Img} alt={doctor3Name} className="doctor-img" />
                   </div>
                   <h3 className="doctor-name">
                     <InlineText id={componentId} propName="doctor3Name" value={doctor3Name} tag="span" />
@@ -142,7 +142,7 @@ export const doctorsSections: Config["components"] = {
               </h2>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 24 }}>
                 <div style={{ background: "#ffffff", padding: 24, borderRadius: "24px", textAlign: "center" }}>
-                  <img src="/assets/doctor1.png" alt={doc1Name} style={{ height: 220, objectFit: "contain", margin: "0 auto 16px" }} />
+                  <img loading="lazy" decoding="async" src="/assets/doctor1.png" alt={doc1Name} style={{ height: 220, objectFit: "contain", margin: "0 auto 16px" }} />
                   <span style={{ background: "var(--primary-gold-light)", color: "var(--primary-gold)", padding: "4px 12px", borderRadius: "50px", fontSize: "0.75rem", fontWeight: 800 }}>
                     <InlineText id={componentId} propName="doc1Badge" value={doc1Badge} tag="span" />
                   </span>
@@ -152,7 +152,7 @@ export const doctorsSections: Config["components"] = {
                 </div>
 
                 <div style={{ background: "#ffffff", padding: 24, borderRadius: "24px", textAlign: "center" }}>
-                  <img src="/assets/doctor2.png" alt={doc2Name} style={{ height: 220, objectFit: "contain", margin: "0 auto 16px" }} />
+                  <img loading="lazy" decoding="async" src="/assets/doctor2.png" alt={doc2Name} style={{ height: 220, objectFit: "contain", margin: "0 auto 16px" }} />
                   <span style={{ background: "var(--primary-gold-light)", color: "var(--primary-gold)", padding: "4px 12px", borderRadius: "50px", fontSize: "0.75rem", fontWeight: 800 }}>
                     <InlineText id={componentId} propName="doc2Badge" value={doc2Badge} tag="span" />
                   </span>
@@ -162,7 +162,7 @@ export const doctorsSections: Config["components"] = {
                 </div>
 
                 <div style={{ background: "#ffffff", padding: 24, borderRadius: "24px", textAlign: "center" }}>
-                  <img src="/assets/doctor.png" alt={doc3Name} style={{ height: 220, objectFit: "contain", margin: "0 auto 16px" }} />
+                  <img loading="lazy" decoding="async" src="/assets/doctor.png" alt={doc3Name} style={{ height: 220, objectFit: "contain", margin: "0 auto 16px" }} />
                   <span style={{ background: "var(--primary-gold-light)", color: "var(--primary-gold)", padding: "4px 12px", borderRadius: "50px", fontSize: "0.75rem", fontWeight: 800 }}>
                     <InlineText id={componentId} propName="doc3Badge" value={doc3Badge} tag="span" />
                   </span>
@@ -172,7 +172,7 @@ export const doctorsSections: Config["components"] = {
                 </div>
 
                 <div style={{ background: "#ffffff", padding: 24, borderRadius: "24px", textAlign: "center" }}>
-                  <img src="/assets/doctor1.png" alt={doc4Name} style={{ height: 220, objectFit: "contain", margin: "0 auto 16px" }} />
+                  <img loading="lazy" decoding="async" src="/assets/doctor1.png" alt={doc4Name} style={{ height: 220, objectFit: "contain", margin: "0 auto 16px" }} />
                   <span style={{ background: "var(--primary-gold-light)", color: "var(--primary-gold)", padding: "4px 12px", borderRadius: "50px", fontSize: "0.75rem", fontWeight: 800 }}>
                     <InlineText id={componentId} propName="doc4Badge" value={doc4Badge} tag="span" />
                   </span>

@@ -70,7 +70,7 @@ export const aboutSections: Config["components"] = {
             <div className="container">
               <div className="passion-grid">
                 <div className="passion-left" style={{ order: imgOrder }}>
-                  <img src={dogImgSrc} alt="Dog Passion VetPet" className="dog-passion-img" />
+                  <img loading="lazy" decoding="async" src={dogImgSrc} alt="Dog Passion VetPet" className="dog-passion-img" />
                 </div>
 
                 <div className="passion-right" style={{ order: textOrder, textAlign: textAlign }}>
@@ -107,10 +107,10 @@ export const aboutSections: Config["components"] = {
 
                     <div className="user-avatar-stack">
                       <div className="avatar-group">
-                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&h=120&q=80" alt="R1" className="avatar-img-item" />
-                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&h=120&q=80" alt="R2" className="avatar-img-item" />
-                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&h=120&q=80" alt="R3" className="avatar-img-item" />
-                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&h=120&q=80" alt="R4" className="avatar-img-item" />
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&h=120&q=80" alt="R1" className="avatar-img-item" />
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&h=120&q=80" alt="R2" className="avatar-img-item" />
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&h=120&q=80" alt="R3" className="avatar-img-item" />
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&h=120&q=80" alt="R4" className="avatar-img-item" />
                       </div>
                     </div>
 

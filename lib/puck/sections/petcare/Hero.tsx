@@ -69,7 +69,7 @@ export const heroComponents: Config["components"] = {
             </div>
           </div>
           <div className="hero-image-container">
-            <img src={imageUrl} alt={imageAlt} className="hero-cat-image" />
+            <img loading="lazy" decoding="async" src={imageUrl} alt={imageAlt} className="hero-cat-image" />
           </div>
         </div>
       </section>

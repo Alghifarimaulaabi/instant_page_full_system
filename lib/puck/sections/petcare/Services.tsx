@@ -95,7 +95,7 @@ export const servicesComponents: Config["components"] = {
                   <h3>{service.title}</h3>
                 </div>
                 <div className="service-card-img">
-                  <img src={service.imageUrl} alt={service.title} />
+                  <img loading="lazy" decoding="async" src={service.imageUrl} alt={service.title} />
                 </div>
               </div>
             ))}

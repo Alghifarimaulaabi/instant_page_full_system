@@ -127,7 +127,7 @@ export const heroComponents: Config["components"] = {
                   {current?.videoUrl && current?.videoThumbUrl && (
                     <div className="video-glass-card">
                       <div className="video-thumb">
-                        <img src={current.videoThumbUrl} alt={current.videoTitle} />
+                        <img loading="lazy" decoding="async" src={current.videoThumbUrl} alt={current.videoTitle} />
                         <button
                           className="play-btn openVideoModalBtn"
                           aria-label="Play Video"

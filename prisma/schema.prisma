@@ -91,6 +91,8 @@ model Site {
   customDomain    CustomDomain?
 
   @@index([userId])
+  @@index([updatedAt])
+  @@index([status])
 }
 
 model Media {
@@ -119,6 +121,9 @@ model Lead {
   site      Site     @relation(fields: [siteId], references: [id], onDelete: Cascade)
 
   @@index([siteId])
+  @@index([createdAt])
+  @@index([status])
+  @@index([siteId, status])
 }
 
 model Subscription {
