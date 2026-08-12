@@ -14,10 +14,13 @@ import {
   Globe,
   ArrowLeft,
   Loader2,
+  Search,
+  X,
 } from "lucide-react";
 import { config } from "@/lib/puck/config";
 import PublishModal from "./PublishModal";
 import UnpublishModal from "./UnpublishModal";
+import SiteSettingsModal from "./SiteSettingsModal";
 
 interface PuckEditorClientProps {
   siteId: string;
@@ -25,6 +28,12 @@ interface PuckEditorClientProps {
   initialData: Data;
   status: string;
   slug: string;
+  seoTitle?: string | null;
+  seoDescription?: string | null;
+  seoKeywords?: string | null;
+  seoOgImage?: string | null;
+  socialWhatsapp?: string | null;
+  socialInstagram?: string | null;
   onSaveCompleted?: (updatedSite: any) => void;
 }
 
@@ -34,6 +43,12 @@ export default function PuckEditorClient({
   initialData,
   status: initialStatus,
   slug,
+  seoTitle: initialSeoTitle,
+  seoDescription: initialSeoDescription,
+  seoKeywords: initialSeoKeywords,
+  seoOgImage: initialSeoOgImage,
+  socialWhatsapp: initialSocialWhatsapp,
+  socialInstagram: initialSocialInstagram,
   onSaveCompleted,
 }: PuckEditorClientProps) {
   const [title, setTitle] = useState(initialTitle);
@@ -45,6 +60,21 @@ export default function PuckEditorClient({
   const [status, setStatus] = useState(initialStatus || "draft");
   const [saveStatus, setSaveStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  // SEO state — synced from props and updated after saving in modal
+  const [seoData, setSeoData] = useState({
+    seoTitle: initialSeoTitle || "",
+    seoDescription: initialSeoDescription || "",
+    seoKeywords: initialSeoKeywords || "",
+    seoOgImage: initialSeoOgImage || "",
+    socialWhatsapp: initialSocialWhatsapp || "",
+    socialInstagram: initialSocialInstagram || "",
+  });
+  const [showSeoModal, setShowSeoModal] = useState(false);
+  const [seoBannerDismissed, setSeoBannerDismissed] = useState(false);
+
+  // Show SEO warning banner if SEO is incomplete and banner not dismissed
+  const isSeoIncomplete = !seoData.seoTitle || !seoData.seoDescription;
 
   // Modals for preventing misclicks
   const [showDeleteModal, setShowDeleteModal] = useState(false);
@@ -253,6 +283,23 @@ export default function PuckEditorClient({
 
         {/* Right Section: Action Buttons */}
         <div className="flex items-center gap-2 sm:gap-3">
+          {/* SEO Settings Button — with warning dot if incomplete */}
+          <button
+            onClick={() => setShowSeoModal(true)}
+            className={`relative px-2.5 py-1.5 rounded-lg border text-xs font-semibold transition-all flex items-center gap-1 cursor-pointer ${
+              isSeoIncomplete
+                ? "border-amber-400 text-amber-700 bg-amber-50 hover:bg-amber-100"
+                : "border-emerald-300 text-emerald-700 hover:bg-emerald-50"
+            }`}
+            title={isSeoIncomplete ? "SEO belum lengkap — klik untuk mengisi" : "Pengaturan SEO & Sosial Media"}
+          >
+            <Search className="w-3.5 h-3.5" />
+            <span>SEO</span>
+            {isSeoIncomplete && (
+              <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-amber-500 rounded-full border-2 border-white animate-pulse" />
+            )}
+          </button>
+
           {/* Hapus Draft Button (Red Safety Option) */}
           <button
             onClick={() => setShowDeleteModal(true)}
@@ -292,6 +339,35 @@ export default function PuckEditorClient({
           </button>
         </div>
       </header>
+
+      {/* SEO Warning Banner — visible when seoTitle or seoDescription is missing */}
+      {isSeoIncomplete && !seoBannerDismissed && (
+        <div className="flex items-center gap-2.5 px-4 py-2 bg-amber-50 border-b border-amber-200 text-amber-800 text-xs font-medium z-20">
+          <AlertCircle className="w-3.5 h-3.5 shrink-0 text-amber-500" />
+          <span>
+            <strong>SEO belum lengkap.</strong>{" "}
+            {!seoData.seoTitle && !seoData.seoDescription
+              ? "SEO Title dan Meta Description belum diisi."
+              : !seoData.seoTitle
+              ? "SEO Title belum diisi."
+              : "Meta Description belum diisi."}{" "}
+            Lengkapi agar halaman muncul optimal di Google.
+          </span>
+          <button
+            onClick={() => setShowSeoModal(true)}
+            className="ml-auto shrink-0 px-2.5 py-1 rounded-lg bg-amber-500 text-white text-[10px] font-bold hover:bg-amber-600 transition cursor-pointer"
+          >
+            Isi Sekarang
+          </button>
+          <button
+            onClick={() => setSeoBannerDismissed(true)}
+            className="p-1 rounded-md hover:bg-amber-100 text-amber-500 hover:text-amber-700 transition cursor-pointer"
+            title="Tutup peringatan"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      )}
 
       {/* Main Puck Editor Area */}
       <div className="flex-1 overflow-hidden relative">
@@ -374,6 +450,44 @@ export default function PuckEditorClient({
           if (onSaveCompleted) onSaveCompleted(updated);
         }}
       />
+      {/* MODAL 4: SEO & Site Settings Modal */}
+      {showSeoModal && (
+        <SiteSettingsModal
+          site={{
+            id: siteId,
+            title: title,
+            slug: currentSlug,
+            seoTitle: seoData.seoTitle || null,
+            seoDescription: seoData.seoDescription || null,
+            seoKeywords: seoData.seoKeywords || null,
+            seoOgImage: seoData.seoOgImage || null,
+            socialWhatsapp: seoData.socialWhatsapp || null,
+            socialInstagram: seoData.socialInstagram || null,
+          }}
+          open={showSeoModal}
+          onClose={() => setShowSeoModal(false)}
+          onSaved={() => {
+            // Re-fetch SEO data from server after saving
+            fetch(`/api/sites/${siteId}`)
+              .then((r) => r.json())
+              .then((json) => {
+                if (json.success && json.data) {
+                  const d = json.data;
+                  setSeoData({
+                    seoTitle: d.seoTitle || "",
+                    seoDescription: d.seoDescription || "",
+                    seoKeywords: d.seoKeywords || "",
+                    seoOgImage: d.seoOgImage || "",
+                    socialWhatsapp: d.socialWhatsapp || "",
+                    socialInstagram: d.socialInstagram || "",
+                  });
+                  if (onSaveCompleted) onSaveCompleted(d);
+                }
+              })
+              .catch(() => {});
+          }}
+        />
+      )}
     </div>
   );
 }

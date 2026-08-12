@@ -16,6 +16,12 @@ interface Site {
   themeId: string;
   draftData: any;
   updatedAt: string;
+  seoTitle?: string | null;
+  seoDescription?: string | null;
+  seoKeywords?: string | null;
+  seoOgImage?: string | null;
+  socialWhatsapp?: string | null;
+  socialInstagram?: string | null;
 }
 
 export default function EditorPage({
@@ -110,6 +116,12 @@ export default function EditorPage({
       initialData={site.draftData}
       status={site.status}
       slug={site.slug}
+      seoTitle={site.seoTitle}
+      seoDescription={site.seoDescription}
+      seoKeywords={site.seoKeywords}
+      seoOgImage={site.seoOgImage}
+      socialWhatsapp={site.socialWhatsapp}
+      socialInstagram={site.socialInstagram}
       onSaveCompleted={(updatedSite) => {
         setSite((prev) => (prev ? { ...prev, ...updatedSite } : prev));
       }}
