@@ -34,50 +34,45 @@
     box-sizing: border-box;
 }
 
-html {
+.puck-canvas, .petcare-theme, .rendered-site {
     scroll-behavior: smooth;
     font-size: 16px;
     background-color: var(--color-bg);
     color: var(--color-dark);
-}
-
-body {
     font-family: var(--font-body);
     line-height: 1.6;
-    overflow-x: hidden;
 }
 
-h1, h2, h3, h4, p, .btn, .lang-toggle, .lang-option {
+.puck-canvas h1, .puck-canvas h2, .puck-canvas h3, .puck-canvas h4, .puck-canvas p,
+.petcare-theme h1, .petcare-theme h2, .petcare-theme h3, .petcare-theme h4, .petcare-theme p,
+.rendered-site h1, .rendered-site h2, .rendered-site h3, .rendered-site h4, .rendered-site p,
+.btn, .lang-toggle, .lang-option {
     overflow-wrap: break-word;
     word-break: break-word;
 }
 
-h1, h2, h3, h4 {
+.puck-canvas h1, .puck-canvas h2, .puck-canvas h3, .puck-canvas h4,
+.petcare-theme h1, .petcare-theme h2, .petcare-theme h3, .petcare-theme h4,
+.rendered-site h1, .rendered-site h2, .rendered-site h3, .rendered-site h4 {
     font-family: var(--font-heading);
     font-weight: 700;
     color: var(--color-dark);
     line-height: 1.2;
 }
 
-a {
+.puck-canvas a, .petcare-theme a, .rendered-site a {
     text-decoration: none;
     color: inherit;
     transition: var(--transition-smooth);
 }
 
-button {
+.puck-canvas button, .petcare-theme button, .rendered-site button, .btn {
     font-family: inherit;
-    border: none;
-    background: none;
     cursor: pointer;
-    outline: none;
-    appearance: none;
-    -webkit-appearance: none;
-    -moz-appearance: none;
     transition: var(--transition-smooth);
 }
 
-img {
+.puck-canvas img, .petcare-theme img, .rendered-site img {
     max-width: 100%;
     height: auto;
     display: block;

@@ -58,8 +58,8 @@ export default function UnpublishModal({
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-[300] flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150">
-      <div className="w-full max-w-lg p-6 rounded-2xl shadow-2xl border space-y-6 bg-[var(--surface)] text-[var(--ink)] border-[var(--line)] animate-in zoom-in-95 duration-150">
+    <div className="fixed inset-0 z-[300] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-150">
+      <div className="w-full max-w-lg p-6 rounded-2xl shadow-2xl border space-y-6 bg-white text-slate-900 border-slate-200 animate-in zoom-in-95 duration-150">
         {/* Modal Header */}
         <div className="flex justify-between items-center pb-3 border-b border-[var(--line)]">
           <div className="flex items-center gap-2">

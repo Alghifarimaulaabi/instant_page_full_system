@@ -214,8 +214,8 @@ export default function SiteSettingsModal({
   };
 
   return (
-    <div className="fixed inset-0 z-[300] flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 animate-in fade-in duration-150">
-      <div className="bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] rounded-2xl w-full max-w-2xl max-h-[92vh] overflow-hidden flex flex-col shadow-2xl animate-in zoom-in-95 duration-150">
+    <div className="fixed inset-0 z-[300] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-in fade-in duration-150">
+      <div className="bg-white text-slate-900 border border-slate-200 rounded-2xl w-full max-w-2xl max-h-[92vh] overflow-hidden flex flex-col shadow-2xl animate-in zoom-in-95 duration-150">
         {/* Header */}
         <div className="px-6 py-4 border-b border-[var(--line)] flex items-center justify-between shrink-0">
           <div>
@@ -315,7 +315,7 @@ export default function SiteSettingsModal({
                   value={seoTitle}
                   onChange={(e) => setSeoTitle(e.target.value.slice(0, 60))}
                   placeholder={site.title}
-                  className="w-full px-3.5 py-2.5 text-xs font-medium border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] rounded-xl focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition placeholder:text-[var(--muted)]"
+                  className="w-full px-3.5 py-2.5 text-xs font-medium border border-gray-200 bg-white text-gray-900 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition placeholder:text-gray-400"
                 />
                 <p className="text-[11px] text-[var(--muted)] mt-1">
                   Kosongkan untuk menggunakan judul situs: <em>"{site.title}"</em>
@@ -338,7 +338,7 @@ export default function SiteSettingsModal({
                   onChange={(e) => setSeoDescription(e.target.value.slice(0, 160))}
                   placeholder="Deskripsi singkat yang muncul di hasil pencarian Google..."
                   rows={3}
-                  className="w-full px-3.5 py-2.5 text-xs font-medium border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] rounded-xl focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition placeholder:text-[var(--muted)] resize-none"
+                  className="w-full px-3.5 py-2.5 text-xs font-medium border border-gray-200 bg-white text-gray-900 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition placeholder:text-gray-400 resize-none"
                 />
               </div>
 
@@ -355,7 +355,7 @@ export default function SiteSettingsModal({
                   value={seoKeywords}
                   onChange={(e) => setSeoKeywords(e.target.value)}
                   placeholder="klinik gigi, dokter gigi, scaling gigi, Jakarta..."
-                  className="w-full px-3.5 py-2.5 text-xs font-medium border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] rounded-xl focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition placeholder:text-[var(--muted)]"
+                  className="w-full px-3.5 py-2.5 text-xs font-medium border border-gray-200 bg-white text-gray-900 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition placeholder:text-gray-400"
                 />
                 <p className="text-[11px] text-[var(--muted)] mt-1">Pisahkan dengan koma. Contoh: restoran, makanan sehat, delivery</p>
               </div>
@@ -373,7 +373,7 @@ export default function SiteSettingsModal({
                   value={seoOgImage}
                   onChange={(e) => setSeoOgImage(e.target.value)}
                   placeholder="https://cdn.example.com/thumbnail.jpg"
-                  className="w-full px-3.5 py-2.5 text-xs font-medium border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] rounded-xl focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition placeholder:text-[var(--muted)]"
+                  className="w-full px-3.5 py-2.5 text-xs font-medium border border-gray-200 bg-white text-gray-900 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition placeholder:text-gray-400"
                 />
                 {seoOgImage && (
                   <div className="mt-2 rounded-xl overflow-hidden border border-[var(--line)] bg-[var(--surface-soft)] p-2">
@@ -426,7 +426,7 @@ export default function SiteSettingsModal({
                     value={socialWhatsapp}
                     onChange={(e) => setSocialWhatsapp(e.target.value)}
                     placeholder="8123456789"
-                    className="w-full pl-12 pr-3.5 py-2.5 text-xs font-medium border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] rounded-xl focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition placeholder:text-[var(--muted)]"
+                    className="w-full pl-12 pr-3.5 py-2.5 text-xs font-medium border border-gray-200 bg-white text-gray-900 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition placeholder:text-gray-400"
                   />
                 </div>
                 <p className="text-[11px] text-[var(--muted)] mt-1">Nomor ini digunakan untuk tombol "Hubungi via WhatsApp" di halaman publik.</p>
@@ -458,7 +458,7 @@ export default function SiteSettingsModal({
                     value={socialInstagram}
                     onChange={(e) => setSocialInstagram(e.target.value.replace(/^@/, ""))}
                     placeholder="namausername"
-                    className="w-full pl-8 pr-3.5 py-2.5 text-xs font-medium border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] rounded-xl focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition placeholder:text-[var(--muted)]"
+                    className="w-full pl-8 pr-3.5 py-2.5 text-xs font-medium border border-gray-200 bg-white text-gray-900 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition placeholder:text-gray-400"
                   />
                 </div>
                 {socialInstagram && (
@@ -523,7 +523,7 @@ export default function SiteSettingsModal({
                         onChange={(e) => setDomainInput(e.target.value)}
                         placeholder="bisnis-saya.com"
                         disabled={domainData?.status === "active"}
-                        className="flex-1 px-3.5 py-2.5 text-xs font-medium border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] rounded-xl focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition placeholder:text-[var(--muted)] disabled:opacity-50"
+                        className="flex-1 px-3.5 py-2.5 text-xs font-medium border border-gray-200 bg-white text-gray-900 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition placeholder:text-gray-400 disabled:opacity-50"
                       />
                       {domainData?.status !== "active" && (
                         <button
