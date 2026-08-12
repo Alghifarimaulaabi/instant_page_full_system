@@ -35,27 +35,29 @@
 }
 
 /* Reset & Base */
-*, *::before, *::after {
+.puck-canvas *, .puck-canvas *::before, .puck-canvas *::after,
+.vetcare-theme *, .vetcare-theme *::before, .vetcare-theme *::after,
+.rendered-site *, .rendered-site *::before, .rendered-site *::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
-html {
+.puck-canvas, .vetcare-theme, .rendered-site {
     scroll-behavior: smooth;
     font-family: var(--font-main);
     color: var(--text-dark);
-    background-color: #FAFAFA;
-}
-
-body {
-    overflow-x: hidden;
     line-height: 1.6;
 }
 
-a {
+.puck-canvas a, .vetcare-theme a, .rendered-site a {
     text-decoration: none;
     color: inherit;
+}
+
+.puck-canvas button, .vetcare-theme button, .rendered-site button, .btn {
+    cursor: pointer;
+    font-family: inherit;
 }
 
 ul {

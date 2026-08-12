@@ -33,6 +33,41 @@
   --shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
 }
 
+/* Isolation for Puck Editor & Website Canvas to prevent Dark Mode bleeding */
+.puck-editor-wrapper,
+.puck-canvas,
+[data-puck-canvas] {
+  color-scheme: light !important;
+  --bg: #fffdf7 !important;
+  --surface: #ffffff !important;
+  --surface-soft: #f4faf7 !important;
+  --ink: #071a17 !important;
+  --muted: #66736f !important;
+  --line: #dde8e1 !important;
+  --accent: #34d399 !important;
+  --accent-soft: #d1fae5 !important;
+  --forest: #071a17 !important;
+  --forest-2: #0e2621 !important;
+}
+
+[data-theme="dark"] .puck-editor-wrapper,
+[data-theme="dark"] .puck-canvas,
+[data-theme="dark"] [data-puck-canvas],
+.dark .puck-editor-wrapper,
+.dark .puck-canvas,
+.dark [data-puck-canvas] {
+  --bg: #fffdf7 !important;
+  --surface: #ffffff !important;
+  --surface-soft: #f4faf7 !important;
+  --ink: #071a17 !important;
+  --muted: #66736f !important;
+  --line: #dde8e1 !important;
+  --accent: #34d399 !important;
+  --accent-soft: #d1fae5 !important;
+  --forest: #071a17 !important;
+  --forest-2: #0e2621 !important;
+}
+
 /* Base and shared utilities */
 * {
   box-sizing: border-box;
