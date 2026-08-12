@@ -217,103 +217,122 @@ export default function PuckEditorClient({
   return (
     <div className="flex flex-col h-screen overflow-hidden bg-gray-50">
       {/* Integrated Single Top Navigation Header */}
-      <header className="px-5 py-3 bg-white border-b border-gray-200 flex items-center justify-between z-30 shadow-xs">
-        {/* Left Section: Back link, Title, Status */}
-        <div className="flex items-center gap-3">
+      <header
+        className="relative px-4 bg-[#0f1117] border-b border-white/[0.07] flex items-center justify-between z-30 shrink-0"
+        style={{
+          height: "52px",
+          boxShadow: "0 1px 0 0 rgba(255,255,255,0.05), 0 4px 24px 0 rgba(0,0,0,0.4)",
+        }}
+      >
+        {/* ── Left: Back · Dot · Title · Badge ── */}
+        <div className="flex items-center gap-2.5 min-w-0">
+          {/* Back button */}
           <a
             href="/dashboard"
-            className="px-3 py-1.5 rounded-lg border border-gray-200 text-xs font-semibold text-gray-700 hover:bg-gray-100 transition-all flex items-center gap-1.5"
+            className="group flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-gray-500 hover:text-white hover:bg-white/8 border border-transparent hover:border-white/8 transition-all duration-150 shrink-0"
             title="Kembali ke Dashboard"
           >
-            <span className="text-gray-500 font-bold">&larr;</span> Dashboard
+            <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-150 group-hover:-translate-x-0.5" />
+            <span className="hidden sm:inline">Dashboard</span>
           </a>
 
-          <div className="h-4 w-px bg-gray-200" />
+          <div className="w-px h-5 bg-white/[0.08] shrink-0" />
 
-          <div className="flex items-center gap-2">
-            <div className="relative flex items-center">
+          {/* Accent dot */}
+          <div className="w-2 h-2 rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 shrink-0 shadow-[0_0_10px_rgba(52,211,153,0.55)]" />
+
+          {/* Editable title + status */}
+          <div className="flex items-center gap-2 min-w-0">
+            <div className="relative group flex items-center min-w-0">
               <input
                 type="text"
                 value={title}
                 onChange={handleTitleChange}
                 placeholder="Judul Situs..."
-                className="font-bold text-sm bg-transparent border-b border-dashed border-gray-300 hover:border-emerald-600 focus:border-emerald-600 focus:outline-none px-1.5 py-0.5 text-gray-900 transition-colors max-w-50 sm:max-w-75 truncate"
+                className="font-semibold text-sm bg-transparent text-white placeholder:text-gray-600 border-b border-transparent hover:border-white/15 focus:border-emerald-500 focus:outline-none px-0.5 py-0.5 transition-all duration-150 max-w-36 sm:max-w-60 truncate"
               />
-              <span className="text-gray-400 text-xs ml-1 hover:text-gray-600 cursor-pointer">
-                <Pencil className="w-3.5 h-3.5 inline" />
-              </span>
+              <Pencil className="w-3 h-3 ml-1.5 text-gray-700 group-hover:text-gray-500 transition-colors shrink-0" />
             </div>
 
             <span
-              className={`text-[10px] px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider ${
+              className={`shrink-0 inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-widest border ${
                 status === "published"
-                  ? "bg-emerald-100 text-emerald-800 border border-emerald-300"
-                  : "bg-amber-100 text-amber-800 border border-amber-300"
+                  ? "bg-emerald-500/[0.12] text-emerald-400 border-emerald-500/25"
+                  : "bg-amber-500/[0.12] text-amber-400 border-amber-500/25"
               }`}
             >
+              <span className={`w-1.5 h-1.5 rounded-full ${status === "published" ? "bg-emerald-400" : "bg-amber-400"}`} />
               {status === "published" ? "Live" : "Draft"}
             </span>
           </div>
         </div>
 
-        {/* Middle Section: Autosave Status Indicator */}
-        <div className="hidden md:flex items-center text-xs font-medium px-3 py-1 rounded-md bg-gray-50 border border-gray-100">
-          {saveStatus === "saving" && (
-            <span className="text-amber-600 font-semibold flex items-center gap-1.5">
-              <Loader2 className="w-3.5 h-3.5 animate-spin" />
-              Menyimpan perubahan...
-            </span>
-          )}
-          {saveStatus === "saved" && (
-            <span className="text-emerald-600 font-semibold flex items-center gap-1.5">
-              <Check className="w-3.5 h-3.5" /> Autosave Tersimpan ke DB
-            </span>
-          )}
-          {saveStatus === "error" && (
-            <span className="text-red-600 font-semibold flex items-center gap-1.5">
-              <AlertCircle className="w-3.5 h-3.5" /> {errorMessage || "Gagal menyimpan"}
-            </span>
-          )}
-          {saveStatus === "idle" && (
-            <span className="text-gray-500 flex items-center gap-1">
-              <Save className="w-3.5 h-3.5" /> Auto-Draft Aktif
-            </span>
-          )}
+        {/* ── Center: Autosave pill ── */}
+        <div className="hidden lg:flex items-center absolute left-1/2 -translate-x-1/2">
+          <div className="flex items-center gap-1.5 text-[11px] font-medium px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.07] min-w-36 justify-center transition-all duration-300">
+            {saveStatus === "saving" && (
+              <span className="text-amber-400 flex items-center gap-1.5">
+                <Loader2 className="w-3 h-3 animate-spin" />
+                Menyimpan...
+              </span>
+            )}
+            {saveStatus === "saved" && (
+              <span className="text-emerald-400 flex items-center gap-1.5">
+                <Check className="w-3 h-3" />
+                Tersimpan
+              </span>
+            )}
+            {saveStatus === "error" && (
+              <span className="text-red-400 flex items-center gap-1.5">
+                <AlertCircle className="w-3 h-3" />
+                {errorMessage || "Gagal simpan"}
+              </span>
+            )}
+            {saveStatus === "idle" && (
+              <span className="text-gray-600 flex items-center gap-1.5">
+                <Save className="w-3 h-3" />
+                Auto-draft aktif
+              </span>
+            )}
+          </div>
         </div>
 
-        {/* Right Section: Action Buttons */}
-        <div className="flex items-center gap-2 sm:gap-3">
-          {/* SEO Settings Button — with warning dot if incomplete */}
+        {/* ── Right: Action buttons ── */}
+        <div className="flex items-center gap-1">
+
+          {/* Utility group: SEO + Hapus */}
           <button
             onClick={() => setShowSeoModal(true)}
-            className={`relative px-2.5 py-1.5 rounded-lg border text-xs font-semibold transition-all flex items-center gap-1 cursor-pointer ${
+            className={`relative group flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-150 cursor-pointer ${
               isSeoIncomplete
-                ? "border-amber-400 text-amber-700 bg-amber-50 hover:bg-amber-100"
-                : "border-emerald-300 text-emerald-700 hover:bg-emerald-50"
+                ? "text-amber-400 bg-amber-500/10 hover:bg-amber-500/18 border border-amber-500/30"
+                : "text-gray-500 hover:text-gray-200 hover:bg-white/6 border border-transparent hover:border-white/8"
             }`}
-            title={isSeoIncomplete ? "SEO belum lengkap — klik untuk mengisi" : "Pengaturan SEO & Sosial Media"}
+            title={isSeoIncomplete ? "SEO belum lengkap — klik untuk mengisi" : "Pengaturan SEO & Sosial"}
           >
             <Search className="w-3.5 h-3.5" />
             <span>SEO</span>
             {isSeoIncomplete && (
-              <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-amber-500 rounded-full border-2 border-white animate-pulse" />
+              <span className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-amber-400 rounded-full border border-[#0f1117] animate-pulse" />
             )}
           </button>
 
-          {/* Hapus Draft Button (Red Safety Option) */}
           <button
             onClick={() => setShowDeleteModal(true)}
-            className="px-2.5 py-1.5 rounded-lg border border-red-200 text-red-600 hover:bg-red-50 text-xs font-semibold transition-all flex items-center gap-1 cursor-pointer"
+            className="group flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-gray-600 hover:text-red-400 hover:bg-red-500/8 border border-transparent hover:border-red-500/20 transition-all duration-150 cursor-pointer"
             title="Hapus draft situs ini"
           >
-            <Trash2 className="w-3.5 h-3.5" /> <span>Hapus Draft</span>
+            <Trash2 className="w-3.5 h-3.5" /> <span className="hidden sm:inline">Hapus</span>
           </button>
+
+          {/* Divider */}
+          <div className="w-px h-5 bg-white/[0.08] mx-0.5" />
 
           {/* Action: Unpublish Button (visible when published) */}
           {status === "published" && (
             <button
               onClick={() => setShowUnpublishModal(true)}
-              className="px-3 py-1.5 rounded-lg border border-amber-500 text-amber-700 hover:bg-amber-50 text-xs font-semibold transition-all flex items-center gap-1 cursor-pointer"
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-amber-400 bg-amber-500/8 hover:bg-amber-500/15 border border-amber-500/20 hover:border-amber-500/35 transition-all duration-150 cursor-pointer"
               title="Batalkan publikasi situs ini"
             >
               <AlertOctagon className="w-3.5 h-3.5" /> <span>Unpublish</span>
@@ -323,29 +342,41 @@ export default function PuckEditorClient({
           {/* Secondary Action: Publish Button (with confirmation modal) */}
           <button
             onClick={() => setShowPublishModal(true)}
-            className="px-3 py-1.5 rounded-lg border border-sky-600 text-sky-700 hover:bg-sky-50 text-xs font-semibold transition-all flex items-center gap-1 cursor-pointer"
+            className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-150 cursor-pointer ${
+              status === "published"
+                ? "text-sky-400 bg-sky-500/8 hover:bg-sky-500/15 border border-sky-500/20 hover:border-sky-400/35"
+                : "text-sky-300 bg-sky-600/12 hover:bg-sky-600/22 border border-sky-500/25 hover:border-sky-400/45"
+            }`}
             title={status === "published" ? "Perbarui publikasi situs" : "Publikasikan situs ke publik"}
           >
-            <Globe className="w-3.5 h-3.5" /> <span>{status === "published" ? "Republish" : "Publikasikan"}</span>
+            <Globe className="w-3.5 h-3.5" /> <span>{status === "published" ? "Republish" : "Publish"}</span>
           </button>
 
-          {/* PRIMARY UTAMA: Simpan Draft Button (Highlighted Emerald/Forest Green) */}
+          {/* Divider */}
+          <div className="w-px h-5 bg-white/[0.08] mx-0.5" />
+
+          {/* PRIMARY CTA: Simpan */}
           <button
             onClick={handleManualSave}
             disabled={saveStatus === "saving"}
-            className="px-4 py-1.5 rounded-lg bg-blue-500 hover:bg-blue-600 active:bg-blue-700 text-white font-bold text-xs shadow-sm hover:shadow transition-all disabled:opacity-50 flex items-center gap-1.5 cursor-pointer border border-[#12352A]"
+            className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 active:scale-[0.97] text-white font-bold text-[11px] shadow-[0_0_0_1px_rgba(52,211,153,0.3),0_2px_12px_rgba(52,211,153,0.15)] hover:shadow-[0_0_0_1px_rgba(52,211,153,0.5),0_4px_20px_rgba(52,211,153,0.25)] transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
           >
-            <Save className="w-3.5 h-3.5" /> <span>Simpan Draft</span>
+            {saveStatus === "saving" ? (
+              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+            ) : (
+              <Save className="w-3.5 h-3.5" />
+            )}
+            <span>Simpan</span>
           </button>
         </div>
       </header>
 
       {/* SEO Warning Banner — visible when seoTitle or seoDescription is missing */}
       {isSeoIncomplete && !seoBannerDismissed && (
-        <div className="flex items-center gap-2.5 px-4 py-2 bg-amber-50 border-b border-amber-200 text-amber-800 text-xs font-medium z-20">
-          <AlertCircle className="w-3.5 h-3.5 shrink-0 text-amber-500" />
-          <span>
-            <strong>SEO belum lengkap.</strong>{" "}
+        <div className="flex items-center gap-2.5 px-4 py-2 bg-amber-950/50 border-b border-amber-500/[0.15] text-[11px] font-medium">
+          <AlertCircle className="w-3.5 h-3.5 shrink-0 text-amber-400/80" />
+          <span className="text-amber-400/80">
+            <strong className="text-amber-300">SEO belum lengkap.</strong>{" "}
             {!seoData.seoTitle && !seoData.seoDescription
               ? "SEO Title dan Meta Description belum diisi."
               : !seoData.seoTitle
@@ -355,13 +386,13 @@ export default function PuckEditorClient({
           </span>
           <button
             onClick={() => setShowSeoModal(true)}
-            className="ml-auto shrink-0 px-2.5 py-1 rounded-lg bg-amber-500 text-white text-[10px] font-bold hover:bg-amber-600 transition cursor-pointer"
+            className="ml-auto shrink-0 px-2.5 py-1 rounded-md bg-amber-500/15 hover:bg-amber-500/28 text-amber-300 text-[10px] font-bold border border-amber-500/25 hover:border-amber-400/45 transition-all cursor-pointer"
           >
             Isi Sekarang
           </button>
           <button
             onClick={() => setSeoBannerDismissed(true)}
-            className="p-1 rounded-md hover:bg-amber-100 text-amber-500 hover:text-amber-700 transition cursor-pointer"
+            className="p-1 rounded-md hover:bg-white/5 text-amber-600/60 hover:text-amber-400 transition cursor-pointer"
             title="Tutup peringatan"
           >
             <X className="w-3.5 h-3.5" />
