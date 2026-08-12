@@ -61,17 +61,17 @@ export default function UnpublishModal({
     <div className="fixed inset-0 z-[300] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-150">
       <div className="w-full max-w-lg p-6 rounded-2xl shadow-2xl border space-y-6 bg-white text-slate-900 border-slate-200 animate-in zoom-in-95 duration-150">
         {/* Modal Header */}
-        <div className="flex justify-between items-center pb-3 border-b border-[var(--line)]">
+        <div className="flex justify-between items-center pb-3 border-b border-slate-200">
           <div className="flex items-center gap-2">
             <AlertOctagon className="w-5 h-5 text-amber-500" />
-            <h2 className="text-base font-extrabold text-[var(--ink)]">
+            <h2 className="text-base font-extrabold text-slate-900">
               Membatalkan Publikasi Situs
             </h2>
           </div>
           <button
             onClick={onClose}
             disabled={isUnpublishing}
-            className="p-1.5 rounded-xl text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-soft)] transition cursor-pointer"
+            className="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition cursor-pointer"
             aria-label="Tutup"
           >
             <X className="w-4 h-4" />
@@ -80,39 +80,39 @@ export default function UnpublishModal({
 
         {/* Global Error Banner */}
         {unpublishError && (
-          <div className="p-3.5 rounded-xl text-xs font-semibold bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400 flex items-center gap-2">
-            <AlertTriangle className="w-4 h-4 shrink-0" />
+          <div className="p-3.5 rounded-xl text-xs font-semibold bg-rose-50 border border-rose-200 text-rose-700 flex items-center gap-2">
+            <AlertTriangle className="w-4 h-4 shrink-0 text-rose-500" />
             <span>{unpublishError}</span>
           </div>
         )}
 
         {/* Body Content */}
         <div className="space-y-4">
-          <div className="p-4 bg-amber-500/10 rounded-2xl border border-amber-500/20 space-y-2">
-            <div className="flex items-center gap-2 text-amber-700 dark:text-amber-300 font-bold text-xs">
-              <AlertTriangle className="w-4 h-4 shrink-0" />
+          <div className="p-4 bg-amber-50 rounded-2xl border border-amber-200 space-y-2">
+            <div className="flex items-center gap-2 text-amber-800 font-bold text-xs">
+              <AlertTriangle className="w-4 h-4 shrink-0 text-amber-600" />
               <span>Konfirmasi Unpublish</span>
             </div>
-            <p className="text-xs text-[var(--muted)] leading-relaxed">
-              Anda yakin ingin membatalkan publikasi situs <strong>"{siteTitle}"</strong>?
+            <p className="text-xs text-slate-700 font-medium leading-relaxed">
+              Anda yakin ingin membatalkan publikasi situs <strong className="text-slate-900">"{siteTitle}"</strong>?
             </p>
-            <div className="p-2.5 bg-[var(--surface-soft)] rounded-xl border border-[var(--line)] text-xs font-mono font-semibold text-[var(--ink)] truncate">
+            <div className="p-2.5 bg-white rounded-xl border border-amber-200 text-xs font-mono font-bold text-slate-900 truncate shadow-2xs">
               URL Publik: https://instan.page/{slug}
             </div>
           </div>
 
-          <p className="text-xs text-[var(--muted)] leading-relaxed">
+          <p className="text-xs text-slate-600 leading-relaxed font-normal">
             Setelah dipublikasikan dibatalkan, halaman publik situs Anda tidak akan dapat diakses lagi oleh pengunjung internet (akan menampilkan pesan <em>404 Not Found</em>). Data draft Anda tetap aman dan dapat dipublikasikan kembali kapan saja.
           </p>
         </div>
 
         {/* Modal Actions */}
-        <div className="flex items-center justify-end gap-3 pt-3 border-t border-[var(--line)]">
+        <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-200">
           <button
             type="button"
             onClick={onClose}
             disabled={isUnpublishing}
-            className="px-4 py-2 rounded-xl text-xs font-semibold text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-soft)] transition border border-[var(--line)] cursor-pointer"
+            className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-white hover:bg-slate-100 transition border border-slate-300 cursor-pointer"
           >
             Batal
           </button>

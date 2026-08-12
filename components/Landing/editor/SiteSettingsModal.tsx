@@ -217,32 +217,32 @@ export default function SiteSettingsModal({
     <div className="fixed inset-0 z-[300] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-in fade-in duration-150">
       <div className="bg-white text-slate-900 border border-slate-200 rounded-2xl w-full max-w-2xl max-h-[92vh] overflow-hidden flex flex-col shadow-2xl animate-in zoom-in-95 duration-150">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-[var(--line)] flex items-center justify-between shrink-0">
+        <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between shrink-0 bg-white">
           <div>
-            <h2 className="text-base font-extrabold text-[var(--ink)] flex items-center gap-2">
-              <Search className="w-5 h-5 text-emerald-500" />
+            <h2 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
+              <Search className="w-5 h-5 text-emerald-600" />
               Pengaturan Situs & SEO
             </h2>
-            <p className="text-xs text-[var(--muted)] mt-0.5 truncate max-w-xs">
-              {site.title} · <span className="font-mono">{baseUrl}/{site.slug}</span>
+            <p className="text-xs text-slate-500 mt-0.5 truncate max-w-xs font-medium">
+              {site.title} · <span className="font-mono text-slate-600">{baseUrl}/{site.slug}</span>
             </p>
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-xl hover:bg-[var(--surface-soft)] text-[var(--muted)] hover:text-[var(--ink)] transition cursor-pointer"
+            className="p-2 rounded-xl hover:bg-slate-100 text-slate-400 hover:text-slate-700 transition cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Tab Navigation */}
-        <div className="px-6 pt-4 border-b border-[var(--line)] flex gap-2 shrink-0 bg-[var(--surface-soft)]">
+        <div className="px-6 pt-3 border-b border-slate-200 flex gap-2 shrink-0 bg-slate-50/80">
           <button
             onClick={() => setActiveTab("seo")}
             className={`px-4 py-2.5 text-xs font-bold rounded-t-xl border-b-2 transition flex items-center gap-2 cursor-pointer ${
               activeTab === "seo"
-                ? "border-emerald-500 text-emerald-600 dark:text-emerald-400 bg-[var(--surface)]"
-                : "border-transparent text-[var(--muted)] hover:text-[var(--ink)]"
+                ? "border-emerald-600 text-emerald-700 bg-white shadow-2xs"
+                : "border-transparent text-slate-500 hover:text-slate-900 hover:bg-slate-100"
             }`}
           >
             <Search className="w-3.5 h-3.5" />
@@ -252,8 +252,8 @@ export default function SiteSettingsModal({
             onClick={() => setActiveTab("social")}
             className={`px-4 py-2.5 text-xs font-bold rounded-t-xl border-b-2 transition flex items-center gap-2 cursor-pointer ${
               activeTab === "social"
-                ? "border-emerald-500 text-emerald-600 dark:text-emerald-400 bg-[var(--surface)]"
-                : "border-transparent text-[var(--muted)] hover:text-[var(--ink)]"
+                ? "border-emerald-600 text-emerald-700 bg-white shadow-2xs"
+                : "border-transparent text-slate-500 hover:text-slate-900 hover:bg-slate-100"
             }`}
           >
             <Share2 className="w-3.5 h-3.5" />
@@ -263,8 +263,8 @@ export default function SiteSettingsModal({
             onClick={() => setActiveTab("domain")}
             className={`px-4 py-2.5 text-xs font-bold rounded-t-xl border-b-2 transition flex items-center gap-2 cursor-pointer ${
               activeTab === "domain"
-                ? "border-emerald-500 text-emerald-600 dark:text-emerald-400 bg-[var(--surface)]"
-                : "border-transparent text-[var(--muted)] hover:text-[var(--ink)]"
+                ? "border-emerald-600 text-emerald-700 bg-white shadow-2xs"
+                : "border-transparent text-slate-500 hover:text-slate-900 hover:bg-slate-100"
             }`}
           >
             <Globe className="w-3.5 h-3.5" />
@@ -302,11 +302,11 @@ export default function SiteSettingsModal({
               {/* SEO Title */}
               <div>
                 <label className="flex items-center justify-between mb-1.5">
-                  <span className="text-xs font-bold text-[var(--ink)] flex items-center gap-1.5">
-                    <FileText className="w-3.5 h-3.5 text-emerald-500" />
+                  <span className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                    <FileText className="w-3.5 h-3.5 text-emerald-600" />
                     SEO Title
                   </span>
-                  <span className={`text-xs font-mono ${seoTitle.length > 55 ? "text-amber-500" : "text-[var(--muted)]"}`}>
+                  <span className={`text-xs font-mono font-semibold ${seoTitle.length > 55 ? "text-amber-600" : "text-slate-400"}`}>
                     {seoTitle.length}/60
                   </span>
                 </label>
@@ -315,9 +315,9 @@ export default function SiteSettingsModal({
                   value={seoTitle}
                   onChange={(e) => setSeoTitle(e.target.value.slice(0, 60))}
                   placeholder={site.title}
-                  className="w-full px-3.5 py-2.5 text-xs font-medium border border-gray-200 bg-white text-gray-900 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition placeholder:text-gray-400"
+                  className="w-full px-3.5 py-2.5 text-xs font-medium border border-slate-300 bg-white text-slate-900 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition placeholder:text-slate-400"
                 />
-                <p className="text-[11px] text-[var(--muted)] mt-1">
+                <p className="text-[11px] text-slate-500 font-medium mt-1">
                   Kosongkan untuk menggunakan judul situs: <em>"{site.title}"</em>
                 </p>
               </div>
@@ -325,11 +325,11 @@ export default function SiteSettingsModal({
               {/* Meta Description */}
               <div>
                 <label className="flex items-center justify-between mb-1.5">
-                  <span className="text-xs font-bold text-[var(--ink)] flex items-center gap-1.5">
-                    <FileText className="w-3.5 h-3.5 text-emerald-500" />
+                  <span className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                    <FileText className="w-3.5 h-3.5 text-emerald-600" />
                     Meta Description
                   </span>
-                  <span className={`text-xs font-mono ${seoDescription.length > 145 ? "text-amber-500" : "text-[var(--muted)]"}`}>
+                  <span className={`text-xs font-mono font-semibold ${seoDescription.length > 145 ? "text-amber-600" : "text-slate-400"}`}>
                     {seoDescription.length}/160
                   </span>
                 </label>
@@ -338,7 +338,7 @@ export default function SiteSettingsModal({
                   onChange={(e) => setSeoDescription(e.target.value.slice(0, 160))}
                   placeholder="Deskripsi singkat yang muncul di hasil pencarian Google..."
                   rows={3}
-                  className="w-full px-3.5 py-2.5 text-xs font-medium border border-gray-200 bg-white text-gray-900 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition placeholder:text-gray-400 resize-none"
+                  className="w-full px-3.5 py-2.5 text-xs font-medium border border-slate-300 bg-white text-slate-900 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition placeholder:text-slate-400 resize-none"
                 />
               </div>
 
@@ -389,21 +389,19 @@ export default function SiteSettingsModal({
               </div>
 
               {/* Google SERP Preview */}
-              <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-soft)] p-4">
-                <p className="text-xs font-bold text-[var(--muted)] mb-3 flex items-center gap-1.5">
-                  <Search className="w-3.5 h-3.5 text-emerald-500" />
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1.5">
+                <p className="text-xs font-bold text-slate-700 mb-2 flex items-center gap-1.5">
+                  <Search className="w-3.5 h-3.5 text-emerald-600" />
                   Pratinjau di Google Search
                 </p>
-                <div className="space-y-1">
-                  <div className="text-[11px] text-[var(--muted)] font-mono">
-                    {baseUrl}/{site.slug}
-                  </div>
-                  <div className="text-sm font-semibold text-blue-600 dark:text-blue-400 leading-snug truncate">
-                    {displayTitle || "Judul Halaman Anda"}
-                  </div>
-                  <div className="text-xs text-[var(--muted)] leading-relaxed line-clamp-2">
-                    {displayDesc || "Deskripsi halaman akan muncul di sini..."}
-                  </div>
+                <div className="text-[11px] text-emerald-700 font-mono font-semibold">
+                  {baseUrl}/{site.slug}
+                </div>
+                <div className="text-sm font-bold text-blue-700 leading-snug truncate">
+                  {displayTitle || "Judul Halaman Anda"}
+                </div>
+                <div className="text-xs text-slate-600 leading-relaxed line-clamp-2 font-normal">
+                  {displayDesc || "Deskripsi halaman akan muncul di sini..."}
                 </div>
               </div>
             </>
@@ -649,17 +647,17 @@ export default function SiteSettingsModal({
         </div>
 
         {/* Footer Actions */}
-        <div className="px-6 py-4 border-t border-[var(--line)] flex items-center justify-between gap-3 shrink-0 bg-[var(--surface-soft)]">
+        <div className="px-6 py-4 border-t border-slate-200 flex items-center justify-between gap-3 shrink-0 bg-slate-50">
           <div className="flex-1">
             {saveStatus === "success" && (
-              <span className="text-xs text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4" />
+              <span className="text-xs text-emerald-700 font-bold flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                 Pengaturan berhasil disimpan
               </span>
             )}
             {saveStatus === "error" && (
-              <span className="text-xs text-rose-600 dark:text-rose-400 font-bold flex items-center gap-1.5">
-                <AlertCircle className="w-4 h-4" />
+              <span className="text-xs text-rose-700 font-bold flex items-center gap-1.5">
+                <AlertCircle className="w-4 h-4 text-rose-600" />
                 {errorMsg}
               </span>
             )}
@@ -668,7 +666,7 @@ export default function SiteSettingsModal({
           <div className="flex items-center gap-2">
             <button
               onClick={onClose}
-              className="px-4 py-2 text-xs font-semibold text-[var(--muted)] hover:text-[var(--ink)] bg-[var(--surface)] border border-[var(--line)] hover:bg-[var(--surface-soft)] rounded-xl transition cursor-pointer"
+              className="px-4 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-100 rounded-xl transition cursor-pointer"
             >
               Tutup
             </button>
@@ -689,13 +687,6 @@ export default function SiteSettingsModal({
                 </>
               )}
             </button>
-            <a
-              href={`/editor/${site.id}`}
-              className="px-4 py-2 text-xs font-bold text-white bg-[var(--ip-primary)] hover:bg-[#0e2b22] rounded-xl transition shadow-xs flex items-center gap-1.5"
-            >
-              <Pencil className="w-3.5 h-3.5" />
-              Buka Editor
-            </a>
           </div>
         </div>
       </div>
