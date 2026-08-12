@@ -30,6 +30,7 @@ interface PuckEditorClientProps {
   initialData: Data;
   status: string;
   slug: string;
+  layoutId?: string | null;
   seoTitle?: string | null;
   seoDescription?: string | null;
   seoKeywords?: string | null;
@@ -39,12 +40,66 @@ interface PuckEditorClientProps {
   onSaveCompleted?: (updatedSite: any) => void;
 }
 
+/** Separate component so hooks are called at the top level (Rules of Hooks). */
+function PuckIframeWrapper({
+  children,
+  document: iframeDoc,
+  layoutId,
+}: {
+  children: React.ReactNode;
+  document?: Document;
+  layoutId?: string;
+}) {
+  useEffect(() => {
+    if (!iframeDoc) return;
+    const origin = typeof window !== "undefined" ? window.location.origin : "";
+    const activeLayout = layoutId || "petcare";
+
+    // Preconnect for Google Fonts
+    const preconnects = [
+      "https://fonts.googleapis.com",
+      "https://fonts.gstatic.com",
+    ];
+    preconnects.forEach((href) => {
+      if (!iframeDoc.querySelector(`link[href="${href}"]`)) {
+        const link = iframeDoc.createElement("link");
+        link.rel = "preconnect";
+        link.href = href;
+        if (href.includes("gstatic")) link.crossOrigin = "anonymous";
+        iframeDoc.head.appendChild(link);
+      }
+    });
+
+    // All stylesheets — absolute URLs so the iframe can resolve them
+    const cssFiles = [
+      "https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Fredoka:wght@300..700&family=Plus+Jakarta+Sans:wght@300..800&display=swap",
+      "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css",
+      `${origin}/themes/${activeLayout}-theme.css`,
+    ];
+    cssFiles.forEach((href) => {
+      if (!iframeDoc.querySelector(`link[href="${href}"]`)) {
+        const link = iframeDoc.createElement("link");
+        link.rel = "stylesheet";
+        link.href = href;
+        iframeDoc.head.appendChild(link);
+      }
+    });
+  }, [iframeDoc, layoutId]);
+
+  return (
+    <div className="puck-site-render public-page" style={{ minHeight: "100vh" }}>
+      {children}
+    </div>
+  );
+}
+
 export default function PuckEditorClient({
   siteId,
   initialTitle,
   initialData,
   status: initialStatus,
   slug,
+  layoutId,
   seoTitle: initialSeoTitle,
   seoDescription: initialSeoDescription,
   seoKeywords: initialSeoKeywords,
@@ -110,7 +165,11 @@ export default function PuckEditorClient({
 
   // Inject template CSS stylesheets dynamically
   useEffect(() => {
-    const cssFiles = ["/themes/petcare-theme.css", "/themes/vetcare-theme.css"];
+    const cssFiles = [
+      "/themes/classic-theme.css",
+      "/themes/petcare-theme.css",
+      "/themes/vetcare-theme.css",
+    ];
     const addedLinks: HTMLLinkElement[] = [];
     cssFiles.forEach((href) => {
       if (!document.querySelector(`link[href="${href}"]`)) {
@@ -246,7 +305,7 @@ export default function PuckEditorClient({
           boxShadow: "0 1px 0 0 rgba(255,255,255,0.05), 0 4px 20px rgba(0,0,0,0.5)",
         }}
       >
-{/* ── Left: Back · Dot · Title · Badge ── */}
+{/* ── Left: Back · Dot · Title · Badge · Save Status ── */}
 <div className="flex items-center gap-3 min-w-0">
   {/* Back button */}
   <a
@@ -286,36 +345,34 @@ export default function PuckEditorClient({
       <span className={`w-2 h-2 rounded-full ${status === "published" ? "bg-emerald-500" : "bg-amber-500 animate-pulse"}`} />
       {status === "published" ? "Live" : "Draft"}
     </span>
-  </div>
-</div>
 
-{/* ── Center: Autosave pill ── */}
-<div className="hidden lg:flex items-center absolute left-1/2 -translate-x-1/2">
-  <div className="flex items-center gap-2 text-sm font-semibold px-4 py-2 rounded-full bg-white border border-slate-200 shadow-md justify-center transition-all duration-300">
-    {saveStatus === "saving" && (
-      <span className="text-amber-600 flex items-center gap-2 font-semibold">
-        <Loader2 className="w-4 h-4 animate-spin text-amber-500" />
-        Menyimpan...
-      </span>
-    )}
-    {saveStatus === "saved" && (
-      <span className="text-emerald-600 flex items-center gap-2 font-semibold">
-        <Check className="w-4 h-4 text-emerald-500" />
-        Autosave Tersimpan
-      </span>
-    )}
-    {saveStatus === "error" && (
-      <span className="text-rose-600 flex items-center gap-2 font-semibold">
-        <AlertCircle className="w-4 h-4 text-rose-500" />
-        {errorMessage || "Gagal menyimpan"}
-      </span>
-    )}
-    {saveStatus === "idle" && (
-      <span className="text-slate-500 flex items-center gap-2 font-medium">
-        <Save className="w-4 h-4 text-slate-400" />
-        Auto-draft aktif
-      </span>
-    )}
+    {/* Compact Autosave Status */}
+    <div className="shrink-0 pl-1">
+      {saveStatus === "saving" && (
+        <span className="text-amber-600 flex items-center gap-1.5 text-[11px] font-semibold animate-pulse">
+          <Loader2 className="w-3.5 h-3.5 animate-spin" />
+          <span className="hidden md:inline">Menyimpan...</span>
+        </span>
+      )}
+      {saveStatus === "saved" && (
+        <span className="text-emerald-600 flex items-center gap-1.5 text-[11px] font-bold">
+          <Check className="w-3.5 h-3.5 text-emerald-500" />
+          <span className="hidden md:inline">Autosave Aktif</span>
+        </span>
+      )}
+      {saveStatus === "error" && (
+        <span className="text-rose-600 flex items-center gap-1.5 text-[11px] font-bold">
+          <AlertCircle className="w-3.5 h-3.5 text-rose-500" />
+          <span>Gagal</span>
+        </span>
+      )}
+      {saveStatus === "idle" && (
+        <span className="text-slate-400 flex items-center gap-1.5 text-[11px] font-semibold">
+          <Save className="w-3.5 h-3.5 text-slate-400" />
+          <span className="hidden md:inline">Auto-Draft</span>
+        </span>
+      )}
+    </div>
   </div>
 </div>
 
@@ -428,7 +485,14 @@ export default function PuckEditorClient({
           config={config}
           data={data}
           onChange={handlePuckChange}
-          overrides={{ header: () => <div className="hidden" /> }}
+          overrides={{
+            header: () => <div className="hidden" />,
+            iframe: ({ children, document }) => (
+              <PuckIframeWrapper document={document} layoutId={layoutId || undefined}>
+                {children}
+              </PuckIframeWrapper>
+            ),
+          }}
         />
       </div>
 

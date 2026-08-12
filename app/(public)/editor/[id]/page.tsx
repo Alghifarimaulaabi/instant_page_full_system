@@ -116,6 +116,7 @@ export default function EditorPage({
       initialData={site.draftData}
       status={site.status}
       slug={site.slug}
+      layoutId={site.layoutId}
       seoTitle={site.seoTitle}
       seoDescription={site.seoDescription}
       seoKeywords={site.seoKeywords}

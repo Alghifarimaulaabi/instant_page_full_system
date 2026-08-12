@@ -263,7 +263,7 @@ export default function SiteSettingsModal({
       </div>
 
       {/* Content */}
-      <div className="space-y-5">
+      <div className="space-y-5 max-h-[60vh] overflow-y-auto pr-1">
           {activeTab === "seo" && (
             <>
               {/* SEO Incomplete Warning */}
