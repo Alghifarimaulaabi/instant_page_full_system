@@ -86,6 +86,26 @@ export default function PuckEditorClient({
   const saveTimerRef = useRef<NodeJS.Timeout | null>(null);
   const isFirstRenderRef = useRef(true);
 
+  // Enforce light mode in Puck Editor so dark mode doesn't affect website template, fonts, buttons, or canvas
+  useEffect(() => {
+    const prevTheme = document.documentElement.getAttribute("data-theme");
+    const hadDarkClass = document.documentElement.classList.contains("dark");
+
+    document.documentElement.setAttribute("data-theme", "light");
+    document.documentElement.classList.remove("dark");
+
+    return () => {
+      if (prevTheme) {
+        document.documentElement.setAttribute("data-theme", prevTheme);
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+      }
+      if (hadDarkClass) {
+        document.documentElement.classList.add("dark");
+      }
+    };
+  }, []);
+
   // Inject template CSS stylesheets dynamically
   useEffect(() => {
     const cssFiles = ["/themes/petcare-theme.css", "/themes/vetcare-theme.css"];
@@ -400,8 +420,8 @@ export default function PuckEditorClient({
         </div>
       )}
 
-      {/* Main Puck Editor Area */}
-      <div className="flex-1 overflow-hidden relative">
+      {/* Main Puck Editor Area (Isolated from Dark Mode) */}
+      <div className="flex-1 overflow-hidden relative puck-editor-wrapper" data-theme="light">
         <Puck
           config={config}
           data={data}
