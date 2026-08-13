@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
+import PasswordInput from "@/components/ui/PasswordInput";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -17,7 +18,7 @@ export default function RegisterPage() {
   const [googleAvailable, setGoogleAvailable] = useState(true);
 
   useEffect(() => {
-    fetch("/api/auth/providers")
+    fetch("/api/auth/oauth-status")
       .then((r) => r.json())
       .then((data) => {
         if (data.success) setGoogleAvailable(data.data.google);
@@ -118,8 +119,8 @@ export default function RegisterPage() {
         </label>
         <label>
           <span>Password</span>
-          <input
-            type="password"
+          <PasswordInput
+            variant="auth"
             name="password"
             autoComplete="new-password"
             required

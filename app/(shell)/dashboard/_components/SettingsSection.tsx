@@ -2,6 +2,10 @@
 
 import React, { useState } from "react";
 import { Settings, Lock, Bell, BellOff, Loader2, User, Trash2, AlertTriangle } from "lucide-react";
+import PasswordInput from "@/components/ui/PasswordInput";
+
+const SETTINGS_PASSWORD_CLASS =
+  "w-full px-3 py-2 border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] rounded-xl outline-hidden focus:border-emerald-700";
 
 interface SettingsSectionProps {
   profileName: string;
@@ -129,39 +133,36 @@ export default function SettingsSection({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                   <div>
                     <label className="block font-bold text-[var(--ink)] mb-1">Kata Sandi Lama</label>
-                    <input
-                      type="password"
+                    <PasswordInput
                       value={currentPassword}
                       onChange={(e) => onCurrentPasswordChange(e.target.value)}
                       required
                       placeholder="Kata sandi email saat ini"
-                      className="w-full px-3 py-2 border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] rounded-xl outline-hidden focus:border-emerald-700"
+                      className={SETTINGS_PASSWORD_CLASS}
                     />
                   </div>
                   <div>
                     <label className="block font-bold text-[var(--ink)] mb-1">Kata Sandi Baru</label>
-                    <input
-                      type="password"
+                    <PasswordInput
                       value={newPassword}
                       onChange={(e) => onNewPasswordChange(e.target.value)}
                       required
                       minLength={8}
                       placeholder="Minimal 8 karakter"
-                      className="w-full px-3 py-2 border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] rounded-xl outline-hidden focus:border-emerald-700"
+                      className={SETTINGS_PASSWORD_CLASS}
                     />
                   </div>
                 </div>
               ) : (
                 <div className="text-xs max-w-md">
                   <label className="block font-bold text-[var(--ink)] mb-1">Kata Sandi Baru</label>
-                  <input
-                    type="password"
+                  <PasswordInput
                     value={newPassword}
                     onChange={(e) => onNewPasswordChange(e.target.value)}
                     required
                     minLength={8}
                     placeholder="Minimal 8 karakter"
-                    className="w-full px-3 py-2 border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] rounded-xl outline-hidden focus:border-emerald-700"
+                    className={SETTINGS_PASSWORD_CLASS}
                   />
                   <p className="text-[10px] text-[var(--muted)] mt-1.5">
                     Tidak perlu kata sandi lama — akun Google belum memiliki kata sandi email.
@@ -178,25 +179,23 @@ export default function SettingsSection({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 <div>
                   <label className="block font-bold text-[var(--ink)] mb-1">Kata Sandi Lama</label>
-                  <input
-                    type="password"
+                  <PasswordInput
                     value={currentPassword}
                     onChange={(e) => onCurrentPasswordChange(e.target.value)}
                     required
                     placeholder="Masukkan kata sandi saat ini"
-                    className="w-full px-3 py-2 border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] rounded-xl outline-hidden focus:border-emerald-700"
+                    className={SETTINGS_PASSWORD_CLASS}
                   />
                 </div>
                 <div>
                   <label className="block font-bold text-[var(--ink)] mb-1">Kata Sandi Baru</label>
-                  <input
-                    type="password"
+                  <PasswordInput
                     value={newPassword}
                     onChange={(e) => onNewPasswordChange(e.target.value)}
                     required
                     minLength={8}
                     placeholder="Minimal 8 karakter"
-                    className="w-full px-3 py-2 border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] rounded-xl outline-hidden focus:border-emerald-700"
+                    className={SETTINGS_PASSWORD_CLASS}
                   />
                 </div>
               </div>
@@ -358,19 +357,20 @@ export default function SettingsSection({
 
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 max-w-md">
                   {hasPassword && (
-                    <input
-                      type="password"
-                      value={deletePassword}
-                      onChange={(e) => setDeletePassword(e.target.value)}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter") {
-                          e.preventDefault();
-                          if (deletePassword) onDeleteAccount(deletePassword);
-                        }
-                      }}
-                      placeholder="Konfirmasi kata sandi Anda"
-                      className="px-3 py-1.5 text-[11px] border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] rounded-lg outline-hidden focus:border-rose-500 flex-1"
-                    />
+                    <div className="flex-1 min-w-0">
+                      <PasswordInput
+                        value={deletePassword}
+                        onChange={(e) => setDeletePassword(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") {
+                            e.preventDefault();
+                            if (deletePassword) onDeleteAccount(deletePassword);
+                          }
+                        }}
+                        placeholder="Konfirmasi kata sandi Anda"
+                        className="px-3 py-1.5 text-[11px] border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] rounded-lg outline-hidden focus:border-rose-500 w-full"
+                      />
+                    </div>
                   )}
                   <button
                     type="button"

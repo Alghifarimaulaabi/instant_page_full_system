@@ -3,6 +3,7 @@
 import React, { useState, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import PasswordInput from "@/components/ui/PasswordInput";
 
 function ResetPasswordContent() {
   const searchParams = useSearchParams();
@@ -146,8 +147,7 @@ function ResetPasswordContent() {
             <label className="block text-sm font-medium mb-1.5" style={{ color: "var(--ip-foreground)" }}>
               Kata Sandi Baru
             </label>
-            <input
-              type="password"
+            <PasswordInput
               required
               minLength={6}
               value={password}
@@ -165,8 +165,7 @@ function ResetPasswordContent() {
             <label className="block text-sm font-medium mb-1.5" style={{ color: "var(--ip-foreground)" }}>
               Konfirmasi Kata Sandi Baru
             </label>
-            <input
-              type="password"
+            <PasswordInput
               required
               minLength={6}
               value={confirmPassword}

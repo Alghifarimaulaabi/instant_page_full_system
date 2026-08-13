@@ -3,7 +3,33 @@
 import React, { useState, Suspense, useEffect } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { signIn, useSession } from "next-auth/react";
+import { signIn, signOut, useSession } from "next-auth/react";
+import PasswordInput from "@/components/ui/PasswordInput";
+
+function getAuthErrorMessage(errorCode: string | null, errorCodeDetail?: string | null): string | null {
+  if (!errorCode) return null;
+
+  if (errorCode === "CredentialsSignin") {
+    if (errorCodeDetail === "no_password") {
+      return "Akun Google ini belum memiliki kata sandi email. Login dengan Google, lalu atur kata sandi di Pengaturan.";
+    }
+    return "Email atau kata sandi tidak cocok. Silakan coba lagi.";
+  }
+
+  if (errorCode === "OAuthAccountNotLinked") {
+    return "Email sudah terdaftar dengan metode login lain. Gunakan email & password.";
+  }
+
+  if (errorCode === "Configuration") {
+    return "Login Google belum dikonfigurasi. Hubungi administrator.";
+  }
+
+  if (errorCode.startsWith("OAuth")) {
+    return "Login Google gagal. Silakan coba lagi atau gunakan email & password.";
+  }
+
+  return "Login gagal. Silakan coba lagi.";
+}
 
 function LoginFormContent() {
   const router = useRouter();
@@ -20,7 +46,7 @@ function LoginFormContent() {
   const [googleAvailable, setGoogleAvailable] = useState(true);
 
   useEffect(() => {
-    fetch("/api/auth/providers")
+    fetch("/api/auth/oauth-status")
       .then((r) => r.json())
       .then((data) => {
         if (data.success) setGoogleAvailable(data.data.google);
@@ -28,15 +54,9 @@ function LoginFormContent() {
       .catch(() => setGoogleAvailable(false));
   }, []);
 
-  const oauthError = searchParams.get("error");
-  const oauthErrorMessage =
-    oauthError === "OAuthAccountNotLinked"
-      ? "Email sudah terdaftar dengan metode login lain. Gunakan email & password."
-      : oauthError === "Configuration"
-        ? "Login Google belum dikonfigurasi. Hubungi administrator."
-        : oauthError
-          ? "Login Google gagal. Silakan coba lagi atau gunakan email & password."
-          : null;
+  const urlErrorCode = searchParams.get("error");
+  const urlErrorDetail = searchParams.get("code");
+  const urlErrorMessage = getAuthErrorMessage(urlErrorCode, urlErrorDetail);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -45,22 +65,31 @@ function LoginFormContent() {
 
     try {
       const res = await signIn("credentials", {
-        email,
+        email: email.trim().toLowerCase(),
         password,
         redirect: false,
         callbackUrl,
       });
 
-      if (res?.error) {
-        setError("Email atau kata sandi tidak cocok. Silakan coba lagi.");
-        setLoading(false);
-      } else {
-        router.push(callbackUrl);
-        router.refresh();
+      if (!res) {
+        setError("Gagal memproses login. Silakan muat ulang halaman dan coba lagi.");
+        return;
       }
+
+      if (res.error || !res.url) {
+        setError(
+          getAuthErrorMessage(res.error ?? "CredentialsSignin", res.code) ||
+            "Email atau kata sandi tidak cocok. Silakan coba lagi."
+        );
+        return;
+      }
+
+      router.push(callbackUrl);
+      router.refresh();
     } catch (err) {
       console.error(err);
       setError("Terjadi kesalahan saat membuat sesi login.");
+    } finally {
       setLoading(false);
     }
   };
@@ -77,7 +106,14 @@ function LoginFormContent() {
     }
   };
 
+  const handleSwitchAccount = async () => {
+    await signOut({ redirect: false });
+    router.refresh();
+  };
+
   const message = searchParams.get("message");
+  const loggedOut = searchParams.get("loggedOut") === "1";
+  const displayError = error || urlErrorMessage;
 
   if (status === "authenticated" && session) {
     return (
@@ -91,6 +127,13 @@ function LoginFormContent() {
           <Link href="/dashboard" className="btn btn-primary auth-submit text-center">
             Lanjut ke Dashboard
           </Link>
+          <button
+            type="button"
+            className="btn btn-secondary auth-submit"
+            onClick={handleSwitchAccount}
+          >
+            Ganti akun / Keluar
+          </button>
         </div>
       </>
     );
@@ -103,6 +146,24 @@ function LoginFormContent() {
       <p className="flow-subtitle">
         Lanjutkan mengelola dan publish landing page kamu.
       </p>
+
+      {loggedOut && (
+        <div
+          style={{
+            padding: "12px 16px",
+            borderRadius: "10px",
+            fontSize: "14px",
+            fontWeight: 600,
+            marginTop: "16px",
+            marginBottom: "4px",
+            background: "rgba(16,185,129,0.08)",
+            border: "1px solid rgba(16,185,129,0.3)",
+            color: "#10b981",
+          }}
+        >
+          Anda telah keluar. Silakan masuk kembali.
+        </div>
+      )}
 
       {message && (
         <div
@@ -122,8 +183,9 @@ function LoginFormContent() {
         </div>
       )}
 
-      {(error || oauthErrorMessage) && (
+      {displayError && (
         <div
+          role="alert"
           style={{
             padding: "12px 16px",
             borderRadius: "10px",
@@ -136,7 +198,7 @@ function LoginFormContent() {
             color: "#d24a43",
           }}
         >
-          {error || oauthErrorMessage}
+          {displayError}
         </div>
       )}
 
@@ -155,8 +217,8 @@ function LoginFormContent() {
         </label>
         <label>
           <span>Password</span>
-          <input
-            type="password"
+          <PasswordInput
+            variant="auth"
             name="password"
             autoComplete="current-password"
             required
