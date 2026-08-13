@@ -5695,20 +5695,46 @@ a.hover\:text-white:hover * {
     overflow: hidden !important;
   }
 
-  /* Canvas area takes 100% height and width */
+  /* Hide Puck's duplicate internal navigation tab bar (Blocks | Outline | Fields) on mobile */
+  .puck-editor-wrapper [class*="PuckLayout-nav"],
+  .puck-editor-wrapper [class*="PuckHeader"] {
+    display: none !important;
+  }
+
+  /* Canvas container takes full height and width */
   .puck-editor-wrapper [class*="PuckCanvas"] {
     flex: 1 1 auto !important;
     width: 100% !important;
     height: 100% !important;
-    padding: 12px 8px 85px 8px !important;
+    padding: 8px 4px 85px 4px !important;
     overflow-y: auto !important;
     overflow-x: hidden !important;
     min-width: 0 !important;
+    background: #f8fafc !important;
   }
 
+  /* Make Puck canvas frame 100% width on mobile without forced zoom distortion */
   .puck-editor-wrapper [class*="PuckCanvas-inner"] {
-    min-width: 0 !important;
     width: 100% !important;
+    height: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    justify-content: center !important;
+  }
+
+  .puck-editor-wrapper [class*="PuckCanvas-root"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    position: relative !important;
+    top: 0 !important;
+    left: 0 !important;
+    transform: none !important;
+    margin: 0 auto !important;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06) !important;
+    outline: none !important;
+    border-radius: 8px !important;
   }
 
   /* Touch scrolling on Puck iframe */
@@ -5716,11 +5742,13 @@ a.hover\:text-white:hover * {
     touch-action: pan-y !important;
     pointer-events: auto !important;
     max-width: 100% !important;
+    width: 100% !important;
   }
 
-  /* Viewport device toggle controls (phone/tablet/desktop pill at bottom of canvas) */
+  /* Viewport device toggle controls (phone/tablet/desktop pill at top-right of canvas) */
   .puck-editor-wrapper [class*="ViewportControls"] {
     z-index: 30 !important;
+    margin-bottom: 8px !important;
   }
 
   /* ── TARGET SPECIFIC SIDEBARS ONLY (Left = Components, Right = Fields/Setting) ── */
