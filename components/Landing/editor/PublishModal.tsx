@@ -65,6 +65,7 @@ export default function PublishModal({
       if (targetSlug.length < 3) { setSlugState("unavailable"); setReason("Slug minimal 3 karakter"); return; }
       if (targetSlug.length > 63) { setSlugState("unavailable"); setReason("Slug maksimal 63 karakter"); return; }
       if (!SLUG_REGEX.test(targetSlug)) { setSlugState("unavailable"); setReason("Slug hanya boleh huruf kecil, angka, dan strip"); return; }
+      if (/^[0-9-]+$/.test(targetSlug)) { setSlugState("unavailable"); setReason("Slug harus mengandung minimal satu huruf, tidak boleh hanya angka atau strip saja"); return; }
       if (targetSlug === currentSlug) { setSlugState("available"); setReason(null); return; }
 
       setSlugState("checking");

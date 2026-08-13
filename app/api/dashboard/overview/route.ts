@@ -28,6 +28,7 @@ export async function GET(req: NextRequest) {
           publishedAt: true,
           createdAt: true,
           updatedAt: true,
+          customDomain: { select: { domain: true, status: true } },
         },
         orderBy: { updatedAt: "desc" },
       }),

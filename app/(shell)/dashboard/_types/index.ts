@@ -15,6 +15,10 @@ export interface Site {
   seoOgImage?: string | null;
   socialWhatsapp?: string | null;
   socialInstagram?: string | null;
+  customDomain?: {
+    domain: string;
+    status: string;
+  } | null;
 }
 
 export interface Lead {

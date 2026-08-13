@@ -59,6 +59,7 @@ export async function GET() {
         seoOgImage: true,
         socialWhatsapp: true,
         socialInstagram: true,
+        customDomain: { select: { domain: true, status: true } },
       },
       orderBy: {
         updatedAt: "desc",

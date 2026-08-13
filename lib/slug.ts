@@ -29,4 +29,8 @@ export const slugSchema = z
   .regex(
     /^[a-z0-9]+(-[a-z0-9]+)*$/,
     "Slug hanya boleh huruf kecil, angka, dan strip (tidak boleh diawali/diakhiri strip)"
+  )
+  .refine(
+    (val) => /[a-z]/.test(val),
+    "Nama domain harus kombinasi huruf, angka, dan (-), tidak boleh hanya angka saja atau (-) saja"
   );
