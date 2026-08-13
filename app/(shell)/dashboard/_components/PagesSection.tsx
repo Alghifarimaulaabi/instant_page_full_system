@@ -166,8 +166,11 @@ export default function PagesSection({
                   <Badge variant={site.status as BadgeVariant}>{site.status.toUpperCase()}</Badge>
                 </div>
 
-                <p className="text-xs font-mono text-[var(--muted)] truncate bg-[var(--surface-soft)] px-2.5 py-1 rounded-lg border border-[var(--line)]">
-                  instan.page/{site.slug}
+                <p
+                  className="text-xs font-mono text-[var(--muted)] bg-[var(--surface-soft)] px-2.5 py-1.5 rounded-lg border border-[var(--line)] break-all select-all hover:text-[var(--ink)] transition"
+                  title={site.customDomain?.domain ? `https://${site.customDomain.domain}` : `https://instan.page/${site.slug}`}
+                >
+                  {site.customDomain?.domain ? site.customDomain.domain : `instan.page/${site.slug}`}
                 </p>
 
                 {/* SEO Warning Badge */}

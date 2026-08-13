@@ -546,8 +546,9 @@ export default function SiteSettingsModal({
                         value={domainInput}
                         onChange={(e) => setDomainInput(e.target.value)}
                         placeholder="bisnis-saya.com"
+                        title={domainInput || "bisnis-saya.com"}
                         disabled={domainData?.status === "active" || (userPlanConfig !== null && !userPlanConfig.customDomainAllowed)}
-                    className="flex-1 px-3.5 py-2.5 text-xs font-medium border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition placeholder:text-[var(--muted)] disabled:opacity-50"
+                        className="flex-1 px-3.5 py-2.5 text-xs font-medium border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition placeholder:text-[var(--muted)] disabled:opacity-50"
                       />
                       {domainData?.status !== "active" && (
                         <button
@@ -578,12 +579,15 @@ export default function SiteSettingsModal({
                       <div className="space-y-1">
                         <p className="text-[11px] font-bold text-[var(--ink)]">Opsi 1: CNAME Record</p>
                         <div className="flex items-center gap-2">
-                          <code className="flex-1 px-3 py-2 bg-[var(--surface)] border border-[var(--line)] rounded-lg text-[11px] font-mono text-[var(--ink)] truncate">
+                          <code
+                            className="flex-1 px-3 py-2 bg-[var(--surface)] border border-[var(--line)] rounded-lg text-[11px] font-mono text-[var(--ink)] break-all select-all"
+                            title={`${domainData.domain} → cname.instan.page`}
+                          >
                             {domainData.domain} → cname.instan.page
                           </code>
                           <button
                             onClick={() => copyToClipboard("cname.instan.page", "cname")}
-                            className="p-2 rounded-lg hover:bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] transition cursor-pointer"
+                            className="p-2 rounded-lg hover:bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] transition cursor-pointer shrink-0"
                             title="Salin"
                           >
                             {copied === "cname" ? <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
@@ -597,24 +601,30 @@ export default function SiteSettingsModal({
                         <div className="space-y-1.5">
                           <div className="flex items-center gap-2">
                             <span className="text-[11px] text-[var(--muted)] w-12 shrink-0">Host:</span>
-                            <code className="flex-1 px-3 py-2 bg-[var(--surface)] border border-[var(--line)] rounded-lg text-[11px] font-mono text-[var(--ink)] truncate">
+                            <code
+                              className="flex-1 px-3 py-2 bg-[var(--surface)] border border-[var(--line)] rounded-lg text-[11px] font-mono text-[var(--ink)] break-all select-all"
+                              title={`_instanpage-challenge.${domainData.domain}`}
+                            >
                               _instanpage-challenge.{domainData.domain}
                             </code>
                             <button
                               onClick={() => copyToClipboard(`_instanpage-challenge.${domainData.domain}`, "txt-host")}
-                              className="p-2 rounded-lg hover:bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] transition cursor-pointer"
+                              className="p-2 rounded-lg hover:bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] transition cursor-pointer shrink-0"
                             >
                               {copied === "txt-host" ? <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
                             </button>
                           </div>
                           <div className="flex items-center gap-2">
                             <span className="text-[11px] text-[var(--muted)] w-12 shrink-0">Value:</span>
-                            <code className="flex-1 px-3 py-2 bg-[var(--surface)] border border-[var(--line)] rounded-lg text-[11px] font-mono text-[var(--ink)] truncate">
+                            <code
+                              className="flex-1 px-3 py-2 bg-[var(--surface)] border border-[var(--line)] rounded-lg text-[11px] font-mono text-[var(--ink)] break-all select-all"
+                              title={domainData.verifyToken}
+                            >
                               {domainData.verifyToken}
                             </code>
                             <button
                               onClick={() => copyToClipboard(domainData.verifyToken, "txt-val")}
-                              className="p-2 rounded-lg hover:bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] transition cursor-pointer"
+                              className="p-2 rounded-lg hover:bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] transition cursor-pointer shrink-0"
                             >
                               {copied === "txt-val" ? <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
                             </button>

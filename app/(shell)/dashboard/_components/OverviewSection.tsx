@@ -171,8 +171,11 @@ export default function OverviewSection({
                       <h4 className="text-xs font-extrabold text-[var(--ink)] truncate">{site.title}</h4>
                       <Badge variant={site.status as BadgeVariant}>{site.status.toUpperCase()}</Badge>
                     </div>
-                    <p className="text-[11px] font-mono text-[var(--muted)] truncate">
-                      https://instan.page/{site.slug}
+                    <p
+                      className="text-[11px] font-mono text-[var(--muted)] break-all select-all"
+                      title={site.customDomain?.domain ? `https://${site.customDomain.domain}` : `https://instan.page/${site.slug}`}
+                    >
+                      {site.customDomain?.domain ? `https://${site.customDomain.domain}` : `https://instan.page/${site.slug}`}
                     </p>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
