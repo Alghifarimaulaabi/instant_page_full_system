@@ -2,24 +2,24 @@ import { MetadataRoute } from "next";
 import { prisma } from "@/lib/prisma";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.AUTH_URL || "https://instan.page";
+  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || process.env.AUTH_URL || "https://instan.page";
 
   const marketingRoutes = [
-    "",
-    "/fitur",
-    "/harga",
-    "/tentang",
-    "/faq",
-    "/kontak",
-    "/privacy-policy",
-    "/terms-of-service",
+    { path: "", priority: 1.0, changeFreq: "daily" as const },
+    { path: "/fitur", priority: 0.9, changeFreq: "weekly" as const },
+    { path: "/harga", priority: 0.9, changeFreq: "weekly" as const },
+    { path: "/tentang", priority: 0.8, changeFreq: "monthly" as const },
+    { path: "/faq", priority: 0.8, changeFreq: "monthly" as const },
+    { path: "/kontak", priority: 0.8, changeFreq: "monthly" as const },
+    { path: "/privacy-policy", priority: 0.5, changeFreq: "yearly" as const },
+    { path: "/terms-of-service", priority: 0.5, changeFreq: "yearly" as const },
   ];
 
   const staticEntries: MetadataRoute.Sitemap = marketingRoutes.map((route) => ({
-    url: `${baseUrl}${route}`,
+    url: `${baseUrl}${route.path}`,
     lastModified: new Date(),
-    changeFrequency: route === "" ? "daily" : "weekly",
-    priority: route === "" ? 1.0 : 0.8,
+    changeFrequency: route.changeFreq,
+    priority: route.priority,
   }));
 
   try {

@@ -104,7 +104,7 @@ export async function generateMetadata({ params }: PublicPageProps): Promise<Met
     rootProps?.description ||
     `Landing page resmi ${site.title}. Dibuat dan dipublikasikan dengan InstanPage.`;
   const keywords = site.seoKeywords || undefined;
-  const ogImage = site.seoOgImage || undefined;
+  const ogImage = site.seoOgImage || `${baseUrl}/og-image.jpg`;
 
   return {
     metadataBase: new URL(baseUrl),
@@ -121,13 +121,20 @@ export async function generateMetadata({ params }: PublicPageProps): Promise<Met
       siteName: "InstanPage",
       locale: "id_ID",
       type: "website",
-      ...(ogImage ? { images: [{ url: ogImage, width: 1200, height: 630, alt: pageTitle }] } : {}),
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: pageTitle,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: pageTitle,
       description,
-      ...(ogImage ? { images: [ogImage] } : {}),
+      images: [ogImage],
     },
     robots: {
       index: true,
