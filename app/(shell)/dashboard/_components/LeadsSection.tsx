@@ -30,10 +30,6 @@ export default function LeadsSection({
   activePlan,
 }: LeadsSectionProps) {
   const exportCSV = () => {
-    if (activePlan && activePlan.leadExportAllowed === false) {
-      alert("Fitur Ekspor CSV hanya tersedia untuk paket Growth dan Pro. Silakan upgrade paket langganan Anda.");
-      return;
-    }
     const headers = ["ID", "Nama", "Telepon", "Pesan", "Status", "Tanggal"];
     const rows = leads.map((l) => [
       l.id,

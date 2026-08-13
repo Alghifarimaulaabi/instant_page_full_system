@@ -58,7 +58,7 @@ export async function GET(req: NextRequest) {
         maxSites: plan ? plan.maxSites : 0,
         maxPublishedSites: plan ? plan.maxPublishedSites : 0,
         customDomainAllowed: plan ? plan.customDomainAllowed : false,
-        leadExportAllowed: plan ? plan.leadExportAllowed : false,
+        leadExportAllowed: plan ? plan.leadExportAllowed : true,
       },
     });
   } catch (error) {

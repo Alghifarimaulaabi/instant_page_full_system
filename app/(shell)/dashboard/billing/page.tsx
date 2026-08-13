@@ -87,7 +87,7 @@ const ALL_PLANS: PlanConfig[] = [
     maxSites: 1,
     maxPublishedSites: 1,
     customDomainAllowed: false,
-    leadExportAllowed: false,
+    leadExportAllowed: true,
     prioritySupport: false,
     maxMediaStorageMb: 100,
   },

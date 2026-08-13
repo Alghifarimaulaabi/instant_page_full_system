@@ -37,16 +37,6 @@ export async function GET(req: NextRequest) {
     const page = Math.max(1, parseInt(searchParams.get("page") || "1", 10));
     const pageSize = Math.min(100, Math.max(10, parseInt(searchParams.get("pageSize") || "50", 10)));
 
-    if (format === "csv") {
-      const plan = await getUserActivePlan(session.user.id);
-      if (!plan || !plan.leadExportAllowed) {
-        return errorResponse(
-          "FORBIDDEN",
-          "Fitur Ekspor Data Prospek (CSV) hanya tersedia untuk paket Growth dan Pro. Silakan upgrade paket langganan Anda.",
-          403
-        );
-      }
-    }
 
     const userSites = await prisma.site.findMany({
       where: { userId: session.user.id },

@@ -118,16 +118,6 @@ export function useSettings({ showToast }: UseSettingsProps) {
   };
 
   const handleExportLeadsCSV = async () => {
-    try {
-      const res = await fetch("/api/billing/subscription");
-      const json = await res.json();
-      if (res.ok && json.data?.plan && json.data.plan.leadExportAllowed === false) {
-        alert("Fitur Ekspor CSV hanya tersedia untuk paket Growth dan Pro. Silakan upgrade paket langganan Anda.");
-        return;
-      }
-    } catch {
-      // Continue to URL if check fails
-    }
     window.location.href = "/api/leads?format=csv";
     showToast("Data prospek (CSV) berhasil diekspor!");
   };
