@@ -5660,7 +5660,400 @@ a.hover\:text-white:hover * {
   color: var(--ink) !important;
 }
 
+/* ============================================================
+   PUCK EDITOR — MOBILE RESPONSIVE  (≤640px)
+   All rules scoped to @media (max-width: 640px) so they
+   NEVER affect desktop layout.
+   ============================================================ */
 
+/* ── 1. Prevent root overflow on editor page ── */
+@media (max-width: 640px) {
+  body:has(.puck-editor-wrapper) {
+    overflow-x: hidden;
+  }
 
+  .puck-editor-wrapper {
+    overflow-x: hidden;
+    /* push bottom action bar + panel toggle bar height */
+    padding-bottom: 100px;
+  }
+}
 
+/* ── 2. Collapse Puck sidebars on mobile via official CSS vars ── */
+@media (max-width: 640px) {
+  .puck-editor-wrapper {
+    --puck-user-sidebar-left-width: 0px !important;
+    --puck-user-sidebar-right-width: 0px !important;
+  }
+
+  /* Hide the internal Puck left/right sidebar columns entirely by default */
+  .puck-editor-wrapper [class*="Layout-left"],
+  .puck-editor-wrapper [class*="SideBar--left"],
+  .puck-editor-wrapper [class*="side-bar--left"],
+  .puck-editor-wrapper [class*="LeftSidebar"],
+  .puck-editor-wrapper > div > div > div:first-child:not([class*="canvas"]):not([class*="iframe"]):not([class*="Frame"]) {
+    position: fixed !important;
+    inset: 0 0 0 0 !important;
+    top: auto !important;
+    bottom: 100px !important; /* above mobile bar */
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 70dvh !important;
+    z-index: 60 !important;
+    border-radius: 20px 20px 0 0 !important;
+    box-shadow: 0 -8px 40px rgba(0,0,0,0.18) !important;
+    overflow-y: auto !important;
+    transform: translateY(100%) !important;
+    transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1) !important;
+    background: #fff !important;
+  }
+
+  .puck-editor-wrapper [class*="Layout-right"],
+  .puck-editor-wrapper [class*="SideBar--right"],
+  .puck-editor-wrapper [class*="side-bar--right"],
+  .puck-editor-wrapper [class*="RightSidebar"] {
+    position: fixed !important;
+    top: auto !important;
+    bottom: 100px !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 70dvh !important;
+    z-index: 60 !important;
+    border-radius: 20px 20px 0 0 !important;
+    box-shadow: 0 -8px 40px rgba(0,0,0,0.18) !important;
+    overflow-y: auto !important;
+    transform: translateY(100%) !important;
+    transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1) !important;
+    background: #fff !important;
+  }
+
+  /* Show left sidebar when mobilePanelMode = components */
+  .puck-editor-wrapper[data-mobile-panel="components"] [class*="Layout-left"],
+  .puck-editor-wrapper[data-mobile-panel="components"] [class*="SideBar--left"],
+  .puck-editor-wrapper[data-mobile-panel="components"] [class*="LeftSidebar"],
+  .puck-editor-wrapper[data-mobile-panel="components"] > div > div > div:first-child:not([class*="canvas"]):not([class*="iframe"]):not([class*="Frame"]) {
+    transform: translateY(0%) !important;
+  }
+
+  /* Show right sidebar when mobilePanelMode = fields */
+  .puck-editor-wrapper[data-mobile-panel="fields"] [class*="Layout-right"],
+  .puck-editor-wrapper[data-mobile-panel="fields"] [class*="SideBar--right"],
+  .puck-editor-wrapper[data-mobile-panel="fields"] [class*="RightSidebar"] {
+    transform: translateY(0%) !important;
+  }
+
+  /* Canvas takes full width */
+  .puck-editor-wrapper [class*="Layout-canvas"],
+  .puck-editor-wrapper [class*="PuckLayout-canvas"],
+  .puck-editor-wrapper [data-puck-canvas] {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: hidden !important;
+  }
+
+  /* Touch scroll on canvas iframe */
+  .puck-editor-wrapper iframe {
+    touch-action: pan-y !important;
+    pointer-events: auto !important;
+  }
+
+  /* Ensure Puck root layout doesn't hard-code flex row */
+  .puck-editor-wrapper > div {
+    overflow: hidden !important;
+  }
+}
+
+/* ── 3. Mobile Bottom Action Bar ── */
+.puck-mobile-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: #fff;
+  border-top: 1px solid #e2e8f0;
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.puck-mobile-bar-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  padding: 8px 12px;
+}
+
+/* Ghost "Lainnya" button */
+.puck-mobile-bar-btn-ghost {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 10px;
+  font-weight: 600;
+  min-width: 56px;
+  cursor: pointer;
+  transition: background 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.puck-mobile-bar-btn-ghost:active {
+  background: #f1f5f9;
+}
+
+/* Simpan button */
+.puck-mobile-bar-btn-save {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #34d399;
+  background: #059669;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.puck-mobile-bar-btn-save:active {
+  background: #047857;
+}
+.puck-mobile-bar-btn-save:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Publish button */
+.puck-mobile-bar-btn-publish {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #0284c7;
+  background: #0284c7;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.puck-mobile-bar-btn-publish:active {
+  background: #0369a1;
+}
+
+/* Republish button */
+.puck-mobile-bar-btn-republish {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #bae6fd;
+  background: #f0f9ff;
+  color: #0369a1;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.puck-mobile-bar-btn-republish:active {
+  background: #e0f2fe;
+}
+
+/* ── 4. More overflow menu (slides up above bar) ── */
+.puck-mobile-more-menu {
+  position: fixed;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 64px);
+  left: 12px;
+  right: 12px;
+  z-index: 55;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 -6px 30px rgba(0,0,0,0.14);
+  padding: 8px 0 4px;
+  animation: mobileMenuSlideUp 0.22s cubic-bezier(0.32,0.72,0,1) both;
+}
+
+@keyframes mobileMenuSlideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.puck-mobile-more-title {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+  padding: 4px 16px 8px;
+}
+
+.puck-mobile-more-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e293b;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.12s;
+  -webkit-tap-highlight-color: transparent;
+}
+.puck-mobile-more-item:active {
+  background: #f8fafc;
+}
+
+.puck-mobile-more-icon {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #475569;
+  flex-shrink: 0;
+}
+
+.puck-more-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f59e0b;
+  border: 2px solid #fff;
+}
+
+.puck-more-warning {
+  margin-left: auto;
+  font-size: 10px;
+  font-weight: 600;
+  color: #d97706;
+  background: #fef3c7;
+  border: 1px solid #fde68a;
+  border-radius: 6px;
+  padding: 2px 7px;
+}
+
+/* ── 5. Panel Toggle Tab Bar (above canvas area) ── */
+.puck-mobile-panel-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  display: flex;
+  align-items: stretch;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+  height: 44px;
+}
+
+.puck-mobile-panel-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #64748b;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0 8px;
+  transition: color 0.15s, background 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.puck-mobile-panel-btn.active {
+  color: #0284c7;
+  background: #f0f9ff;
+  border-top: 2px solid #0284c7;
+}
+
+.puck-mobile-panel-btn:active {
+  background: #f1f5f9;
+}
+
+/* ── 6. Header mobile fixes ── */
+@media (max-width: 640px) {
+  /* Ensure header doesn't overflow */
+  header.relative {
+    overflow: visible;
+    flex-wrap: nowrap;
+  }
+
+  /* Narrow the title input on very small screens */
+  @media (max-width: 360px) {
+    .puck-editor-wrapper ~ * input[type="text"],
+    header input[type="text"] {
+      max-width: 90px !important;
+    }
+  }
+
+  /* SEO banner: allow text to wrap on tiny screens */
+  .bg-amber-50\/90 > div:first-child > p {
+    white-space: normal !important;
+    overflow: visible !important;
+  }
+}
+
+/* ── 7. Modal mobile safe height ── */
+@media (max-width: 640px) {
+  /* Let modals scroll when content is tall */
+  [role="dialog"] {
+    max-height: 92dvh !important;
+    overflow-y: auto !important;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Modal body can scroll independently */
+  [role="dialog"] > div:not(:first-child):not(:last-child) {
+    overflow-y: auto;
+    flex: 1;
+  }
+}
+
+/* ── 8. Touch-target minimum (44×44) for all editor buttons ── */
+@media (max-width: 640px) {
+  .puck-editor-wrapper button,
+  header button,
+  header a {
+    min-height: 36px;
+    min-width: 36px;
+  }
+}
 

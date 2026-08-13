@@ -17,6 +17,10 @@ import {
   Loader2,
   Search,
   X,
+  MoreHorizontal,
+  LayoutTemplate,
+  Settings2,
+  Eye,
 } from "lucide-react";
 import { config } from "@/lib/puck/config";
 import Modal from "@/components/ui/Modal";
@@ -117,6 +121,10 @@ export default function PuckEditorClient({
   const [status, setStatus] = useState(initialStatus || "draft");
   const [saveStatus, setSaveStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  // Mobile UI state
+  const [mobileMoreOpen, setMobileMoreOpen] = useState(false);
+  const [mobilePanelMode, setMobilePanelMode] = useState<"canvas" | "components" | "fields">("canvas");
 
   // SEO state — synced from props and updated after saving in modal
   const [seoData, setSeoData] = useState({
@@ -367,8 +375,8 @@ export default function PuckEditorClient({
           </div>
         </div>
 
-        {/* ── Right: Action buttons ── */}
-        <div className="flex items-center gap-1.5 sm:gap-2">
+        {/* ── Right: Action buttons (desktop only) ── */}
+        <div className="hidden sm:flex items-center gap-1.5 sm:gap-2">
           {/* SEO Settings Button */}
           <button
             onClick={() => setShowSeoModal(true)}
@@ -439,6 +447,27 @@ export default function PuckEditorClient({
             <span>Simpan</span>
           </button>
         </div>
+
+        {/* ── Right: Mobile compact actions (visible only <sm) ── */}
+        <div className="flex sm:hidden items-center gap-1.5">
+          {/* Save status icon only */}
+          <div className="shrink-0">
+            {saveStatus === "saving" && <Loader2 className="w-4 h-4 animate-spin text-amber-500" />}
+            {saveStatus === "saved" && <Check className="w-4 h-4 text-emerald-500" />}
+            {saveStatus === "error" && <AlertCircle className="w-4 h-4 text-rose-500" />}
+          </div>
+          {/* Mobile More button */}
+          <button
+            onClick={() => setMobileMoreOpen((v) => !v)}
+            className="relative flex items-center justify-center w-8 h-8 rounded-lg text-slate-600 bg-white border border-slate-200 shadow-2xs active:bg-slate-50 transition-colors cursor-pointer"
+            title="Opsi lainnya"
+          >
+            <MoreHorizontal className="w-4 h-4" />
+            {isSeoIncomplete && (
+              <span className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-amber-500 rounded-full" />
+            )}
+          </button>
+        </div>
       </header>
 
       {/* SEO Warning Banner — visible when seoTitle or seoDescription is missing */}
@@ -480,7 +509,11 @@ export default function PuckEditorClient({
       )}
 
       {/* Main Puck Editor Area (Isolated from Dark Mode) */}
-      <div className="flex-1 overflow-hidden relative puck-editor-wrapper" data-theme="light">
+      <div
+        className="flex-1 overflow-hidden relative puck-editor-wrapper"
+        data-theme="light"
+        data-mobile-panel={mobilePanelMode}
+      >
         <Puck
           config={config}
           data={data}
@@ -494,6 +527,34 @@ export default function PuckEditorClient({
             ),
           }}
         />
+
+        {/* Mobile floating panel toggle bar (visible only <sm) */}
+        <div className="puck-mobile-panel-bar sm:hidden">
+          <button
+            className={`puck-mobile-panel-btn ${mobilePanelMode === "components" ? "active" : ""}`}
+            onClick={() => setMobilePanelMode((v) => (v === "components" ? "canvas" : "components"))}
+            title="Panel Komponen"
+          >
+            <LayoutTemplate className="w-4 h-4" />
+            <span>Komponen</span>
+          </button>
+          <button
+            className={`puck-mobile-panel-btn ${mobilePanelMode === "canvas" ? "active" : ""}`}
+            onClick={() => setMobilePanelMode("canvas")}
+            title="Canvas"
+          >
+            <Eye className="w-4 h-4" />
+            <span>Canvas</span>
+          </button>
+          <button
+            className={`puck-mobile-panel-btn ${mobilePanelMode === "fields" ? "active" : ""}`}
+            onClick={() => setMobilePanelMode((v) => (v === "fields" ? "canvas" : "fields"))}
+            title="Panel Setting"
+          >
+            <Settings2 className="w-4 h-4" />
+            <span>Setting</span>
+          </button>
+        </div>
       </div>
 
       {/* MODAL 1: Safety Confirmation Modal for Deleting Draft */}
@@ -607,6 +668,102 @@ export default function PuckEditorClient({
           }}
         />
       )}
+
+      {/* ═══════════════════════════════════════════════
+           MOBILE BOTTOM ACTION BAR  (visible <sm only)
+      ═══════════════════════════════════════════════ */}
+      <div className="puck-mobile-bar sm:hidden">
+        {/* More overflow menu (slides up) */}
+        {mobileMoreOpen && (
+          <>
+            {/* Backdrop */}
+            <div
+              className="fixed inset-0 z-[45]"
+              onClick={() => setMobileMoreOpen(false)}
+            />
+            {/* Menu sheet */}
+            <div className="puck-mobile-more-menu">
+              <div className="puck-mobile-more-title">Opsi Lainnya</div>
+
+              {/* SEO */}
+              <button
+                onClick={() => { setShowSeoModal(true); setMobileMoreOpen(false); }}
+                className="puck-mobile-more-item"
+              >
+                <span className="puck-mobile-more-icon">
+                  <Search className="w-4 h-4" />
+                  {isSeoIncomplete && <span className="puck-more-badge" />}
+                </span>
+                <span>Pengaturan SEO</span>
+                {isSeoIncomplete && (
+                  <span className="puck-more-warning">Belum lengkap</span>
+                )}
+              </button>
+
+              {/* Unpublish (only when published) */}
+              {status === "published" && (
+                <button
+                  onClick={() => { setShowUnpublishModal(true); setMobileMoreOpen(false); }}
+                  className="puck-mobile-more-item"
+                >
+                  <span className="puck-mobile-more-icon">
+                    <AlertOctagon className="w-4 h-4 text-amber-500" />
+                  </span>
+                  <span>Unpublish</span>
+                </button>
+              )}
+
+              {/* Delete */}
+              <button
+                onClick={() => { setShowDeleteModal(true); setMobileMoreOpen(false); }}
+                className="puck-mobile-more-item text-rose-600"
+              >
+                <span className="puck-mobile-more-icon">
+                  <Trash2 className="w-4 h-4 text-rose-500" />
+                </span>
+                <span>Hapus Halaman</span>
+              </button>
+            </div>
+          </>
+        )}
+
+        {/* Bottom bar row */}
+        <div className="puck-mobile-bar-row">
+          {/* More button */}
+          <button
+            onClick={() => setMobileMoreOpen((v) => !v)}
+            className="puck-mobile-bar-btn-ghost"
+          >
+            <MoreHorizontal className="w-5 h-5" />
+            <span>Lainnya</span>
+          </button>
+
+          {/* Simpan */}
+          <button
+            onClick={handleManualSave}
+            disabled={saveStatus === "saving"}
+            className="puck-mobile-bar-btn-save"
+          >
+            {saveStatus === "saving" ? (
+              <Loader2 className="w-4 h-4 animate-spin" />
+            ) : saveStatus === "saved" ? (
+              <Check className="w-4 h-4" />
+            ) : (
+              <Save className="w-4 h-4" />
+            )}
+            <span>{saveStatus === "saving" ? "Menyimpan..." : saveStatus === "saved" ? "Tersimpan" : "Simpan"}</span>
+          </button>
+
+          {/* Publish / Republish */}
+          <button
+            onClick={() => setShowPublishModal(true)}
+            className={status === "published" ? "puck-mobile-bar-btn-republish" : "puck-mobile-bar-btn-publish"}
+          >
+            <Globe className="w-4 h-4" />
+            <span>{status === "published" ? "Republish" : "Publish"}</span>
+          </button>
+        </div>
+      </div>
     </div>
   );
 }

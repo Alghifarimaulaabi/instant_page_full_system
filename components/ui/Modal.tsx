@@ -68,7 +68,7 @@ export default function Modal({
 
       {/* Modal Container */}
       <div
-        className={`relative w-full ${maxWidthClasses} bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] rounded-2xl shadow-2xl overflow-hidden z-10 animate-in zoom-in-95 duration-200 focus:outline-hidden text-sm font-sans`}
+        className={`relative w-full ${maxWidthClasses} bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] rounded-2xl shadow-2xl overflow-hidden z-10 animate-in zoom-in-95 duration-200 focus:outline-hidden text-sm font-sans flex flex-col max-h-[92dvh]`}
         role="dialog"
         aria-modal="true"
         style={{
@@ -103,7 +103,7 @@ export default function Modal({
         )}
 
         {/* Content Body */}
-        <div className="px-6 py-5 text-sm">{children}</div>
+        <div className="px-6 py-5 text-sm overflow-y-auto flex-1">{children}</div>
 
         {/* Footer */}
         {footer && (
