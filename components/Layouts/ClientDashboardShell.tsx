@@ -34,6 +34,92 @@ interface ClientDashboardShellProps {
   onViewChange?: (view: "overview" | "pages" | "leads" | "templates" | "billing" | "settings" | "logs") => void;
 }
 
+interface SidebarTooltipProps {
+  label: string;
+  sublabel?: string;
+  badge?: string;
+  isActive?: boolean;
+  isCollapsed: boolean;
+  children: React.ReactNode;
+}
+
+function SidebarTooltip({
+  label,
+  sublabel,
+  badge,
+  isActive = false,
+  isCollapsed,
+  children,
+}: SidebarTooltipProps) {
+  const [clickedOpen, setClickedOpen] = useState(false);
+  const timerRef = useRef<NodeJS.Timeout | null>(null);
+
+  const handleClick = () => {
+    if (!isCollapsed) return;
+    setClickedOpen(true);
+    if (timerRef.current) clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => {
+      setClickedOpen(false);
+    }, 1800);
+  };
+
+  if (!isCollapsed) {
+    return <>{children}</>;
+  }
+
+  return (
+    <div
+      className="relative flex items-center justify-center w-full group/tooltip cursor-pointer"
+      onClick={handleClick}
+    >
+      {children}
+
+      <div
+        role="tooltip"
+        className={`absolute left-full ml-3 top-1/2 -translate-y-1/2 z-[150] pointer-events-none flex items-center transition-all duration-200 ease-out origin-left ${
+          clickedOpen
+            ? "opacity-100 scale-100 translate-x-0"
+            : "opacity-0 scale-95 -translate-x-1 group-hover/tooltip:opacity-100 group-hover/tooltip:scale-100 group-hover/tooltip:translate-x-0"
+        }`}
+      >
+        {/* Pointer Diamond Arrow */}
+        <div className="w-2.5 h-2.5 bg-[var(--surface)] border-l border-b border-[var(--line)] rotate-45 -mr-1.5 z-10 shrink-0 shadow-2xs" />
+
+        {/* Floating Tooltip Card */}
+        <div className="bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] shadow-xl rounded-xl px-3.5 py-2 whitespace-nowrap flex items-center gap-3 backdrop-blur-md">
+          <div className="flex flex-col text-left">
+            <span className="text-xs font-bold text-[var(--ink)] flex items-center gap-1.5">
+              {label}
+              {isActive && (
+                <span className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.6)] animate-pulse shrink-0" />
+              )}
+            </span>
+            {sublabel && (
+              <span className="text-[10px] font-medium text-[var(--muted)]">{sublabel}</span>
+            )}
+          </div>
+
+          {badge ? (
+            <span
+              className={`text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider ${
+                isActive
+                  ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30"
+                  : "bg-[var(--surface-soft)] text-[var(--muted)] border border-[var(--line)]"
+              }`}
+            >
+              {badge}
+            </span>
+          ) : isActive ? (
+            <span className="text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
+              Aktif
+            </span>
+          ) : null}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function ClientDashboardShell({
   children,
   activeView = "overview",
@@ -174,28 +260,34 @@ export default function ClientDashboardShell({
         <aside className={`client-sidebar ${sidebarOpen ? "open" : ""} ${isCollapsed ? "collapsed" : ""} bg-[var(--surface)] border-r border-[var(--line)] flex flex-col justify-between`}>
           <div>
             <div className="client-sidebar-head flex items-center justify-between">
-              <Link href="/dashboard" className="brand flex items-center group" title="instan.page">
-                <div className="brand-full flex items-center">
-                  <Image
-                    src={theme === "dark" ? "/assets/logo/logo-light.svg" : "/assets/logo/logo-dark.svg"}
-                    alt="instan.page"
-                    width={130}
-                    height={30}
-                    className="h-7 w-auto object-contain"
-                    priority
-                  />
-                </div>
-                <div className="brand-compact items-center justify-center hidden">
-                  <Image
-                    src="/assets/logo/fav-icon.svg"
-                    alt="instan.page"
-                    width={36}
-                    height={36}
-                    className="w-9 h-9 object-contain"
-                    priority
-                  />
-                </div>
-              </Link>
+              <SidebarTooltip
+                label="instan.page"
+                sublabel="Dashboard Utama"
+                isCollapsed={isCollapsed}
+              >
+                <Link href="/dashboard" className="brand flex items-center group" title={isCollapsed ? undefined : "instan.page"}>
+                  <div className="brand-full flex items-center">
+                    <Image
+                      src={theme === "dark" ? "/assets/logo/logo-light.svg" : "/assets/logo/logo-dark.svg"}
+                      alt="instan.page"
+                      width={130}
+                      height={30}
+                      className="h-7 w-auto object-contain"
+                      priority
+                    />
+                  </div>
+                  <div className="brand-compact items-center justify-center hidden">
+                    <Image
+                      src="/assets/logo/fav-icon.svg"
+                      alt="instan.page"
+                      width={36}
+                      height={36}
+                      className="w-9 h-9 object-contain"
+                      priority
+                    />
+                  </div>
+                </Link>
+              </SidebarTooltip>
 
               {/* Close Button Mobile */}
               <button
@@ -209,102 +301,158 @@ export default function ClientDashboardShell({
             </div>
 
             <nav className="client-sidebar-nav space-y-1">
-              <button
-                type="button"
-                className={!isBillingRoute && activeView === "overview" ? "active" : ""}
-                onClick={() => handleNavClick("overview")}
-                title="Overview"
+              <SidebarTooltip
+                label="Overview"
+                sublabel="Ringkasan Kinerja"
+                isActive={!isBillingRoute && activeView === "overview"}
+                isCollapsed={isCollapsed}
               >
-                <span className="nav-icon">
-                  <LayoutDashboard className="w-4 h-4" />
-                </span>
-                <b className="sidebar-label whitespace-nowrap">Overview</b>
-              </button>
+                <button
+                  type="button"
+                  className={!isBillingRoute && activeView === "overview" ? "active" : ""}
+                  onClick={() => handleNavClick("overview")}
+                  title={isCollapsed ? undefined : "Overview"}
+                >
+                  <span className="nav-icon">
+                    <LayoutDashboard className="w-4 h-4" />
+                  </span>
+                  <b className="sidebar-label whitespace-nowrap">Overview</b>
+                </button>
+              </SidebarTooltip>
 
-              <button
-                type="button"
-                className={!isBillingRoute && activeView === "pages" ? "active" : ""}
-                onClick={() => handleNavClick("pages")}
-                title="Landing Pages"
+              <SidebarTooltip
+                label="Landing Pages"
+                sublabel="Kelola Situs & Halaman"
+                isActive={!isBillingRoute && activeView === "pages"}
+                isCollapsed={isCollapsed}
               >
-                <span className="nav-icon">
-                  <Globe className="w-4 h-4" />
-                </span>
-                <b className="sidebar-label whitespace-nowrap">Landing Pages</b>
-              </button>
+                <button
+                  type="button"
+                  className={!isBillingRoute && activeView === "pages" ? "active" : ""}
+                  onClick={() => handleNavClick("pages")}
+                  title={isCollapsed ? undefined : "Landing Pages"}
+                >
+                  <span className="nav-icon">
+                    <Globe className="w-4 h-4" />
+                  </span>
+                  <b className="sidebar-label whitespace-nowrap">Landing Pages</b>
+                </button>
+              </SidebarTooltip>
 
-              <button
-                type="button"
-                className={!isBillingRoute && activeView === "leads" ? "active" : ""}
-                onClick={() => handleNavClick("leads")}
-                title="Leads & WA"
+              <SidebarTooltip
+                label="Leads & WA"
+                sublabel="Kontak & Prospek Masuk"
+                isActive={!isBillingRoute && activeView === "leads"}
+                isCollapsed={isCollapsed}
               >
-                <span className="nav-icon">
-                  <Users className="w-4 h-4" />
-                </span>
-                <b className="sidebar-label whitespace-nowrap">Leads & WA</b>
-              </button>
+                <button
+                  type="button"
+                  className={!isBillingRoute && activeView === "leads" ? "active" : ""}
+                  onClick={() => handleNavClick("leads")}
+                  title={isCollapsed ? undefined : "Leads & WA"}
+                >
+                  <span className="nav-icon">
+                    <Users className="w-4 h-4" />
+                  </span>
+                  <b className="sidebar-label whitespace-nowrap">Leads & WA</b>
+                </button>
+              </SidebarTooltip>
 
-              <button
-                type="button"
-                className={!isBillingRoute && activeView === "templates" ? "active" : ""}
-                onClick={() => handleNavClick("templates")}
-                title="Template Library"
+              <SidebarTooltip
+                label="Template Library"
+                sublabel="Desain Siap Pakai"
+                isActive={!isBillingRoute && activeView === "templates"}
+                isCollapsed={isCollapsed}
               >
-                <span className="nav-icon">
-                  <LayoutTemplate className="w-4 h-4" />
-                </span>
-                <b className="sidebar-label whitespace-nowrap">Template Library</b>
-              </button>
+                <button
+                  type="button"
+                  className={!isBillingRoute && activeView === "templates" ? "active" : ""}
+                  onClick={() => handleNavClick("templates")}
+                  title={isCollapsed ? undefined : "Template Library"}
+                >
+                  <span className="nav-icon">
+                    <LayoutTemplate className="w-4 h-4" />
+                  </span>
+                  <b className="sidebar-label whitespace-nowrap">Template Library</b>
+                </button>
+              </SidebarTooltip>
 
-              <button
-                type="button"
-                className={isBillingRoute || activeView === "billing" ? "active" : ""}
-                onClick={() => handleNavClick("billing", "/dashboard/billing")}
-                title="Paket & Billing"
+              <SidebarTooltip
+                label="Paket & Billing"
+                sublabel="Status Langganan & Quota"
+                isActive={isBillingRoute || activeView === "billing"}
+                isCollapsed={isCollapsed}
               >
-                <span className="nav-icon">
-                  <CreditCard className="w-4 h-4" />
-                </span>
-                <b className="sidebar-label whitespace-nowrap">Paket & Billing</b>
-              </button>
+                <button
+                  type="button"
+                  className={isBillingRoute || activeView === "billing" ? "active" : ""}
+                  onClick={() => handleNavClick("billing", "/dashboard/billing")}
+                  title={isCollapsed ? undefined : "Paket & Billing"}
+                >
+                  <span className="nav-icon">
+                    <CreditCard className="w-4 h-4" />
+                  </span>
+                  <b className="sidebar-label whitespace-nowrap">Paket & Billing</b>
+                </button>
+              </SidebarTooltip>
 
-              <button
-                type="button"
-                className={!isBillingRoute && activeView === "settings" ? "active" : ""}
-                onClick={() => handleNavClick("settings")}
-                title="Pengaturan Akun"
+              <SidebarTooltip
+                label="Pengaturan Akun"
+                sublabel="Profil & Keamanan"
+                isActive={!isBillingRoute && activeView === "settings"}
+                isCollapsed={isCollapsed}
               >
-                <span className="nav-icon">
-                  <Settings className="w-4 h-4" />
-                </span>
-                <b className="sidebar-label whitespace-nowrap">Pengaturan Akun</b>
-              </button>
+                <button
+                  type="button"
+                  className={!isBillingRoute && activeView === "settings" ? "active" : ""}
+                  onClick={() => handleNavClick("settings")}
+                  title={isCollapsed ? undefined : "Pengaturan Akun"}
+                >
+                  <span className="nav-icon">
+                    <Settings className="w-4 h-4" />
+                  </span>
+                  <b className="sidebar-label whitespace-nowrap">Pengaturan Akun</b>
+                </button>
+              </SidebarTooltip>
 
-              <button
-                type="button"
-                className={!isBillingRoute && activeView === "logs" ? "active" : ""}
-                onClick={() => handleNavClick("logs")}
-                title="Activity Logs"
+              <SidebarTooltip
+                label="Activity Logs"
+                sublabel="Riwayat Aktivitas System"
+                isActive={!isBillingRoute && activeView === "logs"}
+                isCollapsed={isCollapsed}
               >
-                <span className="nav-icon">
-                  <Activity className="w-4 h-4" />
-                </span>
-                <b className="sidebar-label whitespace-nowrap">Activity Logs</b>
-              </button>
+                <button
+                  type="button"
+                  className={!isBillingRoute && activeView === "logs" ? "active" : ""}
+                  onClick={() => handleNavClick("logs")}
+                  title={isCollapsed ? undefined : "Activity Logs"}
+                >
+                  <span className="nav-icon">
+                    <Activity className="w-4 h-4" />
+                  </span>
+                  <b className="sidebar-label whitespace-nowrap">Activity Logs</b>
+                </button>
+              </SidebarTooltip>
 
               {session?.user?.role === "superadmin" && (
-                <Link
-                  href="/admin"
-                  className="superadmin-nav-item flex items-center justify-between px-3.5 py-2.5 text-xs font-bold text-amber-800 dark:text-amber-300 bg-amber-500/10 border border-amber-500/20 rounded-xl hover:bg-amber-500/20 transition mt-3"
-                  title="Superadmin Panel"
+                <SidebarTooltip
+                  label="Superadmin Panel"
+                  sublabel="Akses Kelola System"
+                  badge="ADMIN"
+                  isCollapsed={isCollapsed}
                 >
-                  <div className="flex items-center gap-2">
-                    <Shield className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
-                    <span className="sidebar-label whitespace-nowrap">Superadmin Panel</span>
-                  </div>
-                  <ChevronRight className="w-3.5 h-3.5 shrink-0 sidebar-label" />
-                </Link>
+                  <Link
+                    href="/admin"
+                    className="superadmin-nav-item flex items-center justify-between px-3.5 py-2.5 text-xs font-bold text-amber-800 dark:text-amber-300 bg-amber-500/10 border border-amber-500/20 rounded-xl hover:bg-amber-500/20 transition mt-3"
+                    title={isCollapsed ? undefined : "Superadmin Panel"}
+                  >
+                    <div className="flex items-center gap-2">
+                      <Shield className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
+                      <span className="sidebar-label whitespace-nowrap">Superadmin Panel</span>
+                    </div>
+                    <ChevronRight className="w-3.5 h-3.5 shrink-0 sidebar-label" />
+                  </Link>
+                </SidebarTooltip>
               )}
             </nav>
           </div>
@@ -316,33 +464,45 @@ export default function ClientDashboardShell({
                 Preferensi Tampilan
               </span>
               <div className="preferences-wrapper flex items-center justify-between gap-2">
-                <button
-                  className="language-toggle flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--line)] bg-[var(--surface-soft)] text-xs font-bold text-[var(--ink)] hover:border-emerald-500 transition cursor-pointer"
-                  type="button"
-                  onClick={() => setLanguage(language === "id" ? "en" : "id")}
-                  title={`Bahasa: ${language.toUpperCase()}`}
+                <SidebarTooltip
+                  label={`Bahasa (${language.toUpperCase()})`}
+                  sublabel="Klik untuk ganti bahasa"
+                  isCollapsed={isCollapsed}
                 >
-                  <span>{language.toUpperCase()}</span>
-                </button>
+                  <button
+                    className="language-toggle flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--line)] bg-[var(--surface-soft)] text-xs font-bold text-[var(--ink)] hover:border-emerald-500 transition cursor-pointer"
+                    type="button"
+                    onClick={() => setLanguage(language === "id" ? "en" : "id")}
+                    title={isCollapsed ? undefined : `Bahasa: ${language.toUpperCase()}`}
+                  >
+                    <span>{language.toUpperCase()}</span>
+                  </button>
+                </SidebarTooltip>
 
-                <button
-                  className="client-sidebar-theme flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--line)] bg-[var(--surface-soft)] text-xs font-semibold text-[var(--ink)] hover:border-emerald-500 transition cursor-pointer"
-                  type="button"
-                  onClick={toggleTheme}
-                  title={`Tema: ${theme}`}
+                <SidebarTooltip
+                  label={`Tema ${theme === "light" ? "Terang" : "Gelap"}`}
+                  sublabel="Klik untuk ganti mode"
+                  isCollapsed={isCollapsed}
                 >
-                  {theme === "light" ? (
-                    <>
-                      <Sun className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                      <span className="sidebar-label">Light</span>
-                    </>
-                  ) : (
-                    <>
-                      <Moon className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                      <span className="sidebar-label">Dark</span>
-                    </>
-                  )}
-                </button>
+                  <button
+                    className="client-sidebar-theme flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--line)] bg-[var(--surface-soft)] text-xs font-semibold text-[var(--ink)] hover:border-emerald-500 transition cursor-pointer"
+                    type="button"
+                    onClick={toggleTheme}
+                    title={isCollapsed ? undefined : `Tema: ${theme}`}
+                  >
+                    {theme === "light" ? (
+                      <>
+                        <Sun className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                        <span className="sidebar-label">Light</span>
+                      </>
+                    ) : (
+                      <>
+                        <Moon className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                        <span className="sidebar-label">Dark</span>
+                      </>
+                    )}
+                  </button>
+                </SidebarTooltip>
               </div>
             </div>
 
@@ -391,30 +551,37 @@ export default function ClientDashboardShell({
               </div>
 
               <div className="client-sidebar-plan-compact hidden border border-[var(--line)] bg-[var(--surface-soft)] rounded-2xl py-3 px-1.5">
-                <button
-                  type="button"
-                  onClick={() => handleNavClick("billing", "/dashboard/billing")}
-                  className="w-full flex flex-col items-center justify-center gap-2.5 group cursor-pointer"
-                  title={`Paket ${activePlan.name}: ${activePlan.currentSites}/${activePlan.maxSites} halaman.`}
+                <SidebarTooltip
+                  label={activePlan.hasPlan ? `Paket ${activePlan.name}` : "Belum Berlangganan"}
+                  sublabel={`${activePlan.currentSites}/${activePlan.maxSites} Halaman Aktif`}
+                  badge="UPGRADE"
+                  isCollapsed={isCollapsed}
                 >
-                  <div
-                    className="w-9 h-9 rounded-full flex items-center justify-center text-[10px] font-black text-[var(--ink)] group-hover:scale-105 transition shrink-0"
-                    style={{
-                      background: `conic-gradient(#10b981 ${
-                        Math.round((activePlan.currentSites / Math.max(activePlan.maxSites, 1)) * 360)
-                      }deg, var(--line) 0deg)`,
-                      padding: "2px",
-                    }}
+                  <button
+                    type="button"
+                    onClick={() => handleNavClick("billing", "/dashboard/billing")}
+                    className="w-full flex flex-col items-center justify-center gap-2.5 group cursor-pointer"
+                    title={isCollapsed ? undefined : `Paket ${activePlan.name}: ${activePlan.currentSites}/${activePlan.maxSites} halaman.`}
                   >
-                    <div className="w-full h-full rounded-full bg-[var(--surface-soft)] flex items-center justify-center">
-                      <span className="text-[10px] font-black text-[var(--ink)]">{activePlan.currentSites}</span>
+                    <div
+                      className="w-9 h-9 rounded-full flex items-center justify-center text-[10px] font-black text-[var(--ink)] group-hover:scale-105 transition shrink-0"
+                      style={{
+                        background: `conic-gradient(#10b981 ${
+                          Math.round((activePlan.currentSites / Math.max(activePlan.maxSites, 1)) * 360)
+                        }deg, var(--line) 0deg)`,
+                        padding: "2px",
+                      }}
+                    >
+                      <div className="w-full h-full rounded-full bg-[var(--surface-soft)] flex items-center justify-center">
+                        <span className="text-[10px] font-black text-[var(--ink)]">{activePlan.currentSites}</span>
+                      </div>
                     </div>
-                  </div>
 
-                  <div className="w-8 h-8 rounded-xl bg-emerald-600 group-hover:bg-emerald-700 flex items-center justify-center transition shadow-xs">
-                    <ArrowUp className="w-4 h-4 text-white" />
-                  </div>
-                </button>
+                    <div className="w-8 h-8 rounded-xl bg-emerald-600 group-hover:bg-emerald-700 flex items-center justify-center transition shadow-xs">
+                      <ArrowUp className="w-4 h-4 text-white" />
+                    </div>
+                  </button>
+                </SidebarTooltip>
               </div>
             </div>
           </div>
