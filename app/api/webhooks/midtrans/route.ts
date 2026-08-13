@@ -86,6 +86,16 @@ export async function POST(req: NextRequest) {
       const paidDate = parseMidtransDate(settlement_time);
       const currentPeriodEnd = calculateSubscriptionPeriodEnd(paidDate, invoice.subscription.plan);
 
+      // Nonaktifkan subscription active lama milik user
+      await prisma.subscription.updateMany({
+        where: {
+          userId: invoice.subscription.userId,
+          id: { not: invoice.subscriptionId },
+          status: "active",
+        },
+        data: { status: "expired" },
+      });
+
       await prisma.$transaction([
         prisma.invoice.update({
           where: { id: invoice.id },

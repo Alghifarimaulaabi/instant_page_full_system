@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useSWRConfig } from "swr";
 import {
   CreditCard,
   Zap,
@@ -205,6 +206,8 @@ export default function BillingDashboardPage() {
     }
   };
 
+  const { mutate } = useSWRConfig();
+
   const syncStatusAndRefresh = async (orderId?: string, customSuccessMsg?: string, callbackResult?: any) => {
     try {
       await fetch("/api/billing/sync-status", {
@@ -238,6 +241,10 @@ export default function BillingDashboardPage() {
       if (subJson.success) setData(subJson.data);
       if (invJson.success) setInvoices(invJson.data);
       if (siteJson.success) setUserSites(siteJson.data);
+
+      // Revalidate global SWR caches so dashboard overview and shell sidebar update instantly
+      mutate("/api/dashboard/overview");
+      mutate("/api/billing/subscription");
     } catch (err) {
       console.error("Error fetching billing data:", err);
     } finally {

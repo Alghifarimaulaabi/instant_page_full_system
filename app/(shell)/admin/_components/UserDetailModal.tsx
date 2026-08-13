@@ -98,6 +98,24 @@ export default function UserDetailModal({
     type: "subscription",
   });
 
+  // Sync form states with current subscription data when loaded
+  useEffect(() => {
+    if (data?.subscriptions && data.subscriptions.length > 0) {
+      const sub = data.subscriptions[0];
+      const rawPlan = sub.plan ? sub.plan.toLowerCase() : "starter";
+      if (rawPlan === "growth") {
+        setSelectedPlan("Growth");
+      } else if (rawPlan === "pro" || rawPlan === "business" || rawPlan === "enterprise") {
+        setSelectedPlan("Pro");
+      } else {
+        setSelectedPlan("Starter");
+      }
+      if (sub.status) {
+        setSelectedSubStatus(sub.status);
+      }
+    }
+  }, [data]);
+
   if (!userId) return null;
 
   const user = data?.user;
@@ -327,8 +345,8 @@ export default function UserDetailModal({
                       className="w-full px-3 py-2 border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] text-xs rounded-xl font-bold outline-hidden focus:border-emerald-500 transition cursor-pointer"
                     >
                       <option value="Starter">Paket Starter (Gratis / 1 Landing Page)</option>
-                      <option value="Pro">Paket Pro (Professional / 5 Landing Page)</option>
-                      <option value="Business">Paket Business (Enterprise / Unlimited)</option>
+                      <option value="Growth">Paket Growth (Professional / 5 Landing Page)</option>
+                      <option value="Pro">Paket Pro (Agensi / 20 Landing Page)</option>
                     </select>
                   </div>
 

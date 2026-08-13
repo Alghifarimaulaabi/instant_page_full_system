@@ -63,14 +63,33 @@ export const PLAN_CONFIGS: Record<PlanId, PlanConfig> = {
 };
 
 /**
+ * Normalisasi ID paket (case-insensitive & pemetaan alias).
+ * - "business" / "enterprise" -> "pro"
+ * - "starter" / "growth" / "pro" -> id masing-masing
+ * - fallback -> "starter"
+ */
+export function normalizePlanId(planId?: string | null): PlanId {
+  if (!planId) return "starter";
+  const clean = planId.trim().toLowerCase();
+  if (clean === "growth") return "growth";
+  if (clean === "pro") return "pro";
+  if (clean === "starter") return "starter";
+  if (clean === "business" || clean === "enterprise" || clean.includes("business") || clean.includes("enterprise")) {
+    return "pro";
+  }
+  if (clean in PLAN_CONFIGS) {
+    return clean as PlanId;
+  }
+  return "starter";
+}
+
+/**
  * Ambil konfigurasi paket berdasarkan planId.
  * Jika planId tidak valid, fallback ke paket 'starter'.
  */
 export function getPlanConfig(planId?: string | null): PlanConfig {
-  if (planId && planId in PLAN_CONFIGS) {
-    return PLAN_CONFIGS[planId as PlanId];
-  }
-  return PLAN_CONFIGS.starter;
+  const normalized = normalizePlanId(planId);
+  return PLAN_CONFIGS[normalized] || PLAN_CONFIGS.starter;
 }
 
 /**
@@ -103,7 +122,10 @@ export async function getUserActivePlan(userId: string): Promise<PlanConfig | nu
         { currentPeriodEnd: { gte: new Date() } },
       ],
     },
-    orderBy: { createdAt: "desc" },
+    orderBy: [
+      { updatedAt: "desc" },
+      { createdAt: "desc" },
+    ],
   });
 
   if (!sub) {
