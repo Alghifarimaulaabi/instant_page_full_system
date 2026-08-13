@@ -1,13 +1,14 @@
 "use client";
 
-import React, { useState, Suspense } from "react";
+import React, { useState, Suspense, useEffect } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { signIn } from "next-auth/react";
+import { signIn, useSession } from "next-auth/react";
 
 function LoginFormContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { data: session, status } = useSession();
   const callbackUrl = searchParams.get("callbackUrl") || "/dashboard";
 
   const [email, setEmail] = useState("");
@@ -15,6 +16,27 @@ function LoginFormContent() {
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const [googleAvailable, setGoogleAvailable] = useState(true);
+
+  useEffect(() => {
+    fetch("/api/auth/providers")
+      .then((r) => r.json())
+      .then((data) => {
+        if (data.success) setGoogleAvailable(data.data.google);
+      })
+      .catch(() => setGoogleAvailable(false));
+  }, []);
+
+  const oauthError = searchParams.get("error");
+  const oauthErrorMessage =
+    oauthError === "OAuthAccountNotLinked"
+      ? "Email sudah terdaftar dengan metode login lain. Gunakan email & password."
+      : oauthError === "Configuration"
+        ? "Login Google belum dikonfigurasi. Hubungi administrator."
+        : oauthError
+          ? "Login Google gagal. Silakan coba lagi atau gunakan email & password."
+          : null;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -43,12 +65,36 @@ function LoginFormContent() {
     }
   };
 
-  const handleGoogleSignIn = () => {
+  const handleGoogleSignIn = async () => {
     setGoogleLoading(true);
-    signIn("google", { callbackUrl });
+    setError(null);
+    try {
+      await signIn("google", { callbackUrl });
+    } catch (err) {
+      console.error(err);
+      setError("Login Google gagal. Silakan coba lagi.");
+      setGoogleLoading(false);
+    }
   };
 
   const message = searchParams.get("message");
+
+  if (status === "authenticated" && session) {
+    return (
+      <>
+        <span className="eyebrow">Masuk</span>
+        <h1>Anda sudah login.</h1>
+        <p className="flow-subtitle">
+          Sesi aktif sebagai <strong>{session.user?.email}</strong>.
+        </p>
+        <div className="flex flex-col gap-3 mt-6">
+          <Link href="/dashboard" className="btn btn-primary auth-submit text-center">
+            Lanjut ke Dashboard
+          </Link>
+        </div>
+      </>
+    );
+  }
 
   return (
     <>
@@ -76,7 +122,7 @@ function LoginFormContent() {
         </div>
       )}
 
-      {error && (
+      {(error || oauthErrorMessage) && (
         <div
           style={{
             padding: "12px 16px",
@@ -90,7 +136,7 @@ function LoginFormContent() {
             color: "#d24a43",
           }}
         >
-          {error}
+          {error || oauthErrorMessage}
         </div>
       )}
 
@@ -135,33 +181,39 @@ function LoginFormContent() {
         <span>atau</span>
       </div>
 
-      <button
-        type="button"
-        className="btn btn-secondary auth-google"
-        id="auth-google"
-        onClick={handleGoogleSignIn}
-        disabled={googleLoading}
-      >
-        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-          <path
-            fill="currentColor"
-            d="M21.6 12.2c0-.6-.1-1.2-.2-1.8H12v3.5h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.2Z"
-          />
-          <path
-            fill="currentColor"
-            d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.7-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22Z"
-          />
-          <path
-            fill="currentColor"
-            d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2L6.4 14Z"
-          />
-          <path
-            fill="currentColor"
-            d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.8-2.8A10 10 0 0 0 3.1 7.4L6.4 10c.8-2.4 3-4.1 5.6-4.1Z"
-          />
-        </svg>
-        <span>{googleLoading ? "Mengarahkan..." : "Lanjut dengan Google"}</span>
-      </button>
+      {googleAvailable ? (
+        <button
+          type="button"
+          className="btn btn-secondary auth-google"
+          id="auth-google"
+          onClick={handleGoogleSignIn}
+          disabled={googleLoading}
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M21.6 12.2c0-.6-.1-1.2-.2-1.8H12v3.5h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.2Z"
+            />
+            <path
+              fill="currentColor"
+              d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.7-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22Z"
+            />
+            <path
+              fill="currentColor"
+              d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2L6.4 14Z"
+            />
+            <path
+              fill="currentColor"
+              d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.8-2.8A10 10 0 0 0 3.1 7.4L6.4 10c.8-2.4 3-4.1 5.6-4.1Z"
+            />
+          </svg>
+          <span>{googleLoading ? "Mengarahkan ke Google..." : "Lanjut dengan Google"}</span>
+        </button>
+      ) : (
+        <p className="text-xs text-center" style={{ color: "var(--ip-muted)" }}>
+          Login Google belum tersedia. Gunakan email &amp; password.
+        </p>
+      )}
 
       <p className="auth-switch">
         <span>Belum punya akun?</span>{" "}

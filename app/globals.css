@@ -3262,6 +3262,22 @@ footer {
   min-height: 100vh;
   background: var(--surface-soft);
 }
+
+/* Tombol dashboard — warna lebih gelap agar tidak terlalu cerah */
+.dashboard-app .bg-emerald-600,
+.admin-app .bg-emerald-600 {
+  background-color: #065f46 !important;
+}
+
+.dashboard-app .hover\:bg-emerald-700:hover,
+.admin-app .hover\:bg-emerald-700:hover {
+  background-color: #064e3b !important;
+}
+
+.dashboard-app .bg-emerald-500,
+.admin-app .bg-emerald-500 {
+  background-color: #047857 !important;
+}
 .client-dashboard-shell {
   display: grid;
   min-height: 100vh;
@@ -5603,15 +5619,23 @@ a.hover\:text-white:hover * {
 /* Force white text inside emerald background buttons and their icons/children */
 .bg-emerald-600,
 .bg-emerald-700,
+.bg-emerald-800,
+.bg-emerald-900,
 .hover\:bg-emerald-600:hover,
-.hover\:bg-emerald-700:hover {
+.hover\:bg-emerald-700:hover,
+.hover\:bg-emerald-800:hover,
+.hover\:bg-emerald-900:hover {
   color: #ffffff !important;
 }
 
 .bg-emerald-600 *,
 .bg-emerald-700 *,
+.bg-emerald-800 *,
+.bg-emerald-900 *,
 .hover\:bg-emerald-600:hover *,
-.hover\:bg-emerald-700:hover * {
+.hover\:bg-emerald-700:hover *,
+.hover\:bg-emerald-800:hover *,
+.hover\:bg-emerald-900:hover * {
   color: #ffffff !important;
 }
 

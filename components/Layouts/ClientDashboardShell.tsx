@@ -74,6 +74,40 @@ export default function ClientDashboardShell({
     currentSites: number;
   }>({ name: "Starter", maxSites: 1, currentSites: 0 });
 
+  // Notification read state
+  const NOTIF_STORAGE_KEY = "ip-notifications-read";
+  const SYSTEM_NOTIFICATIONS = [
+    { id: "welcome", type: "success" as const, title: "Selamat Datang!", getMessage: (plan: string) => `Akun InstanPage Anda aktif dengan Paket ${plan}.` },
+    { id: "domain-setup", type: "info" as const, title: "Setup Domain", getMessage: () => "Selesaikan setup domain untuk performa SEO terbaik." },
+  ];
+  const [readNotifIds, setReadNotifIds] = useState<Set<string>>(new Set());
+
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem(NOTIF_STORAGE_KEY);
+      if (stored) setReadNotifIds(new Set(JSON.parse(stored)));
+    } catch {
+      /* ignore */
+    }
+  }, []);
+
+  const unreadCount = SYSTEM_NOTIFICATIONS.filter((n) => !readNotifIds.has(n.id)).length;
+
+  const markNotifRead = (id: string) => {
+    setReadNotifIds((prev) => {
+      const next = new Set(prev);
+      next.add(id);
+      localStorage.setItem(NOTIF_STORAGE_KEY, JSON.stringify([...next]));
+      return next;
+    });
+  };
+
+  const markAllNotifsRead = () => {
+    const allIds = SYSTEM_NOTIFICATIONS.map((n) => n.id);
+    setReadNotifIds(new Set(allIds));
+    localStorage.setItem(NOTIF_STORAGE_KEY, JSON.stringify(allIds));
+  };
+
   const accountMenuRef = useRef<HTMLDivElement>(null);
   const notifMenuRef = useRef<HTMLDivElement>(null);
 
@@ -372,7 +406,7 @@ export default function ClientDashboardShell({
                 <button
                   type="button"
                   onClick={() => handleNavClick("billing", "/dashboard/billing")}
-                  className="w-full py-2 px-3 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold text-xs rounded-xl shadow-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="w-full py-2 px-3 bg-emerald-800 hover:bg-emerald-900 active:scale-95 text-white font-bold text-xs rounded-xl shadow-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <ArrowUp className="w-3.5 h-3.5" />
                   Tingkatkan Paket
@@ -400,7 +434,7 @@ export default function ClientDashboardShell({
                     </div>
                   </div>
 
-                  <div className="w-8 h-8 rounded-xl bg-emerald-600 group-hover:bg-emerald-700 flex items-center justify-center transition shadow-xs">
+                  <div className="w-8 h-8 rounded-xl bg-emerald-800 group-hover:bg-emerald-900 flex items-center justify-center transition shadow-xs">
                     <ArrowUp className="w-4 h-4 text-white" />
                   </div>
                 </button>
@@ -464,26 +498,58 @@ export default function ClientDashboardShell({
                   aria-label="Notifikasi"
                 >
                   <Bell className="w-4 h-4 text-[var(--ink)]" />
-                  <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-emerald-500 rounded-full" />
+                  {unreadCount > 0 && (
+                    <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-emerald-700 rounded-full" />
+                  )}
                 </button>
 
                 {notifMenuOpen && (
                   <div className="absolute right-0 top-full mt-2 w-72 bg-[var(--surface)] border border-[var(--line)] rounded-2xl shadow-xl p-4 z-50 text-xs space-y-3 animate-in zoom-in-95 duration-150">
                     <div className="flex justify-between items-center border-b border-[var(--line)] pb-2">
                       <strong className="text-[var(--ink)] font-bold">Notifikasi Sistem</strong>
-                      <span className="text-[10px] text-[var(--muted)]">Semua Dibaca</span>
+                      {unreadCount > 0 ? (
+                        <button
+                          type="button"
+                          onClick={markAllNotifsRead}
+                          className="text-[10px] text-emerald-700 dark:text-emerald-400 font-bold hover:underline cursor-pointer"
+                        >
+                          Tandai Semua Dibaca
+                        </button>
+                      ) : (
+                        <span className="text-[10px] text-[var(--muted)]">Semua Dibaca</span>
+                      )}
                     </div>
                     <div className="space-y-2">
-                      <div className="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-900 dark:text-emerald-200 border border-emerald-500/20 flex items-start gap-2">
-                        <Sparkles className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-                        <div>
-                          <strong>Selamat Datang!</strong> Akun InstanPage Anda aktif dengan Paket {activePlan.name}.
-                        </div>
-                      </div>
-                      <div className="p-2.5 rounded-xl bg-[var(--surface-soft)] text-[var(--muted)] border border-[var(--line)] flex items-start gap-2">
-                        <Pin className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
-                        <div>Selesaikan setup domain untuk performa SEO terbaik.</div>
-                      </div>
+                      {SYSTEM_NOTIFICATIONS.map((notif) => {
+                        const isRead = readNotifIds.has(notif.id);
+                        return (
+                          <button
+                            key={notif.id}
+                            type="button"
+                            onClick={() => markNotifRead(notif.id)}
+                            className={`w-full text-left p-2.5 rounded-xl border flex items-start gap-2 transition cursor-pointer ${
+                              isRead
+                                ? "bg-[var(--surface-soft)] text-[var(--muted)] border-[var(--line)]"
+                                : notif.type === "success"
+                                  ? "bg-emerald-500/10 text-emerald-900 dark:text-emerald-200 border-emerald-500/20"
+                                  : "bg-amber-500/10 text-amber-900 dark:text-amber-200 border-amber-500/20"
+                            }`}
+                          >
+                            {notif.type === "success" ? (
+                              <Sparkles className={`w-4 h-4 shrink-0 mt-0.5 ${isRead ? "text-[var(--muted)]" : "text-emerald-600"}`} />
+                            ) : (
+                              <Pin className={`w-4 h-4 shrink-0 mt-0.5 ${isRead ? "text-[var(--muted)]" : "text-amber-500"}`} />
+                            )}
+                            <div>
+                              {!isRead && (
+                                <span className="inline-block w-1.5 h-1.5 bg-emerald-600 rounded-full mr-1.5 align-middle" />
+                              )}
+                              <strong>{notif.title}</strong>{" "}
+                              {notif.getMessage(activePlan.name)}
+                            </div>
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
                 )}
@@ -498,7 +564,7 @@ export default function ClientDashboardShell({
                     setAccountMenuOpen(!accountMenuOpen);
                   }}
                 >
-                  <div className="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-extrabold text-xs shrink-0">
+                  <div className="w-7 h-7 rounded-lg bg-emerald-800 text-white flex items-center justify-center font-extrabold text-xs shrink-0">
                     {session?.user?.name?.[0]?.toUpperCase() || "U"}
                   </div>
                   <span className="hidden sm:inline max-w-[100px] truncate">{session?.user?.name || "User"}</span>
