@@ -4,14 +4,23 @@ import { useState, useEffect } from "react";
 import { useSession } from "next-auth/react";
 import useSWR from "swr";
 
+interface UserSettings {
+  leadNotifEnabled: boolean;
+  hasPassword: boolean;
+  authProviders: string[];
+  deletionRequestedAt: string | null;
+  name: string | null;
+  email: string;
+}
+
 interface UseSettingsProps {
   showToast: (msg: string) => void;
 }
 
 export function useSettings({ showToast }: UseSettingsProps) {
-  const { data: session } = useSession();
+  const { data: session, update: updateSession } = useSession();
 
-  const { data: userSettings, mutate } = useSWR<{ leadNotifEnabled: boolean }>(
+  const { data: userSettings, mutate } = useSWR<UserSettings>(
     session?.user ? "/api/user/settings" : null,
     {
       revalidateOnFocus: false,
@@ -24,46 +33,116 @@ export function useSettings({ showToast }: UseSettingsProps) {
   const [newPassword, setNewPassword] = useState("");
   const [currentPassword, setCurrentPassword] = useState("");
   const [settingsStatus, setSettingsStatus] = useState<string | null>(null);
+  const [settingsError, setSettingsError] = useState(false);
   const [settingsLoading, setSettingsLoading] = useState(false);
+  const [nameLoading, setNameLoading] = useState(false);
   const [leadNotifEnabled, setLeadNotifEnabled] = useState(true);
   const [notifToggleLoading, setNotifToggleLoading] = useState(false);
+  const [hasPassword, setHasPassword] = useState(true);
+  const [authProviders, setAuthProviders] = useState<string[]>([]);
+  const [deletionRequestedAt, setDeletionRequestedAt] = useState<string | null>(null);
+
+  const isOAuthUser = authProviders.includes("google") && !hasPassword;
 
   useEffect(() => {
     if (session?.user) {
-      setProfileName(session.user.name || "");
       setProfileEmail(session.user.email || "");
+      if (!userSettings?.name) {
+        setProfileName(session.user.name || "");
+      }
     }
-  }, [session]);
+  }, [session, userSettings?.name]);
 
   useEffect(() => {
-    if (userSettings?.leadNotifEnabled !== undefined) {
-      setLeadNotifEnabled(userSettings.leadNotifEnabled);
+    if (userSettings) {
+      if (userSettings.name) setProfileName(userSettings.name);
+      if (userSettings.leadNotifEnabled !== undefined) {
+        setLeadNotifEnabled(userSettings.leadNotifEnabled);
+      }
+      setHasPassword(userSettings.hasPassword);
+      setAuthProviders(userSettings.authProviders || []);
+      setDeletionRequestedAt(userSettings.deletionRequestedAt);
     }
   }, [userSettings]);
+
+  const handleUpdateName = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = profileName.trim();
+    if (!trimmed) {
+      showToast("Nama tidak boleh kosong");
+      return;
+    }
+
+    setNameLoading(true);
+    try {
+      const res = await fetch("/api/user/settings", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: trimmed }),
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setProfileName(data.data.name);
+        mutate(data.data, false);
+        await updateSession({ name: data.data.name });
+        showToast("Nama berhasil diperbarui!");
+      } else {
+        showToast(data.error?.message || "Gagal memperbarui nama");
+      }
+    } catch {
+      showToast("Terjadi kesalahan koneksi");
+    } finally {
+      setNameLoading(false);
+    }
+  };
 
   const handleUpdatePassword = async (e: React.FormEvent) => {
     e.preventDefault();
     setSettingsLoading(true);
     setSettingsStatus(null);
+    setSettingsError(false);
+
+    const isGoogleAccount = authProviders.includes("google");
+    const needsCurrentPassword = !isGoogleAccount || hasPassword;
+
     try {
+      const body: { newPassword: string; currentPassword?: string } = { newPassword };
+
+      if (needsCurrentPassword) {
+        if (!currentPassword) {
+          setSettingsStatus("Gagal: Password lama wajib diisi");
+          setSettingsError(true);
+          setSettingsLoading(false);
+          return;
+        }
+        body.currentPassword = currentPassword;
+      }
+
       const res = await fetch("/api/user/password", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ currentPassword, newPassword }),
+        body: JSON.stringify(body),
       });
       const data = await res.json();
       if (res.ok && data.success) {
-        setSettingsStatus("Kata sandi berhasil diperbarui!");
+        const msg =
+          isGoogleAccount && !hasPassword
+            ? "Kata sandi email berhasil diatur!"
+            : "Kata sandi berhasil diperbarui!";
+        setSettingsStatus(msg);
+        setSettingsError(false);
         setCurrentPassword("");
         setNewPassword("");
-        showToast("Kata sandi berhasil diperbarui!");
+        setHasPassword(true);
+        mutate();
+        showToast(msg);
       } else {
-        setSettingsStatus(
-          `Gagal: ${data.error?.message || "Gagal memperbarui kata sandi"}`
-        );
+        setSettingsStatus(`Gagal: ${data.error?.message || "Gagal memperbarui kata sandi"}`);
+        setSettingsError(true);
       }
-    } catch (err) {
+    } catch {
       setSettingsStatus("Gagal: Terjadi kesalahan koneksi");
+      setSettingsError(true);
     } finally {
       setSettingsLoading(false);
     }
@@ -123,19 +202,32 @@ export function useSettings({ showToast }: UseSettingsProps) {
   };
 
   const handleDeleteAccount = async (password: string) => {
-    if (!confirm("PERINGATAN SANGAT PENTING: Apakah Anda yakin ingin mengajukan penghapusan akun secara permanen? Seluruh situs dan data Anda akan terhapus selamanya.")) {
+    if (
+      !confirm(
+        "PERINGATAN SANGAT PENTING: Apakah Anda yakin ingin mengajukan penghapusan akun secara permanen? Seluruh situs dan data Anda akan terhapus selamanya."
+      )
+    ) {
       return false;
     }
     try {
+      const body: { confirmation: boolean; password?: string } = { confirmation: true };
+      if (hasPassword) {
+        body.password = password;
+      }
+
       const res = await fetch("/api/user/delete-request", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ confirmation: true, password }),
+        body: JSON.stringify(body),
       });
       const data = await res.json();
       if (res.ok && data.success) {
+        setDeletionRequestedAt(data.data.deletionRequestedAt);
+        mutate();
         showToast("Permohonan penghapusan akun telah dikirim.");
-        alert("Permohonan penghapusan akun telah diterima. Akun akan dihapus sesuai ketentuan UU PDP.");
+        alert(
+          "Permohonan penghapusan akun telah diterima. Akun akan dihapus sesuai ketentuan UU PDP."
+        );
         return true;
       } else {
         alert(`Gagal: ${data.error?.message || "Gagal mengajukan penghapusan akun"}`);
@@ -150,13 +242,23 @@ export function useSettings({ showToast }: UseSettingsProps) {
 
   return {
     profileName,
+    setProfileName,
     profileEmail,
-    newPassword, setNewPassword,
-    currentPassword, setCurrentPassword,
+    newPassword,
+    setNewPassword,
+    currentPassword,
+    setCurrentPassword,
     settingsStatus,
+    settingsError,
     settingsLoading,
+    nameLoading,
     leadNotifEnabled,
     notifToggleLoading,
+    hasPassword,
+    isOAuthUser,
+    authProviders,
+    deletionRequestedAt,
+    handleUpdateName,
     handleUpdatePassword,
     handleToggleNotif,
     handleExportJSON,
@@ -164,4 +266,3 @@ export function useSettings({ showToast }: UseSettingsProps) {
     handleDeleteAccount,
   };
 }
-

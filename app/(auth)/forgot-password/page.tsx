@@ -93,6 +93,12 @@ export default function ForgotPasswordPage() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && !loading) {
+                  e.preventDefault();
+                  handleSubmit(e as unknown as React.FormEvent);
+                }
+              }}
               placeholder="nama@email.com"
               className="w-full px-3.5 py-2.5 rounded-lg border text-sm focus:outline-none transition-all"
               style={{
@@ -100,6 +106,9 @@ export default function ForgotPasswordPage() {
                 backgroundColor: "var(--ip-surface)",
               }}
             />
+            <p className="text-[10px] mt-1" style={{ color: "var(--ip-muted)" }}>
+              Tekan Enter untuk mengirim
+            </p>
           </div>
 
           <button

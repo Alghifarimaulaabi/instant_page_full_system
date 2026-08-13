@@ -52,6 +52,42 @@ export default function AdminDashboardShell({
   const accountMenuRef = useRef<HTMLDivElement>(null);
   const notifMenuRef = useRef<HTMLDivElement>(null);
 
+  const NOTIF_STORAGE_KEY = "ip-admin-notifications-read";
+  const ADMIN_NOTIFICATIONS = [
+    {
+      id: "superadmin-mode",
+      title: "Mode Superadmin Aktif",
+      message: "Akses penuh ke manajemen user dan moderasi website.",
+    },
+  ];
+  const [readNotifIds, setReadNotifIds] = useState<Set<string>>(new Set());
+
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem(NOTIF_STORAGE_KEY);
+      if (stored) setReadNotifIds(new Set(JSON.parse(stored)));
+    } catch {
+      /* ignore */
+    }
+  }, []);
+
+  const unreadCount = ADMIN_NOTIFICATIONS.filter((n) => !readNotifIds.has(n.id)).length;
+
+  const markNotifRead = (id: string) => {
+    setReadNotifIds((prev) => {
+      const next = new Set(prev);
+      next.add(id);
+      localStorage.setItem(NOTIF_STORAGE_KEY, JSON.stringify([...next]));
+      return next;
+    });
+  };
+
+  const markAllNotifsRead = () => {
+    const allIds = ADMIN_NOTIFICATIONS.map((n) => n.id);
+    setReadNotifIds(new Set(allIds));
+    localStorage.setItem(NOTIF_STORAGE_KEY, JSON.stringify(allIds));
+  };
+
   // Restore sidebar collapse state from localStorage
   useEffect(() => {
     const savedCollapsed = localStorage.getItem("ip-admin-sidebar-collapsed");
@@ -312,22 +348,53 @@ export default function AdminDashboardShell({
                   aria-label="Notifikasi Super Admin"
                 >
                   <Bell className="w-4 h-4 text-[var(--ink)]" />
-                  <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-amber-500 rounded-full" />
+                  {unreadCount > 0 && (
+                    <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-amber-600 rounded-full" />
+                  )}
                 </button>
 
                 {notifMenuOpen && (
                   <div className="absolute right-0 top-full mt-2 w-72 bg-[var(--surface)] border border-[var(--line)] rounded-2xl shadow-xl p-4 z-50 text-xs space-y-3 animate-in zoom-in-95 duration-150">
                     <div className="flex justify-between items-center border-b border-[var(--line)] pb-2">
                       <strong className="text-[var(--ink)] font-bold">Notifikasi Superadmin</strong>
-                      <span className="text-[10px] text-[var(--muted)]">Sistem Log</span>
+                      {unreadCount > 0 ? (
+                        <button
+                          type="button"
+                          onClick={markAllNotifsRead}
+                          className="text-[10px] text-amber-700 dark:text-amber-400 font-bold hover:underline cursor-pointer"
+                        >
+                          Tandai Semua Dibaca
+                        </button>
+                      ) : (
+                        <span className="text-[10px] text-[var(--muted)]">Semua Dibaca</span>
+                      )}
                     </div>
                     <div className="space-y-2">
-                      <div className="p-2.5 rounded-xl bg-amber-500/10 text-amber-900 dark:text-amber-200 border border-amber-500/20 flex items-start gap-2">
-                        <Shield className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
-                        <div>
-                          <strong>Mode Superadmin Aktif</strong> Akses penuh ke manajemen user dan moderasi website.
-                        </div>
-                      </div>
+                      {ADMIN_NOTIFICATIONS.map((notif) => {
+                        const isRead = readNotifIds.has(notif.id);
+                        return (
+                          <button
+                            key={notif.id}
+                            type="button"
+                            onClick={() => markNotifRead(notif.id)}
+                            className={`w-full text-left p-2.5 rounded-xl border flex items-start gap-2 transition cursor-pointer ${
+                              isRead
+                                ? "bg-[var(--surface-soft)] text-[var(--muted)] border-[var(--line)]"
+                                : "bg-amber-500/10 text-amber-900 dark:text-amber-200 border-amber-500/20"
+                            }`}
+                          >
+                            <Shield
+                              className={`w-4 h-4 shrink-0 mt-0.5 ${isRead ? "text-[var(--muted)]" : "text-amber-500"}`}
+                            />
+                            <div>
+                              {!isRead && (
+                                <span className="inline-block w-1.5 h-1.5 bg-amber-500 rounded-full mr-1.5 align-middle" />
+                              )}
+                              <strong>{notif.title}</strong> {notif.message}
+                            </div>
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
                 )}

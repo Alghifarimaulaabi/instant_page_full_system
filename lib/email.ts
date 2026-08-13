@@ -1,4 +1,5 @@
 import crypto from "crypto";
+import nodemailer from "nodemailer";
 
 export interface EmailOptions {
   to: string;
@@ -7,22 +8,48 @@ export interface EmailOptions {
   text?: string;
 }
 
-export async function sendEmail({ to, subject, html, text }: EmailOptions): Promise<boolean> {
-  const smtpHost = process.env.SMTP_HOST;
+function createTransporter() {
+  if (!process.env.SMTP_HOST || !process.env.SMTP_USER || !process.env.SMTP_PASS) {
+    return null;
+  }
 
-  if (smtpHost) {
-    // If SMTP environment variables are configured, log sending action
-    console.log(`[SMTP Email Sent] To: ${to} | Subject: ${subject}`);
-  } else {
-    // Development fallback logger
+  return nodemailer.createTransport({
+    host: process.env.SMTP_HOST,
+    port: parseInt(process.env.SMTP_PORT || "465", 10),
+    secure: process.env.SMTP_SECURE !== "false",
+    auth: {
+      user: process.env.SMTP_USER,
+      pass: process.env.SMTP_PASS,
+    },
+  });
+}
+
+export async function sendEmail({ to, subject, html, text }: EmailOptions): Promise<boolean> {
+  const transporter = createTransporter();
+
+  if (!transporter) {
     console.log("\n==========================================");
     console.log(`[DEV EMAIL SENDER] To: ${to}`);
     console.log(`Subject: ${subject}`);
     console.log(`Body HTML:\n${html}`);
+    if (text) console.log(`Body Text:\n${text}`);
     console.log("==========================================\n");
+    return true;
   }
 
-  return true;
+  try {
+    await transporter.sendMail({
+      from: process.env.SMTP_FROM || `"InstanPage" <${process.env.SMTP_USER}>`,
+      to,
+      subject,
+      html,
+      text,
+    });
+    return true;
+  } catch (error) {
+    console.error("[SMTP Email Error]", error);
+    return false;
+  }
 }
 
 export async function sendPasswordResetEmail(email: string, token: string): Promise<boolean> {
