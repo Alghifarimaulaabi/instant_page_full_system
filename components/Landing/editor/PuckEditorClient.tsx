@@ -528,6 +528,14 @@ export default function PuckEditorClient({
           }}
         />
 
+        {/* Mobile drawer backdrop (visible <sm when panel open) */}
+        {mobilePanelMode !== "canvas" && (
+          <div
+            className="fixed inset-0 bg-black/40 z-[55] sm:hidden backdrop-blur-xs animate-in fade-in duration-200"
+            onClick={() => setMobilePanelMode("canvas")}
+          />
+        )}
+
         {/* Mobile floating panel toggle bar (visible only <sm) */}
         <div className="puck-mobile-panel-bar sm:hidden">
           <button
