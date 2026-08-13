@@ -39,9 +39,12 @@ export interface ActivityLogItem {
 }
 
 export interface ActivePlan {
+  id?: string;
   name: string;
   maxSites: number;
   maxPublishedSites: number;
+  customDomainAllowed?: boolean;
+  leadExportAllowed?: boolean;
 }
 
 export type DashboardView =

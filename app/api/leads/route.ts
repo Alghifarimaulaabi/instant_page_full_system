@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { successResponse, errorResponse } from "@/lib/api-response";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { z } from "zod";
+import { getUserActivePlan } from "@/lib/domain/plans";
 
 // Validasi nomor HP Indonesia — maks 15 digit total
 const PHONE_REGEX = /^(\+?62|0)[8][0-9]{7,12}$/;
@@ -35,6 +36,17 @@ export async function GET(req: NextRequest) {
     const search = searchParams.get("search") || "";
     const page = Math.max(1, parseInt(searchParams.get("page") || "1", 10));
     const pageSize = Math.min(100, Math.max(10, parseInt(searchParams.get("pageSize") || "50", 10)));
+
+    if (format === "csv") {
+      const plan = await getUserActivePlan(session.user.id);
+      if (!plan || !plan.leadExportAllowed) {
+        return errorResponse(
+          "FORBIDDEN",
+          "Fitur Ekspor Data Prospek (CSV) hanya tersedia untuk paket Growth dan Pro. Silakan upgrade paket langganan Anda.",
+          403
+        );
+      }
+    }
 
     const userSites = await prisma.site.findMany({
       where: { userId: session.user.id },

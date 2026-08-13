@@ -53,16 +53,15 @@ export async function POST(
       return authCheck.response;
     }
 
-    // TODO: Aktifkan kembali setelah testing selesai
     // Periksa kuota fitur plan kustom domain
-    // const plan = await getUserActivePlan(authCheck.user!.id);
-    // if (!plan.customDomainAllowed) {
-    //   return errorResponse(
-    //     "FORBIDDEN",
-    //     "Paket langganan Anda saat ini tidak mendukung fitur Custom Domain. Silakan upgrade terlebih dahulu.",
-    //     403
-    //   );
-    // }
+    const plan = await getUserActivePlan(authCheck.user!.id);
+    if (!plan || !plan.customDomainAllowed) {
+      return errorResponse(
+        "FORBIDDEN",
+        "Paket langganan Anda saat ini tidak mendukung fitur Custom Domain. Silakan upgrade ke paket Growth atau Pro terlebih dahulu.",
+        403
+      );
+    }
 
     const body = await req.json().catch(() => ({}));
     const validation = domainSchema.safeParse(body);

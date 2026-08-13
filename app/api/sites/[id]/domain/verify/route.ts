@@ -4,6 +4,8 @@ import { requireSiteOwner } from "@/lib/auth/require-site-owner";
 import { successResponse, errorResponse } from "@/lib/api-response";
 import dns from "dns";
 
+import { getUserActivePlan } from "@/lib/domain/plans";
+
 const dnsPromises = dns.promises;
 
 // POST /api/sites/:id/domain/verify - Verifikasi kepemilikan domain via TXT/CNAME (owner only)
@@ -17,6 +19,15 @@ export async function POST(
 
     if (!authCheck.authorized) {
       return authCheck.response;
+    }
+
+    const plan = await getUserActivePlan(authCheck.user!.id);
+    if (!plan || !plan.customDomainAllowed) {
+      return errorResponse(
+        "FORBIDDEN",
+        "Paket langganan Anda saat ini tidak mendukung fitur Custom Domain. Silakan upgrade ke paket Growth atau Pro terlebih dahulu.",
+        403
+      );
     }
 
     const customDomain = await prisma.customDomain.findUnique({

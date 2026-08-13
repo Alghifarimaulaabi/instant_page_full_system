@@ -52,9 +52,12 @@ export async function GET(req: NextRequest) {
       sites,
       leads,
       activePlan: {
+        id: plan ? plan.id : "starter",
         name: plan ? plan.name : "Belum Berlangganan",
         maxSites: plan ? plan.maxSites : 0,
         maxPublishedSites: plan ? plan.maxPublishedSites : 0,
+        customDomainAllowed: plan ? plan.customDomainAllowed : false,
+        leadExportAllowed: plan ? plan.leadExportAllowed : false,
       },
     });
   } catch (error) {

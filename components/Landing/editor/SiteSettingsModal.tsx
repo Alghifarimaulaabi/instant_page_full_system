@@ -58,7 +58,7 @@ export default function SiteSettingsModal({
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<"seo" | "social" | "domain">("seo");
 
-  // === Custom Domain State ===
+  // === Custom Domain & Plan State ===
   const [domainInput, setDomainInput] = useState("");
   const [domainData, setDomainData] = useState<any>(null);
   const [domainLoading, setDomainLoading] = useState(false);
@@ -66,18 +66,33 @@ export default function SiteSettingsModal({
   const [domainVerifying, setDomainVerifying] = useState(false);
   const [domainMsg, setDomainMsg] = useState<{ type: "success" | "error" | "info"; text: string } | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
+  const [userPlanConfig, setUserPlanConfig] = useState<{ customDomainAllowed: boolean; name: string } | null>(null);
 
-  const fetchDomain = useCallback(async () => {
+  const fetchDomainAndPlan = useCallback(async () => {
     setDomainLoading(true);
     try {
-      const res = await fetch(`/api/sites/${site.id}/domain`);
-      const json = await res.json();
-      if (res.ok && json.data) {
-        setDomainData(json.data);
-        setDomainInput(json.data.domain || "");
+      const [domRes, subRes] = await Promise.all([
+        fetch(`/api/sites/${site.id}/domain`),
+        fetch(`/api/billing/subscription`),
+      ]);
+      const domJson = await domRes.json();
+      const subJson = await subRes.json();
+
+      if (domRes.ok && domJson.data) {
+        setDomainData(domJson.data);
+        setDomainInput(domJson.data.domain || "");
       } else {
         setDomainData(null);
         setDomainInput("");
+      }
+
+      if (subRes.ok && subJson.data?.plan) {
+        setUserPlanConfig({
+          customDomainAllowed: !!subJson.data.plan.customDomainAllowed,
+          name: subJson.data.plan.name || "Starter",
+        });
+      } else {
+        setUserPlanConfig({ customDomainAllowed: false, name: "Starter" });
       }
     } catch {
       setDomainData(null);
@@ -87,8 +102,8 @@ export default function SiteSettingsModal({
   }, [site.id]);
 
   useEffect(() => {
-    if (open) fetchDomain();
-  }, [open, fetchDomain]);
+    if (open) fetchDomainAndPlan();
+  }, [open, fetchDomainAndPlan]);
 
   const handleSaveDomain = async () => {
     setDomainSaving(true);
@@ -481,6 +496,27 @@ export default function SiteSettingsModal({
                 </div>
               ) : (
                 <>
+                  {/* Domain Gating Warning for Starter Plan */}
+                  {userPlanConfig && !userPlanConfig.customDomainAllowed && (
+                    <div className="p-4 rounded-xl border border-amber-500/30 bg-amber-500/10 space-y-2.5">
+                      <div className="flex items-start gap-2.5 text-amber-700 dark:text-amber-300">
+                        <AlertCircle className="w-4 h-4 mt-0.5 shrink-0 text-amber-600" />
+                        <div className="space-y-1">
+                          <h4 className="text-xs font-bold">Fitur Khusus Paket Growth & Pro</h4>
+                          <p className="text-[11px] leading-relaxed text-amber-600 dark:text-amber-400">
+                            Paket Starter Anda saat ini tidak mendukung fitur Custom Domain. Silakan upgrade ke paket Growth atau Pro untuk menghubungkan domain kustom milik Anda.
+                          </p>
+                        </div>
+                      </div>
+                      <a
+                        href="/dashboard/billing"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-lg transition"
+                      >
+                        Upgrade Paket Langganan
+                      </a>
+                    </div>
+                  )}
+
                   {/* Domain Status Badge */}
                   {domainData && (
                     <div className={`flex items-center gap-2 px-3.5 py-2.5 rounded-xl border text-xs font-bold ${
@@ -510,13 +546,13 @@ export default function SiteSettingsModal({
                         value={domainInput}
                         onChange={(e) => setDomainInput(e.target.value)}
                         placeholder="bisnis-saya.com"
-                        disabled={domainData?.status === "active"}
+                        disabled={domainData?.status === "active" || (userPlanConfig !== null && !userPlanConfig.customDomainAllowed)}
                     className="flex-1 px-3.5 py-2.5 text-xs font-medium border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition placeholder:text-[var(--muted)] disabled:opacity-50"
                       />
                       {domainData?.status !== "active" && (
                         <button
                           onClick={handleSaveDomain}
-                          disabled={domainSaving || !domainInput.trim()}
+                          disabled={domainSaving || !domainInput.trim() || (userPlanConfig !== null && !userPlanConfig.customDomainAllowed)}
                           className="px-4 py-2.5 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl transition shadow-xs disabled:opacity-60 flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
                         >
                           {domainSaving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}

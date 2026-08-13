@@ -129,6 +129,7 @@ function DashboardPageInner() {
           onRefresh={fetchLeads}
           onDeleteLead={deleteLead}
           onUpdateLeadStatus={updateLeadStatus}
+          activePlan={activePlan}
         />
       )}
 

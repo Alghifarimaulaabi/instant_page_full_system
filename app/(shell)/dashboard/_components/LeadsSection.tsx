@@ -4,7 +4,7 @@ import React from "react";
 import { Search, RefreshCw, MessageSquare, Trash2, Download } from "lucide-react";
 import Badge, { BadgeVariant } from "@/components/ui/Badge";
 import EmptyState from "@/components/ui/EmptyState";
-import { Lead } from "../_types";
+import { Lead, ActivePlan } from "../_types";
 
 interface LeadsSectionProps {
   leads: Lead[];
@@ -15,6 +15,7 @@ interface LeadsSectionProps {
   onRefresh: () => void;
   onDeleteLead: (id: string) => void;
   onUpdateLeadStatus: (id: string, status: string) => void;
+  activePlan?: ActivePlan;
 }
 
 export default function LeadsSection({
@@ -26,8 +27,13 @@ export default function LeadsSection({
   onRefresh,
   onDeleteLead,
   onUpdateLeadStatus,
+  activePlan,
 }: LeadsSectionProps) {
   const exportCSV = () => {
+    if (activePlan && activePlan.leadExportAllowed === false) {
+      alert("Fitur Ekspor CSV hanya tersedia untuk paket Growth dan Pro. Silakan upgrade paket langganan Anda.");
+      return;
+    }
     const headers = ["ID", "Nama", "Telepon", "Pesan", "Status", "Tanggal"];
     const rows = leads.map((l) => [
       l.id,

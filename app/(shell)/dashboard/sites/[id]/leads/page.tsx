@@ -25,10 +25,24 @@ export default function LeadsPage() {
   const [leads, setLeads] = useState<Lead[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [leadExportAllowed, setLeadExportAllowed] = useState<boolean>(true);
 
   useEffect(() => {
     fetchLeads();
+    fetchSubscription();
   }, [siteId]);
+
+  const fetchSubscription = async () => {
+    try {
+      const res = await fetch("/api/billing/subscription");
+      const json = await res.json();
+      if (res.ok && json.data?.plan) {
+        setLeadExportAllowed(!!json.data.plan.leadExportAllowed);
+      }
+    } catch {
+      // fallback keep state
+    }
+  };
 
   const fetchLeads = async () => {
     setLoading(true);
@@ -83,6 +97,10 @@ export default function LeadsPage() {
   };
 
   const exportCSV = () => {
+    if (!leadExportAllowed) {
+      alert("Fitur Ekspor CSV hanya tersedia untuk paket Growth dan Pro. Silakan upgrade paket langganan Anda.");
+      return;
+    }
     const headers = ["ID", "Nama", "Telepon", "Pesan", "Status", "Tanggal"];
     const rows = leads.map((l) => [
       l.id,
