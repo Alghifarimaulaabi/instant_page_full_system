@@ -611,18 +611,11 @@ export default function ClientDashboardShell({
                       </div>
                     </div>
 
-<<<<<<< HEAD
                     <div className="w-8 h-8 rounded-xl bg-emerald-600 group-hover:bg-emerald-700 flex items-center justify-center transition shadow-xs">
                       <ArrowUp className="w-4 h-4 text-white" />
                     </div>
                   </button>
                 </SidebarTooltip>
-=======
-                  <div className="w-8 h-8 rounded-xl bg-emerald-800 group-hover:bg-emerald-900 flex items-center justify-center transition shadow-xs">
-                    <ArrowUp className="w-4 h-4 text-white" />
-                  </div>
-                </button>
->>>>>>> b5e9870deadbe76120449d78fe0d4a6de1a15038
               </div>
             </div>
           </div>
