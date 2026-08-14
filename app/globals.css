@@ -5735,385 +5735,143 @@ a.hover\:text-white:hover * {
 }
 
 /* ============================================================
-   PUCK EDITOR — MOBILE RESPONSIVE  (≤640px)
-   Scoped strictly to mobile viewports to keep desktop 100% intact.
+   PUCK EDITOR — RESPONSIVE & MOBILE POLISH
+   Scoped strictly to keep desktop 100% intact and mobile flawless.
    ============================================================ */
 
+/* Main editor container layout */
+.puck-editor-wrapper {
+  overflow: hidden !important;
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  flex: 1 1 auto !important;
+  background: #f8fafc;
+}
+
 @media (max-width: 640px) {
-  /* Prevent horizontal scroll on mobile editor page */
+  /* Prevent horizontal bounce on mobile editor */
   body:has(.puck-editor-wrapper) {
     overflow-x: hidden;
   }
 
-  /* Main editor container layout */
-  .puck-editor-wrapper {
-    overflow: hidden !important;
-    position: relative !important;
-    display: flex !important;
-    flex-direction: column !important;
-    height: 100% !important;
-  }
-
-  /* Force Puck's internal layout grid to consume 100% width/height */
+  /* Force Puck's internal layout container to fill available height */
+  .puck-editor-wrapper > div,
   .puck-editor-wrapper [class*="PuckLayout"] {
     height: 100% !important;
     width: 100% !important;
-  }
-
-  .puck-editor-wrapper [class*="PuckLayout-inner"] {
     display: flex !important;
     flex-direction: column !important;
-    height: 100% !important;
-    width: 100% !important;
-    position: relative !important;
     overflow: hidden !important;
   }
 
-  /* Hide Puck's duplicate internal navigation tab bar (Blocks | Outline | Fields) on mobile */
-  .puck-editor-wrapper [class*="PuckLayout-nav"],
+  /* Hide redundant top bar inside Puck on mobile so custom sticky header takes priority */
+  .puck-editor-wrapper [class*="_Header_"],
   .puck-editor-wrapper [class*="PuckHeader"] {
     display: none !important;
   }
 
-  /* Canvas container takes full height and width */
-  .puck-editor-wrapper [class*="PuckCanvas"] {
+  /* Viewport device controls bar (phone/tablet/desktop & zoom) */
+  .puck-editor-wrapper [class*="_PuckCanvas-controls_"],
+  .puck-editor-wrapper [class*="ViewportControls"] {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    padding: 6px 8px !important;
+    background: #ffffff !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    z-index: 20 !important;
+    width: 100% !important;
+  }
+
+  /* Canvas viewport container fills available space smoothly */
+  .puck-editor-wrapper [class*="_PuckCanvas_"] {
     flex: 1 1 auto !important;
     width: 100% !important;
     height: 100% !important;
-    padding: 8px 4px 85px 4px !important;
-    overflow-y: auto !important;
-    overflow-x: hidden !important;
     min-width: 0 !important;
-    background: #f8fafc !important;
+    background: #f1f5f9 !important;
+    padding: 12px 6px !important;
+    overflow: auto !important;
   }
 
-  /* Make Puck canvas frame 100% width on mobile without forced zoom distortion */
-  .puck-editor-wrapper [class*="PuckCanvas-inner"] {
-    width: 100% !important;
-    height: 100% !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-    padding: 0 !important;
-    justify-content: center !important;
-  }
-
-  .puck-editor-wrapper [class*="PuckCanvas-root"] {
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-    position: relative !important;
-    top: 0 !important;
-    left: 0 !important;
-    transform: none !important;
-    margin: 0 auto !important;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.06) !important;
-    outline: none !important;
-    border-radius: 8px !important;
-  }
-
-  /* Touch scrolling on Puck iframe */
+  /* Enable fluid touch pan on iframe */
   .puck-editor-wrapper iframe {
     touch-action: pan-y !important;
     pointer-events: auto !important;
-    max-width: 100% !important;
-    width: 100% !important;
   }
 
-  /* Viewport device toggle controls (phone/tablet/desktop pill at top-right of canvas) */
-  .puck-editor-wrapper [class*="ViewportControls"] {
-    z-index: 30 !important;
-    margin-bottom: 8px !important;
+  /* Puck Mobile Bottom Navigation Bar (Blocks, Outline, Fields) */
+  .puck-editor-wrapper [class*="_Nav_"] {
+    position: relative !important;
+    display: flex !important;
+    background: #ffffff !important;
+    border-top: 1px solid #e2e8f0 !important;
+    box-shadow: 0 -3px 15px rgba(0, 0, 0, 0.06) !important;
+    z-index: 50 !important;
+    padding-bottom: env(safe-area-inset-bottom, 0px) !important;
   }
 
-  /* ── TARGET SPECIFIC SIDEBARS ONLY (Left = Components, Right = Fields/Setting) ── */
-  .puck-editor-wrapper [class*="_Sidebar_"][class*="left"],
-  .puck-editor-wrapper [class*="_Sidebar--left"] {
-    position: fixed !important;
-    inset: auto 0 85px 0 !important;
+  .puck-editor-wrapper [class*="_Nav-list_"] {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-around !important;
+    align-items: center !important;
     width: 100% !important;
-    max-width: 100% !important;
-    height: 65dvh !important;
+    margin: 0 !important;
+    padding: 6px 12px !important;
+    gap: 4px !important;
+  }
+
+  .puck-editor-wrapper [class*="_NavItem_"] {
+    flex: 1 !important;
+    display: flex !important;
+    justify-content: center !important;
+  }
+
+  .puck-editor-wrapper [class*="_NavItem-link_"] {
+    width: 100% !important;
+    max-width: 90px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    padding: 6px 4px !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    color: #64748b !important;
+    border-radius: 10px !important;
+    border: none !important;
+    background: transparent !important;
+    transition: all 0.15s ease !important;
+    -webkit-tap-highlight-color: transparent !important;
+  }
+
+  .puck-editor-wrapper [class*="_NavItem-link_"]:hover {
+    color: #0f172a !important;
+    background: #f8fafc !important;
+  }
+
+  .puck-editor-wrapper [class*="_NavItem--active_"] [class*="_NavItem-link_"] {
+    color: #0284c7 !important;
+    background: #f0f9ff !important;
+    font-weight: 700 !important;
+  }
+
+  .puck-editor-wrapper [class*="_NavItem-linkIcon_"] {
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  /* Drawer sidebars on mobile */
+  .puck-editor-wrapper [class*="_Sidebar_"] {
+    max-height: 70vh !important;
     z-index: 60 !important;
     background: #ffffff !important;
-    border-radius: 20px 20px 0 0 !important;
-    box-shadow: 0 -10px 40px rgba(0,0,0,0.2) !important;
-    border-top: 1px solid #e2e8f0 !important;
-    overflow-y: auto !important;
-    transform: translateY(115%) !important;
-    transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1) !important;
-    pointer-events: none !important;
+    box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.15) !important;
   }
-
-  .puck-editor-wrapper [class*="_Sidebar_"][class*="right"],
-  .puck-editor-wrapper [class*="_Sidebar--right"] {
-    position: fixed !important;
-    inset: auto 0 85px 0 !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    height: 65dvh !important;
-    z-index: 60 !important;
-    background: #ffffff !important;
-    border-radius: 20px 20px 0 0 !important;
-    box-shadow: 0 -10px 40px rgba(0,0,0,0.2) !important;
-    border-top: 1px solid #e2e8f0 !important;
-    overflow-y: auto !important;
-    transform: translateY(115%) !important;
-    transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1) !important;
-    pointer-events: none !important;
-  }
-
-  /* Slide up Left Sidebar when mobilePanelMode = "components" */
-  .puck-editor-wrapper[data-mobile-panel="components"] [class*="_Sidebar_"][class*="left"],
-  .puck-editor-wrapper[data-mobile-panel="components"] [class*="_Sidebar--left"] {
-    transform: translateY(0%) !important;
-    pointer-events: auto !important;
-  }
-
-  /* Slide up Right Sidebar when mobilePanelMode = "fields" */
-  .puck-editor-wrapper[data-mobile-panel="fields"] [class*="_Sidebar_"][class*="right"],
-  .puck-editor-wrapper[data-mobile-panel="fields"] [class*="_Sidebar--right"] {
-    transform: translateY(0%) !important;
-    pointer-events: auto !important;
-  }
-}
-
-/* ── Mobile Bottom Action & Panel Navigation Bars ── */
-.puck-mobile-bar {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 70;
-  background: #ffffff;
-  border-top: 1px solid #e2e8f0;
-  box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-}
-
-.puck-mobile-bar-row {
-  display: flex;
-  align-items: stretch;
-  gap: 8px;
-  padding: 8px 12px;
-}
-
-/* Ghost "Lainnya" button */
-.puck-mobile-bar-btn-ghost {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  padding: 6px 10px;
-  border-radius: 10px;
-  border: 1px solid #e2e8f0;
-  background: #f8fafc;
-  color: #475569;
-  font-size: 10px;
-  font-weight: 600;
-  min-width: 54px;
-  cursor: pointer;
-  transition: background 0.15s;
-  -webkit-tap-highlight-color: transparent;
-}
-.puck-mobile-bar-btn-ghost:active {
-  background: #f1f5f9;
-}
-
-/* Simpan button */
-.puck-mobile-bar-btn-save {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 9px 12px;
-  border-radius: 10px;
-  border: 1px solid #34d399;
-  background: #059669;
-  color: #ffffff;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background 0.15s;
-  -webkit-tap-highlight-color: transparent;
-}
-.puck-mobile-bar-btn-save:active {
-  background: #047857;
-}
-.puck-mobile-bar-btn-save:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-/* Publish button */
-.puck-mobile-bar-btn-publish {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 9px 12px;
-  border-radius: 10px;
-  border: 1px solid #0284c7;
-  background: #0284c7;
-  color: #ffffff;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background 0.15s;
-  -webkit-tap-highlight-color: transparent;
-}
-.puck-mobile-bar-btn-publish:active {
-  background: #0369a1;
-}
-
-/* Republish button */
-.puck-mobile-bar-btn-republish {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 9px 12px;
-  border-radius: 10px;
-  border: 1px solid #bae6fd;
-  background: #f0f9ff;
-  color: #0369a1;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background 0.15s;
-  -webkit-tap-highlight-color: transparent;
-}
-.puck-mobile-bar-btn-republish:active {
-  background: #e0f2fe;
-}
-
-/* More overflow menu (slides up above bar) */
-.puck-mobile-more-menu {
-  position: fixed;
-  bottom: calc(env(safe-area-inset-bottom, 0px) + 95px);
-  left: 12px;
-  right: 12px;
-  z-index: 75;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 16px;
-  box-shadow: 0 -6px 30px rgba(0,0,0,0.14);
-  padding: 8px 0 4px;
-  animation: mobileMenuSlideUp 0.2s cubic-bezier(0.32,0.72,0,1) both;
-}
-
-@keyframes mobileMenuSlideUp {
-  from { opacity: 0; transform: translateY(12px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-.puck-mobile-more-title {
-  font-size: 10px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #94a3b8;
-  padding: 4px 16px 8px;
-}
-
-.puck-mobile-more-item {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 11px 16px;
-  font-size: 13px;
-  font-weight: 600;
-  color: #1e293b;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  text-align: left;
-  transition: background 0.12s;
-  -webkit-tap-highlight-color: transparent;
-}
-.puck-mobile-more-item:active {
-  background: #f8fafc;
-}
-
-.puck-mobile-more-icon {
-  position: relative;
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  background: #f1f5f9;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #475569;
-  flex-shrink: 0;
-}
-
-.puck-more-badge {
-  position: absolute;
-  top: -2px;
-  right: -2px;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #f59e0b;
-  border: 2px solid #ffffff;
-}
-
-.puck-more-warning {
-  margin-left: auto;
-  font-size: 10px;
-  font-weight: 600;
-  color: #d97706;
-  background: #fef3c7;
-  border: 1px solid #fde68a;
-  border-radius: 6px;
-  padding: 2px 7px;
-}
-
-/* Floating Panel Tab Bar (Komponen / Canvas / Setting) */
-.puck-mobile-panel-bar {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 40;
-  display: flex;
-  align-items: stretch;
-  background: #f8fafc;
-  border-top: 1px solid #e2e8f0;
-  box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
-  height: 42px;
-}
-
-.puck-mobile-panel-btn {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  font-size: 11px;
-  font-weight: 600;
-  color: #64748b;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  padding: 0 8px;
-  transition: color 0.15s, background 0.15s;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.puck-mobile-panel-btn.active {
-  color: #0284c7;
-  background: #f0f9ff;
-  border-top: 2px solid #0284c7;
-}
-
-.puck-mobile-panel-btn:active {
-  background: #f1f5f9;
 }
 
 /* Header fixes for small mobile viewports */
