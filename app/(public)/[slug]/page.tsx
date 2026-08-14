@@ -173,16 +173,11 @@ export default async function PublicSlugPage({ params }: PublicPageProps) {
 
   const layoutId = site.layoutId || "petcare";
 
-  // Inject theme CSS server-side — lebih reliable dari client-side useEffect injection
-  // Khusus classic tidak butuh file CSS terpisah (pakai globals.css)
-  const themeCssHref =
-    layoutId !== "classic" ? `/themes/${layoutId}-theme.css` : null;
+  const themeCssHref = `/themes/${layoutId}-theme.css`;
 
   return (
     <>
-      {themeCssHref && (
-        <link rel="stylesheet" href={themeCssHref} precedence="high" />
-      )}
+      <link rel="stylesheet" href={themeCssHref} precedence="high" />
       <PuckRenderClient data={publishedData} layoutId={layoutId} />
       <GlobalLeadModal siteId={site.id} />
     </>

@@ -50,7 +50,7 @@ export const atomicSections: Config["components"] = {
         return (
           <section className="section" style={{ background: bgCss, color: colorCss, padding: "60px 0" }}>
             <div className="container">
-              <div style={{ display: "grid", gridTemplateColumns: gridCols, gap: 30, alignItems: "center" }}>
+              <div className="custom-columns-grid" style={{ display: "grid", gridTemplateColumns: `var(--custom-cols, ${gridCols})`, gap: 30, alignItems: "center" }}>
                 <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
                   {leftImgSrc && <img loading="lazy" decoding="async" src={leftImgSrc} alt="Left Col Image" style={{ borderRadius: 20, maxHeight: 350, objectFit: "contain" }} />}
                   {leftText && (

@@ -140,7 +140,7 @@ export const doctorsSections: Config["components"] = {
               <h2 className="section-title" style={{ textAlign: "center", marginBottom: 50 }}>
                 <InlineText id={componentId} propName="title" value={title} tag="span" />
               </h2>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 24 }}>
+              <div className="doctors-grid" style={{ display: "grid", gridTemplateColumns: "var(--doctors-cols, repeat(4, 1fr))", gap: 24 }}>
                 <div style={{ background: "#ffffff", padding: 24, borderRadius: "24px", textAlign: "center" }}>
                   <img loading="lazy" decoding="async" src="/assets/doctor1.png" alt={doc1Name} style={{ height: 220, objectFit: "contain", margin: "0 auto 16px" }} />
                   <span style={{ background: "var(--primary-gold-light)", color: "var(--primary-gold)", padding: "4px 12px", borderRadius: "50px", fontSize: "0.75rem", fontWeight: 800 }}>

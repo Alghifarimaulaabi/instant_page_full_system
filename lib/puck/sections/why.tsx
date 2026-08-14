@@ -171,7 +171,7 @@ export const whySections: Config["components"] = {
               <h2 className="section-title" style={{ textAlign: "center", marginBottom: 50 }}>
                 <InlineText id={componentId} propName="title" value={title} tag="span" />
               </h2>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 24 }}>
+              <div className="why-features-grid" style={{ display: "grid", gridTemplateColumns: "var(--why-cols, repeat(4, 1fr))", gap: 24 }}>
                 <div style={{ background: "var(--bg-cream)", padding: 28, borderRadius: "24px", textAlign: "center" }}>
                   <div className="capsule-icon orange" style={{ margin: "0 auto 16px", width: 54, height: 54, fontSize: "1.4rem" }}>
                     <i className="fa-solid fa-user-doctor" />

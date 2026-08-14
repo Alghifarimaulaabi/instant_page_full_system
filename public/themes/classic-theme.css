@@ -1315,47 +1315,106 @@ img {
 }
 
 /* ==========================================================================
-   Responsive Breakpoints
+   Responsive Breakpoints — Mobile First
    ========================================================================== */
+
+/* Tablet: 1024px and below */
 @media (max-width: 1024px) {
+  /* Hero: stack columns vertically */
   .hero-grid {
-    grid-template-columns: 1fr;
+    --grid-cols: 1fr;
     text-align: center;
     gap: 30px;
   }
-  
+
   .hero-left, .hero-right {
     align-items: center;
     padding-left: 0;
+    text-align: center;
   }
 
   .hero-description {
     max-width: 500px;
+    text-align: center;
   }
 
+  .hero-cta-group {
+    justify-content: center;
+  }
+
+  .squiggle-doodle {
+    display: none;
+  }
+
+  /* About: stack */
+  .about-grid-container {
+    --about-grid-cols: 1fr;
+  }
+
+  /* Services: 2 cols on tablet */
+  .services-grid {
+    --services-cols: repeat(2, 1fr);
+  }
+
+  .services-cards-grid {
+    --services-cards-cols: repeat(2, 1fr);
+  }
+
+  /* Why: 2 cols on tablet */
+  .why-features-grid {
+    --why-cols: repeat(2, 1fr);
+  }
+
+  /* Doctors: 2 cols on tablet */
+  .doctors-grid {
+    --doctors-cols: repeat(2, 1fr);
+  }
+
+  /* Custom columns: stack */
+  .custom-columns-grid {
+    --custom-cols: 1fr;
+  }
+
+  /* Achievements */
   .achievements-grid {
     grid-template-columns: repeat(3, 1fr);
   }
 
+  /* Passion / Why sections */
   .passion-grid, .why-grid {
     grid-template-columns: 1fr;
     gap: 40px;
   }
 
-  .services-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
+  /* Footer */
   .footer-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
+/* Mobile: 768px and below */
 @media (max-width: 768px) {
+  /* Container padding shrink */
+  .container {
+    padding: 0 20px;
+  }
+
+  /* Section spacing */
   .section {
     padding: 60px 0;
   }
 
+  /* Hero: smaller font */
+  .hero-title-pet, .hero-title-health {
+    font-size: 3rem;
+  }
+
+  .hero-banner-discount {
+    font-size: 1.4rem;
+    text-align: center;
+  }
+
+  /* Nav: mobile hamburger */
   .nav-links {
     display: none;
     position: absolute;
@@ -1376,10 +1435,36 @@ img {
     display: flex;
   }
 
-  .hero-title-pet, .hero-title-health {
-    font-size: 3.8rem;
+  /* Services: 1 col on mobile */
+  .services-grid {
+    --services-cols: 1fr;
   }
 
+  .services-cards-grid {
+    --services-cards-cols: 1fr;
+  }
+
+  /* Why: 1 col on mobile */
+  .why-features-grid {
+    --why-cols: 1fr;
+  }
+
+  /* Doctors: 1 col on mobile */
+  .doctors-grid {
+    --doctors-cols: 1fr;
+  }
+
+  /* Testimonials: 1 col on mobile */
+  .testimonials-grid {
+    --testimonials-cols: 1fr;
+  }
+
+  /* About stats: stack on mobile */
+  .about-stats-grid {
+    --about-stats-cols: 1fr;
+  }
+
+  /* Achievements: 1 col on mobile */
   .achievements-grid {
     grid-template-columns: 1fr;
   }
@@ -1388,18 +1473,7 @@ img {
     border-radius: var(--radius-md);
   }
 
-  .services-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .why-features-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .doctors-grid {
-    grid-template-columns: 1fr;
-  }
-
+  /* Footer */
   .footer-grid {
     grid-template-columns: 1fr;
   }
@@ -1407,6 +1481,51 @@ img {
   .footer-bottom {
     flex-direction: column;
     text-align: center;
+  }
+
+  /* Section title smaller */
+  .section-title {
+    font-size: 1.8rem;
+  }
+
+  /* Achievements card padding */
+  .achievements-card {
+    padding: 28px 20px;
+    border-radius: 24px;
+  }
+
+  .achievements-title {
+    font-size: 1.2rem;
+  }
+}
+
+/* Small phones: 480px and below */
+@media (max-width: 480px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .hero-title-pet, .hero-title-health {
+    font-size: 2.4rem;
+  }
+
+  .hero-banner-discount {
+    font-size: 1.2rem;
+  }
+
+  .hero-cta-group {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .btn {
+    padding: 13px 28px;
+    font-size: 0.9rem;
+  }
+
+  .section-title {
+    font-size: 1.55rem;
   }
 }
 
