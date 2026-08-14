@@ -84,7 +84,7 @@ export const servicesSections: Config["components"] = {
                 </button>
               </div>
 
-              <div style={{ display: "grid", gridTemplateColumns: `repeat(${columnsCount}, 1fr)`, gap: 24 }}>
+              <div className="services-grid" style={{ display: "grid", gridTemplateColumns: `var(--services-cols, repeat(${columnsCount}, 1fr))`, gap: 24 }}>
                 <div className="service-card">
                   <div className="service-icon-wrapper"><i className={`fa-solid ${service1Icon}`} /></div>
                   <h3 className="service-title">
@@ -243,7 +243,7 @@ export const servicesSections: Config["components"] = {
               <h2 className="section-title" style={{ textAlign: "center", marginBottom: 50 }}>
                 <InlineText id={componentId} propName="title" value={title} tag="span" />
               </h2>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 30 }}>
+              <div className="services-cards-grid" style={{ display: "grid", gridTemplateColumns: "var(--services-cards-cols, repeat(3, 1fr))", gap: 30 }}>
                 <div style={{ background: "#ffffff", padding: 32, borderRadius: "28px", border: "1px solid var(--border-dashed)", boxShadow: "var(--shadow-sm)" }}>
                   <i className="fa-solid fa-stethoscope" style={{ fontSize: "2.5rem", color: "var(--primary-gold)", marginBottom: 16 }} />
                   <h3 style={{ fontSize: "1.4rem", fontWeight: 800, marginBottom: 8, color: "var(--dark-brown)" }}>

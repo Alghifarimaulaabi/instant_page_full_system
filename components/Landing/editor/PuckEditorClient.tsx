@@ -17,6 +17,8 @@ import {
   Loader2,
   Search,
   X,
+  Undo2,
+  Redo2,
   MoreHorizontal,
   LayoutTemplate,
   Settings2,
@@ -90,9 +92,63 @@ function PuckIframeWrapper({
     });
   }, [iframeDoc, layoutId]);
 
+  // Inject a no-breakpoint override so the editor preview always renders
+  // the full desktop layout regardless of iframe width / zoom.
+  useEffect(() => {
+    if (!iframeDoc) return;
+    const id = "puck-editor-no-breakpoint";
+    if (iframeDoc.getElementById(id)) return;
+    const style = iframeDoc.createElement("style");
+    style.id = id;
+    style.textContent = `
+      /* Editor: keep desktop grid layout — ignore viewport breakpoints */
+      .hero-grid { --grid-cols: unset !important; }
+      .about-grid-container { --about-grid-cols: unset !important; }
+      .about-stats-grid { --about-stats-cols: unset !important; }
+      .services-grid { --services-cols: unset !important; }
+      .services-cards-grid { --services-cards-cols: unset !important; }
+      .why-features-grid { --why-cols: unset !important; }
+      .doctors-grid { --doctors-cols: unset !important; }
+      .testimonials-grid { --testimonials-cols: unset !important; }
+      .custom-columns-grid { --custom-cols: unset !important; }
+      .hero-left, .hero-right { text-align: unset !important; align-items: unset !important; }
+      .hero-description { text-align: unset !important; }
+      .hero-cta-group { justify-content: unset !important; }
+      .nav-links { display: flex !important; position: static !important; flex-direction: row !important; }
+    `;
+    iframeDoc.head.appendChild(style);
+  }, [iframeDoc]);
+
   return (
-    <div className="puck-site-render public-page" style={{ minHeight: "100vh" }}>
+    <div className="puck-site-render public-page" style={{ minHeight: "100vh", overflow: "visible" }}>
       {children}
+    </div>
+  );
+}
+
+/** Undo/Redo buttons — must live inside <Puck> to access usePuck context. */
+function UndoRedoButtons() {
+  const { history } = usePuck();
+  const canUndo = history?.hasPast ?? false;
+  const canRedo = history?.hasFuture ?? false;
+  return (
+    <div className="flex items-center gap-1">
+      <button
+        onClick={() => history?.back?.()}
+        disabled={!canUndo}
+        title="Undo (Ctrl+Z)"
+        className="flex items-center justify-center w-8 h-8 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-30 disabled:cursor-not-allowed transition-all duration-150 shadow-sm"
+      >
+        <Undo2 className="w-4 h-4 text-slate-600" />
+      </button>
+      <button
+        onClick={() => history?.forward?.()}
+        disabled={!canRedo}
+        title="Redo (Ctrl+Y)"
+        className="flex items-center justify-center w-8 h-8 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-30 disabled:cursor-not-allowed transition-all duration-150 shadow-sm"
+      >
+        <Redo2 className="w-4 h-4 text-slate-600" />
+      </button>
     </div>
   );
 }
@@ -509,17 +565,48 @@ export default function PuckEditorClient({
       )}
 
       {/* Main Puck Editor Area (Isolated from Dark Mode) */}
-      <div
-        className="flex-1 overflow-hidden relative puck-editor-wrapper"
-        data-theme="light"
-        data-mobile-panel={mobilePanelMode}
-      >
+      <div className="flex-1 overflow-hidden relative puck-editor-wrapper" data-theme="light">
+        <style>{`
+          /* ── Hide scrollbars on editor panels without breaking scroll ── */
+          [class*="puck-layout-right"],
+          [class*="PuckLayout"] aside,
+          .Puck-rightSidebar,
+          [class*="puck-layout-left"],
+          [class*="PuckLayout"] > div:first-child aside {
+            scrollbar-width: none !important;       /* Firefox */
+            -ms-overflow-style: none !important;    /* IE/Edge */
+          }
+          [class*="puck-layout-right"]::-webkit-scrollbar,
+          [class*="PuckLayout"] aside::-webkit-scrollbar,
+          .Puck-rightSidebar::-webkit-scrollbar,
+          [class*="puck-layout-left"]::-webkit-scrollbar,
+          [class*="PuckLayout"] > div:first-child aside::-webkit-scrollbar {
+            display: none !important;               /* Chrome/Safari */
+          }
+
+          /* ── Add padding at the bottom of the sidebar form to prevent fields getting stuck ── */
+          .puck-editor aside form,
+          [class*="PuckLayout"] aside form,
+          .Puck-rightSidebar form,
+          [class*="puck-layout-right"] form {
+            padding-bottom: 300px !important;
+          }
+
+          /* ── Ensure iframe wrapper is full-width ── */
+          .puck-site-render.public-page {
+            width: 100%;
+          }
+        `}</style>
         <Puck
           config={config}
           data={data}
           onChange={handlePuckChange}
           overrides={{
-            header: () => <div className="hidden" />,
+            header: () => (
+              <div className="flex items-center gap-2 px-3 py-2 border-b border-slate-200 bg-[#f5f7fa]">
+                <UndoRedoButtons />
+              </div>
+            ),
             iframe: ({ children, document }) => (
               <PuckIframeWrapper document={document} layoutId={layoutId || undefined}>
                 {children}

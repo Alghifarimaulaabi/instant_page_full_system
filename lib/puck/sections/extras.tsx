@@ -30,7 +30,7 @@ export const extrasSections: Config["components"] = {
               <h2 className="section-title" style={{ textAlign: "center", marginBottom: 50 }}>
                 <InlineText id={componentId} propName="title" value={title} tag="span" />
               </h2>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 30 }}>
+              <div className="testimonials-grid" style={{ display: "grid", gridTemplateColumns: "var(--testimonials-cols, 1fr 1fr)", gap: 30 }}>
                 <div style={{ background: "var(--bg-cream)", padding: 32, borderRadius: "28px", border: "1px dashed var(--border-dashed)" }}>
                   <div className="stars" style={{ marginBottom: 14 }}>
                     <i className="fa-solid fa-star" /><i className="fa-solid fa-star" /><i className="fa-solid fa-star" /><i className="fa-solid fa-star" /><i className="fa-solid fa-star" />

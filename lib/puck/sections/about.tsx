@@ -159,7 +159,7 @@ export const aboutSections: Config["components"] = {
         const componentId = id || puck?.id;
         return (
           <section className="section" style={{ background: "var(--bg-cream-darker)", padding: "70px 0" }}>
-            <div className="container" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 50, alignItems: "center" }}>
+            <div className="container about-grid-container" style={{ display: "grid", gridTemplateColumns: "var(--about-grid-cols, 1fr 1fr)", gap: 50, alignItems: "center" }}>
               <div>
                 <span className="section-subtitle">
                   <InlineText id={componentId} propName="subtitle" value={subtitle} tag="span" />
@@ -172,7 +172,7 @@ export const aboutSections: Config["components"] = {
                 </p>
                 <button className="btn btn-primary open-booking-modal">Learn More About Us</button>
               </div>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
+              <div className="about-stats-grid" style={{ display: "grid", gridTemplateColumns: "var(--about-stats-cols, 1fr 1fr)", gap: 20 }}>
                 <div style={{ background: "#ffffff", padding: 30, borderRadius: "24px", textAlign: "center", boxShadow: "var(--shadow-sm)" }}>
                   <div style={{ fontSize: "2.4rem", fontWeight: 900, color: "var(--primary-gold)" }}>
                     <InlineText id={componentId} propName="stat1Val" value={stat1Val} tag="span" />

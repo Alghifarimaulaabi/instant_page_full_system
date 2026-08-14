@@ -64,7 +64,7 @@ export const navbarComponents: Config["components"] = {
 
       return (
         <nav
-          className={`navbar container${scrolled ? " scrolled" : ""}${navOpen ? " nav-open" : ""}`}
+          className={`navbar${scrolled ? " scrolled" : ""}${navOpen ? " nav-open" : ""}`}
         >
           <div className="nav-left-group">
             <a href="#home" className="logo">

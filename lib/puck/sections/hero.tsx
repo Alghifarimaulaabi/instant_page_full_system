@@ -96,13 +96,13 @@ export const heroSections: Config["components"] = {
       }: any) => {
         const componentId = id || puck?.id;
 
-        let gridStyle: React.CSSProperties = { display: "grid", gridTemplateColumns: "1fr 1.1fr 1fr", alignItems: "center", gap: 20 };
+        let gridStyle: React.CSSProperties = { display: "grid", gridTemplateColumns: "var(--grid-cols, 1fr 1.1fr 1fr)", alignItems: "center", gap: 20 };
         if (imagePosition === "left") {
-          gridStyle = { display: "grid", gridTemplateColumns: "1.1fr 1fr 1fr", alignItems: "center", gap: 20 };
+          gridStyle = { display: "grid", gridTemplateColumns: "var(--grid-cols, 1.1fr 1fr 1fr)", alignItems: "center", gap: 20 };
         } else if (imagePosition === "right") {
-          gridStyle = { display: "grid", gridTemplateColumns: "1fr 1fr 1.1fr", alignItems: "center", gap: 20 };
+          gridStyle = { display: "grid", gridTemplateColumns: "var(--grid-cols, 1fr 1fr 1.1fr)", alignItems: "center", gap: 20 };
         } else if (imagePosition === "hidden") {
-          gridStyle = { display: "grid", gridTemplateColumns: "1fr 1fr", alignItems: "center", gap: 40 };
+          gridStyle = { display: "grid", gridTemplateColumns: "var(--grid-cols, 1fr 1fr)", alignItems: "center", gap: 40 };
         }
 
         const alignCss = textAlign === "left" ? "flex-start" : textAlign === "center" ? "center" : "flex-end";
@@ -120,7 +120,7 @@ export const heroSections: Config["components"] = {
               </svg>
             </div>
             <div className="container">
-              <div style={gridStyle}>
+              <div className="hero-grid" style={gridStyle}>
                 {imagePosition === "left" && (
                   <div className="hero-center" style={{ order: -1 }}>
                     <img loading="lazy" decoding="async" src={catImgSrc} alt="Cat VetPet" className="hero-cat-img" />
