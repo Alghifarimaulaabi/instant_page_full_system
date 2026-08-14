@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useCallback, useEffect, useRef } from "react";
-import { Puck, usePuck } from "@puckeditor/core";
+import { Puck } from "@puckeditor/core";
 import type { Data } from "@puckeditor/core";
 import "@puckeditor/core/dist/index.css";
 import {
@@ -17,8 +17,6 @@ import {
   Loader2,
   Search,
   X,
-  Undo2,
-  Redo2,
   MoreHorizontal,
 } from "lucide-react";
 import { config } from "@/lib/puck/config";
@@ -123,32 +121,7 @@ function PuckIframeWrapper({
   );
 }
 
-/** Undo/Redo buttons — must live inside <Puck> to access usePuck context. */
-function UndoRedoButtons() {
-  const { history } = usePuck();
-  const canUndo = history?.hasPast ?? false;
-  const canRedo = history?.hasFuture ?? false;
-  return (
-    <div className="flex items-center gap-1">
-      <button
-        onClick={() => history?.back?.()}
-        disabled={!canUndo}
-        title="Undo (Ctrl+Z)"
-        className="flex items-center justify-center w-8 h-8 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-30 disabled:cursor-not-allowed transition-all duration-150 shadow-sm"
-      >
-        <Undo2 className="w-4 h-4 text-slate-600" />
-      </button>
-      <button
-        onClick={() => history?.forward?.()}
-        disabled={!canRedo}
-        title="Redo (Ctrl+Y)"
-        className="flex items-center justify-center w-8 h-8 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-30 disabled:cursor-not-allowed transition-all duration-150 shadow-sm"
-      >
-        <Redo2 className="w-4 h-4 text-slate-600" />
-      </button>
-    </div>
-  );
-}
+
 
 export default function PuckEditorClient({
   siteId,
@@ -748,11 +721,7 @@ export default function PuckEditorClient({
           data={data}
           onChange={handlePuckChange}
           overrides={{
-            header: () => (
-              <div className="flex items-center gap-2 px-3 py-2 border-b border-slate-200 bg-[#f5f7fa]">
-                <UndoRedoButtons />
-              </div>
-            ),
+            header: () => <></>,
             iframe: ({ children, document }) => (
               <PuckIframeWrapper document={document} layoutId={layoutId || undefined}>
                 {children}

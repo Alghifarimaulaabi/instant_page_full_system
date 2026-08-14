@@ -5750,7 +5750,7 @@ a.hover\:text-white:hover * {
   background: #f8fafc;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   /* Prevent horizontal bounce on mobile editor */
   body:has(.puck-editor-wrapper) {
     overflow-x: hidden;
@@ -5764,9 +5764,10 @@ a.hover\:text-white:hover * {
     display: flex !important;
     flex-direction: column !important;
     overflow: hidden !important;
+    position: relative !important;
   }
 
-  /* Hide redundant top bar inside Puck on mobile so custom sticky header takes priority */
+  /* Hide redundant internal header in Puck on mobile */
   .puck-editor-wrapper [class*="_Header_"],
   .puck-editor-wrapper [class*="PuckHeader"] {
     display: none !important;
@@ -5783,17 +5784,19 @@ a.hover\:text-white:hover * {
     border-bottom: 1px solid #e2e8f0 !important;
     z-index: 20 !important;
     width: 100% !important;
+    flex-shrink: 0 !important;
   }
 
-  /* Canvas viewport container fills available space smoothly */
+  /* Canvas viewport container fills available space directly below top bar */
   .puck-editor-wrapper [class*="_PuckCanvas_"] {
     flex: 1 1 auto !important;
     width: 100% !important;
     height: 100% !important;
     min-width: 0 !important;
     background: #f1f5f9 !important;
-    padding: 12px 6px !important;
+    padding: 8px 4px !important;
     overflow: auto !important;
+    position: relative !important;
   }
 
   /* Enable fluid touch pan on iframe */
@@ -5810,6 +5813,7 @@ a.hover\:text-white:hover * {
     border-top: 1px solid #e2e8f0 !important;
     box-shadow: 0 -3px 15px rgba(0, 0, 0, 0.06) !important;
     z-index: 50 !important;
+    flex-shrink: 0 !important;
     padding-bottom: env(safe-area-inset-bottom, 0px) !important;
   }
 
@@ -5865,12 +5869,26 @@ a.hover\:text-white:hover * {
     height: 20px !important;
   }
 
-  /* Drawer sidebars on mobile */
+  /* Drawer sidebars on mobile (rendered as overlay bottom sheets so they never push canvas) */
   .puck-editor-wrapper [class*="_Sidebar_"] {
-    max-height: 70vh !important;
+    position: fixed !important;
+    bottom: 50px !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 60vh !important;
+    max-height: 60vh !important;
     z-index: 60 !important;
     background: #ffffff !important;
-    box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.15) !important;
+    border-radius: 16px 16px 0 0 !important;
+    border-top: 1px solid #cbd5e1 !important;
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.18) !important;
+    overflow-y: auto !important;
+  }
+
+  .puck-editor-wrapper [class*="_Sidebar_"]:not([class*="_Sidebar--isVisible_"]) {
+    display: none !important;
   }
 }
 
