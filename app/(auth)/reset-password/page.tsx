@@ -58,23 +58,26 @@ function ResetPasswordContent() {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="text-center space-y-2">
-        <h1 className="text-2xl font-bold tracking-tight" style={{ color: "var(--ip-primary)" }}>
-          Atur Ulang Kata Sandi
-        </h1>
-        <p className="text-sm" style={{ color: "var(--ip-muted)" }}>
-          Masukkan kata sandi baru untuk akun Anda
-        </p>
-      </div>
+    <>
+      <span className="eyebrow">Atur Ulang Kata Sandi</span>
+      <h1>Atur Ulang Kata Sandi</h1>
+      <p className="flow-subtitle">
+        Masukkan kata sandi baru untuk akun Anda.
+      </p>
 
       {error && (
         <div
-          className="p-3 rounded-lg text-sm border font-medium"
+          role="alert"
           style={{
-            backgroundColor: "rgba(210, 74, 67, 0.08)",
-            borderColor: "var(--ip-error)",
-            color: "var(--ip-error)",
+            padding: "12px 16px",
+            borderRadius: "10px",
+            fontSize: "14px",
+            fontWeight: 600,
+            marginTop: "16px",
+            marginBottom: "4px",
+            background: "rgba(210,74,67,0.08)",
+            border: "1px solid rgba(210,74,67,0.3)",
+            color: "#d24a43",
           }}
         >
           {error}
@@ -82,114 +85,101 @@ function ResetPasswordContent() {
       )}
 
       {submitted ? (
-        <div className="space-y-4 text-center">
+        <div className="space-y-4 text-center mt-4">
           <div
-            className="p-4 rounded-xl text-sm border font-medium"
             style={{
-              backgroundColor: "rgba(30, 158, 106, 0.08)",
-              borderColor: "var(--ip-success)",
-              color: "var(--ip-success)",
+              padding: "14px 18px",
+              borderRadius: "12px",
+              fontSize: "14px",
+              fontWeight: 500,
+              background: "rgba(16,185,129,0.08)",
+              border: "1px solid rgba(16,185,129,0.3)",
+              color: "#10b981",
+              textAlign: "left",
+              lineHeight: 1.6,
             }}
           >
-            Kata sandi Anda telah berhasil diperbarui.
+            Kata sandi Anda telah berhasil diperbarui. Silakan masuk menggunakan kata sandi baru.
           </div>
-          <Link
-            href="/login"
-            className="inline-block font-semibold text-sm hover:underline"
-            style={{ color: "var(--ip-primary)" }}
-          >
-            Masuk dengan Kata Sandi Baru &rarr;
-          </Link>
+          <div className="pt-2">
+            <Link
+              href="/login"
+              className="btn btn-primary auth-submit inline-block text-center"
+            >
+              Masuk dengan Kata Sandi Baru &rarr;
+            </Link>
+          </div>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form className="auth-form" onSubmit={handleSubmit} noValidate>
           {!emailFromUrl && (
-            <div>
-              <label className="block text-sm font-medium mb-1.5" style={{ color: "var(--ip-foreground)" }}>
-                Alamat Email
-              </label>
+            <label>
+              <span>Alamat Email</span>
               <input
                 type="email"
+                name="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="nama@email.com"
-                className="w-full px-3.5 py-2.5 rounded-lg border text-sm focus:outline-none transition-all"
-                style={{
-                  borderColor: "var(--ip-border)",
-                  backgroundColor: "var(--ip-surface)",
-                }}
               />
-            </div>
+            </label>
           )}
 
           {!tokenFromUrl && (
-            <div>
-              <label className="block text-sm font-medium mb-1.5" style={{ color: "var(--ip-foreground)" }}>
-                Token Reset
-              </label>
+            <label>
+              <span>Token Reset</span>
               <input
                 type="text"
+                name="token"
                 required
                 value={token}
                 onChange={(e) => setToken(e.target.value)}
                 placeholder="Masukkan token reset"
-                className="w-full px-3.5 py-2.5 rounded-lg border text-sm focus:outline-none transition-all"
-                style={{
-                  borderColor: "var(--ip-border)",
-                  backgroundColor: "var(--ip-surface)",
-                }}
               />
-            </div>
+            </label>
           )}
 
-          <div>
-            <label className="block text-sm font-medium mb-1.5" style={{ color: "var(--ip-foreground)" }}>
-              Kata Sandi Baru
-            </label>
+          <label>
+            <span>Kata Sandi Baru</span>
             <PasswordInput
+              variant="auth"
               required
               minLength={6}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full px-3.5 py-2.5 rounded-lg border text-sm focus:outline-none transition-all"
-              style={{
-                borderColor: "var(--ip-border)",
-                backgroundColor: "var(--ip-surface)",
-              }}
             />
-          </div>
+          </label>
 
-          <div>
-            <label className="block text-sm font-medium mb-1.5" style={{ color: "var(--ip-foreground)" }}>
-              Konfirmasi Kata Sandi Baru
-            </label>
+          <label>
+            <span>Konfirmasi Kata Sandi Baru</span>
             <PasswordInput
+              variant="auth"
               required
               minLength={6}
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full px-3.5 py-2.5 rounded-lg border text-sm focus:outline-none transition-all"
-              style={{
-                borderColor: "var(--ip-border)",
-                backgroundColor: "var(--ip-surface)",
-              }}
             />
-          </div>
+          </label>
 
           <button
             type="submit"
+            className="btn btn-primary auth-submit"
             disabled={loading}
-            className="w-full py-3 px-4 rounded-lg font-medium text-sm text-white shadow hover:opacity-95 transition-all disabled:opacity-50 cursor-pointer"
-            style={{ backgroundColor: "var(--ip-primary)" }}
           >
             {loading ? "Memproses..." : "Simpan Kata Sandi Baru"}
           </button>
+
+          <div className="auth-switch text-center">
+            <Link href="/login">
+              &larr; Batal dan Kembali ke Login
+            </Link>
+          </div>
         </form>
       )}
-    </div>
+    </>
   );
 }
 

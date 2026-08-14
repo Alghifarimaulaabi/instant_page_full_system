@@ -39,23 +39,26 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="text-center space-y-2">
-        <h1 className="text-2xl font-bold tracking-tight" style={{ color: "var(--ip-primary)" }}>
-          Lupa Kata Sandi?
-        </h1>
-        <p className="text-sm" style={{ color: "var(--ip-muted)" }}>
-          Masukkan email Anda untuk menerima petunjuk pemulihan kata sandi
-        </p>
-      </div>
+    <>
+      <span className="eyebrow">Pemulihan Akun</span>
+      <h1>Lupa Kata Sandi?</h1>
+      <p className="flow-subtitle">
+        Masukkan email Anda untuk menerima tautan pemulihan kata sandi.
+      </p>
 
       {error && (
         <div
-          className="p-3 rounded-lg text-sm border font-medium"
+          role="alert"
           style={{
-            backgroundColor: "rgba(210, 74, 67, 0.08)",
-            borderColor: "var(--ip-error)",
-            color: "var(--ip-error)",
+            padding: "12px 16px",
+            borderRadius: "10px",
+            fontSize: "14px",
+            fontWeight: 600,
+            marginTop: "16px",
+            marginBottom: "4px",
+            background: "rgba(210,74,67,0.08)",
+            border: "1px solid rgba(210,74,67,0.3)",
+            color: "#d24a43",
           }}
         >
           {error}
@@ -63,74 +66,61 @@ export default function ForgotPasswordPage() {
       )}
 
       {submitted ? (
-        <div className="space-y-4 text-center">
+        <div className="space-y-4 text-center mt-4">
           <div
-            className="p-4 rounded-xl text-sm border font-medium"
             style={{
-              backgroundColor: "rgba(30, 158, 106, 0.08)",
-              borderColor: "var(--ip-success)",
-              color: "var(--ip-success)",
+              padding: "14px 18px",
+              borderRadius: "12px",
+              fontSize: "14px",
+              fontWeight: 500,
+              background: "rgba(16,185,129,0.08)",
+              border: "1px solid rgba(16,185,129,0.3)",
+              color: "#10b981",
+              textAlign: "left",
+              lineHeight: 1.6,
             }}
           >
-            Petunjuk reset kata sandi telah dikirim ke <strong>{email}</strong> jika terdaftar di sistem kami.
+            Petunjuk reset kata sandi telah dikirim ke <strong>{email}</strong> jika email terdaftar di sistem kami.
           </div>
-          <Link
-            href="/login"
-            className="inline-block font-semibold text-sm hover:underline"
-            style={{ color: "var(--ip-primary)" }}
-          >
-            &larr; Kembali ke Halaman Login
-          </Link>
+          <div className="pt-2">
+            <Link
+              href="/login"
+              className="btn btn-primary auth-submit inline-block text-center"
+            >
+              &larr; Kembali ke Halaman Login
+            </Link>
+          </div>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="block text-sm font-medium mb-1.5" style={{ color: "var(--ip-foreground)" }}>
-              Alamat Email
-            </label>
+        <form className="auth-form" onSubmit={handleSubmit} noValidate>
+          <label>
+            <span>Alamat Email</span>
             <input
               type="email"
+              name="email"
+              autoComplete="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" && !loading) {
-                  e.preventDefault();
-                  handleSubmit(e as unknown as React.FormEvent);
-                }
-              }}
               placeholder="nama@email.com"
-              className="w-full px-3.5 py-2.5 rounded-lg border text-sm focus:outline-none transition-all"
-              style={{
-                borderColor: "var(--ip-border)",
-                backgroundColor: "var(--ip-surface)",
-              }}
             />
-            <p className="text-[10px] mt-1" style={{ color: "var(--ip-muted)" }}>
-              Tekan Enter untuk mengirim
-            </p>
-          </div>
+          </label>
 
           <button
             type="submit"
+            className="btn btn-primary auth-submit"
             disabled={loading}
-            className="w-full py-3 px-4 rounded-lg font-medium text-sm text-white shadow hover:opacity-95 transition-all disabled:opacity-50 cursor-pointer"
-            style={{ backgroundColor: "var(--ip-primary)" }}
           >
             {loading ? "Memproses..." : "Kirim Link Pemulihan"}
           </button>
 
-          <div className="text-center pt-2">
-            <Link
-              href="/login"
-              className="text-xs font-semibold hover:underline"
-              style={{ color: "var(--ip-muted)" }}
-            >
-              Kembali ke Login
+          <div className="auth-switch text-center">
+            <Link href="/login">
+              &larr; Kembali ke Login
             </Link>
           </div>
         </form>
       )}
-    </div>
+    </>
   );
 }

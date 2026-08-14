@@ -18,6 +18,18 @@
   --radius: 24px;
   --radius-lg: 34px;
   --container: 1312px;
+
+  /* Aliases for --ip-* tokens */
+  --ip-primary: #12352a;
+  --ip-secondary: #1e9e6a;
+  --ip-accent: #34d399;
+  --ip-background: #fffdf7;
+  --ip-surface: #ffffff;
+  --ip-foreground: #071a17;
+  --ip-muted: #66736f;
+  --ip-border: #dde8e1;
+  --ip-error: #d24a43;
+  --ip-success: #1e9e6a;
 }
 
 [data-theme="dark"] {
@@ -31,6 +43,18 @@
   --forest: #fffdf7;
   --forest-2: #0e2621;
   --shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+
+  /* Aliases for --ip-* tokens in dark mode */
+  --ip-primary: #34d399;
+  --ip-secondary: #10b981;
+  --ip-accent: #34d399;
+  --ip-background: #041411;
+  --ip-surface: #071a17;
+  --ip-foreground: #fffdf7;
+  --ip-muted: #a8b8b2;
+  --ip-border: #21433a;
+  --ip-error: #ef4444;
+  --ip-success: #10b981;
 }
 
 /* Isolation for Puck Editor & Website Canvas to prevent Dark Mode bleeding */

@@ -190,7 +190,7 @@ export default function OverviewSection({
                         href={`/${site.slug}`}
                         target="_blank"
                         rel="noreferrer"
-                        className="p-1.5 rounded-lg border border-[var(--line)] text-[var(--muted)] hover:text-[var(--ink)] bg-[var(--surface)] hover:bg-[var(--line)] transition"
+                        className="p-1.5 rounded-lg border border-[var(--line)] text-[var(--ink)] hover:text-emerald-500 bg-[var(--surface-soft)] hover:bg-[var(--surface)] transition flex items-center justify-center"
                         title="Preview Live"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />

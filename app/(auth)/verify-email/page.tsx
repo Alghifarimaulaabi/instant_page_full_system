@@ -103,11 +103,10 @@ function VerifyEmailContent() {
         </div>
       )}
 
-      <div className="pt-4 flex justify-center gap-3">
+      <div className="pt-4 flex justify-center w-full">
         <Link
           href="/login"
-          className="px-5 py-2.5 rounded-lg text-sm font-semibold text-white shadow hover:opacity-95 transition-all"
-          style={{ backgroundColor: "var(--ip-primary)" }}
+          className="btn btn-primary auth-submit text-center"
         >
           {success ? "Masuk ke Akun Anda" : "Kembali ke Login"}
         </Link>
