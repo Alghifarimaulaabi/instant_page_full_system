@@ -5735,8 +5735,8 @@ a.hover\:text-white:hover * {
 }
 
 /* ============================================================
-   PUCK EDITOR — RESPONSIVE & MOBILE POLISH
-   Scoped strictly to keep desktop 100% intact and mobile flawless.
+   PUCK EDITOR — RESPONSIVE MOBILE SPLIT LAYOUT
+   Top: Canvas Preview | Middle-Bottom: Fields/Blocks/Outline | Bottom: Nav Tabs
    ============================================================ */
 
 /* Main editor container layout */
@@ -5750,15 +5750,13 @@ a.hover\:text-white:hover * {
   background: #f8fafc;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 638px) {
   /* Prevent horizontal bounce on mobile editor */
   body:has(.puck-editor-wrapper) {
     overflow-x: hidden;
   }
 
-  /* Force Puck's internal layout container to fill available height */
-  .puck-editor-wrapper > div,
-  .puck-editor-wrapper [class*="PuckLayout"] {
+  .puck-editor-wrapper {
     height: 100% !important;
     width: 100% !important;
     display: flex !important;
@@ -5767,36 +5765,95 @@ a.hover\:text-white:hover * {
     position: relative !important;
   }
 
+  /* Force Puck root and PuckLayout to fill 100% height */
+  .puck-editor-wrapper > div,
+  .puck-editor-wrapper [class*="PuckLayout_"] {
+    height: 100% !important;
+    width: 100% !important;
+    max-height: 100% !important;
+    overflow: hidden !important;
+  }
+
   /* Hide redundant internal header in Puck on mobile */
   .puck-editor-wrapper [class*="_Header_"],
   .puck-editor-wrapper [class*="PuckHeader"] {
     display: none !important;
   }
 
-  /* Viewport device controls bar (phone/tablet/desktop & zoom) */
+  /* Mobile Grid Layout: Top Canvas -> Middle Panel -> Bottom Nav */
+  .puck-editor-wrapper [class*="PuckLayout-inner_"] {
+    display: grid !important;
+    grid-template-areas:
+      "header"
+      "editor"
+      "left"
+      "right"
+      "sidenav" !important;
+    grid-template-columns: 100% !important;
+    grid-template-rows: 0 1fr 0 0 52px !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    width: 100% !important;
+    overflow: hidden !important;
+    transition: grid-template-rows 0.22s cubic-bezier(0.32, 0.72, 0, 1) !important;
+  }
+
+  /* When Left Sidebar (Blocks / Outline) is active on mobile */
+  .puck-editor-wrapper [class*="PuckLayout--leftSideBarVisible_"] [class*="PuckLayout-inner_"] {
+    grid-template-rows: 0 1fr 45vh 0 52px !important;
+  }
+
+  /* When Left Sidebar is expanded */
+  .puck-editor-wrapper [class*="PuckLayout--leftSideBarVisible_"][class*="PuckLayout--isExpanded_"] [class*="PuckLayout-inner_"] {
+    grid-template-rows: 0 1fr 65vh 0 52px !important;
+  }
+
+  /* When Right Sidebar (Fields / Edit panel) is active on mobile */
+  .puck-editor-wrapper [class*="PuckLayout--rightSideBarVisible_"] [class*="PuckLayout-inner_"] {
+    grid-template-rows: 0 1fr 0 45vh 52px !important;
+  }
+
+  /* When Right Sidebar is expanded */
+  .puck-editor-wrapper [class*="PuckLayout--rightSideBarVisible_"][class*="PuckLayout--isExpanded_"] [class*="PuckLayout-inner_"] {
+    grid-template-rows: 0 1fr 0 65vh 52px !important;
+  }
+
+  /* Canvas viewport area */
+  .puck-editor-wrapper [class*="_PuckCanvas_"] {
+    grid-area: editor !important;
+    width: 100% !important;
+    height: 100% !important;
+    overflow: auto !important;
+    background: #f1f5f9 !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    position: relative !important;
+  }
+
+  /* Viewport Controls at the top of the canvas */
   .puck-editor-wrapper [class*="_PuckCanvas-controls_"],
   .puck-editor-wrapper [class*="ViewportControls"] {
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
     padding: 6px 8px !important;
     background: #ffffff !important;
     border-bottom: 1px solid #e2e8f0 !important;
-    z-index: 20 !important;
-    width: 100% !important;
     flex-shrink: 0 !important;
+    z-index: 10 !important;
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
   }
 
-  /* Canvas viewport container fills available space directly below top bar */
-  .puck-editor-wrapper [class*="_PuckCanvas_"] {
+  /* Canvas preview frame */
+  .puck-editor-wrapper [class*="_PuckCanvas-inner_"] {
     flex: 1 1 auto !important;
-    width: 100% !important;
     height: 100% !important;
-    min-width: 0 !important;
-    background: #f1f5f9 !important;
-    padding: 8px 4px !important;
+    width: 100% !important;
     overflow: auto !important;
-    position: relative !important;
+    display: flex !important;
+    justify-content: center !important;
   }
 
   /* Enable fluid touch pan on iframe */
@@ -5805,15 +5862,57 @@ a.hover\:text-white:hover * {
     pointer-events: auto !important;
   }
 
-  /* Puck Mobile Bottom Navigation Bar (Blocks, Outline, Fields) */
-  .puck-editor-wrapper [class*="_Nav_"] {
-    position: relative !important;
+  /* Left Sidebar (Blocks / Outline) in bottom-to-middle panel */
+  .puck-editor-wrapper [class*="_Sidebar--left_"] {
+    grid-area: left !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    background: #ffffff !important;
+    border-top: 1px solid #cbd5e1 !important;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08) !important;
+    overflow-y: auto !important;
+    position: static !important;
     display: flex !important;
+    z-index: 20 !important;
+  }
+
+  /* Right Sidebar (Fields / Edit panel) in bottom-to-middle panel */
+  .puck-editor-wrapper [class*="_Sidebar--right_"] {
+    grid-area: right !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    background: #ffffff !important;
+    border-top: 1px solid #cbd5e1 !important;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08) !important;
+    overflow-y: auto !important;
+    position: static !important;
+    display: flex !important;
+    z-index: 20 !important;
+  }
+
+  /* Hide sidebars when not active */
+  .puck-editor-wrapper [class*="_Sidebar--left_"]:not([class*="_Sidebar--isVisible_"]) {
+    display: none !important;
+  }
+  .puck-editor-wrapper [class*="_Sidebar--right_"]:not([class*="_Sidebar--isVisible_"]) {
+    display: none !important;
+  }
+
+  /* Puck Mobile Bottom Navigation Bar (`_Nav`) */
+  .puck-editor-wrapper [class*="_PuckLayout-nav_"],
+  .puck-editor-wrapper [class*="_Nav_"] {
+    grid-area: sidenav !important;
+    width: 100% !important;
+    height: 52px !important;
+    min-height: 52px !important;
     background: #ffffff !important;
     border-top: 1px solid #e2e8f0 !important;
-    box-shadow: 0 -3px 15px rgba(0, 0, 0, 0.06) !important;
-    z-index: 50 !important;
-    flex-shrink: 0 !important;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05) !important;
+    z-index: 30 !important;
+    display: flex !important;
+    align-items: center !important;
     padding-bottom: env(safe-area-inset-bottom, 0px) !important;
   }
 
@@ -5823,32 +5922,38 @@ a.hover\:text-white:hover * {
     justify-content: space-around !important;
     align-items: center !important;
     width: 100% !important;
+    height: 100% !important;
     margin: 0 !important;
-    padding: 6px 12px !important;
-    gap: 4px !important;
+    padding: 0 4px !important;
+    list-style: none !important;
   }
 
   .puck-editor-wrapper [class*="_NavItem_"] {
     flex: 1 !important;
     display: flex !important;
     justify-content: center !important;
+    align-items: center !important;
+    height: 100% !important;
   }
 
   .puck-editor-wrapper [class*="_NavItem-link_"] {
     width: 100% !important;
-    max-width: 90px !important;
+    max-width: 80px !important;
+    height: 100% !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
     justify-content: center !important;
-    gap: 3px !important;
-    padding: 6px 4px !important;
+    gap: 2px !important;
+    padding: 4px 2px !important;
     font-size: 11px !important;
     font-weight: 600 !important;
     color: #64748b !important;
-    border-radius: 10px !important;
-    border: none !important;
     background: transparent !important;
+    border: none !important;
+    border-radius: 8px !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
     transition: all 0.15s ease !important;
     -webkit-tap-highlight-color: transparent !important;
   }
@@ -5867,28 +5972,24 @@ a.hover\:text-white:hover * {
   .puck-editor-wrapper [class*="_NavItem-linkIcon_"] {
     width: 20px !important;
     height: 20px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
   }
 
-  /* Drawer sidebars on mobile (rendered as overlay bottom sheets so they never push canvas) */
-  .puck-editor-wrapper [class*="_Sidebar_"] {
-    position: fixed !important;
-    bottom: 50px !important;
-    left: 0 !important;
-    right: 0 !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    height: 60vh !important;
-    max-height: 60vh !important;
-    z-index: 60 !important;
-    background: #ffffff !important;
-    border-radius: 16px 16px 0 0 !important;
-    border-top: 1px solid #cbd5e1 !important;
-    box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.18) !important;
-    overflow-y: auto !important;
+  .puck-editor-wrapper [class*="_NavItem-linkIcon_"] svg {
+    width: 18px !important;
+    height: 18px !important;
   }
 
-  .puck-editor-wrapper [class*="_Sidebar_"]:not([class*="_Sidebar--isVisible_"]) {
-    display: none !important;
+  /* Mobile actions in Nav (expand/collapse toggle) */
+  .puck-editor-wrapper [class*="_Nav-mobileActions_"] {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 8px !important;
+    border-left: 1px solid #e2e8f0 !important;
+    height: 32px !important;
   }
 }
 
