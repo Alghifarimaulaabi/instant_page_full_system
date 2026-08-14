@@ -5476,6 +5476,32 @@ body.pub {
   border-color: var(--accent);
   outline: none;
 }
+.password-input-wrap {
+  position: relative;
+  width: 100%;
+}
+.password-input-wrap input {
+  padding-right: 42px;
+}
+.password-input-toggle {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  border-radius: 6px;
+  line-height: 0;
+}
+.password-input-toggle:hover {
+  color: var(--ink);
+}
 .auth-submit {
   width: 100%;
   margin-top: 6px;

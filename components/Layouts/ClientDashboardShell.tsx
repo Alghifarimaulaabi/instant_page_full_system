@@ -822,7 +822,7 @@ export default function ClientDashboardShell({
                 type="button"
                 onClick={() => {
                   setShowLogoutModal(false);
-                  signOut({ redirectTo: "/login" });
+                  signOut({ redirectTo: "/login?loggedOut=1" });
                 }}
                 className="px-4 py-2 text-xs font-bold rounded-xl text-white bg-rose-600 hover:bg-rose-700 transition cursor-pointer"
               >
