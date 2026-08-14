@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useCallback, useEffect, useRef } from "react";
-import { Puck } from "@puckeditor/core";
+import { Puck, usePuck } from "@puckeditor/core";
 import type { Data } from "@puckeditor/core";
 import "@puckeditor/core/dist/index.css";
 import {
@@ -119,6 +119,29 @@ function PuckIframeWrapper({
       {children}
     </div>
   );
+}
+
+/** Automatically closes sidebars on mobile initial load so the canvas takes 100% space. */
+function MobilePuckInitializer() {
+  const { dispatch } = usePuck();
+  const initializedRef = useRef(false);
+
+  useEffect(() => {
+    if (initializedRef.current) return;
+    initializedRef.current = true;
+
+    if (typeof window !== "undefined" && window.innerWidth < 640) {
+      dispatch({
+        type: "setUi",
+        ui: {
+          leftSideBarVisible: false,
+          rightSideBarVisible: false,
+        },
+      });
+    }
+  }, [dispatch]);
+
+  return null;
 }
 
 
@@ -721,7 +744,7 @@ export default function PuckEditorClient({
           data={data}
           onChange={handlePuckChange}
           overrides={{
-            header: () => <></>,
+            header: () => <MobilePuckInitializer />,
             iframe: ({ children, document }) => (
               <PuckIframeWrapper document={document} layoutId={layoutId || undefined}>
                 {children}

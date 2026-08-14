@@ -5832,18 +5832,68 @@ a.hover\:text-white:hover * {
     position: relative !important;
   }
 
-  /* Viewport Controls (Desktop, Tab, Mobile icons + Resize + Zoom %) at top of canvas */
-  .puck-editor-wrapper [class*="_PuckCanvas-controls_"],
-  .puck-editor-wrapper [class*="ViewportControls"] {
-    padding: 6px 8px !important;
-    background: #ffffff !important;
-    border-bottom: 1px solid #e2e8f0 !important;
-    flex-shrink: 0 !important;
-    z-index: 10 !important;
-    width: 100% !important;
+  /* Viewport Controls Bar: force normal inline toolbar mode (never floating/collapsed button) */
+  .puck-editor-wrapper [class*="_PuckCanvas-controls_"] {
     display: flex !important;
     justify-content: center !important;
     align-items: center !important;
+    padding: 6px 8px !important;
+    background: #ffffff !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    width: 100% !important;
+    min-height: 42px !important;
+    flex-shrink: 0 !important;
+    z-index: 10 !important;
+    position: relative !important;
+  }
+
+  .puck-editor-wrapper [class*="_ViewportControls_"] {
+    position: static !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+    border: none !important;
+  }
+
+  .puck-editor-wrapper [class*="_ViewportControls-toggleButton_"] {
+    display: none !important;
+  }
+
+  .puck-editor-wrapper [class*="_ViewportControls-actions_"],
+  .puck-editor-wrapper [class*="_ViewportControls-actionsInner_"] {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transform: none !important;
+    position: static !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    gap: 4px !important;
+    overflow: visible !important;
+    width: auto !important;
+  }
+
+  .puck-editor-wrapper [class*="_ViewportControls-zoom_"] {
+    display: flex !important;
+    align-items: center !important;
+  }
+
+  .puck-editor-wrapper [class*="_ViewportControls-zoomSelect_"] {
+    display: block !important;
+  }
+
+  .puck-editor-wrapper [class*="_ViewportButton_"],
+  .puck-editor-wrapper [class*="_ViewportButton-inner_"] {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 32px !important;
+    height: 32px !important;
   }
 
   /* Canvas preview frame */
