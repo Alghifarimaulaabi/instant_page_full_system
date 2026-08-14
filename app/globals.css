@@ -5790,7 +5790,7 @@ a.hover\:text-white:hover * {
       "right"
       "sidenav" !important;
     grid-template-columns: 100% !important;
-    grid-template-rows: 0 1fr 0 0 52px !important;
+    grid-template-rows: 0 1fr 0px 0px 52px !important;
     height: 100% !important;
     max-height: 100% !important;
     width: 100% !important;
@@ -5798,24 +5798,24 @@ a.hover\:text-white:hover * {
     transition: grid-template-rows 0.22s cubic-bezier(0.32, 0.72, 0, 1) !important;
   }
 
-  /* When Left Sidebar (Blocks / Outline) is active on mobile */
+  /* When Left Sidebar (Blocks / Outline) is active on mobile -> 45vh */
   .puck-editor-wrapper [class*="PuckLayout--leftSideBarVisible_"] [class*="PuckLayout-inner_"] {
-    grid-template-rows: 0 1fr 45vh 0 52px !important;
+    grid-template-rows: 0 1fr 45vh 0px 52px !important;
   }
 
-  /* When Left Sidebar is expanded */
+  /* When Left Sidebar is expanded -> 70vh */
   .puck-editor-wrapper [class*="PuckLayout--leftSideBarVisible_"][class*="PuckLayout--isExpanded_"] [class*="PuckLayout-inner_"] {
-    grid-template-rows: 0 1fr 65vh 0 52px !important;
+    grid-template-rows: 0 1fr 70vh 0px 52px !important;
   }
 
-  /* When Right Sidebar (Fields / Edit panel) is active on mobile */
+  /* When Right Sidebar (Fields / Edit panel) is active on mobile -> 45vh */
   .puck-editor-wrapper [class*="PuckLayout--rightSideBarVisible_"] [class*="PuckLayout-inner_"] {
-    grid-template-rows: 0 1fr 0 45vh 52px !important;
+    grid-template-rows: 0 1fr 0px 45vh 52px !important;
   }
 
-  /* When Right Sidebar is expanded */
+  /* When Right Sidebar is expanded -> 70vh */
   .puck-editor-wrapper [class*="PuckLayout--rightSideBarVisible_"][class*="PuckLayout--isExpanded_"] [class*="PuckLayout-inner_"] {
-    grid-template-rows: 0 1fr 0 65vh 52px !important;
+    grid-template-rows: 0 1fr 0px 70vh 52px !important;
   }
 
   /* Canvas viewport area */
@@ -5832,7 +5832,7 @@ a.hover\:text-white:hover * {
     position: relative !important;
   }
 
-  /* Viewport Controls at the top of the canvas */
+  /* Viewport Controls (Desktop, Tab, Mobile icons + Resize + Zoom %) at top of canvas */
   .puck-editor-wrapper [class*="_PuckCanvas-controls_"],
   .puck-editor-wrapper [class*="ViewportControls"] {
     padding: 6px 8px !important;
@@ -5862,42 +5862,46 @@ a.hover\:text-white:hover * {
     pointer-events: auto !important;
   }
 
-  /* Left Sidebar (Blocks / Outline) in bottom-to-middle panel */
-  .puck-editor-wrapper [class*="_Sidebar--left_"] {
+  /* By default on mobile, sidebars MUST strictly collapse to 0 height and be hidden */
+  .puck-editor-wrapper [class*="_Sidebar_"] {
+    display: none !important;
+    height: 0 !important;
+    max-height: 0 !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    border: none !important;
+    box-shadow: none !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* Left Sidebar (Blocks / Outline) in bottom-to-middle panel when active */
+  .puck-editor-wrapper [class*="PuckLayout--leftSideBarVisible_"] [class*="_Sidebar--left_"] {
     grid-area: left !important;
-    width: 100% !important;
-    max-width: 100% !important;
+    display: flex !important;
     height: 100% !important;
+    max-height: 100% !important;
+    min-height: 0 !important;
     background: #ffffff !important;
     border-top: 1px solid #cbd5e1 !important;
     box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08) !important;
     overflow-y: auto !important;
-    position: static !important;
-    display: flex !important;
     z-index: 20 !important;
   }
 
-  /* Right Sidebar (Fields / Edit panel) in bottom-to-middle panel */
-  .puck-editor-wrapper [class*="_Sidebar--right_"] {
+  /* Right Sidebar (Fields / Edit panel) in bottom-to-middle panel when active */
+  .puck-editor-wrapper [class*="PuckLayout--rightSideBarVisible_"] [class*="_Sidebar--right_"] {
     grid-area: right !important;
-    width: 100% !important;
-    max-width: 100% !important;
+    display: flex !important;
     height: 100% !important;
+    max-height: 100% !important;
+    min-height: 0 !important;
     background: #ffffff !important;
     border-top: 1px solid #cbd5e1 !important;
     box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08) !important;
     overflow-y: auto !important;
-    position: static !important;
-    display: flex !important;
     z-index: 20 !important;
-  }
-
-  /* Hide sidebars when not active */
-  .puck-editor-wrapper [class*="_Sidebar--left_"]:not([class*="_Sidebar--isVisible_"]) {
-    display: none !important;
-  }
-  .puck-editor-wrapper [class*="_Sidebar--right_"]:not([class*="_Sidebar--isVisible_"]) {
-    display: none !important;
   }
 
   /* Puck Mobile Bottom Navigation Bar (`_Nav`) */
