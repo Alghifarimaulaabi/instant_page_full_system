@@ -58,31 +58,27 @@ export async function POST(req: Request) {
       if (!password) {
         return errorResponse(
           "PASSWORD_REQUIRED",
-          "Password diperlukan untuk mengkonfirmasi penghapusan akun",
+          "Kata sandi diperlukan untuk mengonfirmasi penghapusan akun",
           400
         );
       }
 
       const isMatch = await bcrypt.compare(password, user.passwordHash);
       if (!isMatch) {
-        return errorResponse("WRONG_PASSWORD", "Password tidak cocok", 400);
+        return errorResponse("WRONG_PASSWORD", "Kata sandi yang Anda masukkan salah", 400);
       }
     }
 
-    // Tandai akun untuk penghapusan
-    await prisma.user.update({
+    // Hapus user dan seluruh data terkait secara permanen via cascade
+    await prisma.user.delete({
       where: { id: userId },
-      data: { deletionRequestedAt: new Date() },
     });
 
-    await logActivity(userId, "REQUEST_ACCOUNT_DELETION");
-
     return successResponse({
-      deletionRequestedAt: new Date().toISOString(),
-      message: "Permohonan penghapusan akun telah diterima. Akun akan dihapus sesuai ketentuan UU PDP.",
+      message: "Akun Anda telah berhasil dihapus secara permanen.",
     });
   } catch (error) {
     console.error("POST /api/user/delete-request error:", error);
-    return errorResponse("SERVER_ERROR", "Gagal memproses permohonan penghapusan", 500);
+    return errorResponse("SERVER_ERROR", "Gagal memproses penghapusan akun", 500);
   }
 }

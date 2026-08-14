@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { Settings, Lock, Bell, BellOff, Loader2, User, Trash2, AlertTriangle } from "lucide-react";
 import PasswordInput from "@/components/ui/PasswordInput";
+import Modal from "@/components/ui/Modal";
 
 const SETTINGS_PASSWORD_CLASS =
   "w-full px-3 py-2 border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] rounded-xl outline-hidden focus:border-emerald-700";
@@ -20,7 +21,7 @@ interface SettingsSectionProps {
   notifToggleLoading: boolean;
   hasPassword: boolean;
   authProviders: string[];
-  deletionRequestedAt: string | null;
+  deletionRequestedAt?: string | null;
   onProfileNameChange: (val: string) => void;
   onNewPasswordChange: (val: string) => void;
   onCurrentPasswordChange: (val: string) => void;
@@ -48,7 +49,6 @@ export default function SettingsSection({
   notifToggleLoading,
   hasPassword,
   authProviders,
-  deletionRequestedAt,
   onProfileNameChange,
   onNewPasswordChange,
   onCurrentPasswordChange,
@@ -60,6 +60,29 @@ export default function SettingsSection({
   onDeleteAccount,
 }: SettingsSectionProps) {
   const [deletePassword, setDeletePassword] = useState("");
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [deleteLoading, setDeleteLoading] = useState(false);
+
+  const handleOpenDeleteModal = (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    if (hasPassword && !deletePassword.trim()) {
+      alert("Silakan masukkan kata sandi Anda terlebih dahulu.");
+      return;
+    }
+    setShowDeleteModal(true);
+  };
+
+  const handleConfirmDelete = async () => {
+    setDeleteLoading(true);
+    try {
+      const success = await onDeleteAccount(deletePassword);
+      if (!success) {
+        setDeleteLoading(false);
+      }
+    } catch {
+      setDeleteLoading(false);
+    }
+  };
 
   return (
     <section className="space-y-6 max-w-3xl animate-in fade-in duration-200">
@@ -309,89 +332,121 @@ export default function SettingsSection({
 
           {/* Account Deletion */}
           <div className="p-4 border border-rose-500/20 rounded-xl bg-rose-500/5 space-y-3">
-            <h5 className="text-[11px] font-bold text-rose-600 flex items-center gap-1.5">
+            <h5 className="text-[11px] font-bold text-rose-600 dark:text-rose-400 flex items-center gap-1.5">
               <Trash2 className="w-3.5 h-3.5" />
-              Ajukan Penghapusan Akun
+              Hapus Akun Permanen
             </h5>
 
-            {deletionRequestedAt ? (
-              <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-[11px] text-amber-800 dark:text-amber-200 flex items-start gap-2">
-                <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
-                <div>
-                  <strong>Permohonan penghapusan sudah diajukan</strong> pada{" "}
-                  {new Date(deletionRequestedAt).toLocaleDateString("id-ID", {
-                    day: "numeric",
-                    month: "long",
-                    year: "numeric",
-                  })}
-                  . Tim kami akan memproses sesuai ketentuan UU PDP.
-                </div>
-              </div>
-            ) : (
-              <>
-                <div className="text-[10px] text-[var(--muted)] space-y-1.5 bg-[var(--surface)] border border-[var(--line)] rounded-lg p-3">
-                  <p className="font-bold text-[var(--ink)]">Cara mengajukan penghapusan akun:</p>
-                  <ol className="list-decimal list-inside space-y-1">
-                    <li>Pastikan Anda sudah mengekspor data penting (JSON/CSV) jika diperlukan.</li>
-                    {hasPassword ? (
-                      <li>
-                        Masukkan <strong>kata sandi akun Anda</strong> di kolom konfirmasi di bawah
-                        untuk memverifikasi identitas.
-                      </li>
-                    ) : (
-                      <li>
-                        Karena Anda login via Google, <strong>tidak perlu memasukkan kata sandi</strong>.
-                        Cukup klik tombol ajukan penghapusan.
-                      </li>
-                    )}
-                    <li>
-                      Klik <strong>&quot;Ajukan Penghapusan Akun&quot;</strong> dan konfirmasi
-                      dialog peringatan.
-                    </li>
-                    <li>
-                      Akun dan seluruh data (situs, prospek, media) akan dihapus permanen setelah
-                      proses verifikasi.
-                    </li>
-                  </ol>
-                </div>
+            <div className="text-[10px] text-[var(--muted)] space-y-1.5 bg-[var(--surface)] border border-[var(--line)] rounded-lg p-3">
+              <p className="font-bold text-[var(--ink)]">Ketentuan penghapusan akun:</p>
+              <ol className="list-decimal list-inside space-y-1">
+                <li>Pastikan Anda sudah mengekspor data penting (JSON/CSV) terlebih dahulu.</li>
+                {hasPassword ? (
+                  <li>
+                    Masukkan <strong>kata sandi akun Anda</strong> untuk verifikasi keamanan.
+                  </li>
+                ) : (
+                  <li>
+                    Karena Anda login via Google, <strong>tidak perlu memasukkan kata sandi</strong>.
+                  </li>
+                )}
+                <li>
+                  Klik tombol <strong>&quot;Hapus Akun&quot;</strong>, lalu konfirmasi peringatan.
+                </li>
+                <li>
+                  Akun dan seluruh data akan langsung <strong>dihapus permanen</strong> dan Anda akan dialihkan ke halaman login.
+                </li>
+              </ol>
+            </div>
 
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 max-w-md">
-                  {hasPassword && (
-                    <div className="flex-1 min-w-0">
-                      <PasswordInput
-                        value={deletePassword}
-                        onChange={(e) => setDeletePassword(e.target.value)}
-                        onKeyDown={(e) => {
-                          if (e.key === "Enter") {
-                            e.preventDefault();
-                            if (deletePassword) onDeleteAccount(deletePassword);
-                          }
-                        }}
-                        placeholder="Konfirmasi kata sandi Anda"
-                        className="px-3 py-1.5 text-[11px] border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] rounded-lg outline-hidden focus:border-rose-500 w-full"
-                      />
-                    </div>
-                  )}
-                  <button
-                    type="button"
-                    onClick={async () => {
-                      if (hasPassword && !deletePassword) {
-                        alert("Masukkan kata sandi Anda untuk konfirmasi penghapusan akun.");
-                        return;
-                      }
-                      const success = await onDeleteAccount(deletePassword);
-                      if (success) setDeletePassword("");
-                    }}
-                    className="px-4 py-1.5 bg-rose-700 hover:bg-rose-800 text-white font-bold text-[10px] rounded-lg transition cursor-pointer"
-                  >
-                    Ajukan Penghapusan Akun
-                  </button>
+            <form onSubmit={handleOpenDeleteModal} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 max-w-md">
+              {hasPassword && (
+                <div className="flex-1 min-w-0">
+                  <PasswordInput
+                    value={deletePassword}
+                    onChange={(e) => setDeletePassword(e.target.value)}
+                    placeholder="Masukkan kata sandi Anda"
+                    className="px-3 py-1.5 text-[11px] border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] rounded-lg outline-hidden focus:border-rose-500 w-full"
+                  />
                 </div>
-              </>
-            )}
+              )}
+              <button
+                type="submit"
+                className="px-4 py-2 bg-rose-600 hover:bg-rose-700 active:scale-95 text-white font-bold text-xs rounded-xl transition cursor-pointer flex items-center justify-center gap-1.5 shadow-xs"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+                <span>Hapus Akun</span>
+              </button>
+            </form>
           </div>
         </div>
       </div>
+
+      {/* PERINGATAN MODAL KONFIRMASI PENGHAPUSAN AKUN */}
+      <Modal
+        isOpen={showDeleteModal}
+        onClose={() => !deleteLoading && setShowDeleteModal(false)}
+        maxWidth="md"
+        title={
+          <span className="flex items-center gap-2 text-rose-600 dark:text-rose-400">
+            <AlertTriangle className="w-5 h-5 text-rose-600" />
+            Konfirmasi Hapus Akun Permanen
+          </span>
+        }
+        footer={
+          <div className="flex items-center justify-end gap-2.5 w-full">
+            <button
+              type="button"
+              disabled={deleteLoading}
+              onClick={() => setShowDeleteModal(false)}
+              className="px-4 py-2 border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] hover:bg-[var(--surface-soft)] text-xs font-bold rounded-xl transition cursor-pointer disabled:opacity-50"
+            >
+              Batal
+            </button>
+            <button
+              type="button"
+              disabled={deleteLoading}
+              onClick={handleConfirmDelete}
+              className="px-4 py-2 bg-rose-600 hover:bg-rose-700 active:scale-95 text-white font-bold text-xs rounded-xl transition cursor-pointer flex items-center gap-1.5 shadow-md disabled:opacity-50"
+            >
+              {deleteLoading ? (
+                <>
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  <span>Menghapus Akun...</span>
+                </>
+              ) : (
+                <>
+                  <Trash2 className="w-3.5 h-3.5" />
+                  <span>Ya, Hapus Akun Sekarang</span>
+                </>
+              )}
+            </button>
+          </div>
+        }
+      >
+        <div className="space-y-4">
+          <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-900 dark:text-rose-200 text-xs leading-relaxed space-y-2">
+            <p className="font-extrabold text-sm text-rose-700 dark:text-rose-300">
+              ⚠️ PERINGATAN: Tindakan ini bersifat permanen dan tidak dapat dibatalkan!
+            </p>
+            <p>
+              Apakah Anda yakin ingin menghapus akun Anda? Seluruh data yang terkait akan langsung dihapus selamanya:
+            </p>
+            <ul className="list-disc list-inside space-y-1 pl-1 font-medium">
+              <li>Semua Landing Page &amp; domain yang Anda buat</li>
+              <li>Seluruh daftar kontak prospek / formulir leads</li>
+              <li>File media, gambar, dan aset yang telah diunggah</li>
+              <li>Langganan, riwayat tagihan, dan sesi akun Anda</li>
+            </ul>
+          </div>
+
+          <p className="text-xs text-[var(--muted)]">
+            {hasPassword
+              ? "Setelah Anda mengonfirmasi, akun akan langsung dihapus dan Anda akan dialihkan ke halaman login."
+              : "Akun login Google Anda akan diputus dan seluruh data dihapus secara permanen."}
+          </p>
+        </div>
+      </Modal>
     </section>
   );
 }

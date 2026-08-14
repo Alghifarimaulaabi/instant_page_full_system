@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useSession } from "next-auth/react";
+import { useSession, signOut } from "next-auth/react";
 import useSWR from "swr";
 
 interface UserSettings {
@@ -202,13 +202,6 @@ export function useSettings({ showToast }: UseSettingsProps) {
   };
 
   const handleDeleteAccount = async (password: string) => {
-    if (
-      !confirm(
-        "PERINGATAN SANGAT PENTING: Apakah Anda yakin ingin mengajukan penghapusan akun secara permanen? Seluruh situs dan data Anda akan terhapus selamanya."
-      )
-    ) {
-      return false;
-    }
     try {
       const body: { confirmation: boolean; password?: string } = { confirmation: true };
       if (hasPassword) {
@@ -222,20 +215,20 @@ export function useSettings({ showToast }: UseSettingsProps) {
       });
       const data = await res.json();
       if (res.ok && data.success) {
-        setDeletionRequestedAt(data.data.deletionRequestedAt);
-        mutate();
-        showToast("Permohonan penghapusan akun telah dikirim.");
-        alert(
-          "Permohonan penghapusan akun telah diterima. Akun akan dihapus sesuai ketentuan UU PDP."
-        );
+        showToast("Akun berhasil dihapus. Mengalihkan ke halaman login...");
+        try {
+          await signOut({ redirect: true, callbackUrl: "/login?message=Akun+Anda+telah+berhasil+dihapus." });
+        } catch {
+          window.location.href = "/login?message=Akun+Anda+telah+berhasil+dihapus.";
+        }
         return true;
       } else {
-        alert(`Gagal: ${data.error?.message || "Gagal mengajukan penghapusan akun"}`);
+        alert(`Gagal menghapus akun: ${data.error?.message || "Kata sandi salah atau terjadi kesalahan."}`);
         return false;
       }
     } catch (err) {
       console.error(err);
-      alert("Terjadi kesalahan koneksi saat mengajukan penghapusan.");
+      alert("Terjadi kesalahan koneksi saat menghapus akun.");
       return false;
     }
   };
