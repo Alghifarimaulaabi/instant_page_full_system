@@ -6,7 +6,7 @@ import { successResponse, errorResponse } from "@/lib/api-response";
 import { logActivity } from "@/lib/activity-logger";
 
 const updatePasswordSchema = z.object({
-  currentPassword: z.string().min(1, "Password lama wajib diisi"),
+  currentPassword: z.string().optional(),
   newPassword: z.string().min(8, "Password baru minimal 8 karakter"),
 });
 
@@ -38,18 +38,19 @@ export async function PATCH(req: Request) {
       select: { passwordHash: true },
     });
 
-    if (!user?.passwordHash) {
-      return errorResponse(
-        "NO_PASSWORD",
-        "Akun ini menggunakan OAuth dan tidak memiliki password. Silakan set password terlebih dahulu.",
-        400
-      );
-    }
+    if (user?.passwordHash) {
+      if (!currentPassword) {
+        return errorResponse(
+          "CURRENT_PASSWORD_REQUIRED",
+          "Password lama wajib diisi",
+          400
+        );
+      }
 
-    // Verifikasi password lama
-    const isMatch = await bcrypt.compare(currentPassword, user.passwordHash);
-    if (!isMatch) {
-      return errorResponse("WRONG_PASSWORD", "Password lama tidak cocok", 400);
+      const isMatch = await bcrypt.compare(currentPassword, user.passwordHash);
+      if (!isMatch) {
+        return errorResponse("WRONG_PASSWORD", "Password lama tidak cocok", 400);
+      }
     }
 
     // Hash dan simpan password baru

@@ -12,12 +12,26 @@ export async function GET(_req: NextRequest) {
 
   const user = await prisma.user.findUnique({
     where: { id: session.user.id },
-    select: { leadNotifEnabled: true, phone: true, name: true, email: true },
+    select: {
+      leadNotifEnabled: true,
+      phone: true,
+      name: true,
+      email: true,
+      passwordHash: true,
+      deletionRequestedAt: true,
+      accounts: { select: { provider: true } },
+    },
   });
 
   if (!user) return errorResponse("NOT_FOUND", "User tidak ditemukan", 404);
 
-  return successResponse(user);
+  const { passwordHash, accounts, ...rest } = user;
+
+  return successResponse({
+    ...rest,
+    hasPassword: !!passwordHash,
+    authProviders: accounts.map((a) => a.provider),
+  });
 }
 
 // PATCH /api/user/settings - Toggle notification or update settings
@@ -47,8 +61,22 @@ export async function PATCH(req: NextRequest) {
   const updated = await prisma.user.update({
     where: { id: session.user.id },
     data: updateData,
-    select: { leadNotifEnabled: true, phone: true, name: true, email: true },
+    select: {
+      leadNotifEnabled: true,
+      phone: true,
+      name: true,
+      email: true,
+      passwordHash: true,
+      deletionRequestedAt: true,
+      accounts: { select: { provider: true } },
+    },
   });
 
-  return successResponse(updated);
+  const { passwordHash, accounts, ...rest } = updated;
+
+  return successResponse({
+    ...rest,
+    hasPassword: !!passwordHash,
+    authProviders: accounts.map((a) => a.provider),
+  });
 }
