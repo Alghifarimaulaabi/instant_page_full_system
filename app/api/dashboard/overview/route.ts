@@ -13,7 +13,7 @@ export async function GET(req: NextRequest) {
 
     const userId = session.user.id;
 
-    // Fetch sites, leads, and subscription in parallel with Promise.all
+    // 1. Fetch core data: sites and active subscription plan
     const [sites, plan] = await Promise.all([
       prisma.site.findMany({
         where: { userId },
@@ -38,26 +38,38 @@ export async function GET(req: NextRequest) {
         },
         orderBy: { updatedAt: "desc" },
       }),
-      getUserActivePlan(userId),
+      getUserActivePlan(userId).catch(() => null),
     ]);
 
-    // Derive siteIds from existing sites result
     const siteIds = sites.map((s) => s.id);
 
-    const todayDate = new Date();
-    const todayMidnight = new Date(Date.UTC(todayDate.getUTCFullYear(), todayDate.getUTCMonth(), todayDate.getUTCDate()));
+    // 2. Fetch leads (safely)
+    let leads: any[] = [];
+    if (siteIds.length > 0) {
+      try {
+        leads = await prisma.lead.findMany({
+          where: { siteId: { in: siteIds } },
+          include: {
+            site: { select: { title: true, slug: true } },
+          },
+          orderBy: { createdAt: "desc" },
+          take: 100,
+        });
+      } catch (leadsError) {
+        console.error("[DASHBOARD_LEADS_FETCH_ERROR]", leadsError);
+      }
+    }
 
-    // Fetch leads, overall analytics sum, and today's analytics in parallel
-    const [leads, analyticsAgg, todayAnalytics] = siteIds.length > 0
-      ? await Promise.all([
-          prisma.lead.findMany({
-            where: { siteId: { in: siteIds } },
-            include: {
-              site: { select: { title: true, slug: true } },
-            },
-            orderBy: { createdAt: "desc" },
-            take: 100,
-          }),
+    // 3. Fetch analytics (safely isolated so missing analytics tables will never break sites/leads)
+    const analyticsMap = new Map<string, { views: number; visitors: number }>();
+    const todayAnalyticsMap = new Map<string, { views: number; visitors: number }>();
+
+    if (siteIds.length > 0) {
+      try {
+        const todayDate = new Date();
+        const todayMidnight = new Date(Date.UTC(todayDate.getUTCFullYear(), todayDate.getUTCMonth(), todayDate.getUTCDate()));
+
+        const [analyticsAgg, todayAnalytics] = await Promise.all([
           prisma.siteAnalyticsDaily.groupBy({
             by: ["siteId"],
             where: { siteId: { in: siteIds } },
@@ -77,26 +89,28 @@ export async function GET(req: NextRequest) {
               visitors: true,
             },
           }),
-        ])
-      : [[], [], []];
+        ]);
 
-    // Build analytics lookup maps for fast O(1) enrichment
-    const analyticsMap = new Map<string, { views: number; visitors: number }>();
-    for (const agg of analyticsAgg) {
-      analyticsMap.set(agg.siteId, {
-        views: agg._sum.views || 0,
-        visitors: agg._sum.visitors || 0,
-      });
+        for (const agg of analyticsAgg) {
+          analyticsMap.set(agg.siteId, {
+            views: agg._sum.views || 0,
+            visitors: agg._sum.visitors || 0,
+          });
+        }
+
+        for (const item of todayAnalytics) {
+          todayAnalyticsMap.set(item.siteId, {
+            views: item.views || 0,
+            visitors: item.visitors || 0,
+          });
+        }
+      } catch (analyticsError) {
+        // Graceful fallback if analytics table has not been migrated yet in production
+        console.warn("[DASHBOARD_ANALYTICS_FALLBACK] Analytics table not ready or error:", analyticsError);
+      }
     }
 
-    const todayAnalyticsMap = new Map<string, { views: number; visitors: number }>();
-    for (const item of todayAnalytics) {
-      todayAnalyticsMap.set(item.siteId, {
-        views: item.views || 0,
-        visitors: item.visitors || 0,
-      });
-    }
-
+    // 4. Enrich sites with analytics
     const sitesWithAnalytics = sites.map((site) => ({
       ...site,
       analytics: {
@@ -120,7 +134,7 @@ export async function GET(req: NextRequest) {
       },
     });
   } catch (error) {
-    console.error("[GET_DASHBOARD_OVERVIEW_ERROR]", error);
+    console.error("[GET_DASHBOARD_OVERVIEW_CRITICAL_ERROR]", error);
     return errorResponse("SERVER_ERROR", "Gagal mengambil data dashboard", 500);
   }
 }
