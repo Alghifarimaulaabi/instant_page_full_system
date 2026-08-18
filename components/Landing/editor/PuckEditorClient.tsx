@@ -352,7 +352,7 @@ export default function PuckEditorClient({
   }, []);
 
   return (
-    <div className="flex flex-col h-screen overflow-hidden bg-slate-50">
+    <div className="flex flex-col overflow-hidden bg-slate-50" style={{ height: '100dvh' }}>
       {/* Integrated Single Top Navigation Header */}
       <header className="relative px-3 sm:px-5 bg-white border-b border-slate-200 flex items-center justify-between z-30 shrink-0 h-13 shadow-[0_1px_3px_rgba(0,0,0,0.03)]">
         {/* ── Left: Back · Title · Badge · Save Status ── */}
