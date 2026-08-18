@@ -18,15 +18,18 @@ import {
   Eye,
   Users,
   TrendingUp,
+  Lock,
+  Sparkles,
 } from "lucide-react";
 import Badge, { BadgeVariant } from "@/components/ui/Badge";
 import EmptyState from "@/components/ui/EmptyState";
 import LoadingState from "@/components/ui/LoadingState";
-import { Site } from "../_types";
+import { Site, ActivePlan, DashboardView } from "../_types";
 
 interface PagesSectionProps {
   sites: Site[];
   loading: boolean;
+  activePlan?: ActivePlan;
   onCreateClick: () => void;
   onPublish: (site: Site) => void;
   onUnpublish: (site: Site) => void;
@@ -34,11 +37,13 @@ interface PagesSectionProps {
   onDuplicate: (site: Site) => void;
   onSettings: (site: Site) => void;
   onArchive: (site: Site) => void;
+  onViewChange?: (view: DashboardView) => void;
 }
 
 export default function PagesSection({
   sites,
   loading,
+  activePlan,
   onCreateClick,
   onPublish,
   onUnpublish,
@@ -46,6 +51,7 @@ export default function PagesSection({
   onDuplicate,
   onSettings,
   onArchive,
+  onViewChange,
 }: PagesSectionProps) {
   const [pageFilter, setPageFilter] = useState("all");
   const [pageSearch, setPageSearch] = useState("");
@@ -176,47 +182,69 @@ export default function PagesSection({
                   {site.customDomain?.domain ? site.customDomain.domain : `instan.page/${site.slug}`}
                 </p>
 
-                {/* Visitor & View Stats */}
-                <div className="p-2.5 rounded-xl bg-[var(--surface-soft)] border border-[var(--line)] flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-3">
-                    {/* Unique Visitors */}
-                    <div className="flex items-center gap-1.5" title="Jumlah Pengunjung Unik">
-                      <Users className="w-3.5 h-3.5 text-purple-500 shrink-0" />
-                      <div className="flex flex-col">
-                        <span className="text-[10px] font-medium text-[var(--muted)] leading-tight">Pengunjung</span>
-                        <span className="text-xs font-black text-[var(--ink)]">
-                          {site.analytics ? site.analytics.visitors.toLocaleString("id-ID") : 0}
-                        </span>
+                {/* Visitor & View Stats / Locked Plan Gating */}
+                {!activePlan?.analyticsAllowed ? (
+                  <div className="p-2.5 rounded-xl bg-purple-500/5 border border-purple-500/15 flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <div className="p-1.5 rounded-lg bg-purple-500/10 text-purple-600 dark:text-purple-400 shrink-0">
+                        <Lock className="w-3.5 h-3.5" />
+                      </div>
+                      <div className="flex flex-col min-w-0">
+                        <span className="text-[11px] font-extrabold text-[var(--ink)] truncate">Insight Pengunjung</span>
+                        <span className="text-[10px] text-[var(--muted)] truncate">Tersedia di paket Growth & Pro</span>
                       </div>
                     </div>
-
-                    <div className="w-px h-6 bg-[var(--line)]" />
-
-                    {/* Page Views */}
-                    <div className="flex items-center gap-1.5" title="Total Tayangan Halaman">
-                      <Eye className="w-3.5 h-3.5 text-sky-500 shrink-0" />
-                      <div className="flex flex-col">
-                        <span className="text-[10px] font-medium text-[var(--muted)] leading-tight">Tayangan</span>
-                        <span className="text-xs font-black text-[var(--ink)]">
-                          {site.analytics ? site.analytics.views.toLocaleString("id-ID") : 0}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Today Activity Badge */}
-                  {site.analytics && (site.analytics.todayViews ?? 0) > 0 ? (
-                    <div
-                      className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold shrink-0"
-                      title="Tayangan hari ini"
+                    <button
+                      onClick={() => onViewChange ? onViewChange("billing") : (window.location.href = "/dashboard/billing")}
+                      className="px-2.5 py-1 text-[10px] font-bold text-purple-700 dark:text-purple-300 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/20 rounded-lg transition shrink-0 cursor-pointer flex items-center gap-1"
+                      title="Upgrade ke Growth atau Pro untuk melihat analitik lengkap"
                     >
-                      <TrendingUp className="w-3 h-3" />
-                      <span>+{site.analytics.todayViews} hari ini</span>
+                      <Sparkles className="w-3 h-3 text-purple-500" />
+                      <span>Upgrade</span>
+                    </button>
+                  </div>
+                ) : (
+                  <div className="p-2.5 rounded-xl bg-[var(--surface-soft)] border border-[var(--line)] flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-3">
+                      {/* Unique Visitors */}
+                      <div className="flex items-center gap-1.5" title="Jumlah Pengunjung Unik">
+                        <Users className="w-3.5 h-3.5 text-purple-500 shrink-0" />
+                        <div className="flex flex-col">
+                          <span className="text-[10px] font-medium text-[var(--muted)] leading-tight">Pengunjung</span>
+                          <span className="text-xs font-black text-[var(--ink)]">
+                            {site.analytics ? site.analytics.visitors.toLocaleString("id-ID") : 0}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="w-px h-6 bg-[var(--line)]" />
+
+                      {/* Page Views */}
+                      <div className="flex items-center gap-1.5" title="Total Tayangan Halaman">
+                        <Eye className="w-3.5 h-3.5 text-sky-500 shrink-0" />
+                        <div className="flex flex-col">
+                          <span className="text-[10px] font-medium text-[var(--muted)] leading-tight">Tayangan</span>
+                          <span className="text-xs font-black text-[var(--ink)]">
+                            {site.analytics ? site.analytics.views.toLocaleString("id-ID") : 0}
+                          </span>
+                        </div>
+                      </div>
                     </div>
-                  ) : (
-                    <span className="text-[10px] text-[var(--muted)] font-medium shrink-0">Hari ini: 0</span>
-                  )}
-                </div>
+
+                    {/* Today Activity Badge */}
+                    {site.analytics && (site.analytics.todayViews ?? 0) > 0 ? (
+                      <div
+                        className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold shrink-0"
+                        title="Tayangan hari ini"
+                      >
+                        <TrendingUp className="w-3 h-3" />
+                        <span>+{site.analytics.todayViews} hari ini</span>
+                      </div>
+                    ) : (
+                      <span className="text-[10px] text-[var(--muted)] font-medium shrink-0">Hari ini: 0</span>
+                    )}
+                  </div>
+                )}
 
                 {/* SEO Warning Badge */}
                 {(!site.seoTitle || !site.seoDescription) && (

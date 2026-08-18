@@ -55,6 +55,7 @@ export interface ActivePlan {
   maxPublishedSites: number;
   customDomainAllowed?: boolean;
   leadExportAllowed?: boolean;
+  analyticsAllowed?: boolean;
 }
 
 export type DashboardView =

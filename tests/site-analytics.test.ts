@@ -18,6 +18,7 @@ describe("Site Analytics System Tests", () => {
   let otherUser: any;
   let publishedSite: any;
   let draftSite: any;
+  let testSub: any;
 
   beforeAll(async () => {
     // Create test users
@@ -34,6 +35,16 @@ describe("Site Analytics System Tests", () => {
         email: `analytics-other-${Date.now()}@example.com`,
         name: "Analytics Other User",
         role: "user",
+      },
+    });
+
+    // Create active subscription on 'growth' plan for testUser
+    testSub = await prisma.subscription.create({
+      data: {
+        userId: testUser.id,
+        plan: "growth",
+        status: "active",
+        currentPeriodEnd: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000),
       },
     });
 
@@ -76,6 +87,9 @@ describe("Site Analytics System Tests", () => {
     }
     if (draftSite) {
       await prisma.site.deleteMany({ where: { id: draftSite.id } });
+    }
+    if (testSub) {
+      await prisma.subscription.deleteMany({ where: { id: testSub.id } });
     }
     if (testUser) {
       await prisma.user.deleteMany({ where: { id: testUser.id } });
@@ -194,7 +208,7 @@ describe("Site Analytics System Tests", () => {
     });
   });
 
-  describe("2. Per-Site Analytics API (/api/sites/[id]/analytics)", () => {
+  describe("2. Per-Site Analytics API & Plan Gating (/api/sites/[id]/analytics)", () => {
     it("Menolak akses jika user belum login", async () => {
       mockAuth.mockResolvedValueOnce(null);
 
@@ -219,7 +233,7 @@ describe("Site Analytics System Tests", () => {
       expect(json.success).toBe(false);
     });
 
-    it("Mengembalikan data analytics lengkap untuk pemilik website", async () => {
+    it("Mengembalikan data analytics lengkap untuk pemilik website berpaket Growth", async () => {
       mockAuth.mockResolvedValueOnce({
         user: { id: testUser.id, role: "user" },
       });
@@ -238,7 +252,7 @@ describe("Site Analytics System Tests", () => {
   });
 
   describe("3. Dashboard Overview Integration (/api/dashboard/overview)", () => {
-    it("Mengembalikan data sites yang sudah diperkaya dengan statistik analytics", async () => {
+    it("Mengembalikan data sites yang sudah diperkaya dengan statistik analytics dan activePlan", async () => {
       mockAuth.mockResolvedValueOnce({
         user: { id: testUser.id, role: "user" },
       });
@@ -250,6 +264,7 @@ describe("Site Analytics System Tests", () => {
       expect(res.status).toBe(200);
       expect(json.success).toBe(true);
       expect(json.data.sites.length).toBeGreaterThanOrEqual(2);
+      expect(json.data.activePlan.analyticsAllowed).toBe(true);
 
       const targetSite = json.data.sites.find((s: any) => s.id === publishedSite.id);
       expect(targetSite).toBeDefined();

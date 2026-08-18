@@ -33,6 +33,7 @@ interface PlanConfig {
   maxPublishedSites: number;
   customDomainAllowed: boolean;
   leadExportAllowed: boolean;
+  analyticsAllowed?: boolean;
   prioritySupport: boolean;
   maxMediaStorageMb: number;
 }
@@ -88,6 +89,7 @@ const ALL_PLANS: PlanConfig[] = [
     maxPublishedSites: 1,
     customDomainAllowed: false,
     leadExportAllowed: true,
+    analyticsAllowed: false,
     prioritySupport: false,
     maxMediaStorageMb: 100,
   },
@@ -101,6 +103,7 @@ const ALL_PLANS: PlanConfig[] = [
     maxPublishedSites: 5,
     customDomainAllowed: true,
     leadExportAllowed: true,
+    analyticsAllowed: true,
     prioritySupport: false,
     maxMediaStorageMb: 500,
   },
@@ -114,6 +117,7 @@ const ALL_PLANS: PlanConfig[] = [
     maxPublishedSites: 20,
     customDomainAllowed: true,
     leadExportAllowed: true,
+    analyticsAllowed: true,
     prioritySupport: true,
     maxMediaStorageMb: 2000,
   },
@@ -776,6 +780,16 @@ export default function BillingDashboardPage() {
                             />
                             <span className={plan.leadExportAllowed ? "font-semibold text-[var(--ink)]" : "text-[var(--muted)] opacity-60"}>
                               Ekspor Data Lead (CSV)
+                            </span>
+                          </li>
+                          <li className="flex items-center gap-2">
+                            <Check
+                              className={`w-4 h-4 shrink-0 ${
+                                plan.analyticsAllowed ? "text-emerald-600" : "text-[var(--muted)] opacity-40"
+                              }`}
+                            />
+                            <span className={plan.analyticsAllowed ? "font-semibold text-[var(--ink)]" : "text-[var(--muted)] opacity-60"}>
+                              Insight & Analitik Pengunjung
                             </span>
                           </li>
                         </ul>

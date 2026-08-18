@@ -2,6 +2,7 @@ import { NextRequest } from "next/server";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { successResponse, errorResponse } from "@/lib/api-response";
+import { getUserActivePlan } from "@/lib/domain/plans";
 
 interface RouteParams {
   params: Promise<{ id: string }>;
@@ -30,6 +31,18 @@ export async function GET(req: NextRequest, { params }: RouteParams) {
 
     if (site.userId !== userId && userRole !== "superadmin") {
       return errorResponse("FORBIDDEN", "Anda tidak memiliki akses ke data analytics situs ini", 403);
+    }
+
+    // Check Plan Gating: Analytics only available on Growth & Pro
+    if (userRole !== "superadmin") {
+      const plan = await getUserActivePlan(userId);
+      if (!plan || !plan.analyticsAllowed) {
+        return errorResponse(
+          "FEATURE_GATED",
+          "Fitur insight analitik pengunjung hanya tersedia di paket Growth dan Pro. Silakan upgrade paket langganan Anda.",
+          403
+        );
+      }
     }
 
     const { searchParams } = new URL(req.url);

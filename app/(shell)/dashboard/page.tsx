@@ -109,6 +109,7 @@ function DashboardPageInner() {
         <PagesSection
           sites={sites}
           loading={loading}
+          activePlan={activePlan}
           onCreateClick={() => siteActions.setIsCreateModalOpen(true)}
           onPublish={siteActions.setSiteToPublish}
           onUnpublish={siteActions.setSiteToUnpublish}
@@ -116,6 +117,7 @@ function DashboardPageInner() {
           onDuplicate={siteActions.setSiteToDuplicate}
           onSettings={siteActions.setSiteToSettings}
           onArchive={siteActions.setSiteToArchive}
+          onViewChange={handleViewChange}
         />
       )}
 

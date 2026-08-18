@@ -13,6 +13,7 @@ export interface PlanConfig {
   maxPublishedSites: number; // Batas total situs yang boleh status 'published' (online)
   customDomainAllowed: boolean;
   leadExportAllowed: boolean;
+  analyticsAllowed: boolean;
   prioritySupport: boolean;
   maxMediaStorageMb: number;
 }
@@ -29,6 +30,7 @@ export const PLAN_CONFIGS: Record<PlanId, PlanConfig> = {
     maxPublishedSites: 1,
     customDomainAllowed: false,
     leadExportAllowed: true,
+    analyticsAllowed: false,
     prioritySupport: false,
     maxMediaStorageMb: 100,
   },
@@ -43,6 +45,7 @@ export const PLAN_CONFIGS: Record<PlanId, PlanConfig> = {
     maxPublishedSites: 5,
     customDomainAllowed: true,
     leadExportAllowed: true,
+    analyticsAllowed: true,
     prioritySupport: false,
     maxMediaStorageMb: 500,
   },
@@ -57,6 +60,7 @@ export const PLAN_CONFIGS: Record<PlanId, PlanConfig> = {
     maxPublishedSites: 20,
     customDomainAllowed: true,
     leadExportAllowed: true,
+    analyticsAllowed: true,
     prioritySupport: true,
     maxMediaStorageMb: 2000,
   },

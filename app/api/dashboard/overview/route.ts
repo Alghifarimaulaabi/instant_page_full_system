@@ -131,6 +131,7 @@ export async function GET(req: NextRequest) {
         maxPublishedSites: plan ? plan.maxPublishedSites : 0,
         customDomainAllowed: plan ? plan.customDomainAllowed : false,
         leadExportAllowed: plan ? plan.leadExportAllowed : true,
+        analyticsAllowed: plan ? plan.analyticsAllowed : false,
       },
     });
   } catch (error) {
