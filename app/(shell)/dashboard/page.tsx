@@ -47,6 +47,12 @@ function DashboardPageInner() {
 
   // Update URL ketika view berubah secara programatik (klik menu di sidebar)
   const handleViewChange = (view: DashboardView) => {
+    // Billing adalah halaman terpisah, bukan view yang dirender di halaman dashboard ini.
+    if (view === "billing") {
+      router.push("/dashboard/billing");
+      return;
+    }
+
     setActiveView(view);
     if (view === "overview") {
       router.replace("/dashboard", { scroll: false });
