@@ -1,55 +1,14 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
+import { useTranslations } from "next-intl";
 import { CtaButton } from "@/components/marketing/CtaButton";
 
-const templatesData = [
-  {
-    id: "klinik-gigi",
-    name: "Klinik Gigi Promo",
-    desc: "Template untuk promo layanan, booking pasien, benefit, testimoni, dan CTA WhatsApp dalam satu flow yang rapi.",
-    thumb: "/assets/themes_thumbs/tema-klinik-gigi-thumbs.jpg",
-    benefits: ["Optimized for Patient Booking", "WhatsApp Lead Generation", "Mobile Responsive"],
-  },
-  {
-    id: "klinik-hewan",
-    name: "Klinik Hewan Promo",
-    desc: "Template untuk layanan klinik hewan, perawatan pet, promo konsultasi, dan janji temu dokter.",
-    thumb: "/assets/themes_thumbs/tema-klinik-hewan-thumbs.svg",
-    benefits: ["Pet Service Showcase", "Easy Appointment Booking", "Clean & Friendly Layout"],
-  },
-  {
-    id: "ebook",
-    name: "Ebook & Digital Promo",
-    desc: "Template untuk penjualan produk digital, daftar isi, garansi, dan langsung pesan via WhatsApp.",
-    thumb: "/assets/themes_thumbs/tema-ebook-thumbs.jpg",
-    benefits: ["Digital Product Conversion", "Chapter Outline Section", "Instant Order Flow"],
-  },
-  {
-    id: "webinar",
-    name: "Webinar & Event Promo",
-    desc: "Template untuk pendaftaran webinar, profil pembicara, materi, dan registrasi pendaftaran.",
-    thumb: "/assets/themes_thumbs/tema-webinar-thumbs.jpg",
-    benefits: ["Speaker Profile Highlights", "Schedule Timeline", "Fast Registration CTA"],
-  },
-  {
-    id: "cafe",
-    name: "Cafe & Kuliner Promo",
-    desc: "Template untuk cafe, resto, daftar menu terlaris, promo lokasi, dan pemesanan tempat.",
-    thumb: "/assets/themes_thumbs/tema-cafe-thumbs.jpg",
-    benefits: ["Menu Gallery Layout", "Location & Directions", "Reservation Integration"],
-  },
-  {
-    id: "fashion",
-    name: "Fashion & Brand Promo",
-    desc: "Template untuk rilisan koleksi baru, katalog gambar, testimoni, dan tombol order instan.",
-    thumb: "/assets/themes_thumbs/tema-fashion-thumbs.jpg",
-    benefits: ["Lookbook Photo Grid", "Product Highlights", "Direct Order Button"],
-  },
-];
-
 export default function HomePage() {
+  const t = useTranslations("HomePage");
+  const tCommon = useTranslations("Common");
+
   // Question step choices state
   const [choiceType, setChoiceType] = useState("product");
   const [choiceGoal, setChoiceGoal] = useState("leads");
@@ -59,6 +18,51 @@ export default function HomePage() {
 
   // Currency toggle state
   const [currency, setCurrency] = useState<"idr" | "usd">("idr");
+
+  const templatesData = [
+    {
+      id: "klinik-gigi",
+      name: t("tplKlinikGigiName"),
+      desc: t("tplKlinikGigiDesc"),
+      thumb: "/assets/themes_thumbs/tema-klinik-gigi-thumbs.jpg",
+      benefits: [t("tplKlinikGigiB1"), t("tplKlinikGigiB2"), t("tplKlinikGigiB3")],
+    },
+    {
+      id: "klinik-hewan",
+      name: t("tplKlinikHewanName"),
+      desc: t("tplKlinikHewanDesc"),
+      thumb: "/assets/themes_thumbs/tema-klinik-hewan-thumbs.svg",
+      benefits: [t("tplKlinikHewanB1"), t("tplKlinikHewanB2"), t("tplKlinikHewanB3")],
+    },
+    {
+      id: "ebook",
+      name: t("tplEbookName"),
+      desc: t("tplEbookDesc"),
+      thumb: "/assets/themes_thumbs/tema-ebook-thumbs.jpg",
+      benefits: [t("tplEbookB1"), t("tplEbookB2"), t("tplEbookB3")],
+    },
+    {
+      id: "webinar",
+      name: t("tplWebinarName"),
+      desc: t("tplWebinarDesc"),
+      thumb: "/assets/themes_thumbs/tema-webinar-thumbs.jpg",
+      benefits: [t("tplWebinarB1"), t("tplWebinarB2"), t("tplWebinarB3")],
+    },
+    {
+      id: "cafe",
+      name: t("tplCafeName"),
+      desc: t("tplCafeDesc"),
+      thumb: "/assets/themes_thumbs/tema-cafe-thumbs.jpg",
+      benefits: [t("tplCafeB1"), t("tplCafeB2"), t("tplCafeB3")],
+    },
+    {
+      id: "fashion",
+      name: t("tplFashionName"),
+      desc: t("tplFashionDesc"),
+      thumb: "/assets/themes_thumbs/tema-fashion-thumbs.jpg",
+      benefits: [t("tplFashionB1"), t("tplFashionB2"), t("tplFashionB3")],
+    },
+  ];
 
   const currentTemplate = templatesData[activeTemplateIdx];
 
@@ -71,18 +75,18 @@ export default function HomePage() {
   };
 
   const typeLabels: Record<string, string> = {
-    product: "produk",
-    service: "jasa",
-    event: "event",
-    class: "kelas",
-    campaign: "campaign",
+    product: t("typeProduct"),
+    service: t("typeService"),
+    event: t("typeEvent"),
+    class: t("typeClass"),
+    campaign: t("typeCampaign"),
   };
 
   const goalLabels: Record<string, string> = {
-    leads: "leads",
-    sales: "sales",
-    booking: "booking",
-    ticketing: "ticketing",
+    leads: t("goalLeads"),
+    sales: t("goalSales"),
+    booking: t("goalBooking"),
+    ticketing: t("goalTicketing"),
   };
 
   return (
@@ -92,31 +96,28 @@ export default function HomePage() {
         <div className="container hero-grid">
           <div className="hero-copy reveal">
             <span className="eyebrow" data-i18n="heroEyebrow">
-              Partner promosi online kamu
+              {t("heroEyebrow")}
             </span>
-            <h1 data-i18n="heroTitle">Bikin landing page jadi cepat, rapi, dan siap dipromosikan.</h1>
-            <p data-i18n="heroCopy">
-              Pakai Instan[page]. Nggak perlu mulai dari nol. Pilih kebutuhan promosi kamu, lihat rekomendasi
-              template, lalu coba halaman yang cocok untuk bisnismu.
-            </p>
+            <h1 data-i18n="heroTitle">{t("heroTitle")}</h1>
+            <p data-i18n="heroCopy">{t("heroCopy")}</p>
             <div className="hero-actions">
-              <CtaButton label="Coba Sekarang" showArrow />
+              <CtaButton label={t("heroCta")} showArrow />
               <a className="btn btn-secondary" href="#template" data-i18n="viewTemplates">
-                Lihat Template
+                {t("viewTemplates")}
               </a>
             </div>
             <div className="microcopy">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="m5 12 4 4L19 6" />
               </svg>
-              <span data-i18n="heroMicrocopy">Tanpa coding. Tanpa ribet. Fokus untuk promosi.</span>
+              <span data-i18n="heroMicrocopy">{t("heroMicrocopy")}</span>
             </div>
             <div className="chips" aria-label="Kebutuhan promosi">
-              <span className="chip" data-i18n="typeProduct">Produk</span>
-              <span className="chip" data-i18n="typeService">Jasa</span>
-              <span className="chip">Event</span>
-              <span className="chip" data-i18n="typeClass">Kelas</span>
-              <span className="chip">Campaign</span>
+              <span className="chip" data-i18n="typeProduct">{t("typeProduct")}</span>
+              <span className="chip" data-i18n="typeService">{t("typeService")}</span>
+              <span className="chip">{t("typeEvent")}</span>
+              <span className="chip" data-i18n="typeClass">{t("typeClass")}</span>
+              <span className="chip">{t("typeCampaign")}</span>
             </div>
           </div>
           <div className="hero-visual reveal">
@@ -129,13 +130,13 @@ export default function HomePage() {
               />
             </div>
             <div className="metric-card metric-one">
-              <span data-i18n="leadsToday">Leads hari ini</span>
+              <span data-i18n="leadsToday">{t("leadsToday")}</span>
               <strong>324</strong>
               <b>↗ +42%</b>
             </div>
             <div className="metric-card metric-two">
-              <span data-i18n="salesWeek">Sales minggu ini</span>
-              <strong data-i18n="increased">Naik</strong>
+              <span data-i18n="salesWeek">{t("salesWeek")}</span>
+              <strong data-i18n="increased">{t("increased")}</strong>
               <b>↗ +187%</b>
             </div>
           </div>
@@ -146,12 +147,9 @@ export default function HomePage() {
       <section className="section why" id="fitur">
         <div className="container">
           <div className="section-heading reveal">
-            <span className="eyebrow" data-i18n="whyEyebrow">Kenapa landing page?</span>
-            <h2 data-i18n="whyTitle">Landing page lebih fokus dan lebih cepat.</h2>
-            <p data-i18n="whyCopy">
-              Saat orang datang dari iklan atau kontenmu, bawa mereka ke halaman yang menjelaskan satu penawaran
-              dengan jelas—tanpa distraksi.
-            </p>
+            <span className="eyebrow" data-i18n="whyEyebrow">{t("whyEyebrow")}</span>
+            <h2 data-i18n="whyTitle">{t("whyTitle")}</h2>
+            <p data-i18n="whyCopy">{t("whyCopy")}</p>
           </div>
           <div className="feature-grid">
             <article className="feature-card reveal">
@@ -162,10 +160,8 @@ export default function HomePage() {
                   <path d="M12 2v2M22 12h-2M12 22v-2M2 12h2" />
                 </svg>
               </div>
-              <h3 data-i18n="featureFocusTitle">Lebih Fokus</h3>
-              <p data-i18n="featureFocusCopy">
-                Satu halaman, satu penawaran, satu CTA. Pengunjung langsung tahu harus melakukan apa.
-              </p>
+              <h3 data-i18n="featureFocusTitle">{t("featureFocusTitle")}</h3>
+              <p data-i18n="featureFocusCopy">{t("featureFocusCopy")}</p>
             </article>
             <article className="feature-card reveal">
               <div className="feature-icon">
@@ -174,10 +170,8 @@ export default function HomePage() {
                   <path d="M3 9h18M7 6.5h.01" />
                 </svg>
               </div>
-              <h3 data-i18n="featureWebsiteTitle">vs Website</h3>
-              <p data-i18n="featureWebsiteCopy">
-                Website lengkap bagus, tapi landing page lebih cepat dibuat dan lebih tajam untuk campaign.
-              </p>
+              <h3 data-i18n="featureWebsiteTitle">{t("featureWebsiteTitle")}</h3>
+              <p data-i18n="featureWebsiteCopy">{t("featureWebsiteCopy")}</p>
             </article>
             <article className="feature-card reveal">
               <div className="feature-icon">
@@ -187,10 +181,8 @@ export default function HomePage() {
                   <path d="m11 11 2 2" />
                 </svg>
               </div>
-              <h3 data-i18n="featureSocialTitle">vs Sosmed</h3>
-              <p data-i18n="featureSocialCopy">
-                Sosmed ramai dan cepat berganti. Landing page merapikan seluruh cerita penawaranmu.
-              </p>
+              <h3 data-i18n="featureSocialTitle">{t("featureSocialTitle")}</h3>
+              <p data-i18n="featureSocialCopy">{t("featureSocialCopy")}</p>
             </article>
             <article className="feature-card reveal">
               <div className="feature-icon">
@@ -201,10 +193,8 @@ export default function HomePage() {
                   <circle cx="3" cy="18" r="1" />
                 </svg>
               </div>
-              <h3 data-i18n="featureLinktreeTitle">vs Linktree</h3>
-              <p data-i18n="featureLinktreeCopy">
-                Linktree mengumpulkan link. Landing page menjelaskan, meyakinkan, dan mengarahkan aksi.
-              </p>
+              <h3 data-i18n="featureLinktreeTitle">{t("featureLinktreeTitle")}</h3>
+              <p data-i18n="featureLinktreeCopy">{t("featureLinktreeCopy")}</p>
             </article>
           </div>
         </div>
@@ -214,25 +204,22 @@ export default function HomePage() {
       <section className="section" id="cara-kerja">
         <div className="container">
           <div className="section-heading reveal">
-            <span className="eyebrow" data-i18n="howEyebrow">Cara kerja Instan[page]</span>
-            <h2 data-i18n="howTitle">Mulai dari dua pertanyaan utama.</h2>
-            <p data-i18n="howCopy">
-              Kami membantu menganalisa kebutuhan dan tujuanmu, lalu menyarankan halaman yang lebih relevan—bukan
-              membuatmu tersesat di editor yang rumit.
-            </p>
+            <span className="eyebrow" data-i18n="howEyebrow">{t("howEyebrow")}</span>
+            <h2 data-i18n="howTitle">{t("howTitle")}</h2>
+            <p data-i18n="howCopy">{t("howCopy")}</p>
           </div>
           <div className="how-grid">
             <article className="question-card reveal">
               <span className="step-number">01</span>
-              <h3 data-i18n="questionTypeTitle">Mau bikin landing page buat apa nih?</h3>
-              <p data-i18n="questionTypeCopy">Pilih jenis halaman promosi yang ingin kamu buat.</p>
+              <h3 data-i18n="questionTypeTitle">{t("questionTypeTitle")}</h3>
+              <p data-i18n="questionTypeCopy">{t("questionTypeCopy")}</p>
               <div className="choice-group" data-choice-group="type">
                 {[
-                  { key: "product", label: "Produk" },
-                  { key: "service", label: "Jasa" },
-                  { key: "event", label: "Event" },
-                  { key: "class", label: "Kelas" },
-                  { key: "campaign", label: "Campaign" },
+                  { key: "product", label: t("typeProduct") },
+                  { key: "service", label: t("typeService") },
+                  { key: "event", label: t("typeEvent") },
+                  { key: "class", label: t("typeClass") },
+                  { key: "campaign", label: t("typeCampaign") },
                 ].map((item) => (
                   <button
                     key={item.key}
@@ -247,14 +234,14 @@ export default function HomePage() {
             </article>
             <article className="question-card reveal">
               <span className="step-number">02</span>
-              <h3 data-i18n="questionGoalTitle">Mau hasilnya kayak gimana sih?</h3>
-              <p data-i18n="questionGoalCopy">Tentukan tujuan paling penting dari halamanmu.</p>
+              <h3 data-i18n="questionGoalTitle">{t("questionGoalTitle")}</h3>
+              <p data-i18n="questionGoalCopy">{t("questionGoalCopy")}</p>
               <div className="choice-group" data-choice-group="goal">
                 {[
-                  { key: "leads", label: "Leads" },
-                  { key: "sales", label: "Sales" },
-                  { key: "booking", label: "Booking" },
-                  { key: "ticketing", label: "Ticketing" },
+                  { key: "leads", label: t("goalLeads") },
+                  { key: "sales", label: t("goalSales") },
+                  { key: "booking", label: t("goalBooking") },
+                  { key: "ticketing", label: t("goalTicketing") },
                 ].map((item) => (
                   <button
                     key={item.key}
@@ -269,13 +256,16 @@ export default function HomePage() {
             </article>
             <article className="result-card reveal">
               <div>
-                <span className="eyebrow" data-i18n="resultEyebrow">Setelah itu</span>
-                <h3 data-i18n="resultTitle">Kami rekomendasikan template yang cocok.</h3>
+                <span className="eyebrow" data-i18n="resultEyebrow">{t("resultEyebrow")}</span>
+                <h3 data-i18n="resultTitle">{t("resultTitle")}</h3>
                 <p id="recommendation-copy">
-                  Rekomendasi untuk {typeLabels[choiceType] || choiceType} dengan tujuan {goalLabels[choiceGoal] || choiceGoal}.
+                  {t("recommendationText", {
+                    type: typeLabels[choiceType] || choiceType,
+                    goal: goalLabels[choiceGoal] || choiceGoal,
+                  })}
                 </p>
               </div>
-              <CtaButton label="Lihat Rekomendasi →" variant="light" />
+              <CtaButton label={t("recommendationCta")} variant="light" />
             </article>
           </div>
         </div>
@@ -286,11 +276,9 @@ export default function HomePage() {
         <div className="container">
           <div className="showcase-top">
             <div className="section-heading reveal">
-              <span className="eyebrow" data-i18n="showcaseEyebrow">Showcase template</span>
-              <h2 data-i18n="showcaseTitle">Pilihan template menarik yang siap pakai untuk promosi.</h2>
-              <p data-i18n="showcaseCopy">
-                Setiap template punya alur yang sudah dipikirkan—dari hero, benefit, bukti sosial, sampai CTA.
-              </p>
+              <span className="eyebrow" data-i18n="showcaseEyebrow">{t("showcaseEyebrow")}</span>
+              <h2 data-i18n="showcaseTitle">{t("showcaseTitle")}</h2>
+              <p data-i18n="showcaseCopy">{t("showcaseCopy")}</p>
             </div>
             <div className="slider-controls reveal">
               <button
@@ -298,7 +286,7 @@ export default function HomePage() {
                 id="prev-template"
                 type="button"
                 onClick={handlePrevTemplate}
-                aria-label="Template sebelumnya"
+                aria-label={t("prevTemplate")}
               >
                 ←
               </button>
@@ -307,7 +295,7 @@ export default function HomePage() {
                 id="next-template"
                 type="button"
                 onClick={handleNextTemplate}
-                aria-label="Template berikutnya"
+                aria-label={t("nextTemplate")}
               >
                 →
               </button>
@@ -349,7 +337,7 @@ export default function HomePage() {
               </div>
             </div>
             <aside className="template-detail">
-              <span className="featured-label" data-i18n="featuredTemplate">Featured Template</span>
+              <span className="featured-label" data-i18n="featuredTemplate">{t("featuredTemplate")}</span>
               <h3 id="template-name">{currentTemplate.name}</h3>
               <p id="template-description">{currentTemplate.desc}</p>
               <ul className="benefits" id="template-benefits">
@@ -358,7 +346,7 @@ export default function HomePage() {
                 ))}
               </ul>
               <div className="template-meta">
-                <CtaButton label="Coba Template" variant="light" />
+                <CtaButton label={t("tryTemplate")} variant="light" />
                 <span className="slide-count" id="slide-count">
                   {String(activeTemplateIdx + 1).padStart(2, "0")} / {String(templatesData.length).padStart(2, "0")}
                 </span>
@@ -372,29 +360,24 @@ export default function HomePage() {
       <section className="promo">
         <div className="container promo-card reveal">
           <div className="promo-copy">
-            <span className="eyebrow" data-i18n="promoEyebrow">Promo terbatas</span>
-            <h2 data-i18n="promoTitle">Diskon launching untuk kamu yang mulai lebih cepat.</h2>
-            <p data-i18n="promoCopy">
-              Pakai Instan[page] sekarang dan hemat biaya pembuatan landing page pertamamu. Kuota promo tersedia
-              untuk pengguna awal.
-            </p>
+            <span className="eyebrow" data-i18n="promoEyebrow">{t("promoEyebrow")}</span>
+            <h2 data-i18n="promoTitle">{t("promoTitle")}</h2>
+            <p data-i18n="promoCopy">{t("promoCopy")}</p>
             <a className="btn btn-light" href="#harga" data-i18n="claimPromo">
-              Ambil Promo →
+              {t("claimPromo")}
             </a>
           </div>
           <aside className="promo-offer">
-            <small data-i18n="launchDiscount">Diskon Launching</small>
+            <small data-i18n="launchDiscount">{t("launchDiscount")}</small>
             <strong>40% OFF</strong>
-            <p data-i18n="promoTerms">
-              Berlaku untuk aktivasi pertama selama kuota pengguna awal masih tersedia.
-            </p>
+            <p data-i18n="promoTerms">{t("promoTerms")}</p>
             <div className="promo-rule" />
             <div className="promo-note">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M12 8v4l3 3" />
                 <circle cx="12" cy="12" r="9" />
               </svg>
-              <span data-i18n="promoNote">Tanpa countdown palsu. Ketersediaan dicek saat checkout.</span>
+              <span data-i18n="promoNote">{t("promoNote")}</span>
             </div>
           </aside>
         </div>
@@ -405,11 +388,9 @@ export default function HomePage() {
         <div className="container">
           <div className="pricing-top">
             <div className="section-heading reveal">
-              <span className="eyebrow" data-i18n="pricingEyebrow">Harga</span>
-              <h2 data-i18n="pricingTitle">Pilih paket sesuai kebutuhan promosi online kamu.</h2>
-              <p data-i18n="pricingCopy">
-                Paket sederhana untuk memaksimalkan bisnis kamu melalui halaman yang fokus, profesional, dan siap jalan.
-              </p>
+              <span className="eyebrow" data-i18n="pricingEyebrow">{t("pricingEyebrow")}</span>
+              <h2 data-i18n="pricingTitle">{t("pricingTitle")}</h2>
+              <p data-i18n="pricingCopy">{t("pricingCopy")}</p>
             </div>
             <div
               className="currency-toggle reveal"
@@ -437,55 +418,55 @@ export default function HomePage() {
           </div>
           <div className="pricing-grid">
             <article className="pricing-card reveal">
-              <span className="plan-label" data-i18n="plan1">Paket 1</span>
+              <span className="plan-label" data-i18n="plan1">{t("plan1")}</span>
               <h3>Starter</h3>
               <div className="price">
                 <strong>{currency === "idr" ? "Rp 99rb" : "$6"}</strong>
-                <span data-i18n="per3Months">/3 bulan</span>
+                <span data-i18n="per3Months">{t("per3Months")}</span>
               </div>
-              <p className="plan-description" data-i18n="starterDescription">Untuk mulai cepat</p>
+              <p className="plan-description" data-i18n="starterDescription">{t("starterDescription")}</p>
               <ul className="plan-benefits">
-                <li data-i18n="starterBenefit1">✓ Landing page aktif</li>
-                <li data-i18n="starterBenefit2">✓ Template siap pakai</li>
-                <li data-i18n="starterBenefit3">✓ Edit dari dashboard</li>
-                <li>✓ Subdomain Instan[page]</li>
+                <li data-i18n="starterBenefit1">✓ {t("starterBenefit1")}</li>
+                <li data-i18n="starterBenefit2">✓ {t("starterBenefit2")}</li>
+                <li data-i18n="starterBenefit3">✓ {t("starterBenefit3")}</li>
+                <li>✓ {t("starterBenefit4")}</li>
               </ul>
-              <CtaButton label="Pilih Paket" variant="secondary" />
+              <CtaButton label={tCommon("selectPlan")} variant="secondary" />
             </article>
 
             <article className="pricing-card featured reveal">
-              <span className="plan-label" data-i18n="plan2">Paket 2</span>
-              <span className="recommended" data-i18n="recommended">Direkomendasikan</span>
+              <span className="plan-label" data-i18n="plan2">{t("plan2")}</span>
+              <span className="recommended" data-i18n="recommended">{t("recommended")}</span>
               <h3>Growth</h3>
               <div className="price">
                 <strong>{currency === "idr" ? "Rp 249rb" : "$15"}</strong>
-                <span data-i18n="per3Months">/3 bulan</span>
+                <span data-i18n="per3Months">{t("per3Months")}</span>
               </div>
-              <p className="plan-description" data-i18n="growthDescription">Paling fleksibel</p>
+              <p className="plan-description" data-i18n="growthDescription">{t("growthDescription")}</p>
               <ul className="plan-benefits">
-                <li data-i18n="growthBenefit1">✓ Semua fitur Starter</li>
-                <li>✓ Custom domain</li>
-                <li data-i18n="growthBenefit3">✓ Insight performa halaman</li>
-                <li data-i18n="growthBenefit4">✓ Hilangkan branding</li>
+                <li data-i18n="growthBenefit1">✓ {t("growthBenefit1")}</li>
+                <li>✓ {t("growthBenefit2")}</li>
+                <li data-i18n="growthBenefit3">✓ {t("growthBenefit3")}</li>
+                <li data-i18n="growthBenefit4">✓ {t("growthBenefit4")}</li>
               </ul>
-              <CtaButton label="Pilih Paket" variant="primary" />
+              <CtaButton label={tCommon("selectPlan")} variant="primary" />
             </article>
 
             <article className="pricing-card reveal">
-              <span className="plan-label" data-i18n="plan3">Paket 3</span>
+              <span className="plan-label" data-i18n="plan3">{t("plan3")}</span>
               <h3>Pro</h3>
               <div className="price">
                 <strong>{currency === "idr" ? "Rp 799rb" : "$49"}</strong>
-                <span data-i18n="perYear">/tahun</span>
+                <span data-i18n="perYear">{t("perYear")}</span>
               </div>
-              <p className="plan-description" data-i18n="proDescription">Untuk kebutuhan lebih serius</p>
+              <p className="plan-description" data-i18n="proDescription">{t("proDescription")}</p>
               <ul className="plan-benefits">
-                <li data-i18n="proBenefit1">✓ Semua fitur Growth</li>
-                <li data-i18n="proBenefit2">✓ Hingga 5 landing page</li>
-                <li data-i18n="proBenefit3">✓ Prioritas bantuan</li>
-                <li data-i18n="proBenefit4">✓ Integrasi lanjutan</li>
+                <li data-i18n="proBenefit1">✓ {t("proBenefit1")}</li>
+                <li data-i18n="proBenefit2">✓ {t("proBenefit2")}</li>
+                <li data-i18n="proBenefit3">✓ {t("proBenefit3")}</li>
+                <li data-i18n="proBenefit4">✓ {t("proBenefit4")}</li>
               </ul>
-              <CtaButton label="Pilih Paket" variant="secondary" />
+              <CtaButton label={tCommon("selectPlan")} variant="secondary" />
             </article>
           </div>
         </div>
@@ -496,15 +477,14 @@ export default function HomePage() {
         <div className="container cta-banner reveal">
           <div className="cta-inner">
             <div>
-              <h2 data-i18n="ctaTitle">Siap bikin halaman promosi pertamamu?</h2>
-              <p data-i18n="ctaCopy">
-                Lihat rekomendasi halaman yang cocok dan mulai dari template—bukan dari halaman kosong.
-              </p>
+              <h2 data-i18n="ctaTitle">{t("ctaTitle")}</h2>
+              <p data-i18n="ctaCopy">{t("ctaCopy")}</p>
             </div>
-            <CtaButton label="Coba Sekarang →" variant="light" />
+            <CtaButton label={tCommon("tryNowArrow")} variant="light" />
           </div>
         </div>
       </section>
     </main>
   );
 }
+

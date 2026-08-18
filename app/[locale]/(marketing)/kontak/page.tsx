@@ -1,8 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
+import { useTranslations } from "next-intl";
 
 export default function ContactPage() {
+  const t = useTranslations("ContactPage");
   const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
 
@@ -20,9 +22,9 @@ export default function ContactPage() {
       {/* ── HERO ── */}
       <section className="info-hero">
         <div className="container info-hero-inner reveal">
-          <span className="eyebrow">Hubungi Kami</span>
-          <h1>Ada pertanyaan? Kami siap membantu.</h1>
-          <p>Tim Instan[page] siap membantu Anda membangun landing page yang sukses untuk bisnis Anda.</p>
+          <span className="eyebrow">{t("heroEyebrow")}</span>
+          <h1>{t("heroTitle")}</h1>
+          <p>{t("heroCopy")}</p>
         </div>
       </section>
 
@@ -30,28 +32,28 @@ export default function ContactPage() {
       <section className="section info-section">
         <div className="container info-layout">
           <aside className="info-sidebar reveal">
-            <span className="info-sidebar-label">Kontak Langsung</span>
+            <span className="info-sidebar-label">{t("sidebarLabel")}</span>
             <div style={{ marginTop: "12px", display: "grid", gap: "16px", fontSize: "14px", color: "var(--muted)" }}>
               <div>
-                <strong style={{ display: "block", color: "var(--ink)" }}>Email</strong>
+                <strong style={{ display: "block", color: "var(--ink)" }}>{t("emailLabel")}</strong>
                 support@instan.page
               </div>
               <div>
-                <strong style={{ display: "block", color: "var(--ink)" }}>WhatsApp</strong>
+                <strong style={{ display: "block", color: "var(--ink)" }}>{t("whatsappLabel")}</strong>
                 +62 812-3456-7890
               </div>
               <div>
-                <strong style={{ display: "block", color: "var(--ink)" }}>Jam Operasional</strong>
-                Senin - Jumat: 09:00 - 18:00 WIB
+                <strong style={{ display: "block", color: "var(--ink)" }}>{t("hoursLabel")}</strong>
+                {t("hoursValue")}
               </div>
             </div>
           </aside>
 
           <article className="info-content info-document">
             <section className="info-card reveal">
-              <span className="info-number">01</span>
-              <h2>Kirim Pesan</h2>
-              <p>Isi formulir di bawah ini dan tim kami akan merespons dalam waktu 1x24 jam kerja.</p>
+              <span className="info-number">{t("formStep")}</span>
+              <h2>{t("formTitle")}</h2>
+              <p>{t("formCopy")}</p>
 
               {status === "success" && (
                 <div
@@ -64,7 +66,7 @@ export default function ContactPage() {
                     margin: "20px 0",
                   }}
                 >
-                  ✓ Pesan Anda telah terkirim! Tim kami akan segera menghubungi Anda.
+                  {t("successMessage")}
                 </div>
               )}
 
@@ -72,14 +74,14 @@ export default function ContactPage() {
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
                   <div>
                     <label style={{ display: "block", fontSize: "13px", fontWeight: 700, marginBottom: "6px" }}>
-                      Nama Lengkap
+                      {t("fieldName")}
                     </label>
                     <input
                       type="text"
                       required
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder="Nama Anda"
+                      placeholder={t("placeholderName")}
                       style={{
                         width: "100%",
                         padding: "12px 16px",
@@ -93,14 +95,14 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <label style={{ display: "block", fontSize: "13px", fontWeight: 700, marginBottom: "6px" }}>
-                      Email
+                      {t("fieldEmail")}
                     </label>
                     <input
                       type="email"
                       required
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="email@bisnis.com"
+                      placeholder={t("placeholderEmail")}
                       style={{
                         width: "100%",
                         padding: "12px 16px",
@@ -116,14 +118,14 @@ export default function ContactPage() {
 
                 <div>
                   <label style={{ display: "block", fontSize: "13px", fontWeight: 700, marginBottom: "6px" }}>
-                    Subjek
+                    {t("fieldSubject")}
                   </label>
                   <input
                     type="text"
                     required
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    placeholder="Subjek pertanyaan"
+                    placeholder={t("placeholderSubject")}
                     style={{
                       width: "100%",
                       padding: "12px 16px",
@@ -138,14 +140,14 @@ export default function ContactPage() {
 
                 <div>
                   <label style={{ display: "block", fontSize: "13px", fontWeight: 700, marginBottom: "6px" }}>
-                    Pesan
+                    {t("fieldMessage")}
                   </label>
                   <textarea
                     rows={4}
                     required
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Tuliskan pertanyaan atau kebutuhan Anda..."
+                    placeholder={t("placeholderMessage")}
                     style={{
                       width: "100%",
                       padding: "12px 16px",
@@ -166,7 +168,7 @@ export default function ContactPage() {
                     className="btn btn-primary"
                     style={{ minWidth: "160px" }}
                   >
-                    {status === "sending" ? "Mengirim..." : "Kirim Pesan →"}
+                    {status === "sending" ? t("btnSending") : t("btnSubmit")}
                   </button>
                 </div>
               </form>
@@ -177,3 +179,4 @@ export default function ContactPage() {
     </main>
   );
 }
+

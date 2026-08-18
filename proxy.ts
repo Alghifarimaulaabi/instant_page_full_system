@@ -1,6 +1,8 @@
+import createIntlMiddleware from "next-intl/middleware";
 import { auth } from "@/auth";
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { routing } from "@/i18n/routing";
 
 // Daftar host internal yang tidak perlu dilakukan domain lookup
 const INTERNAL_HOSTS = new Set([
@@ -11,7 +13,6 @@ const INTERNAL_HOSTS = new Set([
 ]);
 
 function isInternalHost(hostname: string): boolean {
-  // Strip port jika ada
   const cleanHost = hostname.split(":")[0].toLowerCase();
   return (
     INTERNAL_HOSTS.has(cleanHost) ||
@@ -19,6 +20,9 @@ function isInternalHost(hostname: string): boolean {
     cleanHost.endsWith(".vercel.app")
   );
 }
+
+// next-intl middleware untuk locale routing
+const intlMiddleware = createIntlMiddleware(routing);
 
 export default auth(async (req) => {
   const isLoggedIn = !!req.auth;
@@ -28,11 +32,10 @@ export default auth(async (req) => {
 
   // =================================================================
   // 1. Custom Domain Rewrite — jika host bukan internal, cek apakah
-  //    ada CustomDomain aktif yang terkait, lalu rewrite ke /[slug].
+  //    ada CustomDomain aktif yang terkait, lalu rewrite ke /p/[slug].
   // =================================================================
   if (!isInternalHost(hostname) && pathname === "/") {
     try {
-      // Internal fetch ke /api/domains/resolve
       const resolveUrl = new URL("/api/domains/resolve", req.nextUrl.origin);
       resolveUrl.searchParams.set("domain", cleanHost);
 
@@ -43,9 +46,8 @@ export default auth(async (req) => {
       if (resolveRes.ok) {
         const data = await resolveRes.json();
         if (data?.data?.slug) {
-          // Rewrite ke halaman publik /[slug] tanpa mengubah URL browser
           const rewriteUrl = req.nextUrl.clone();
-          rewriteUrl.pathname = `/${data.data.slug}`;
+          rewriteUrl.pathname = `/p/${data.data.slug}`;
           return NextResponse.rewrite(rewriteUrl);
         }
       }
@@ -55,25 +57,65 @@ export default auth(async (req) => {
   }
 
   // =================================================================
-  // 2. Auth Guard — halaman yang memerlukan autentikasi
+  // 2. Auth Guard & Shell Route Normalization
   // =================================================================
+  const pathnameWithoutLocale = pathname.replace(/^\/(id|en)/, "") || "/";
+
   const isProtected =
-    pathname.startsWith("/dashboard") ||
-    pathname.startsWith("/editor") ||
-    pathname.startsWith("/admin");
+    pathnameWithoutLocale.startsWith("/dashboard") ||
+    pathnameWithoutLocale.startsWith("/editor") ||
+    pathnameWithoutLocale.startsWith("/admin") ||
+    pathnameWithoutLocale.startsWith("/pages") ||
+    pathnameWithoutLocale.startsWith("/profile") ||
+    pathnameWithoutLocale.startsWith("/templates");
+
+  // Jika halaman protected/dashboard diakses dengan prefix bahasa (e.g. /en/dashboard),
+  // redirect langsung ke path bersih tanpa locale (e.g. /dashboard)
+  if ((pathname.startsWith("/id/") || pathname.startsWith("/en/")) && isProtected) {
+    const cleanUrl = req.nextUrl.clone();
+    cleanUrl.pathname = pathnameWithoutLocale;
+    return NextResponse.redirect(cleanUrl);
+  }
 
   if (isProtected && !isLoggedIn) {
     const loginUrl = new URL("/login", req.nextUrl.origin);
-    loginUrl.searchParams.set("callbackUrl", pathname);
+    loginUrl.searchParams.set("callbackUrl", pathnameWithoutLocale);
     return NextResponse.redirect(loginUrl);
   }
 
   // Guard /admin routes: only superadmin role allowed
-  if (pathname.startsWith("/admin") && isLoggedIn) {
-    const role = (req.auth?.user as any)?.role;
+  if (pathnameWithoutLocale.startsWith("/admin") && isLoggedIn) {
+    const role = (req.auth?.user as { role?: string })?.role;
     if (role !== "superadmin") {
       return NextResponse.redirect(new URL("/dashboard", req.nextUrl.origin));
     }
+  }
+
+  // =================================================================
+  // 3. Public site slug rewrite (e.g. /my-site -> /p/my-site)
+  //    Jika route bukan locale (id/en), bukan shell/editor/api/p
+  // =================================================================
+  const firstSegment = pathname.split("/")[1] || "";
+  const isLocale = routing.locales.includes(firstSegment as "id" | "en");
+  const isShellOrSystem =
+    isProtected ||
+    pathname.startsWith("/api") ||
+    pathname.startsWith("/p/") ||
+    pathname.startsWith("/assets") ||
+    pathname.startsWith("/themes") ||
+    pathname.startsWith("/_next");
+
+  if (!isLocale && pathname !== "/" && !isShellOrSystem) {
+    const rewriteUrl = req.nextUrl.clone();
+    rewriteUrl.pathname = `/p${pathname}`;
+    return NextResponse.rewrite(rewriteUrl);
+  }
+
+  // =================================================================
+  // 4. next-intl locale routing — untuk halaman marketing, auth, dan root
+  // =================================================================
+  if (!isShellOrSystem) {
+    return intlMiddleware(req as unknown as NextRequest);
   }
 
   return NextResponse.next();

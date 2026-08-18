@@ -1,7 +1,9 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
+import NextLink from "next/link";
+import { Link } from "@/i18n/routing";
+import { useTranslations } from "next-intl";
 import { useSession } from "next-auth/react";
 
 interface CtaButtonProps {
@@ -12,13 +14,14 @@ interface CtaButtonProps {
 }
 
 export function CtaButton({
-  label = "Coba Sekarang",
+  label,
   className = "",
   variant = "primary",
   showArrow = false,
 }: CtaButtonProps) {
+  const t = useTranslations("Common");
   const { data: session } = useSession();
-  const targetHref = session?.user ? "/dashboard" : "/register";
+  const isLoggedIn = !!session?.user;
 
   const btnClass =
     variant === "primary"
@@ -27,10 +30,23 @@ export function CtaButton({
       ? "btn btn-secondary"
       : "btn btn-light";
 
+  const displayLabel = label ?? t("tryNow");
+
+  if (isLoggedIn) {
+    return (
+      <NextLink href="/dashboard" className={`${btnClass} ${className}`}>
+        <span>{displayLabel}</span>
+        {showArrow && <span aria-hidden="true">→</span>}
+      </NextLink>
+    );
+  }
+
   return (
-    <Link href={targetHref} className={`${btnClass} ${className}`}>
-      <span>{label}</span>
+    <Link href="/register" className={`${btnClass} ${className}`}>
+      <span>{displayLabel}</span>
       {showArrow && <span aria-hidden="true">→</span>}
     </Link>
   );
 }
+
+

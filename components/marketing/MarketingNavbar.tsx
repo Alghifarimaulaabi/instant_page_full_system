@@ -1,25 +1,30 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import NextLink from "next/link";
+import { useTranslations, useLocale } from "next-intl";
+import { useRouter, usePathname, Link } from "@/i18n/routing";
 import { useSession } from "next-auth/react";
 
 export function MarketingNavbar() {
+  const t = useTranslations("Navbar");
+  const locale = useLocale();
+  const router = useRouter();
   const pathname = usePathname();
   const { data: session } = useSession();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [theme, setTheme] = useState<"light" | "dark">("light");
-  const [lang, setLang] = useState<"id" | "en">("id");
 
   useEffect(() => {
     const savedTheme = (localStorage.getItem("instanpage-theme") as "light" | "dark") || "light";
-    const savedLang = (localStorage.getItem("instanpage-language") as "id" | "en") || "id";
     setTheme(savedTheme);
-    setLang(savedLang);
     document.documentElement.setAttribute("data-theme", savedTheme);
-    document.documentElement.setAttribute("data-language", savedLang);
   }, []);
+
+  // Terapkan data-language attribute berdasarkan locale saat ini
+  useEffect(() => {
+    document.documentElement.setAttribute("data-language", locale);
+  }, [locale]);
 
   const toggleTheme = () => {
     const nextTheme = theme === "light" ? "dark" : "light";
@@ -29,10 +34,9 @@ export function MarketingNavbar() {
   };
 
   const toggleLang = () => {
-    const nextLang = lang === "id" ? "en" : "id";
-    setLang(nextLang);
-    localStorage.setItem("instanpage-language", nextLang);
-    document.documentElement.setAttribute("data-language", nextLang);
+    const nextLocale = locale === "id" ? "en" : "id";
+    // Pertahankan path saat mengganti bahasa: /id/tentang → /en/tentang
+    router.replace(pathname, { locale: nextLocale });
   };
 
   const toggleMenu = () => {
@@ -53,7 +57,7 @@ export function MarketingNavbar() {
   return (
     <header className="site-header">
       <nav className="navbar container" aria-label="Navigasi utama">
-        <Link href="/" className="brand" onClick={closeMenu} aria-label="Instanpage, kembali ke beranda">
+        <Link href="/" className="brand" onClick={closeMenu} aria-label={t("brandLabel")}>
           <img
             className="brand-logo brand-logo-light"
             src="/assets/logo/logo-dark.svg"
@@ -75,40 +79,40 @@ export function MarketingNavbar() {
             onClick={closeMenu}
             className={pathname === "/tentang" || pathname === "/about" ? "active" : ""}
           >
-            Tentang
+            {t("about")}
           </Link>
           <Link
             href="/fitur"
             onClick={closeMenu}
-            className={pathname === "/fitur" ? "active" : ""}
+            className={pathname === "/fitur" || pathname === "/features" ? "active" : ""}
           >
-            Fitur
+            {t("features")}
           </Link>
           <Link
             href="/harga"
             onClick={closeMenu}
-            className={pathname === "/harga" ? "active" : ""}
+            className={pathname === "/harga" || pathname === "/pricing" ? "active" : ""}
           >
-            Harga
+            {t("pricing")}
           </Link>
           <Link
             href="/faq"
             onClick={closeMenu}
             className={pathname === "/faq" ? "active" : ""}
           >
-            FAQ
+            {t("faq")}
           </Link>
           {session?.user ? (
-            <Link href="/dashboard" onClick={closeMenu} className="nav-cta">
-              Dashboard
-            </Link>
+            <NextLink href="/dashboard" onClick={closeMenu} className="nav-cta">
+              {t("dashboard")}
+            </NextLink>
           ) : (
             <>
               <Link href="/login" onClick={closeMenu}>
-                Masuk
+                {t("login")}
               </Link>
               <Link href="/register" onClick={closeMenu} className="nav-cta">
-                Daftar
+                {t("register")}
               </Link>
             </>
           )}
@@ -119,7 +123,7 @@ export function MarketingNavbar() {
             id="language-toggle"
             type="button"
             onClick={toggleLang}
-            aria-label="Switch language"
+            aria-label={t("switchLanguage")}
           >
             <span aria-hidden="true">ID</span>
             <span className="language-toggle-track">
@@ -132,7 +136,7 @@ export function MarketingNavbar() {
             id="menu-toggle"
             type="button"
             onClick={toggleMenu}
-            aria-label="Buka menu"
+            aria-label={t("openMenu")}
             aria-expanded={isMenuOpen}
           >
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
