@@ -19,6 +19,12 @@ export interface Site {
     domain: string;
     status: string;
   } | null;
+  analytics?: {
+    views: number;
+    visitors: number;
+    todayViews?: number;
+    todayVisitors?: number;
+  };
 }
 
 export interface Lead {

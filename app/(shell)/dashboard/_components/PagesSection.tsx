@@ -15,6 +15,9 @@ import {
   Square,
   Rocket,
   AlertTriangle,
+  Eye,
+  Users,
+  TrendingUp,
 } from "lucide-react";
 import Badge, { BadgeVariant } from "@/components/ui/Badge";
 import EmptyState from "@/components/ui/EmptyState";
@@ -172,6 +175,48 @@ export default function PagesSection({
                 >
                   {site.customDomain?.domain ? site.customDomain.domain : `instan.page/${site.slug}`}
                 </p>
+
+                {/* Visitor & View Stats */}
+                <div className="p-2.5 rounded-xl bg-[var(--surface-soft)] border border-[var(--line)] flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-3">
+                    {/* Unique Visitors */}
+                    <div className="flex items-center gap-1.5" title="Jumlah Pengunjung Unik">
+                      <Users className="w-3.5 h-3.5 text-purple-500 shrink-0" />
+                      <div className="flex flex-col">
+                        <span className="text-[10px] font-medium text-[var(--muted)] leading-tight">Pengunjung</span>
+                        <span className="text-xs font-black text-[var(--ink)]">
+                          {site.analytics ? site.analytics.visitors.toLocaleString("id-ID") : 0}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="w-px h-6 bg-[var(--line)]" />
+
+                    {/* Page Views */}
+                    <div className="flex items-center gap-1.5" title="Total Tayangan Halaman">
+                      <Eye className="w-3.5 h-3.5 text-sky-500 shrink-0" />
+                      <div className="flex flex-col">
+                        <span className="text-[10px] font-medium text-[var(--muted)] leading-tight">Tayangan</span>
+                        <span className="text-xs font-black text-[var(--ink)]">
+                          {site.analytics ? site.analytics.views.toLocaleString("id-ID") : 0}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Today Activity Badge */}
+                  {site.analytics && (site.analytics.todayViews ?? 0) > 0 ? (
+                    <div
+                      className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold shrink-0"
+                      title="Tayangan hari ini"
+                    >
+                      <TrendingUp className="w-3 h-3" />
+                      <span>+{site.analytics.todayViews} hari ini</span>
+                    </div>
+                  ) : (
+                    <span className="text-[10px] text-[var(--muted)] font-medium shrink-0">Hari ini: 0</span>
+                  )}
+                </div>
 
                 {/* SEO Warning Badge */}
                 {(!site.seoTitle || !site.seoDescription) && (

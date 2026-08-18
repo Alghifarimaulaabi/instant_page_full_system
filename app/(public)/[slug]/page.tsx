@@ -6,6 +6,7 @@ import type { Data } from "@puckeditor/core";
 import PuckRenderClient from "@/components/public/PuckRenderClient";
 import SiteSuspendedTakedown from "@/components/public/SiteSuspendedTakedown";
 import GlobalLeadModal from "@/components/public/GlobalLeadModal";
+import SiteAnalyticsTracker from "@/components/public/SiteAnalyticsTracker";
 
 interface PublicPageProps {
   params: Promise<{ slug: string }>;
@@ -187,6 +188,7 @@ export default async function PublicSlugPage({ params }: PublicPageProps) {
       <link rel="stylesheet" href={themeCssHref} precedence="high" />
       <PuckRenderClient data={publishedData} layoutId={layoutId} />
       <GlobalLeadModal siteId={site.id} />
+      <SiteAnalyticsTracker siteId={site.id} />
     </>
   );
 }

@@ -10,6 +10,7 @@ import {
   Plus,
   Pencil,
   ExternalLink,
+  Eye,
 } from "lucide-react";
 import Badge, { BadgeVariant } from "@/components/ui/Badge";
 import EmptyState from "@/components/ui/EmptyState";
@@ -177,6 +178,25 @@ export default function OverviewSection({
                     >
                       {site.customDomain?.domain ? `https://${site.customDomain.domain}` : `https://instan.page/${site.slug}`}
                     </p>
+                    <div className="flex items-center gap-3 mt-1.5 text-[11px] text-[var(--muted)]">
+                      <span className="flex items-center gap-1" title="Pengunjung Unik">
+                        <Users className="w-3 h-3 text-purple-500" />
+                        <strong className="text-[var(--ink)] font-bold">{site.analytics?.visitors ?? 0}</strong> pengunjung
+                      </span>
+                      <span>•</span>
+                      <span className="flex items-center gap-1" title="Total Tayangan">
+                        <Eye className="w-3 h-3 text-sky-500" />
+                        <strong className="text-[var(--ink)] font-bold">{site.analytics?.views ?? 0}</strong> tayangan
+                      </span>
+                      {(site.analytics?.todayViews ?? 0) > 0 && (
+                        <>
+                          <span>•</span>
+                          <span className="text-emerald-600 dark:text-emerald-400 font-bold">
+                            +{site.analytics?.todayViews} hari ini
+                          </span>
+                        </>
+                      )}
+                    </div>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
                     <Link
