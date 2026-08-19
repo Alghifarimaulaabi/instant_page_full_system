@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
+import { DashboardIntlProvider, LocaleType } from "@/components/providers/DashboardIntlProvider";
 
 export const metadata: Metadata = { title: "Instan[page]" };
 
-export default function ShellLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
-}
+export default async function ShellLayout({ children }: { children: React.ReactNode }) {
+  const cookieStore = await cookies();
+  const rawLocale = cookieStore.get("NEXT_LOCALE")?.value;
+  const initialLocale: LocaleType = rawLocale === "en" ? "en" : "id";
+
+  return <DashboardIntlProvider initialLocale={initialLocale}>{children}</DashboardIntlProvider>;
+}
