@@ -183,20 +183,20 @@ export default function OverviewSection({
                       {site.customDomain?.domain ? `https://${site.customDomain.domain}` : `https://instan.page/${site.slug}`}
                     </p>
                     {activePlan?.analyticsAllowed ? (
-                      <div className="flex items-center gap-3 mt-1.5 text-[11px] text-[var(--muted)]">
-                        <span className="flex items-center gap-1" title="Pengunjung Unik">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1.5 text-[11px] text-[var(--muted)]">
+                        <span className="flex items-center gap-1 shrink-0" title="Pengunjung Unik">
                           <Users className="w-3 h-3 text-purple-500" />
-                          <strong className="text-[var(--ink)] font-bold">{site.analytics?.visitors ?? 0}</strong> {t("views")}
+                          <strong className="text-[var(--ink)] font-bold">{site.analytics?.visitors ?? 0}</strong> {t("visitors")}
                         </span>
-                        <span>•</span>
-                        <span className="flex items-center gap-1" title="Total Tayangan">
+                        <span className="hidden sm:inline text-[var(--line)]">•</span>
+                        <span className="flex items-center gap-1 shrink-0" title="Total Tayangan">
                           <Eye className="w-3 h-3 text-sky-500" />
                           <strong className="text-[var(--ink)] font-bold">{site.analytics?.views ?? 0}</strong> {t("views")}
                         </span>
                         {(site.analytics?.todayViews ?? 0) > 0 && (
                           <>
-                            <span>•</span>
-                            <span className="text-emerald-600 dark:text-emerald-400 font-bold">
+                            <span className="hidden sm:inline text-[var(--line)]">•</span>
+                            <span className="text-emerald-600 dark:text-emerald-400 font-bold shrink-0">
                               +{site.analytics?.todayViews}
                             </span>
                           </>
@@ -204,7 +204,7 @@ export default function OverviewSection({
                       </div>
                     ) : (
                       <div className="flex items-center gap-1.5 mt-1.5 text-[10px] text-[var(--muted)]">
-                        <Lock className="w-3 h-3 text-purple-500" />
+                        <Lock className="w-3 h-3 text-purple-500 shrink-0" />
                         <span>Insight ({activePlan?.name})</span>
                       </div>
                     )}

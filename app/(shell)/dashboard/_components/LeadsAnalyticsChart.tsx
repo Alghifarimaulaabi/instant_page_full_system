@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import {
   LineChart,
   Line,
@@ -20,6 +20,8 @@ import {
   BarChart2,
   Activity,
   Star,
+  MoreVertical,
+  Check,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 
@@ -61,6 +63,29 @@ export default function LeadsAnalyticsChart() {
   const [data, setData] = useState<ChartDataPoint[]>([]);
   const [summary, setSummary] = useState<Summary | null>(null);
   const [loading, setLoading] = useState(true);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const kebabMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (kebabMenuRef.current && !kebabMenuRef.current.contains(event.target as Node)) {
+        setIsMobileMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsMobileMenuOpen(false);
+      }
+    };
+    if (isMobileMenuOpen) {
+      document.addEventListener("mousedown", handleClickOutside);
+      document.addEventListener("keydown", handleKeyDown);
+    }
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isMobileMenuOpen]);
 
   const PERIOD_OPTIONS: { value: Period; label: string }[] = [
     { value: "today", label: t("today") },
@@ -209,19 +234,19 @@ export default function LeadsAnalyticsChart() {
   return (
     <div className="border border-[var(--line)] rounded-2xl bg-[var(--surface)] overflow-hidden shadow-xs">
       {/* Header */}
-      <div className="px-5 pt-5 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)]">
-        <div>
+      <div className="px-5 pt-5 pb-4 flex items-center justify-between gap-3 border-b border-[var(--line)]">
+        <div className="min-w-0">
           <h3 className="text-sm font-extrabold text-[var(--ink)] flex items-center gap-2">
-            <TrendingUp className="w-4 h-4 text-emerald-500" />
-            {t("title")}
+            <TrendingUp className="w-4 h-4 text-emerald-500 shrink-0" />
+            <span className="truncate">{t("title")}</span>
           </h3>
-          <p className="text-[11px] text-[var(--muted)] mt-0.5">
+          <p className="text-[11px] text-[var(--muted)] mt-0.5 truncate">
             {t("subtitle")}
           </p>
         </div>
 
-        {/* Controls */}
-        <div className="flex items-center gap-2 flex-wrap">
+        {/* Desktop Controls (hidden on mobile, visible on sm+) */}
+        <div className="hidden sm:flex items-center gap-2">
           {/* Period Switcher */}
           <div className="flex items-center gap-1 bg-[var(--surface-soft)] border border-[var(--line)] rounded-xl p-1">
             {PERIOD_OPTIONS.map((opt) => (
@@ -257,35 +282,109 @@ export default function LeadsAnalyticsChart() {
             ))}
           </div>
         </div>
+
+        {/* Mobile Kebab Menu (visible on mobile, hidden on sm+) */}
+        <div className="relative sm:hidden shrink-0" ref={kebabMenuRef}>
+          <button
+            type="button"
+            onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+            aria-label="Filter & Chart Settings"
+            aria-expanded={isMobileMenuOpen}
+            className={`p-2 rounded-xl border transition-all cursor-pointer flex items-center justify-center ${
+              isMobileMenuOpen
+                ? "bg-emerald-600 text-white border-emerald-600 shadow-xs"
+                : "border-[var(--line)] bg-[var(--surface-soft)] text-[var(--ink)] hover:bg-[var(--line)]"
+            }`}
+          >
+            <MoreVertical className="w-4 h-4" />
+          </button>
+
+          {/* Dropdown Popover */}
+          {isMobileMenuOpen && (
+            <div className="absolute right-0 top-full mt-2 w-60 p-3 rounded-2xl bg-[var(--surface)] border border-[var(--line)] shadow-xl z-30 animate-in fade-in zoom-in-95 duration-150">
+              {/* Period Section */}
+              <div className="text-[10px] font-extrabold uppercase tracking-wider text-[var(--muted)] mb-2">
+                {t("periodFilter")}
+              </div>
+              <div className="grid grid-cols-2 gap-1.5 mb-3">
+                {PERIOD_OPTIONS.map((opt) => (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    onClick={() => {
+                      setPeriod(opt.value);
+                      setIsMobileMenuOpen(false);
+                    }}
+                    className={`px-2.5 py-1.5 text-xs font-bold rounded-xl text-center transition cursor-pointer flex items-center justify-center gap-1.5 ${
+                      period === opt.value
+                        ? "bg-emerald-600 text-white shadow-xs"
+                        : "text-[var(--ink)] bg-[var(--surface-soft)] hover:bg-[var(--line)]"
+                    }`}
+                  >
+                    {period === opt.value && <Check className="w-3 h-3 shrink-0" />}
+                    <span>{opt.label}</span>
+                  </button>
+                ))}
+              </div>
+
+              <div className="h-px bg-[var(--line)] my-2" />
+
+              {/* Chart Type Section */}
+              <div className="text-[10px] font-extrabold uppercase tracking-wider text-[var(--muted)] mb-2">
+                {t("chartTypeFilter")}
+              </div>
+              <div className="grid grid-cols-3 gap-1.5">
+                {CHART_OPTIONS.map(({ value, label, Icon }) => (
+                  <button
+                    key={value}
+                    type="button"
+                    onClick={() => {
+                      setChartType(value);
+                      setIsMobileMenuOpen(false);
+                    }}
+                    className={`flex flex-col items-center justify-center p-2 rounded-xl text-[10px] font-bold transition cursor-pointer gap-1 ${
+                      chartType === value
+                        ? "bg-emerald-600 text-white shadow-xs"
+                        : "text-[var(--ink)] bg-[var(--surface-soft)] hover:bg-[var(--line)]"
+                    }`}
+                  >
+                    <Icon className="w-3.5 h-3.5" />
+                    <span>{label}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
       </div>
 
       {/* Summary Pills */}
       {summary && (
-        <div className="px-5 py-3 flex items-center gap-4 flex-wrap border-b border-[var(--line)] bg-[var(--surface-soft)]/50">
+        <div className="px-5 py-3 flex items-center gap-3 sm:gap-4 flex-wrap border-b border-[var(--line)] bg-[var(--surface-soft)]/50">
           <div className="flex items-center gap-1.5">
             <span className="text-[11px] text-[var(--muted)] font-medium">{t("periodThis")}</span>
             <span className="text-sm font-black text-emerald-600">{currentPeriodCount}</span>
           </div>
-          <div className="w-px h-4 bg-[var(--line)]" />
+          <div className="hidden sm:block w-px h-4 bg-[var(--line)]" />
           <div className="flex items-center gap-1.5">
             <span className="text-[11px] text-[var(--muted)] font-medium">{t("todayLabel")}</span>
             <span className="text-sm font-black text-[var(--ink)]">{summary.todayCount}</span>
           </div>
-          <div className="w-px h-4 bg-[var(--line)]" />
+          <div className="hidden sm:block w-px h-4 bg-[var(--line)]" />
           <div className="flex items-center gap-1.5">
             <span className="text-[11px] text-[var(--muted)] font-medium">{t("totalLabel")}</span>
             <span className="text-sm font-black text-[var(--ink)]">{summary.total}</span>
           </div>
           {summary.topSite && (
             <>
-              <div className="w-px h-4 bg-[var(--line)]" />
+              <div className="hidden sm:block w-px h-4 bg-[var(--line)]" />
               <div className="flex items-center gap-1.5">
-                <Star className="w-3 h-3 text-amber-500" />
+                <Star className="w-3 h-3 text-amber-500 shrink-0" />
                 <span className="text-[11px] text-[var(--muted)] font-medium">{t("topSite")}</span>
                 <span className="text-[11px] font-bold text-[var(--ink)] truncate max-w-[120px]">
                   {summary.topSite.title}
                 </span>
-                <span className="text-[11px] text-emerald-600 font-bold">({summary.topSite.count})</span>
+                <span className="text-[11px] text-emerald-600 font-bold shrink-0">({summary.topSite.count})</span>
               </div>
             </>
           )}
