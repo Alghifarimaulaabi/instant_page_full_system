@@ -124,18 +124,6 @@ export function MarketingNavbar() {
         {/* Action Controls (Language, Theme, Menu Toggle) */}
         <div className="nav-actions">
           <button
-            className="icon-btn theme-toggle-btn"
-            type="button"
-            onClick={toggleTheme}
-            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-          >
-            {theme === "dark" ? (
-              <Sun className="w-4.5 h-4.5 text-amber-300" />
-            ) : (
-              <Moon className="w-4.5 h-4.5 text-slate-700" />
-            )}
-          </button>
-          <button
             className="language-toggle"
             id="language-toggle"
             type="button"
