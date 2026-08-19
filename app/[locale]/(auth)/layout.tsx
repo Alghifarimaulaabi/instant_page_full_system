@@ -23,10 +23,13 @@ export default async function AuthLayout({
   setRequestLocale(locale);
 
   const messages = await getMessages();
-  const navbarMessages = { Navbar: (messages as Record<string, unknown>).Navbar };
+  const layoutMessages = {
+    Navbar: (messages as Record<string, unknown>).Navbar,
+    Footer: (messages as Record<string, unknown>).Footer,
+  };
 
   return (
-    <NextIntlClientProvider locale={locale} messages={navbarMessages}>
+    <NextIntlClientProvider locale={locale} messages={layoutMessages}>
       <div className="flow-page auth-page">
         <MarketingNavbar />
         <main id="top" className="flow-main">
