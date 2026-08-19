@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { Link } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
 import { CtaButton } from "@/components/marketing/CtaButton";
+import { ChevronLeft, ChevronRight, Check } from "lucide-react";
 
 export default function HomePage() {
   const t = useTranslations("HomePage");
@@ -280,24 +281,24 @@ export default function HomePage() {
               <h2 data-i18n="showcaseTitle">{t("showcaseTitle")}</h2>
               <p data-i18n="showcaseCopy">{t("showcaseCopy")}</p>
             </div>
-            <div className="slider-controls reveal">
+            <div className="slider-controls reveal" aria-label="Navigasi template slider">
               <button
-                className="icon-btn"
+                className="icon-btn slider-nav-btn"
                 id="prev-template"
                 type="button"
                 onClick={handlePrevTemplate}
                 aria-label={t("prevTemplate")}
               >
-                ←
+                <ChevronLeft className="w-5 h-5 text-current" />
               </button>
               <button
-                className="icon-btn"
+                className="icon-btn slider-nav-btn"
                 id="next-template"
                 type="button"
                 onClick={handleNextTemplate}
                 aria-label={t("nextTemplate")}
               >
-                →
+                <ChevronRight className="w-5 h-5 text-current" />
               </button>
             </div>
           </div>
@@ -307,7 +308,7 @@ export default function HomePage() {
               <button
                 key={tpl.id}
                 type="button"
-                className={`choice ${i === activeTemplateIdx ? "active" : ""}`}
+                className={`category ${i === activeTemplateIdx ? "active" : ""}`}
                 onClick={() => setActiveTemplateIdx(i)}
               >
                 {tpl.name}
@@ -342,7 +343,10 @@ export default function HomePage() {
               <p id="template-description">{currentTemplate.desc}</p>
               <ul className="benefits" id="template-benefits">
                 {currentTemplate.benefits.map((b) => (
-                  <li key={b}>✓ {b}</li>
+                  <li key={b} className="flex items-center gap-2">
+                    <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <span>{b}</span>
+                  </li>
                 ))}
               </ul>
               <div className="template-meta">

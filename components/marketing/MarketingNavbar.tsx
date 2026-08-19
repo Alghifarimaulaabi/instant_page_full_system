@@ -5,6 +5,7 @@ import NextLink from "next/link";
 import { useTranslations, useLocale } from "next-intl";
 import { useRouter, usePathname, Link } from "@/i18n/routing";
 import { useSession } from "next-auth/react";
+import { Menu, X, Moon, Sun } from "lucide-react";
 
 export function MarketingNavbar() {
   const t = useTranslations("Navbar");
@@ -73,7 +74,9 @@ export function MarketingNavbar() {
             height="107"
           />
         </Link>
-        <div className={`nav-links ${isMenuOpen ? "open" : ""}`} id="nav-links">
+
+        {/* Desktop Navigation Links */}
+        <div className="nav-links desktop-nav" id="nav-links">
           <Link
             href="/tentang"
             onClick={closeMenu}
@@ -117,7 +120,21 @@ export function MarketingNavbar() {
             </>
           )}
         </div>
+
+        {/* Action Controls (Language, Theme, Menu Toggle) */}
         <div className="nav-actions">
+          <button
+            className="icon-btn theme-toggle-btn"
+            type="button"
+            onClick={toggleTheme}
+            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+          >
+            {theme === "dark" ? (
+              <Sun className="w-4.5 h-4.5 text-amber-300" />
+            ) : (
+              <Moon className="w-4.5 h-4.5 text-slate-700" />
+            )}
+          </button>
           <button
             className="language-toggle"
             id="language-toggle"
@@ -139,12 +156,132 @@ export function MarketingNavbar() {
             aria-label={t("openMenu")}
             aria-expanded={isMenuOpen}
           >
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M4 7h16M4 12h16M4 17h16" />
-            </svg>
+            {isMenuOpen ? (
+              <X className="w-5 h-5 text-current" />
+            ) : (
+              <Menu className="w-5 h-5 text-current" />
+            )}
           </button>
         </div>
       </nav>
+
+      {/* Mobile Full-Screen Navigation Overlay */}
+      <div className={`mobile-nav-overlay ${isMenuOpen ? "open" : ""}`} aria-hidden={!isMenuOpen}>
+        <div className="mobile-nav-header">
+          <Link href="/" className="brand" onClick={closeMenu} aria-label={t("brandLabel")}>
+            <img
+              className="brand-logo brand-logo-light"
+              src="/assets/logo/logo-dark.svg"
+              alt="Instan[page]"
+              width="480"
+              height="107"
+            />
+            <img
+              className="brand-logo brand-logo-dark"
+              src="/assets/logo/logo-light.svg"
+              alt="Instan[page]"
+              width="480"
+              height="107"
+            />
+          </Link>
+          <button
+            type="button"
+            className="icon-btn mobile-close-btn"
+            onClick={closeMenu}
+            aria-label="Tutup menu navigasi"
+          >
+            <X className="w-5 h-5 text-current" />
+          </button>
+        </div>
+
+        <div className="mobile-nav-body">
+          <div className="mobile-nav-links">
+            <Link
+              href="/tentang"
+              onClick={closeMenu}
+              className={`mobile-nav-item ${pathname === "/tentang" || pathname === "/about" ? "active" : ""}`}
+            >
+              <span>{t("about")}</span>
+              <span className="mobile-arrow">→</span>
+            </Link>
+            <Link
+              href="/fitur"
+              onClick={closeMenu}
+              className={`mobile-nav-item ${pathname === "/fitur" || pathname === "/features" ? "active" : ""}`}
+            >
+              <span>{t("features")}</span>
+              <span className="mobile-arrow">→</span>
+            </Link>
+            <Link
+              href="/harga"
+              onClick={closeMenu}
+              className={`mobile-nav-item ${pathname === "/harga" || pathname === "/pricing" ? "active" : ""}`}
+            >
+              <span>{t("pricing")}</span>
+              <span className="mobile-arrow">→</span>
+            </Link>
+            <Link
+              href="/faq"
+              onClick={closeMenu}
+              className={`mobile-nav-item ${pathname === "/faq" ? "active" : ""}`}
+            >
+              <span>{t("faq")}</span>
+              <span className="mobile-arrow">→</span>
+            </Link>
+          </div>
+
+          <div className="mobile-nav-auth">
+            {session?.user ? (
+              <NextLink href="/dashboard" onClick={closeMenu} className="btn btn-primary mobile-cta-btn">
+                {t("dashboard")}
+              </NextLink>
+            ) : (
+              <>
+                <Link href="/register" onClick={closeMenu} className="btn btn-primary mobile-cta-btn">
+                  {t("register")}
+                </Link>
+                <Link href="/login" onClick={closeMenu} className="btn btn-secondary mobile-login-btn">
+                  {t("login")}
+                </Link>
+              </>
+            )}
+          </div>
+
+          <div className="mobile-nav-footer">
+            <div className="mobile-pref-group">
+              <span className="mobile-pref-label">{t("switchLanguage")}</span>
+              <button
+                className="language-toggle"
+                type="button"
+                onClick={toggleLang}
+                aria-label={t("switchLanguage")}
+              >
+                <span aria-hidden="true">ID</span>
+                <span className="language-toggle-track">
+                  <i />
+                </span>
+                <span aria-hidden="true">EN</span>
+              </button>
+            </div>
+
+            <div className="mobile-pref-group">
+              <span className="mobile-pref-label">Tema</span>
+              <button
+                className="icon-btn theme-toggle-btn"
+                type="button"
+                onClick={toggleTheme}
+                aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              >
+                {theme === "dark" ? (
+                  <Sun className="w-4.5 h-4.5 text-amber-300" />
+                ) : (
+                  <Moon className="w-4.5 h-4.5 text-slate-700" />
+                )}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
     </header>
   );
 }
