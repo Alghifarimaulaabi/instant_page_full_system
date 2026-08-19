@@ -24,6 +24,28 @@ function isInternalHost(hostname: string): boolean {
 // next-intl middleware untuk locale routing
 const intlMiddleware = createIntlMiddleware(routing);
 
+// Root paths yang dikelola oleh next-intl (auth & marketing)
+const INTL_ROOT_PATHS = new Set([
+  "login",
+  "register",
+  "forgot-password",
+  "reset-password",
+  "verify-email",
+  "about",
+  "tentang",
+  "contact",
+  "kontak",
+  "faq",
+  "features",
+  "fitur",
+  "pricing",
+  "harga",
+  "privacy",
+  "privacy-policy",
+  "term",
+  "terms-of-service",
+]);
+
 export default auth(async (req) => {
   const isLoggedIn = !!req.auth;
   const { pathname } = req.nextUrl;
@@ -92,11 +114,11 @@ export default auth(async (req) => {
   }
 
   // =================================================================
-  // 3. Public site slug rewrite (e.g. /my-site -> /p/my-site)
-  //    Jika route bukan locale (id/en), bukan shell/editor/api/p
+  // 3. next-intl vs Public site slug rewrite
   // =================================================================
   const firstSegment = pathname.split("/")[1] || "";
   const isLocale = routing.locales.includes(firstSegment as "id" | "en");
+  const isIntlRootPath = INTL_ROOT_PATHS.has(firstSegment.toLowerCase());
   const isShellOrSystem =
     isProtected ||
     pathname.startsWith("/api") ||
@@ -105,17 +127,18 @@ export default auth(async (req) => {
     pathname.startsWith("/themes") ||
     pathname.startsWith("/_next");
 
-  if (!isLocale && pathname !== "/" && !isShellOrSystem) {
+  // Jika merupakan rute marketing/auth (dengan atau tanpa prefix locale) atau root "/":
+  // Jalankan intlMiddleware agar ditangani oleh next-intl (redirect ke /id/login atau /en/login)
+  if (isLocale || isIntlRootPath || pathname === "/") {
+    return intlMiddleware(req as unknown as NextRequest);
+  }
+
+  // Jika bukan locale, bukan root, bukan auth/marketing, dan bukan sistem:
+  // Berarti ini slug landing page publik (contoh: /klinik-gigi -> rewrite ke /p/klinik-gigi)
+  if (!isShellOrSystem) {
     const rewriteUrl = req.nextUrl.clone();
     rewriteUrl.pathname = `/p${pathname}`;
     return NextResponse.rewrite(rewriteUrl);
-  }
-
-  // =================================================================
-  // 4. next-intl locale routing — untuk halaman marketing, auth, dan root
-  // =================================================================
-  if (!isShellOrSystem) {
-    return intlMiddleware(req as unknown as NextRequest);
   }
 
   return NextResponse.next();
