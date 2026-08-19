@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { useTranslations, useLocale } from "next-intl";
 import useSWR from "swr";
 import {
   X,
@@ -65,6 +66,8 @@ export default function UserDetailModal({
   onClose,
   onRefreshParent,
 }: UserDetailModalProps) {
+    const t = useTranslations("Admin");
+    const locale = useLocale();
   const {
     data,
     error,
@@ -127,8 +130,8 @@ export default function UserDetailModal({
     e.preventDefault();
     setConfirmDialog({
       isOpen: true,
-      title: "Konfirmasi Perubahan Paket",
-      message: `Apakah Anda yakin ingin mengubah paket pengguna "${user?.name || user?.email}" menjadi ${selectedPlan} dengan status ${selectedSubStatus.toUpperCase()}?`,
+      title: t("confirmSubscriptionTitle"),
+      message: t("confirmSubscriptionMessage", { user: user?.name || user?.email || "", plan: selectedPlan, status: selectedSubStatus.toUpperCase() }),
       type: "subscription",
       payload: { plan: selectedPlan, status: selectedSubStatus },
     });
@@ -138,8 +141,8 @@ export default function UserDetailModal({
   const triggerUpdateInvoiceStatus = (invoiceId: string, newStatus: string) => {
     setConfirmDialog({
       isOpen: true,
-      title: "Konfirmasi Ubah Status Invoice",
-      message: `Apakah Anda yakin ingin mengubah status invoice ini menjadi '${newStatus.toUpperCase()}'?`,
+      title: t("confirmInvoiceTitle"),
+      message: t("confirmInvoiceMessage", { status: newStatus.toUpperCase() }),
       type: "invoice_status",
       targetId: invoiceId,
       payload: { status: newStatus },
@@ -150,8 +153,8 @@ export default function UserDetailModal({
   const triggerCancelOrder = (invoiceId: string) => {
     setConfirmDialog({
       isOpen: true,
-      title: "Konfirmasi Batalkan Pembayaran/Paket",
-      message: "PERINGATAN: Membatalkan pembayaran ini akan menonaktifkan langganan terkait dan menandai invoice sebagai DIBATALKAN. Lanjutkan?",
+      title: t("confirmCancelTitle"),
+      message: t("confirmCancelMessage"),
       type: "cancel_order",
       targetId: invoiceId,
       payload: { status: "cancelled" },
@@ -176,10 +179,12 @@ export default function UserDetailModal({
           onRefreshParent();
         } else {
           alert(resData.error?.message || "Gagal memperbarui paket");
+                  alert(resData.error?.message || t("updatePlanFailed"));
         }
       } catch (err) {
         console.error(err);
         alert("Terjadi kesalahan koneksi");
+        alert(t("networkError"));
       } finally {
         setSubActionLoading(false);
       }
@@ -198,7 +203,8 @@ export default function UserDetailModal({
           mutate();
           onRefreshParent();
         } else {
-          alert(resData.error?.message || "Gagal memperbarui invoice");
+          alert(resData.error?.message || t("updateInvoiceFailed"));
+          alert(t("networkError"));
         }
       } catch (err) {
         console.error(err);
@@ -285,7 +291,7 @@ export default function UserDetailModal({
         {/* Modal Body */}
         <div className="p-6 overflow-y-auto space-y-6 flex-1">
           {isLoading ? (
-            <LoadingState label="Memuat detail pengguna & invoice..." minHeight="min-h-[250px]" />
+            <LoadingState label={t("userDetailLoading")} minHeight="min-h-[250px]" />
           ) : error ? (
             <div className="p-4 bg-rose-500/10 text-rose-600 dark:text-rose-400 rounded-xl border border-rose-500/20 text-xs font-bold">
               {error.message || "Gagal memuat detail pengguna"}
@@ -297,10 +303,10 @@ export default function UserDetailModal({
                 <div className="p-4 bg-[var(--surface-soft)] border border-[var(--line)] rounded-2xl flex items-center gap-3">
                   <Mail className="w-5 h-5 text-emerald-500 shrink-0" />
                   <div className="min-w-0">
-                    <p className="text-[10px] uppercase font-bold text-[var(--muted)]">Email & Status</p>
+                    <p className="text-[10px] uppercase font-bold text-[var(--muted)]">{t("emailStatus")}</p>
                     <p className="text-xs font-mono font-bold text-[var(--ink)] truncate">{user?.email}</p>
                     <p className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold mt-0.5">
-                      {user?.emailVerified ? "✓ Terverifikasi" : "Belum Verifikasi"}
+                      {user?.emailVerified ? `✓ ${t("verified")}` : t("notVerified")}
                     </p>
                   </div>
                 </div>
@@ -308,10 +314,10 @@ export default function UserDetailModal({
                 <div className="p-4 bg-[var(--surface-soft)] border border-[var(--line)] rounded-2xl flex items-center gap-3">
                   <Globe className="w-5 h-5 text-emerald-500 shrink-0" />
                   <div>
-                    <p className="text-[10px] uppercase font-bold text-[var(--muted)]">Landing Page</p>
-                    <p className="text-xs font-black text-[var(--ink)]">{user?.sitesCount} Situs Terbuat</p>
+                    <p className="text-[10px] uppercase font-bold text-[var(--muted)]">{t("landingPage")}</p>
+                    <p className="text-xs font-black text-[var(--ink)]">{user?.sitesCount} {t("sitesCreated")}</p>
                     <p className="text-[10px] text-[var(--muted)] mt-0.5">
-                      Terdaftar: {new Date(user?.createdAt || "").toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" })}
+                      {t("registered")} {new Date(user?.createdAt || "").toLocaleDateString(locale === "id" ? "id-ID" : "en-US", { day: "numeric", month: "short", year: "numeric" })}
                     </p>
                   </div>
                 </div>
@@ -320,7 +326,8 @@ export default function UserDetailModal({
                   <CreditCard className="w-5 h-5 text-emerald-500 shrink-0" />
                   <div>
                     <p className="text-[10px] uppercase font-bold text-[var(--muted)]">Status Paket Aktif</p>
-                    <p className="text-xs font-black text-[var(--ink)]">Paket {currentSub?.plan || "Starter"}</p>
+                    <p className="text-[10px] uppercase font-bold text-[var(--muted)]">{t("activePlanStatus")}</p>
+                    <p className="text-xs font-black text-[var(--ink)]">{t("planPrefix")} {currentSub?.plan || "Starter"}</p>
                     <div className="mt-1">{getStatusBadge(currentSub?.status || "active")}</div>
                   </div>
                 </div>
@@ -332,13 +339,16 @@ export default function UserDetailModal({
                   <h3 className="text-xs font-black text-[var(--ink)] uppercase tracking-wider flex items-center gap-2">
                     <Shield className="w-4 h-4 text-emerald-500" />
                     Ubah Status Pembayaran & Paket User
+                                      {t("changePlan")}
                   </h3>
                   <span className="text-[11px] text-[var(--muted)] font-medium">Hanya Superadmin</span>
+                                  <span className="text-[11px] text-[var(--muted)] font-medium">{t("superadminOnly")}</span>
                 </div>
 
                 <form onSubmit={triggerUpdateSubscription} className="flex flex-col sm:flex-row gap-3 items-end">
                   <div className="flex-1 w-full space-y-1">
                     <label className="text-[11px] font-extrabold text-[var(--ink)]">Pilih Paket:</label>
+                                        <label className="text-[11px] font-extrabold text-[var(--ink)]">{t("choosePlan")}</label>
                     <select
                       value={selectedPlan}
                       onChange={(e) => setSelectedPlan(e.target.value)}
@@ -352,6 +362,7 @@ export default function UserDetailModal({
 
                   <div className="flex-1 w-full space-y-1">
                     <label className="text-[11px] font-extrabold text-[var(--ink)]">Pilih Status Langganan:</label>
+                                        <label className="text-[11px] font-extrabold text-[var(--ink)]">{t("chooseSubscription")}</label>
                     <select
                       value={selectedSubStatus}
                       onChange={(e) => setSelectedSubStatus(e.target.value)}
@@ -370,6 +381,7 @@ export default function UserDetailModal({
                   >
                     {subActionLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <RefreshCw className="w-3.5 h-3.5" />}
                     <span>Simpan Perubahan Paket</span>
+                                      <span>{t("savePlan")}</span>
                   </button>
                 </form>
               </div>
@@ -380,12 +392,14 @@ export default function UserDetailModal({
                   <h3 className="text-xs font-black text-[var(--ink)] uppercase tracking-wider flex items-center gap-2">
                     <CreditCard className="w-4 h-4 text-emerald-500" />
                     Riwayat Tagihan & Invoice ({invoices.length})
+                                      {t("invoiceHistory", { count: invoices.length })}
                   </h3>
                 </div>
 
                 {invoices.length === 0 ? (
                   <div className="p-6 bg-[var(--surface-soft)] border border-[var(--line)] rounded-2xl text-center">
                     <p className="text-xs text-[var(--muted)] font-bold">Belum ada riwayat transaksi atau invoice untuk pengguna ini.</p>
+                                      <p className="text-xs text-[var(--muted)] font-bold">{t("noInvoices")}</p>
                   </div>
                 ) : (
                   <div className="overflow-x-auto border border-[var(--line)] rounded-2xl bg-[var(--surface)] shadow-xs">
@@ -395,8 +409,9 @@ export default function UserDetailModal({
                           <th className="p-3.5">Order ID</th>
                           <th className="p-3.5">Paket</th>
                           <th className="p-3.5">Nominal</th>
-                          <th className="p-3.5">Status Pembayaran</th>
-                          <th className="p-3.5">Tanggal</th>
+                          <th className="p-3.5">{t("amount")}</th>
+                          <th className="p-3.5">{t("paymentStatus")}</th>
+                          <th className="p-3.5">{t("date")}</th>
                           <th className="p-3.5 text-right">Aksi Kelola</th>
                         </tr>
                       </thead>
@@ -412,13 +427,13 @@ export default function UserDetailModal({
                                 Paket {inv.subscription?.plan || "Pro"}
                               </td>
                               <td className="p-3.5 font-mono font-extrabold text-emerald-600 dark:text-emerald-400">
-                                Rp {inv.amount.toLocaleString("id-ID")}
+                                Rp {inv.amount.toLocaleString(locale === "id" ? "id-ID" : "en-US")}
                               </td>
                               <td className="p-3.5">
                                 {getStatusBadge(inv.status)}
                               </td>
                               <td className="p-3.5 text-[11px] text-[var(--muted)]">
-                                {new Date(inv.createdAt).toLocaleDateString("id-ID", {
+                                {new Date(inv.createdAt).toLocaleDateString(locale === "id" ? "id-ID" : "en-US", {
                                   day: "numeric",
                                   month: "short",
                                   year: "numeric",
@@ -452,6 +467,7 @@ export default function UserDetailModal({
                                     >
                                       <Ban className="w-3 h-3" />
                                       <span>Batalkan</span>
+                                                                          <span>{t("cancelPayment")}</span>
                                     </button>
                                   )}
                                 </div>
@@ -491,6 +507,7 @@ export default function UserDetailModal({
                 className="px-4 py-2 text-xs font-bold border border-[var(--line)] rounded-xl text-[var(--ink)] bg-[var(--surface-soft)] hover:bg-[var(--line)] transition cursor-pointer"
               >
                 Batal
+                              {t("cancel")}
               </button>
               <button
                 type="button"
@@ -498,6 +515,7 @@ export default function UserDetailModal({
                 className="px-4 py-2 text-xs font-bold rounded-xl text-white bg-emerald-600 hover:bg-emerald-700 transition cursor-pointer"
               >
                 Ya, Konfirmasi
+                              {t("yesConfirm")}
               </button>
             </div>
           </div>

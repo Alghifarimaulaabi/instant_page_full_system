@@ -4,6 +4,7 @@ import React, { useState, useEffect, Suspense } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useSession } from "next-auth/react";
+import { useTranslations } from "next-intl";
 import { AlertOctagon, ArrowLeft } from "lucide-react";
 import AdminDashboardShell, { AdminViewType } from "@/components/Layouts/AdminDashboardShell";
 import LoadingState from "@/components/ui/LoadingState";
@@ -18,6 +19,7 @@ import { useAdminSites } from "./_hooks/useAdminSites";
 const validViews: AdminViewType[] = ["dashboard", "users", "website", "settings"];
 
 function AdminDashboardInner() {
+  const t = useTranslations("Admin");
   const router = useRouter();
   const searchParams = useSearchParams();
   const { data: session, status } = useSession();
@@ -53,7 +55,7 @@ function AdminDashboardInner() {
   };
 
   if (status === "loading") {
-    return <LoadingState label="Memuat Superadmin Panel..." minHeight="min-h-screen" />;
+    return <LoadingState label={t("overviewLoading")} minHeight="min-h-screen" />;
   }
 
   // Access Control Guard
@@ -62,9 +64,9 @@ function AdminDashboardInner() {
       <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)] flex flex-col items-center justify-center p-6 text-center space-y-4">
         <div className="p-6 rounded-2xl border border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-400 max-w-md text-xs font-bold space-y-2">
           <AlertOctagon className="w-10 h-10 mx-auto text-rose-500" />
-          <strong className="block text-base">Akses Ditolak</strong>
+          <strong className="block text-base">{t("accessDenied")}</strong>
           <p className="font-normal text-[var(--muted)]">
-            Halaman ini khusus untuk pengguna dengan peran Superadmin.
+            {t("accessDeniedDescription")}
           </p>
         </div>
         <Link
@@ -72,7 +74,7 @@ function AdminDashboardInner() {
           className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-xs transition flex items-center gap-2"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>Kembali ke Client Dashboard</span>
+          <span>{t("backToDashboard")}</span>
         </Link>
       </div>
     );
@@ -110,7 +112,7 @@ function AdminDashboardInner() {
 
 export default function AdminPage() {
   return (
-    <Suspense fallback={<LoadingState label="Memuat Superadmin Panel..." minHeight="min-h-screen" />}>
+    <Suspense fallback={<LoadingState label="Loading Superadmin Panel..." minHeight="min-h-screen" />}>
       <AdminDashboardInner />
     </Suspense>
   );

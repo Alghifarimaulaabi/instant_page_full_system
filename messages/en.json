@@ -790,5 +790,26 @@
     "confirmCancelTitle": "Confirm Payment/Plan Cancellation",
     "confirmCancelMessage": "WARNING: Cancelling this payment will disable the related subscription and mark the invoice as CANCELLED. Continue?",
     "yesConfirm": "Confirm"
+    ,"accessDenied": "Access Denied"
+    ,"accessDeniedDescription": "This page is restricted to users with the Superadmin role."
+    ,"actionFailed": "Failed to apply the change"
+    ,"networkError": "A network error occurred"
+    ,"deleteWarning": "CRITICAL WARNING: Delete user"
+    ,"deleteFailed": "Failed to delete user"
+    ,"settingsLoading": "Loading platform settings..."
+    ,"suspendFailed": "Failed to suspend site"
+    ,"unsuspendConfirm": "Cancel this site's suspension?"
+    ,"unsuspendFailed": "Failed to unsuspend site"
+    ,"takedownWarning": "WARNING: Perform an instant takedown on site"
+    ,"takedownFailed": "Failed to take down site"
+    ,"cacheSuccess": "Cache cleared for target:"
+    ,"cacheFailed": "Failed to clear cache"
+    ,"maintenanceChanged": "Maintenance Mode has been {status}"
+    ,"enabled": "enabled"
+    ,"disabled": "disabled"
+    ,"confirmSubscriptionMessage": "Are you sure you want to change user \"{user}\" to the {plan} plan with {status} status?"
+    ,"confirmInvoiceMessage": "Are you sure you want to change this invoice status to '{status}'?"
+    ,"updatePlanFailed": "Failed to update plan"
+    ,"updateInvoiceFailed": "Failed to update invoice"
   }
 }

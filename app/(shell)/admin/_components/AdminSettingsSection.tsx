@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useTranslations } from "next-intl";
 import {
   Settings,
   Shield,
@@ -31,11 +32,12 @@ export default function AdminSettingsSection({
   purgeStatus,
   handleCachePurge,
 }: AdminSettingsSectionProps) {
+  const t = useTranslations("Admin");
   const { settingsData, loading, error, maintenanceMode, toggleMaintenanceMode, refreshSettings } =
     useAdminSettings();
 
   if (loading) {
-    return <LoadingState label="Memuat pengaturan platform..." minHeight="min-h-[300px]" />;
+    return <LoadingState label={t("settingsLoading")} minHeight="min-h-[300px]" />;
   }
 
   if (error) {
@@ -46,7 +48,7 @@ export default function AdminSettingsSection({
           onClick={refreshSettings}
           className="px-3 py-1 bg-rose-600 text-white rounded-lg hover:bg-rose-700 transition cursor-pointer"
         >
-          Coba Lagi
+          {t("tryAgain")}
         </button>
       </div>
     );
@@ -62,10 +64,10 @@ export default function AdminSettingsSection({
         <div>
           <h1 className="text-2xl font-black text-[var(--ink)] tracking-tight flex items-center gap-2">
             <Settings className="w-6 h-6 text-emerald-500" />
-            Pengaturan Platform & System Health
+            {t("settingsTitle")}
           </h1>
           <p className="text-xs text-[var(--muted)] mt-1">
-            Konfigurasi sistem global, status kesehatan infrastruktur, dan pemeliharaan platform.
+            {t("settingsDescription")}
           </p>
         </div>
 
@@ -74,7 +76,7 @@ export default function AdminSettingsSection({
           className="px-3.5 py-2 border border-[var(--line)] rounded-xl text-xs font-bold text-[var(--ink)] bg-[var(--surface-soft)] hover:bg-[var(--line)] transition inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
         >
           <RefreshCw className="w-3.5 h-3.5" />
-          <span>Cek Ulang Status</span>
+          <span>{t("checkStatus")}</span>
         </button>
       </div>
 
@@ -82,7 +84,7 @@ export default function AdminSettingsSection({
       <section className="space-y-4">
         <h2 className="text-base font-extrabold text-[var(--ink)] flex items-center gap-2">
           <Server className="w-4 h-4 text-emerald-500" />
-          Status Kesehatan Infrastruktur
+          {t("infrastructureHealth")}
         </h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -96,7 +98,7 @@ export default function AdminSettingsSection({
               <div className="flex items-center gap-1.5 mt-0.5">
                 <span className="w-2 h-2 rounded-full bg-emerald-500" />
                 <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-bold uppercase">
-                  {health?.database || "Operational"}
+                  {health?.database || t("operational")}
                 </span>
               </div>
             </div>
@@ -112,7 +114,7 @@ export default function AdminSettingsSection({
               <div className="flex items-center gap-1.5 mt-0.5">
                 <span className="w-2 h-2 rounded-full bg-emerald-500" />
                 <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-bold uppercase">
-                  {health?.storage || "Operational"}
+                  {health?.storage || t("operational")}
                 </span>
               </div>
             </div>
@@ -128,7 +130,7 @@ export default function AdminSettingsSection({
               <div className="flex items-center gap-1.5 mt-0.5">
                 <span className="w-2 h-2 rounded-full bg-emerald-500" />
                 <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-bold uppercase">
-                  {health?.mailer || "Operational"}
+                  {health?.mailer || t("operational")}
                 </span>
               </div>
             </div>
@@ -144,7 +146,7 @@ export default function AdminSettingsSection({
               <div className="flex items-center gap-1.5 mt-0.5">
                 <span className="w-2 h-2 rounded-full bg-emerald-500" />
                 <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-bold uppercase">
-                  {health?.paymentGateway || "Operational"}
+                  {health?.paymentGateway || t("operational")}
                 </span>
               </div>
             </div>
@@ -156,10 +158,10 @@ export default function AdminSettingsSection({
       <section className="p-6 bg-[var(--surface)] border border-[var(--line)] rounded-2xl space-y-4 shadow-xs">
         <h2 className="text-base font-extrabold text-[var(--ink)] flex items-center gap-2">
           <RefreshCw className="w-4 h-4 text-emerald-500" />
-          Pembersihan Cache CDN Global
+          {t("globalCacheTitle")}
         </h2>
         <p className="text-xs text-[var(--muted)]">
-          Manajemen pembersihan cache tingkat platform untuk penyegaran konten instan di CDN & browser edge.
+          {t("globalCacheDescription")}
         </p>
 
         {purgeStatus && (
@@ -172,7 +174,7 @@ export default function AdminSettingsSection({
         <form onSubmit={handleCachePurge} className="flex gap-3 max-w-lg">
           <input
             type="text"
-            placeholder="Ketik slug website (kosongkan untuk bersihkan semua)"
+            placeholder={t("cacheSlugPlaceholder")}
             value={purgeSlug}
             onChange={(e) => setPurgeSlug(e.target.value)}
             className="flex-1 px-3.5 py-2 border border-[var(--line)] bg-[var(--surface-soft)] text-[var(--ink)] rounded-xl text-xs outline-hidden focus:border-emerald-500 transition"
@@ -182,7 +184,7 @@ export default function AdminSettingsSection({
             className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition shadow-xs cursor-pointer flex items-center gap-1.5 shrink-0"
           >
             <RefreshCw className="w-3.5 h-3.5" />
-            <span>Purge Cache</span>
+            <span>{t("purgeNow")}</span>
           </button>
         </form>
       </section>
@@ -191,21 +193,21 @@ export default function AdminSettingsSection({
       <section className="p-6 bg-[var(--surface)] border border-[var(--line)] rounded-2xl space-y-6 shadow-xs">
         <h2 className="text-base font-extrabold text-[var(--ink)] flex items-center gap-2">
           <Shield className="w-4 h-4 text-amber-500" />
-          Informasi Platform & Mode Pemeliharaan
+          {t("platformInfo")}
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="space-y-3">
             <div className="flex justify-between items-center py-2 border-b border-[var(--line)] text-xs">
-              <span className="font-bold text-[var(--muted)]">Nama Platform</span>
+              <span className="font-bold text-[var(--muted)]">{t("platformName")}</span>
               <span className="font-extrabold text-[var(--ink)]">{system?.platformName || "InstanPage Core Engine"}</span>
             </div>
             <div className="flex justify-between items-center py-2 border-b border-[var(--line)] text-xs">
-              <span className="font-bold text-[var(--muted)]">Versi Engine</span>
+              <span className="font-bold text-[var(--muted)]">{t("engineVersion")}</span>
               <span className="font-mono text-[var(--ink)]">{system?.version || "1.2.0"}</span>
             </div>
             <div className="flex justify-between items-center py-2 border-b border-[var(--line)] text-xs">
-              <span className="font-bold text-[var(--muted)]">Lingkungan (Environment)</span>
+              <span className="font-bold text-[var(--muted)]">{t("environment")}</span>
               <span className="font-mono uppercase text-emerald-600 dark:text-emerald-400 font-extrabold">
                 {system?.environment || "development"}
               </span>
@@ -215,9 +217,9 @@ export default function AdminSettingsSection({
           <div className="p-4 bg-[var(--surface-soft)] border border-[var(--line)] rounded-xl space-y-3">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs font-extrabold text-[var(--ink)]">Mode Pemeliharaan (Maintenance Mode)</p>
+                <p className="text-xs font-extrabold text-[var(--ink)]">{t("maintenanceMode")}</p>
                 <p className="text-[11px] text-[var(--muted)] mt-0.5">
-                  Membatasi akses publik sementara waktu untuk pemeliharaan rutin.
+                  {t("maintenanceDescription")}
                 </p>
               </div>
 
@@ -237,7 +239,7 @@ export default function AdminSettingsSection({
             {maintenanceMode && (
               <div className="p-3 bg-amber-500/10 border border-amber-500/20 text-amber-800 dark:text-amber-300 rounded-lg text-xs font-bold flex items-center gap-2">
                 <AlertTriangle className="w-4 h-4 text-amber-500 shrink-0" />
-                <span>Mode Pemeliharaan sedang Aktif! Pengunjung umum akan melihat halaman pemeliharaan.</span>
+                <span>{t("maintenanceActive")}</span>
               </div>
             )}
           </div>

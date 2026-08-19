@@ -2,9 +2,11 @@
 
 import { useState, useEffect } from "react";
 import useSWR from "swr";
+import { useTranslations } from "next-intl";
 import { AdminSettingsData } from "../_types";
 
 export function useAdminSettings() {
+  const t = useTranslations("Admin");
   const { data: settingsData, error, isLoading, mutate } = useSWR<AdminSettingsData>(
     "/api/admin/settings",
     {
@@ -23,7 +25,7 @@ export function useAdminSettings() {
 
   const toggleMaintenanceMode = () => {
     setMaintenanceMode(!maintenanceMode);
-    alert(`Mode Pemeliharaan (Maintenance) telah ${!maintenanceMode ? "Diaktifkan" : "Dinonaktifkan"}`);
+    alert(t("maintenanceChanged", { status: !maintenanceMode ? t("enabled") : t("disabled") }));
   };
 
   return {

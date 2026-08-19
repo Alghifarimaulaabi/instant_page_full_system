@@ -2,9 +2,11 @@
 
 import { useState } from "react";
 import useSWR from "swr";
+import { useTranslations } from "next-intl";
 import { AdminUser } from "../_types";
 
 export function useAdminUsers() {
+  const t = useTranslations("Admin");
   // Filters
   const [search, setSearch] = useState("");
   const [roleFilter, setRoleFilter] = useState<string>("all");
@@ -37,7 +39,7 @@ export function useAdminUsers() {
 
   const handleToggleRole = async (userId: string, currentRole: string) => {
     const nextRole = currentRole === "superadmin" ? "user" : "superadmin";
-    if (!confirm(`Ubah peran pengguna ini menjadi ${nextRole.toUpperCase()}?`)) return;
+    if (!confirm(`${t("confirm")}: ${nextRole.toUpperCase()}?`)) return;
 
     setActionLoading(true);
     try {
@@ -50,11 +52,11 @@ export function useAdminUsers() {
       if (res.ok && data.success) {
         mutate();
       } else {
-        alert(data.error?.message || "Gagal mengubah peran pengguna");
+        alert(data.error?.message || t("actionFailed"));
       }
     } catch (err) {
       console.error(err);
-      alert("Terjadi kesalahan jaringan");
+      alert(t("networkError"));
     } finally {
       setActionLoading(false);
     }
@@ -63,7 +65,7 @@ export function useAdminUsers() {
   const handleDeleteUser = async (userId: string, email: string) => {
     if (
       !confirm(
-        `PERINGATAN SANGAT PENTING: Hapus pengguna "${email}"? Seluruh situs dan data milik akun ini akan terhapus!`
+        `${t("deleteWarning")} "${email}"?`
       )
     )
       return;
@@ -77,11 +79,11 @@ export function useAdminUsers() {
       if (res.ok && data.success) {
         mutate();
       } else {
-        alert(data.error?.message || "Gagal menghapus pengguna");
+        alert(data.error?.message || t("deleteFailed"));
       }
     } catch (err) {
       console.error(err);
-      alert("Terjadi kesalahan jaringan");
+      alert(t("networkError"));
     } finally {
       setActionLoading(false);
     }

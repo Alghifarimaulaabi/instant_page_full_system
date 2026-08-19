@@ -5,6 +5,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { useRouter, usePathname } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
+import { useTranslations } from "next-intl";
+import { useDashboardLocale } from "@/components/providers/DashboardIntlProvider";
 import {
   LayoutDashboard,
   Users,
@@ -46,8 +48,9 @@ export default function AdminDashboardShell({
   const [notifMenuOpen, setNotifMenuOpen] = useState(false);
   const [showLogoutModal, setShowLogoutModal] = useState(false);
   const [theme, setTheme] = useState<"light" | "dark">("light");
-  const [language, setLanguage] = useState<"id" | "en">("id");
   const [globalSearch, setGlobalSearch] = useState("");
+  const t = useTranslations("Admin");
+  const { locale, setLocale } = useDashboardLocale();
 
   const accountMenuRef = useRef<HTMLDivElement>(null);
   const notifMenuRef = useRef<HTMLDivElement>(null);
@@ -56,8 +59,8 @@ export default function AdminDashboardShell({
   const ADMIN_NOTIFICATIONS = [
     {
       id: "superadmin-mode",
-      title: "Mode Superadmin Aktif",
-      message: "Akses penuh ke manajemen user dan moderasi website.",
+      title: t("notificationTitle"),
+      message: t("notificationMessage"),
     },
   ];
   const [readNotifIds, setReadNotifIds] = useState<Set<string>>(new Set());
@@ -208,12 +211,12 @@ export default function AdminDashboardShell({
                 type="button"
                 className={activeView === "users" ? "active" : ""}
                 onClick={() => handleNavClick("users")}
-                title="Kelola User"
+                title={t("navUsers")}
               >
                 <span className="nav-icon">
                   <Users className="w-4 h-4" />
                 </span>
-                <b className="sidebar-label whitespace-nowrap">Kelola User</b>
+                <b className="sidebar-label whitespace-nowrap">{t("navUsers")}</b>
               </button>
 
               <button
@@ -225,7 +228,7 @@ export default function AdminDashboardShell({
                 <span className="nav-icon">
                   <Globe className="w-4 h-4" />
                 </span>
-                <b className="sidebar-label whitespace-nowrap">Website</b>
+                <b className="sidebar-label whitespace-nowrap">{t("navWebsite")}</b>
               </button>
 
               <button
@@ -237,7 +240,7 @@ export default function AdminDashboardShell({
                 <span className="nav-icon">
                   <Settings className="w-4 h-4" />
                 </span>
-                <b className="sidebar-label whitespace-nowrap">Settings</b>
+                <b className="sidebar-label whitespace-nowrap">{t("navSettings")}</b>
               </button>
             </nav>
           </div>
@@ -248,26 +251,26 @@ export default function AdminDashboardShell({
               <Link
                 href="/dashboard"
                 className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl border border-[var(--line)] bg-[var(--surface-soft)] text-xs font-bold text-[var(--ink)] hover:border-emerald-500 hover:text-emerald-600 transition"
-                title="Ke Client Dashboard"
+                title={t("backToDashboard")}
               >
                 <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
-                <span className="sidebar-label whitespace-nowrap">Ke Client Dashboard</span>
+                <span className="sidebar-label whitespace-nowrap">{t("backToDashboard")}</span>
               </Link>
             </div>
 
             {/* PREFERENCES */}
             <div className="client-sidebar-preferences pt-4 border-t border-[var(--line)]">
               <span className="client-sidebar-preferences-title text-[10px] font-extrabold uppercase tracking-wider text-[var(--muted)] block mb-2">
-                Preferensi
+                {t("preferences")}
               </span>
               <div className="preferences-wrapper flex items-center justify-between gap-2">
                 <button
                   className="language-toggle flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--line)] bg-[var(--surface-soft)] text-xs font-bold text-[var(--ink)] hover:border-emerald-500 transition cursor-pointer"
                   type="button"
-                  onClick={() => setLanguage(language === "id" ? "en" : "id")}
-                  title={`Bahasa: ${language.toUpperCase()}`}
+                  onClick={() => setLocale(locale === "id" ? "en" : "id")}
+                  title={t("languageTitle", { language: locale.toUpperCase() })}
                 >
-                  <span>{language.toUpperCase()}</span>
+                  <span>{locale.toUpperCase()}</span>
                 </button>
 
                 <button
@@ -279,12 +282,12 @@ export default function AdminDashboardShell({
                   {theme === "light" ? (
                     <>
                       <Sun className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                      <span className="sidebar-label">Light</span>
+                      <span className="sidebar-label">{t("light")}</span>
                     </>
                   ) : (
                     <>
                       <Moon className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                      <span className="sidebar-label">Dark</span>
+                      <span className="sidebar-label">{t("dark")}</span>
                     </>
                   )}
                 </button>
@@ -310,7 +313,7 @@ export default function AdminDashboardShell({
                 className="md:hidden p-2 rounded-xl border border-[var(--line)] text-[var(--ink)] bg-[var(--surface-soft)] hover:bg-[var(--line)] transition cursor-pointer"
                 type="button"
                 onClick={() => setSidebarOpen(!sidebarOpen)}
-                aria-label="Buka menu navigasi"
+                aria-label={t("navDashboard")}
               >
                 <Menu className="w-5 h-5" />
               </button>
@@ -331,7 +334,7 @@ export default function AdminDashboardShell({
               <Search className="w-4 h-4 text-[var(--muted)] shrink-0" />
               <input
                 type="search"
-                placeholder="Cari user, email, atau website..."
+                placeholder={t("searchPlaceholder")}
                 value={globalSearch}
                 onChange={(e) => setGlobalSearch(e.target.value)}
                 className="w-full bg-transparent text-xs text-[var(--ink)] outline-none placeholder:text-[var(--muted)]"
@@ -345,7 +348,7 @@ export default function AdminDashboardShell({
                   className="p-2.5 rounded-xl border border-[var(--line)] text-[var(--ink)] bg-[var(--surface-soft)] hover:bg-emerald-500/10 transition relative cursor-pointer"
                   type="button"
                   onClick={() => setNotifMenuOpen(!notifMenuOpen)}
-                  aria-label="Notifikasi Super Admin"
+                  aria-label={t("notifications")}
                 >
                   <Bell className="w-4 h-4 text-[var(--ink)]" />
                   {unreadCount > 0 && (
@@ -356,17 +359,17 @@ export default function AdminDashboardShell({
                 {notifMenuOpen && (
                   <div className="absolute right-0 top-full mt-2 w-72 bg-[var(--surface)] border border-[var(--line)] rounded-2xl shadow-xl p-4 z-50 text-xs space-y-3 animate-in zoom-in-95 duration-150">
                     <div className="flex justify-between items-center border-b border-[var(--line)] pb-2">
-                      <strong className="text-[var(--ink)] font-bold">Notifikasi Superadmin</strong>
+                      <strong className="text-[var(--ink)] font-bold">{t("notifications")}</strong>
                       {unreadCount > 0 ? (
                         <button
                           type="button"
                           onClick={markAllNotifsRead}
                           className="text-[10px] text-amber-700 dark:text-amber-400 font-bold hover:underline cursor-pointer"
                         >
-                          Tandai Semua Dibaca
+                          {t("markAllRead")}
                         </button>
                       ) : (
-                        <span className="text-[10px] text-[var(--muted)]">Semua Dibaca</span>
+                        <span className="text-[10px] text-[var(--muted)]">{t("allRead")}</span>
                       )}
                     </div>
                     <div className="space-y-2">
@@ -426,7 +429,7 @@ export default function AdminDashboardShell({
                       className="w-full text-left px-3 py-2 rounded-xl hover:bg-[var(--surface-soft)] text-[var(--ink)] font-medium transition flex items-center gap-2 cursor-pointer"
                     >
                       <Settings className="w-3.5 h-3.5 text-[var(--muted)]" />
-                      Pengaturan Admin
+                      {t("adminSettings")}
                     </button>
                     <Link
                       href="/dashboard"
@@ -434,7 +437,7 @@ export default function AdminDashboardShell({
                       className="w-full text-left px-3 py-2 rounded-xl hover:bg-[var(--surface-soft)] text-[var(--ink)] font-medium transition flex items-center gap-2 cursor-pointer"
                     >
                       <User className="w-3.5 h-3.5 text-[var(--muted)]" />
-                      Client Dashboard
+                      {t("clientDashboard")}
                     </Link>
                     <hr className="my-1 border-[var(--line)]" />
                     <button
@@ -445,7 +448,7 @@ export default function AdminDashboardShell({
                       className="w-full text-left px-3 py-2 rounded-xl hover:bg-rose-500/10 text-rose-600 dark:text-rose-400 font-semibold transition flex items-center gap-2 cursor-pointer"
                     >
                       <LogOut className="w-3.5 h-3.5" />
-                      Keluar Akun
+                      {t("logout")}
                     </button>
                   </div>
                 )}
@@ -469,12 +472,12 @@ export default function AdminDashboardShell({
                 <LogOut className="w-5 h-5" />
               </div>
               <h3 className="text-base font-black text-[var(--ink)] tracking-tight">
-                Konfirmasi Keluar Akun
+                {t("logoutConfirmTitle")}
               </h3>
             </div>
 
             <p className="text-xs text-[var(--muted)] leading-relaxed font-medium">
-              Apakah Anda yakin ingin keluar dari akun Superadmin InstanPage? Anda perlu login kembali untuk mengakses panel admin.
+              {t("logoutConfirmMessage")}
             </p>
 
             <div className="flex items-center justify-end gap-2 pt-3 border-t border-[var(--line)]">
@@ -483,7 +486,7 @@ export default function AdminDashboardShell({
                 onClick={() => setShowLogoutModal(false)}
                 className="px-4 py-2 text-xs font-bold border border-[var(--line)] rounded-xl text-[var(--ink)] bg-[var(--surface-soft)] hover:bg-[var(--line)] transition cursor-pointer"
               >
-                Batal
+                {t("cancel")}
               </button>
               <button
                 type="button"
@@ -493,7 +496,7 @@ export default function AdminDashboardShell({
                 }}
                 className="px-4 py-2 text-xs font-bold rounded-xl text-white bg-rose-600 hover:bg-rose-700 transition cursor-pointer"
               >
-                Ya, Keluar
+                {t("logout")}
               </button>
             </div>
           </div>

@@ -2,9 +2,11 @@
 
 import { useState, useMemo } from "react";
 import useSWR from "swr";
+import { useTranslations } from "next-intl";
 import { AdminSite } from "../_types";
 
 export function useAdminSites() {
+  const t = useTranslations("Admin");
   const { data: rawSites, error, isLoading, mutate } = useSWR<AdminSite[]>(
     "/api/admin/sites",
     {
@@ -44,18 +46,18 @@ export function useAdminSites() {
         setSuspendReason("");
         mutate();
       } else {
-        alert(data.error?.message || "Gagal menangguhkan situs");
+        alert(data.error?.message || t("suspendFailed"));
       }
     } catch (err) {
       console.error(err);
-      alert("Terjadi kesalahan jaringan");
+      alert(t("networkError"));
     } finally {
       setActionLoading(false);
     }
   };
 
   const handleUnsuspend = async (siteId: string) => {
-    if (!confirm("Batalkan penangguhan situs ini?")) return;
+    if (!confirm(t("unsuspendConfirm"))) return;
     try {
       const res = await fetch(`/api/admin/sites/${siteId}/unsuspend`, {
         method: "POST",
@@ -64,7 +66,7 @@ export function useAdminSites() {
       if (res.ok && data.success) {
         mutate();
       } else {
-        alert(data.error?.message || "Gagal membatalkan penangguhan");
+        alert(data.error?.message || t("unsuspendFailed"));
       }
     } catch (err) {
       console.error(err);
@@ -74,7 +76,7 @@ export function useAdminSites() {
   const handleInstantTakedown = async (siteId: string, slug: string) => {
     if (
       !confirm(
-        `PERINGATAN: Lakukan instant takedown pada situs "${slug}"? Situs akan dihapus permanen dan cache dibersihkan!`
+        `${t("takedownWarning")} "${slug}"?`
       )
     )
       return;
@@ -86,7 +88,7 @@ export function useAdminSites() {
       if (res.ok && data.success) {
         mutate();
       } else {
-        alert(data.error?.message || "Gagal takedown situs");
+        alert(data.error?.message || t("takedownFailed"));
       }
     } catch (err) {
       console.error(err);
@@ -104,14 +106,14 @@ export function useAdminSites() {
       });
       const data = await res.json();
       if (res.ok && data.success) {
-        setPurgeStatus(`Cache berhasil dibersihkan untuk target: ${data.data.target}`);
+        setPurgeStatus(`${t("cacheSuccess")} ${data.data.target}`);
         setPurgeSlug("");
       } else {
-        setPurgeStatus(data.error?.message || "Gagal membersihkan cache");
+        setPurgeStatus(data.error?.message || t("cacheFailed"));
       }
     } catch (err) {
       console.error(err);
-      setPurgeStatus("Terjadi kesalahan koneksi");
+      setPurgeStatus(t("networkError"));
     }
   };
 

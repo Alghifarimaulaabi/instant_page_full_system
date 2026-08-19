@@ -790,5 +790,26 @@
     "confirmCancelTitle": "Konfirmasi Batalkan Pembayaran/Paket",
     "confirmCancelMessage": "PERINGATAN: Membatalkan pembayaran ini akan menonaktifkan langganan terkait dan menandai invoice sebagai DIBATALKAN. Lanjutkan?",
     "yesConfirm": "Ya, Konfirmasi"
+    ,"accessDenied": "Akses Ditolak"
+    ,"accessDeniedDescription": "Halaman ini khusus untuk pengguna dengan peran Superadmin."
+    ,"actionFailed": "Gagal melakukan perubahan"
+    ,"networkError": "Terjadi kesalahan jaringan"
+    ,"deleteWarning": "PERINGATAN SANGAT PENTING: Hapus pengguna"
+    ,"deleteFailed": "Gagal menghapus pengguna"
+    ,"settingsLoading": "Memuat pengaturan platform..."
+    ,"suspendFailed": "Gagal menangguhkan situs"
+    ,"unsuspendConfirm": "Batalkan penangguhan situs ini?"
+    ,"unsuspendFailed": "Gagal membatalkan penangguhan"
+    ,"takedownWarning": "PERINGATAN: Lakukan instant takedown pada situs"
+    ,"takedownFailed": "Gagal takedown situs"
+    ,"cacheSuccess": "Cache berhasil dibersihkan untuk target:"
+    ,"cacheFailed": "Gagal membersihkan cache"
+    ,"maintenanceChanged": "Mode Pemeliharaan telah {status}"
+    ,"enabled": "Diaktifkan"
+    ,"disabled": "Dinonaktifkan"
+    ,"confirmSubscriptionMessage": "Apakah Anda yakin ingin mengubah paket pengguna \"{user}\" menjadi {plan} dengan status {status}?"
+    ,"confirmInvoiceMessage": "Apakah Anda yakin ingin mengubah status invoice ini menjadi '{status}'?"
+    ,"updatePlanFailed": "Gagal memperbarui paket"
+    ,"updateInvoiceFailed": "Gagal memperbarui invoice"
   }
 }
