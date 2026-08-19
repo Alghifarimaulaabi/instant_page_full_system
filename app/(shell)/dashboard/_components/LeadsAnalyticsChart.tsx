@@ -17,12 +17,11 @@ import {
 import {
   TrendingUp,
   Users,
-  Calendar,
   BarChart2,
   Activity,
   Star,
-  ChevronDown,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 type Period = "today" | "week" | "month" | "year";
 type ChartType = "area" | "line" | "bar";
@@ -40,27 +39,14 @@ interface Summary {
   topSite: { title: string; slug: string; count: number } | null;
 }
 
-const PERIOD_OPTIONS: { value: Period; label: string }[] = [
-  { value: "today", label: "Hari Ini" },
-  { value: "week", label: "7 Hari" },
-  { value: "month", label: "Bulan Ini" },
-  { value: "year", label: "Tahun Ini" },
-];
-
-const CHART_OPTIONS: { value: ChartType; label: string; Icon: React.ElementType }[] = [
-  { value: "area", label: "Area", Icon: Activity },
-  { value: "line", label: "Garis", Icon: TrendingUp },
-  { value: "bar", label: "Batang", Icon: BarChart2 },
-];
-
 // Custom tooltip
-const CustomTooltip = ({ active, payload, label }: any) => {
+const CustomTooltip = ({ active, payload, label, leadUnit }: any) => {
   if (active && payload && payload.length) {
     return (
       <div className="bg-[var(--surface)] border border-[var(--line)] rounded-xl px-3 py-2 shadow-lg text-xs">
         <p className="text-[var(--muted)] mb-0.5">{label}</p>
         <p className="font-bold text-emerald-600">
-          {payload[0].value} <span className="font-normal text-[var(--muted)]">lead</span>
+          {payload[0].value} <span className="font-normal text-[var(--muted)]">{leadUnit || "lead"}</span>
         </p>
       </div>
     );
@@ -69,11 +55,25 @@ const CustomTooltip = ({ active, payload, label }: any) => {
 };
 
 export default function LeadsAnalyticsChart() {
+  const t = useTranslations("Dashboard.overview.chart");
   const [period, setPeriod] = useState<Period>("month");
   const [chartType, setChartType] = useState<ChartType>("area");
   const [data, setData] = useState<ChartDataPoint[]>([]);
   const [summary, setSummary] = useState<Summary | null>(null);
   const [loading, setLoading] = useState(true);
+
+  const PERIOD_OPTIONS: { value: Period; label: string }[] = [
+    { value: "today", label: t("today") },
+    { value: "week", label: t("week") },
+    { value: "month", label: t("month") },
+    { value: "year", label: t("year") },
+  ];
+
+  const CHART_OPTIONS: { value: ChartType; label: string; Icon: React.ElementType }[] = [
+    { value: "area", label: t("area"), Icon: Activity },
+    { value: "line", label: t("line"), Icon: TrendingUp },
+    { value: "bar", label: t("bar"), Icon: BarChart2 },
+  ];
 
   const fetchData = useCallback(async () => {
     setLoading(true);
@@ -110,7 +110,6 @@ export default function LeadsAnalyticsChart() {
       margin: { top: 4, right: 4, left: -20, bottom: 0 },
     };
     const strokeColor = "#10b981";
-    const fillColor = "#10b98120";
 
     if (chartType === "bar") {
       return (
@@ -129,7 +128,7 @@ export default function LeadsAnalyticsChart() {
             axisLine={false}
             tickLine={false}
           />
-          <Tooltip content={<CustomTooltip />} />
+          <Tooltip content={<CustomTooltip leadUnit={t("leadUnit")} />} />
           <Bar
             dataKey="leads"
             fill={strokeColor}
@@ -157,7 +156,7 @@ export default function LeadsAnalyticsChart() {
             axisLine={false}
             tickLine={false}
           />
-          <Tooltip content={<CustomTooltip />} />
+          <Tooltip content={<CustomTooltip leadUnit={t("leadUnit")} />} />
           <Line
             type="monotone"
             dataKey="leads"
@@ -193,7 +192,7 @@ export default function LeadsAnalyticsChart() {
           axisLine={false}
           tickLine={false}
         />
-        <Tooltip content={<CustomTooltip />} />
+        <Tooltip content={<CustomTooltip leadUnit={t("leadUnit")} />} />
         <Area
           type="monotone"
           dataKey="leads"
@@ -214,10 +213,10 @@ export default function LeadsAnalyticsChart() {
         <div>
           <h3 className="text-sm font-extrabold text-[var(--ink)] flex items-center gap-2">
             <TrendingUp className="w-4 h-4 text-emerald-500" />
-            Analitik Leads
+            {t("title")}
           </h3>
           <p className="text-[11px] text-[var(--muted)] mt-0.5">
-            Pantau pertumbuhan prospek bisnis kamu
+            {t("subtitle")}
           </p>
         </div>
 
@@ -264,17 +263,17 @@ export default function LeadsAnalyticsChart() {
       {summary && (
         <div className="px-5 py-3 flex items-center gap-4 flex-wrap border-b border-[var(--line)] bg-[var(--surface-soft)]/50">
           <div className="flex items-center gap-1.5">
-            <span className="text-[11px] text-[var(--muted)] font-medium">Periode ini:</span>
+            <span className="text-[11px] text-[var(--muted)] font-medium">{t("periodThis")}</span>
             <span className="text-sm font-black text-emerald-600">{currentPeriodCount}</span>
           </div>
           <div className="w-px h-4 bg-[var(--line)]" />
           <div className="flex items-center gap-1.5">
-            <span className="text-[11px] text-[var(--muted)] font-medium">Hari ini:</span>
+            <span className="text-[11px] text-[var(--muted)] font-medium">{t("todayLabel")}</span>
             <span className="text-sm font-black text-[var(--ink)]">{summary.todayCount}</span>
           </div>
           <div className="w-px h-4 bg-[var(--line)]" />
           <div className="flex items-center gap-1.5">
-            <span className="text-[11px] text-[var(--muted)] font-medium">Total:</span>
+            <span className="text-[11px] text-[var(--muted)] font-medium">{t("totalLabel")}</span>
             <span className="text-sm font-black text-[var(--ink)]">{summary.total}</span>
           </div>
           {summary.topSite && (
@@ -282,7 +281,7 @@ export default function LeadsAnalyticsChart() {
               <div className="w-px h-4 bg-[var(--line)]" />
               <div className="flex items-center gap-1.5">
                 <Star className="w-3 h-3 text-amber-500" />
-                <span className="text-[11px] text-[var(--muted)] font-medium">Top situs:</span>
+                <span className="text-[11px] text-[var(--muted)] font-medium">{t("topSite")}</span>
                 <span className="text-[11px] font-bold text-[var(--ink)] truncate max-w-[120px]">
                   {summary.topSite.title}
                 </span>
@@ -299,14 +298,14 @@ export default function LeadsAnalyticsChart() {
           <div className="h-52 flex items-center justify-center">
             <div className="flex flex-col items-center gap-2">
               <div className="w-6 h-6 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin" />
-              <span className="text-xs text-[var(--muted)]">Memuat data...</span>
+              <span className="text-xs text-[var(--muted)]">{t("loading")}</span>
             </div>
           </div>
         ) : data.length === 0 || data.every((d) => d.leads === 0) ? (
           <div className="h-52 flex flex-col items-center justify-center gap-2 text-center">
             <Users className="w-8 h-8 text-[var(--muted)] opacity-40" />
-            <p className="text-xs font-semibold text-[var(--muted)]">Belum ada lead di periode ini</p>
-            <p className="text-[11px] text-[var(--muted)] opacity-70">Lead akan muncul saat ada yang mengisi form di landing page kamu</p>
+            <p className="text-xs font-semibold text-[var(--muted)]">{t("emptyTitle")}</p>
+            <p className="text-[11px] text-[var(--muted)] opacity-70">{t("emptyDesc")}</p>
           </div>
         ) : (
           <ResponsiveContainer width="100%" height={210}>

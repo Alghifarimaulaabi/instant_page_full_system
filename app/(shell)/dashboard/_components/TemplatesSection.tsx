@@ -17,6 +17,7 @@ import {
   Check,
   LayoutTemplate,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 interface TemplatesSectionProps {
   onUseTemplate: (businessTypeId: string) => void;
@@ -139,6 +140,7 @@ const TEMPLATES: TemplateItem[] = [
 const CATEGORIES = ["Semua", "Klinik", "Kuliner", "Fashion", "Digital", "Event", "Jasa"] as const;
 
 export default function TemplatesSection({ onUseTemplate }: TemplatesSectionProps) {
+  const t = useTranslations("Dashboard.templates");
   const [selectedCategory, setSelectedCategory] = useState<string>("Semua");
   const [searchQuery, setSearchQuery] = useState("");
   const [previewTemplate, setPreviewTemplate] = useState<TemplateItem | null>(null);
@@ -160,10 +162,10 @@ export default function TemplatesSection({ onUseTemplate }: TemplatesSectionProp
         <div>
           <h1 className="text-2xl font-black text-[var(--ink)] tracking-tight flex items-center gap-2.5">
             <LayoutTemplate className="w-6 h-6 text-emerald-500" />
-            Pustaka Template Landing Page
+            {t("title")}
           </h1>
           <p className="text-xs text-[var(--muted)] mt-1">
-            Pilih dari koleksi template siap pakai yang sudah dioptimasi untuk konversi WhatsApp dan penjualan.
+            {t("subtitle")}
           </p>
         </div>
 
@@ -172,7 +174,7 @@ export default function TemplatesSection({ onUseTemplate }: TemplatesSectionProp
           <Search className="w-4 h-4 text-[var(--muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
-            placeholder="Cari template..."
+            placeholder={t("searchPlaceholder")}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full pl-9 pr-4 py-2 border border-[var(--line)] bg-[var(--surface-soft)] text-[var(--ink)] rounded-xl text-xs outline-hidden focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition"
@@ -200,7 +202,7 @@ export default function TemplatesSection({ onUseTemplate }: TemplatesSectionProp
                 : "bg-[var(--surface-soft)] text-[var(--muted)] hover:text-[var(--ink)] border border-[var(--line)] hover:border-emerald-500/40"
             }`}
           >
-            {cat}
+            {cat === "Semua" ? t("categoryAll") : cat}
           </button>
         ))}
       </div>
@@ -211,9 +213,9 @@ export default function TemplatesSection({ onUseTemplate }: TemplatesSectionProp
           <div className="w-12 h-12 rounded-full bg-emerald-500/10 text-emerald-500 flex items-center justify-center mx-auto">
             <Search className="w-6 h-6" />
           </div>
-          <h3 className="text-sm font-bold text-[var(--ink)]">Template tidak ditemukan</h3>
+          <h3 className="text-sm font-bold text-[var(--ink)]">{t("emptyTitle")}</h3>
           <p className="text-xs text-[var(--muted)] max-w-sm mx-auto">
-            Tidak ada template yang cocok dengan pencarian &quot;{searchQuery}&quot;. Coba gunakan kata kunci lain.
+            {t("emptyDesc", { query: searchQuery })}
           </p>
           <button
             onClick={() => {
@@ -222,7 +224,7 @@ export default function TemplatesSection({ onUseTemplate }: TemplatesSectionProp
             }}
             className="px-4 py-2 bg-[var(--surface)] border border-[var(--line)] rounded-xl text-xs font-bold text-[var(--ink)] hover:border-emerald-500 transition cursor-pointer"
           >
-            Reset Filter
+            {t("resetFilter")}
           </button>
         </div>
       )}
@@ -249,7 +251,7 @@ export default function TemplatesSection({ onUseTemplate }: TemplatesSectionProp
               <div className="absolute top-2.5 right-2.5 z-10 flex gap-1 items-center">
                 {!tpl.available && (
                   <span className="px-2 py-0.5 text-[9px] font-extrabold rounded-md bg-rose-600 text-white border border-rose-500 shadow-xs">
-                    Belum Tersedia
+                    {t("notAvailable")}
                   </span>
                 )}
                 <span className="px-2.5 py-1 text-[10px] font-extrabold rounded-full bg-black/75 text-white backdrop-blur-md border border-white/20 shadow-xs">
@@ -266,7 +268,7 @@ export default function TemplatesSection({ onUseTemplate }: TemplatesSectionProp
                     !tpl.available ? "w-4/5 justify-center py-2.5" : ""
                   }`}
                 >
-                  <Eye className="w-3.5 h-3.5 text-slate-900" /> {tpl.available ? "Preview" : "Lihat Preview"}
+                  <Eye className="w-3.5 h-3.5 text-slate-900" /> {tpl.available ? t("preview") : t("viewPreview")}
                 </button>
                 {tpl.available && (
                   <button
@@ -274,7 +276,7 @@ export default function TemplatesSection({ onUseTemplate }: TemplatesSectionProp
                     onClick={() => onUseTemplate(tpl.id)}
                     className="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-lg transition flex items-center gap-1.5 cursor-pointer active:scale-95"
                   >
-                    <Plus className="w-3.5 h-3.5" /> Gunakan
+                    <Plus className="w-3.5 h-3.5" /> {t("use")}
                   </button>
                 )}
               </div>
@@ -318,8 +320,8 @@ export default function TemplatesSection({ onUseTemplate }: TemplatesSectionProp
                       type="button"
                       onClick={() => setPreviewTemplate(tpl)}
                       className="p-2.5 border border-[var(--line)] bg-[var(--surface-soft)] hover:bg-[var(--surface)] hover:border-emerald-500 text-[var(--ink)] hover:text-emerald-500 rounded-xl transition cursor-pointer shrink-0 shadow-xs flex items-center justify-center"
-                      title="Lihat Gambar Preview"
-                      aria-label="Lihat Gambar Preview"
+                      title={t("previewImageTitle")}
+                      aria-label={t("previewImageTitle")}
                     >
                       <Eye className="w-4 h-4 text-[var(--ink)] hover:text-emerald-500" />
                     </button>
@@ -328,7 +330,7 @@ export default function TemplatesSection({ onUseTemplate }: TemplatesSectionProp
                       onClick={() => onUseTemplate(tpl.id)}
                       className="flex-1 py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 active:scale-98 text-white font-bold text-xs rounded-xl transition shadow-xs flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
                     >
-                      <Plus className="w-3.5 h-3.5" /> Gunakan
+                      <Plus className="w-3.5 h-3.5" /> {t("use")}
                     </button>
                   </div>
                 ) : (
@@ -338,7 +340,7 @@ export default function TemplatesSection({ onUseTemplate }: TemplatesSectionProp
                     className="w-full py-2.5 px-3 border border-[var(--line)] bg-[var(--surface-soft)] hover:bg-[var(--surface)] hover:border-emerald-500 text-[var(--ink)] hover:text-emerald-500 rounded-xl transition flex items-center justify-center gap-1.5 font-bold text-xs cursor-pointer shadow-xs"
                   >
                     <Eye className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-                    <span>Lihat Preview</span>
+                    <span>{t("viewPreview")}</span>
                   </button>
                 )}
               </div>
@@ -362,7 +364,7 @@ export default function TemplatesSection({ onUseTemplate }: TemplatesSectionProp
                     {previewTemplate.name}
                   </h3>
                   <span className="text-xs text-[var(--muted)]">
-                    Kategori: {previewTemplate.category} · {previewTemplate.badge}
+                    {t("categoryLabel")}: {previewTemplate.category} · {previewTemplate.badge}
                   </span>
                 </div>
               </div>
@@ -371,7 +373,7 @@ export default function TemplatesSection({ onUseTemplate }: TemplatesSectionProp
                 type="button"
                 onClick={() => setPreviewTemplate(null)}
                 className="p-2 rounded-xl border border-[var(--line)] bg-[var(--surface-soft)] text-[var(--ink)] hover:bg-[var(--surface)] transition cursor-pointer"
-                title="Tutup Modal"
+                title={t("closeModal")}
               >
                 <X className="w-5 h-5 text-[var(--ink)]" />
               </button>
@@ -389,7 +391,7 @@ export default function TemplatesSection({ onUseTemplate }: TemplatesSectionProp
 
               <div className="space-y-2">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-[var(--muted)]">
-                  Deskripsi Template
+                  {t("descTitle")}
                 </h4>
                 <p className="text-xs text-[var(--ink)] leading-relaxed">
                   {previewTemplate.desc}
@@ -398,7 +400,7 @@ export default function TemplatesSection({ onUseTemplate }: TemplatesSectionProp
 
               <div className="space-y-2">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-[var(--muted)]">
-                  Fitur Utama Layout
+                  {t("featuresTitle")}
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   {previewTemplate.features.map((feat) => (
@@ -422,7 +424,7 @@ export default function TemplatesSection({ onUseTemplate }: TemplatesSectionProp
                   !previewTemplate.available ? "w-full text-center" : ""
                 }`}
               >
-                Tutup Preview
+                {t("closePreview")}
               </button>
               {previewTemplate.available && (
                 <button
@@ -435,7 +437,7 @@ export default function TemplatesSection({ onUseTemplate }: TemplatesSectionProp
                   className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-xs transition flex items-center gap-1.5 cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
-                  Gunakan Template Ini
+                  {t("useThisTemplate")}
                 </button>
               )}
             </div>
@@ -445,3 +447,4 @@ export default function TemplatesSection({ onUseTemplate }: TemplatesSectionProp
     </section>
   );
 }
+

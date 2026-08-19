@@ -21,6 +21,7 @@ import {
   Lock,
   Sparkles,
 } from "lucide-react";
+import { useTranslations, useLocale } from "next-intl";
 import Badge, { BadgeVariant } from "@/components/ui/Badge";
 import EmptyState from "@/components/ui/EmptyState";
 import LoadingState from "@/components/ui/LoadingState";
@@ -53,6 +54,8 @@ export default function PagesSection({
   onArchive,
   onViewChange,
 }: PagesSectionProps) {
+  const t = useTranslations("Dashboard.pages");
+  const locale = useLocale();
   const [pageFilter, setPageFilter] = useState("all");
   const [pageSearch, setPageSearch] = useState("");
   const [pageSort, setPageSort] = useState("updated");
@@ -85,9 +88,9 @@ export default function PagesSection({
     <section className="space-y-6 animate-in fade-in duration-200">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--line)] pb-4">
         <div>
-          <h1 className="text-2xl font-black text-[var(--ink)]">Daftar Landing Page</h1>
+          <h1 className="text-2xl font-black text-[var(--ink)]">{t("title")}</h1>
           <p className="text-xs text-[var(--muted)] mt-0.5">
-            Kelola draft, publikasikan situs, atau atur SEO dan domain publik Anda.
+            {t("subtitle")}
           </p>
         </div>
         <button
@@ -95,7 +98,7 @@ export default function PagesSection({
           className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-xs transition flex items-center justify-center gap-2 cursor-pointer shrink-0"
         >
           <Plus className="w-4 h-4" />
-          <span>Buat Situs Baru</span>
+          <span>{t("createNew")}</span>
         </button>
       </div>
 
@@ -103,7 +106,7 @@ export default function PagesSection({
       <div className="p-3 border border-[var(--line)] rounded-2xl bg-[var(--surface)] flex flex-col md:flex-row items-center justify-between gap-3">
         <div className="flex items-center gap-1.5 overflow-x-auto w-full md:w-auto pb-1 md:pb-0">
           {[
-            { id: "all", label: "Semua" },
+            { id: "all", label: t("filterAll") },
             { id: "published", label: `Live (${publishedCount})` },
             { id: "draft", label: `Draft (${draftCount})` },
           ].map((tab) => (
@@ -126,7 +129,7 @@ export default function PagesSection({
             <Search className="w-3.5 h-3.5 text-[var(--muted)] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
-              placeholder="Cari judul/slug..."
+              placeholder={t("searchPlaceholder")}
               value={pageSearch}
               onChange={(e) => setPageSearch(e.target.value)}
               className="w-full pl-8 pr-3 py-1.5 text-xs border border-[var(--line)] bg-[var(--surface-soft)] text-[var(--ink)] rounded-xl outline-hidden focus:border-emerald-500 transition"
@@ -137,26 +140,26 @@ export default function PagesSection({
             onChange={(e) => setPageSort(e.target.value)}
             className="px-3 py-1.5 text-xs border border-[var(--line)] bg-[var(--surface-soft)] text-[var(--ink)] rounded-xl outline-hidden cursor-pointer"
           >
-            <option value="updated">Terbaru diubah</option>
-            <option value="created">Terbaru dibuat</option>
-            <option value="title">Judul A-Z</option>
+            <option value="updated">{t("sortUpdated")}</option>
+            <option value="created">{t("sortCreated")}</option>
+            <option value="title">{t("sortTitle")}</option>
           </select>
         </div>
       </div>
 
       {/* Sites Grid */}
       {loading ? (
-        <LoadingState label="Memuat daftar landing page..." />
+        <LoadingState label={t("loading")} />
       ) : filteredSites.length === 0 ? (
         <EmptyState
-          title="Tidak ada landing page ditemukan"
-          description="Coba ubah kata kunci pencarian atau buat landing page baru."
+          title={t("emptyTitle")}
+          description={t("emptyDesc")}
           action={
             <button
               onClick={onCreateClick}
               className="px-4 py-2 bg-emerald-600 text-white text-xs font-bold rounded-xl hover:bg-emerald-700 transition"
             >
-              Buat Landing Page Baru
+              {t("createNew")}
             </button>
           }
         />
@@ -190,29 +193,29 @@ export default function PagesSection({
                         <Lock className="w-3.5 h-3.5" />
                       </div>
                       <div className="flex flex-col min-w-0">
-                        <span className="text-[11px] font-extrabold text-[var(--ink)] truncate">Insight Pengunjung</span>
-                        <span className="text-[10px] text-[var(--muted)] truncate">Tersedia di paket Growth & Pro</span>
+                        <span className="text-[11px] font-extrabold text-[var(--ink)] truncate">{t("insightTitle")}</span>
+                        <span className="text-[10px] text-[var(--muted)] truncate">{t("insightUpgadeHint")}</span>
                       </div>
                     </div>
                     <button
                       onClick={() => onViewChange ? onViewChange("billing") : (window.location.href = "/dashboard/billing")}
                       className="px-2.5 py-1 text-[10px] font-bold text-purple-700 dark:text-purple-300 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/20 rounded-lg transition shrink-0 cursor-pointer flex items-center gap-1"
-                      title="Upgrade ke Growth atau Pro untuk melihat analitik lengkap"
+                      title={t("insightUpgadeHint")}
                     >
                       <Sparkles className="w-3 h-3 text-purple-500" />
-                      <span>Upgrade</span>
+                      <span>{t("upgrade")}</span>
                     </button>
                   </div>
                 ) : (
                   <div className="p-2.5 rounded-xl bg-[var(--surface-soft)] border border-[var(--line)] flex items-center justify-between gap-2">
                     <div className="flex items-center gap-3">
                       {/* Unique Visitors */}
-                      <div className="flex items-center gap-1.5" title="Jumlah Pengunjung Unik">
+                      <div className="flex items-center gap-1.5" title={t("visitors")}>
                         <Users className="w-3.5 h-3.5 text-purple-500 shrink-0" />
                         <div className="flex flex-col">
-                          <span className="text-[10px] font-medium text-[var(--muted)] leading-tight">Pengunjung</span>
+                          <span className="text-[10px] font-medium text-[var(--muted)] leading-tight">{t("visitors")}</span>
                           <span className="text-xs font-black text-[var(--ink)]">
-                            {site.analytics ? site.analytics.visitors.toLocaleString("id-ID") : 0}
+                            {site.analytics ? site.analytics.visitors.toLocaleString(locale === "id" ? "id-ID" : "en-US") : 0}
                           </span>
                         </div>
                       </div>
@@ -220,12 +223,12 @@ export default function PagesSection({
                       <div className="w-px h-6 bg-[var(--line)]" />
 
                       {/* Page Views */}
-                      <div className="flex items-center gap-1.5" title="Total Tayangan Halaman">
+                      <div className="flex items-center gap-1.5" title={t("views")}>
                         <Eye className="w-3.5 h-3.5 text-sky-500 shrink-0" />
                         <div className="flex flex-col">
-                          <span className="text-[10px] font-medium text-[var(--muted)] leading-tight">Tayangan</span>
+                          <span className="text-[10px] font-medium text-[var(--muted)] leading-tight">{t("views")}</span>
                           <span className="text-xs font-black text-[var(--ink)]">
-                            {site.analytics ? site.analytics.views.toLocaleString("id-ID") : 0}
+                            {site.analytics ? site.analytics.views.toLocaleString(locale === "id" ? "id-ID" : "en-US") : 0}
                           </span>
                         </div>
                       </div>
@@ -235,13 +238,13 @@ export default function PagesSection({
                     {site.analytics && (site.analytics.todayViews ?? 0) > 0 ? (
                       <div
                         className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold shrink-0"
-                        title="Tayangan hari ini"
+                        title={t("todayViews")}
                       >
                         <TrendingUp className="w-3 h-3" />
-                        <span>+{site.analytics.todayViews} hari ini</span>
+                        <span>+{site.analytics.todayViews} {t("todayLabel")}</span>
                       </div>
                     ) : (
-                      <span className="text-[10px] text-[var(--muted)] font-medium shrink-0">Hari ini: 0</span>
+                      <span className="text-[10px] text-[var(--muted)] font-medium shrink-0">{t("todayZero")}</span>
                     )}
                   </div>
                 )}
@@ -251,16 +254,16 @@ export default function PagesSection({
                   <button
                     onClick={() => onSettings(site)}
                     className="w-full flex items-center gap-2 px-3 py-2 rounded-xl border border-amber-400/50 bg-amber-50 dark:bg-amber-500/10 dark:border-amber-500/30 text-amber-700 dark:text-amber-300 text-[11px] font-semibold hover:bg-amber-100 dark:hover:bg-amber-500/20 transition cursor-pointer"
-                    title="Lengkapi pengaturan SEO agar situs mudah ditemukan di Google"
+                    title={t("seoWarningHint")}
                   >
                     <AlertTriangle className="w-3.5 h-3.5 shrink-0 text-amber-500" />
-                    <span>SEO belum diisi — klik untuk lengkapi</span>
+                    <span>{t("seoWarning")}</span>
                   </button>
                 )}
 
                 <div className="text-[11px] text-[var(--muted)] flex items-center gap-1 pt-1">
                   <Clock className="w-3 h-3" />
-                  <span>Diubah {new Date(site.updatedAt).toLocaleDateString("id-ID")}</span>
+                  <span>{t("updatedAt", { date: new Date(site.updatedAt).toLocaleDateString(locale === "id" ? "id-ID" : "en-US") })}</span>
                 </div>
               </div>
 
@@ -270,7 +273,7 @@ export default function PagesSection({
                   href={`/editor/${site.id}`}
                   className="px-3 py-2 border border-[var(--line)] bg-[var(--surface)] hover:bg-emerald-600 hover:border-emerald-600 text-[var(--ink)] hover:text-white text-xs font-bold rounded-xl transition text-center flex items-center justify-center gap-1.5"
                 >
-                  <Pencil className="w-3.5 h-3.5" /> Edit Page
+                  <Pencil className="w-3.5 h-3.5" /> {t("editPage")}
                 </Link>
 
                 {site.status === "published" ? (
@@ -278,14 +281,14 @@ export default function PagesSection({
                     onClick={() => onUnpublish(site)}
                     className="px-3 py-2 border border-amber-500/30 text-amber-700 dark:text-amber-300 hover:bg-amber-500/10 text-xs font-bold rounded-xl transition text-center flex items-center justify-center gap-1 cursor-pointer"
                   >
-                    <Square className="w-3.5 h-3.5" /> Unpublish
+                    <Square className="w-3.5 h-3.5" /> {t("unpublish")}
                   </button>
                 ) : (
                   <button
                     onClick={() => onPublish(site)}
                     className="px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition text-center flex items-center justify-center gap-1 cursor-pointer"
                   >
-                    <Rocket className="w-3.5 h-3.5" /> Publish
+                    <Rocket className="w-3.5 h-3.5" /> {t("publish")}
                   </button>
                 )}
 
@@ -302,14 +305,14 @@ export default function PagesSection({
                     onClick={() => onDuplicate(site)}
                     className="text-[var(--muted)] hover:text-[var(--ink)] hover:opacity-75 hover:underline font-semibold flex items-center gap-1 transition"
                   >
-                    <Copy className="w-3 h-3" /> Duplikat
+                    <Copy className="w-3 h-3" /> {t("duplicate")}
                   </button>
 
                   <button
                     onClick={() => onDelete(site)}
                     className="text-rose-600 dark:text-rose-400 hover:opacity-75 hover:underline font-semibold flex items-center gap-1 transition"
                   >
-                    <Trash2 className="w-3 h-3" /> Hapus
+                    <Trash2 className="w-3 h-3" /> {t("delete")}
                   </button>
                 </div>
               </div>

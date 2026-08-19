@@ -2,6 +2,7 @@
 
 import React from "react";
 import { AlertCircle, AlertTriangle, Copy, Loader2, Plus, Trash2 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import Modal from "@/components/ui/Modal";
 import PublishModal from "@/components/Landing/editor/PublishModal";
 import UnpublishModal from "@/components/Landing/editor/UnpublishModal";
@@ -58,14 +59,16 @@ export default function SiteModals({
   siteToUnpublish, onCloseUnpublish, onUnpublished,
   siteToSettings, onCloseSettings, onSettingsSaved,
 }: SiteModalsProps) {
+  const t = useTranslations("Dashboard.modals");
+
   return (
     <>
       {/* MODAL: CREATE NEW SITE */}
       <Modal
         isOpen={isCreateModalOpen}
         onClose={onCloseCreate}
-        title="Buat Landing Page Baru"
-        description="Pilih judul dan tipe bisnis untuk menginisialisasi draft situs."
+        title={t("createTitle")}
+        description={t("createDesc")}
       >
         <form onSubmit={onCreateSubmit} className="space-y-4 text-xs">
           {createError && (
@@ -76,19 +79,19 @@ export default function SiteModals({
           )}
 
           <div>
-            <label className="block font-bold text-[var(--ink)] mb-1">Judul Landing Page</label>
+            <label className="block font-bold text-[var(--ink)] mb-1">{t("pageTitleLabel")}</label>
             <input
               type="text"
               value={newTitle}
               onChange={(e) => onNewTitleChange(e.target.value)}
               required
-              placeholder="Contoh: Klinik Gigi Permata"
+              placeholder={t("pageTitlePlaceholder")}
               className="w-full px-3.5 py-2.5 border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] rounded-xl outline-hidden focus:border-emerald-500"
             />
           </div>
 
           <div>
-            <label className="block font-bold text-[var(--ink)] mb-1">Tipe Bisnis</label>
+            <label className="block font-bold text-[var(--ink)] mb-1">{t("businessTypeLabel")}</label>
             <select
               value={newBusinessType}
               onChange={(e) => {
@@ -140,7 +143,7 @@ export default function SiteModals({
               onClick={onCloseCreate}
               className="px-4 py-2 border border-[var(--line)] text-[var(--muted)] hover:text-[var(--ink)] bg-[var(--surface)] hover:bg-[var(--surface-soft)] rounded-xl font-semibold shrink-0 transition"
             >
-              Batal
+              {t("cancel")}
             </button>
             <button
               type="submit"
@@ -148,7 +151,7 @@ export default function SiteModals({
               className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-1.5 cursor-pointer shrink-0 transition"
             >
               {creating ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Plus className="w-3.5 h-3.5" />}
-              <span>Buat & Buka Editor</span>
+              <span>{creating ? t("creating") : t("createSubmit")}</span>
             </button>
           </div>
         </form>
@@ -158,13 +161,13 @@ export default function SiteModals({
       <Modal
         isOpen={!!siteToDelete}
         onClose={onCloseDelete}
-        title="Hapus Landing Page?"
-        description={`Anda yakin ingin menghapus situs "${siteToDelete?.title}" secara permanen?`}
+        title={t("deleteTitle")}
+        description={t("deleteDesc", { title: siteToDelete?.title ?? "" })}
       >
         <div className="space-y-4 text-xs">
           <div className="p-3.5 bg-rose-500/10 border border-rose-500/20 rounded-xl text-rose-600 font-semibold flex items-center gap-2">
             <AlertTriangle className="w-4 h-4 shrink-0" />
-            <span>Tindakan ini tidak dapat dibatalkan. Semua data & prospek situs ini akan dihapus.</span>
+            <span>Tindakan ini tidak dapat dibatalkan. Semua data &amp; prospek situs ini akan dihapus.</span>
           </div>
           <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[var(--line)] w-full">
             <button
@@ -172,7 +175,7 @@ export default function SiteModals({
               onClick={onCloseDelete}
               className="px-4 py-2 border border-[var(--line)] text-[var(--muted)] hover:text-[var(--ink)] bg-[var(--surface)] hover:bg-[var(--surface-soft)] rounded-xl font-semibold shrink-0 transition"
             >
-              Batal
+              {t("cancel")}
             </button>
             <button
               type="button"
@@ -182,7 +185,7 @@ export default function SiteModals({
               style={{ backgroundColor: "#e11d48", color: "#ffffff" }}
             >
               {actionLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" style={{ color: "#ffffff" }} /> : <Trash2 className="w-3.5 h-3.5" style={{ color: "#ffffff" }} />}
-              <span className="font-bold" style={{ color: "#ffffff" }}>Ya, Hapus Situs</span>
+              <span className="font-bold" style={{ color: "#ffffff" }}>{actionLoading ? t("deleting") : t("deleteConfirm")}</span>
             </button>
           </div>
         </div>
@@ -192,8 +195,8 @@ export default function SiteModals({
       <Modal
         isOpen={!!siteToDuplicate}
         onClose={onCloseDuplicate}
-        title="Duplikat Landing Page"
-        description={`Buat salinan baru dari "${siteToDuplicate?.title}".`}
+        title={t("duplicateTitle")}
+        description={t("duplicateDesc", { title: siteToDuplicate?.title ?? "" })}
       >
         <div className="space-y-4 text-xs">
           <p className="text-[var(--muted)]">
@@ -205,7 +208,7 @@ export default function SiteModals({
               onClick={onCloseDuplicate}
               className="px-4 py-2 border border-[var(--line)] text-[var(--muted)] hover:text-[var(--ink)] bg-[var(--surface)] hover:bg-[var(--surface-soft)] rounded-xl font-semibold shrink-0 transition"
             >
-              Batal
+              {t("cancel")}
             </button>
             <button
               type="button"
@@ -214,7 +217,7 @@ export default function SiteModals({
               className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl flex items-center justify-center gap-1.5 cursor-pointer shrink-0 transition"
             >
               {actionLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Copy className="w-3.5 h-3.5" />}
-              <span>Duplikat Sekarang</span>
+              <span>{t("duplicateConfirm")}</span>
             </button>
           </div>
         </div>

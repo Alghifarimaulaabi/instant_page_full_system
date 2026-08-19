@@ -5,6 +5,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { useRouter, usePathname } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
+import { useTranslations } from "next-intl";
+import { useDashboardLocale } from "@/components/providers/DashboardIntlProvider";
 import {
   LayoutDashboard,
   Globe,
@@ -26,6 +28,7 @@ import {
   ChevronRight,
   Pin,
   ArrowUp,
+  Languages,
 } from "lucide-react";
 
 interface ClientDashboardShellProps {
@@ -129,6 +132,11 @@ export default function ClientDashboardShell({
   const pathname = usePathname();
   const { data: session } = useSession();
 
+  const tSidebar = useTranslations("Dashboard.sidebar");
+  const tTopbar = useTranslations("Dashboard.topbar");
+  const tLogout = useTranslations("Dashboard.logoutModal");
+  const { locale, toggleLocale } = useDashboardLocale();
+
   // Layout & Theme State
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [isCollapsed, setIsCollapsed] = useState(false);
@@ -136,7 +144,6 @@ export default function ClientDashboardShell({
   const [notifMenuOpen, setNotifMenuOpen] = useState(false);
   const [showLogoutModal, setShowLogoutModal] = useState(false);
   const [theme, setTheme] = useState<"light" | "dark">("light");
-  const [language, setLanguage] = useState<"id" | "en">("id");
   const [globalSearch, setGlobalSearch] = useState("");
 
   // Restore sidebar collapse state from localStorage
@@ -159,13 +166,23 @@ export default function ClientDashboardShell({
     maxSites: number;
     currentSites: number;
     hasPlan: boolean;
-  }>({ name: "Belum Berlangganan", maxSites: 0, currentSites: 0, hasPlan: false });
+  }>({ name: tSidebar("noPlan"), maxSites: 0, currentSites: 0, hasPlan: false });
 
   // Notification read state
   const NOTIF_STORAGE_KEY = "ip-notifications-read";
   const SYSTEM_NOTIFICATIONS = [
-    { id: "welcome", type: "success" as const, title: "Selamat Datang!", getMessage: (plan: string) => `Akun InstanPage Anda aktif dengan Paket ${plan}.` },
-    { id: "domain-setup", type: "info" as const, title: "Setup Domain", getMessage: () => "Selesaikan setup domain untuk performa SEO terbaik." },
+    {
+      id: "welcome",
+      type: "success" as const,
+      title: tTopbar("welcomeTitle"),
+      getMessage: (plan: string) => tTopbar("welcomeMsg", { plan }),
+    },
+    {
+      id: "domain-setup",
+      type: "info" as const,
+      title: tTopbar("domainTitle"),
+      getMessage: () => tTopbar("domainMsg"),
+    },
   ];
   const [readNotifIds, setReadNotifIds] = useState<Set<string>>(new Set());
 
@@ -296,7 +313,7 @@ export default function ClientDashboardShell({
             <div className="client-sidebar-head flex items-center justify-between">
               <SidebarTooltip
                 label="instan.page"
-                sublabel="Dashboard Utama"
+                sublabel={tSidebar("mainDashboard")}
                 isCollapsed={isCollapsed}
               >
                 <Link href="/dashboard" className="brand flex items-center group" title={isCollapsed ? undefined : "instan.page"}>
@@ -328,7 +345,7 @@ export default function ClientDashboardShell({
                 className="md:hidden client-sidebar-close flex items-center justify-center p-2 rounded-xl text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-soft)] transition focus-visible:ring-2 focus-visible:ring-emerald-500"
                 type="button"
                 onClick={() => setSidebarOpen(false)}
-                aria-label="Tutup menu"
+                aria-label={tSidebar("closeMenu")}
               >
                 <X className="w-5 h-5 text-[var(--muted)]" />
               </button>
@@ -336,8 +353,8 @@ export default function ClientDashboardShell({
 
             <nav className="client-sidebar-nav space-y-1">
               <SidebarTooltip
-                label="Overview"
-                sublabel="Ringkasan Kinerja"
+                label={tSidebar("overview")}
+                sublabel={tSidebar("overviewSub")}
                 isActive={!isBillingRoute && activeView === "overview"}
                 isCollapsed={isCollapsed}
               >
@@ -345,18 +362,18 @@ export default function ClientDashboardShell({
                   type="button"
                   className={!isBillingRoute && activeView === "overview" ? "active" : ""}
                   onClick={() => handleNavClick("overview")}
-                  title={isCollapsed ? undefined : "Overview"}
+                  title={isCollapsed ? undefined : tSidebar("overview")}
                 >
                   <span className="nav-icon">
                     <LayoutDashboard className="w-4 h-4" />
                   </span>
-                  <b className="sidebar-label whitespace-nowrap">Overview</b>
+                  <b className="sidebar-label whitespace-nowrap">{tSidebar("overview")}</b>
                 </button>
               </SidebarTooltip>
 
               <SidebarTooltip
-                label="Landing Pages"
-                sublabel="Kelola Situs & Halaman"
+                label={tSidebar("pages")}
+                sublabel={tSidebar("pagesSub")}
                 isActive={!isBillingRoute && activeView === "pages"}
                 isCollapsed={isCollapsed}
               >
@@ -364,18 +381,18 @@ export default function ClientDashboardShell({
                   type="button"
                   className={!isBillingRoute && activeView === "pages" ? "active" : ""}
                   onClick={() => handleNavClick("pages")}
-                  title={isCollapsed ? undefined : "Landing Pages"}
+                  title={isCollapsed ? undefined : tSidebar("pages")}
                 >
                   <span className="nav-icon">
                     <Globe className="w-4 h-4" />
                   </span>
-                  <b className="sidebar-label whitespace-nowrap">Landing Pages</b>
+                  <b className="sidebar-label whitespace-nowrap">{tSidebar("pages")}</b>
                 </button>
               </SidebarTooltip>
 
               <SidebarTooltip
-                label="Leads & WA"
-                sublabel="Kontak & Prospek Masuk"
+                label={tSidebar("leads")}
+                sublabel={tSidebar("leadsSub")}
                 isActive={!isBillingRoute && activeView === "leads"}
                 isCollapsed={isCollapsed}
               >
@@ -383,18 +400,18 @@ export default function ClientDashboardShell({
                   type="button"
                   className={!isBillingRoute && activeView === "leads" ? "active" : ""}
                   onClick={() => handleNavClick("leads")}
-                  title={isCollapsed ? undefined : "Leads & WA"}
+                  title={isCollapsed ? undefined : tSidebar("leads")}
                 >
                   <span className="nav-icon">
                     <Users className="w-4 h-4" />
                   </span>
-                  <b className="sidebar-label whitespace-nowrap">Leads & WA</b>
+                  <b className="sidebar-label whitespace-nowrap">{tSidebar("leads")}</b>
                 </button>
               </SidebarTooltip>
 
               <SidebarTooltip
-                label="Template Library"
-                sublabel="Desain Siap Pakai"
+                label={tSidebar("templates")}
+                sublabel={tSidebar("templatesSub")}
                 isActive={!isBillingRoute && activeView === "templates"}
                 isCollapsed={isCollapsed}
               >
@@ -402,18 +419,18 @@ export default function ClientDashboardShell({
                   type="button"
                   className={!isBillingRoute && activeView === "templates" ? "active" : ""}
                   onClick={() => handleNavClick("templates")}
-                  title={isCollapsed ? undefined : "Template Library"}
+                  title={isCollapsed ? undefined : tSidebar("templates")}
                 >
                   <span className="nav-icon">
                     <LayoutTemplate className="w-4 h-4" />
                   </span>
-                  <b className="sidebar-label whitespace-nowrap">Template Library</b>
+                  <b className="sidebar-label whitespace-nowrap">{tSidebar("templates")}</b>
                 </button>
               </SidebarTooltip>
 
               <SidebarTooltip
-                label="Paket & Billing"
-                sublabel="Status Langganan & Quota"
+                label={tSidebar("billing")}
+                sublabel={tSidebar("billingSub")}
                 isActive={isBillingRoute || activeView === "billing"}
                 isCollapsed={isCollapsed}
               >
@@ -421,18 +438,18 @@ export default function ClientDashboardShell({
                   type="button"
                   className={isBillingRoute || activeView === "billing" ? "active" : ""}
                   onClick={() => handleNavClick("billing", "/dashboard/billing")}
-                  title={isCollapsed ? undefined : "Paket & Billing"}
+                  title={isCollapsed ? undefined : tSidebar("billing")}
                 >
                   <span className="nav-icon">
                     <CreditCard className="w-4 h-4" />
                   </span>
-                  <b className="sidebar-label whitespace-nowrap">Paket & Billing</b>
+                  <b className="sidebar-label whitespace-nowrap">{tSidebar("billing")}</b>
                 </button>
               </SidebarTooltip>
 
               <SidebarTooltip
-                label="Pengaturan Akun"
-                sublabel="Profil & Keamanan"
+                label={tSidebar("settings")}
+                sublabel={tSidebar("settingsSub")}
                 isActive={!isBillingRoute && activeView === "settings"}
                 isCollapsed={isCollapsed}
               >
@@ -440,18 +457,18 @@ export default function ClientDashboardShell({
                   type="button"
                   className={!isBillingRoute && activeView === "settings" ? "active" : ""}
                   onClick={() => handleNavClick("settings")}
-                  title={isCollapsed ? undefined : "Pengaturan Akun"}
+                  title={isCollapsed ? undefined : tSidebar("settings")}
                 >
                   <span className="nav-icon">
                     <Settings className="w-4 h-4" />
                   </span>
-                  <b className="sidebar-label whitespace-nowrap">Pengaturan Akun</b>
+                  <b className="sidebar-label whitespace-nowrap">{tSidebar("settings")}</b>
                 </button>
               </SidebarTooltip>
 
               <SidebarTooltip
-                label="Activity Logs"
-                sublabel="Riwayat Aktivitas System"
+                label={tSidebar("logs")}
+                sublabel={tSidebar("logsSub")}
                 isActive={!isBillingRoute && activeView === "logs"}
                 isCollapsed={isCollapsed}
               >
@@ -459,30 +476,30 @@ export default function ClientDashboardShell({
                   type="button"
                   className={!isBillingRoute && activeView === "logs" ? "active" : ""}
                   onClick={() => handleNavClick("logs")}
-                  title={isCollapsed ? undefined : "Activity Logs"}
+                  title={isCollapsed ? undefined : tSidebar("logs")}
                 >
                   <span className="nav-icon">
                     <Activity className="w-4 h-4" />
                   </span>
-                  <b className="sidebar-label whitespace-nowrap">Activity Logs</b>
+                  <b className="sidebar-label whitespace-nowrap">{tSidebar("logs")}</b>
                 </button>
               </SidebarTooltip>
 
               {session?.user?.role === "superadmin" && (
                 <SidebarTooltip
-                  label="Superadmin Panel"
-                  sublabel="Akses Kelola System"
+                  label={tSidebar("superadmin")}
+                  sublabel={tSidebar("superadminSub")}
                   badge="ADMIN"
                   isCollapsed={isCollapsed}
                 >
                   <Link
                     href="/admin"
                     className="superadmin-nav-item flex items-center justify-between px-3.5 py-2.5 text-xs font-bold text-amber-800 dark:text-amber-300 bg-amber-500/10 border border-amber-500/20 rounded-xl hover:bg-amber-500/20 transition mt-3"
-                    title={isCollapsed ? undefined : "Superadmin Panel"}
+                    title={isCollapsed ? undefined : tSidebar("superadmin")}
                   >
                     <div className="flex items-center gap-2">
                       <Shield className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
-                      <span className="sidebar-label whitespace-nowrap">Superadmin Panel</span>
+                      <span className="sidebar-label whitespace-nowrap">{tSidebar("superadmin")}</span>
                     </div>
                     <ChevronRight className="w-3.5 h-3.5 shrink-0 sidebar-label" />
                   </Link>
@@ -495,44 +512,45 @@ export default function ClientDashboardShell({
             {/* SIDEBAR PREFERENCES */}
             <div className="client-sidebar-preferences pt-4 border-t border-[var(--line)]">
               <span className="client-sidebar-preferences-title text-[10px] font-extrabold uppercase tracking-wider text-[var(--muted)] block mb-2">
-                Preferensi Tampilan
+                {tSidebar("preferences")}
               </span>
               <div className="preferences-wrapper flex items-center justify-between gap-2">
                 <SidebarTooltip
-                  label={`Bahasa (${language.toUpperCase()})`}
-                  sublabel="Klik untuk ganti bahasa"
+                  label={`${tSidebar("language")} (${locale.toUpperCase()})`}
+                  sublabel={tSidebar("languageToggle")}
                   isCollapsed={isCollapsed}
                 >
                   <button
                     className="language-toggle flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--line)] bg-[var(--surface-soft)] text-xs font-bold text-[var(--ink)] hover:border-emerald-500 transition cursor-pointer"
                     type="button"
-                    onClick={() => setLanguage(language === "id" ? "en" : "id")}
-                    title={isCollapsed ? undefined : `Bahasa: ${language.toUpperCase()}`}
+                    onClick={toggleLocale}
+                    title={isCollapsed ? undefined : `${tSidebar("language")}: ${locale.toUpperCase()}`}
                   >
-                    <span>{language.toUpperCase()}</span>
+                    <Languages className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                    <span>{locale.toUpperCase()}</span>
                   </button>
                 </SidebarTooltip>
 
                 <SidebarTooltip
-                  label={`Tema ${theme === "light" ? "Terang" : "Gelap"}`}
-                  sublabel="Klik untuk ganti mode"
+                  label={`${tSidebar("theme")} ${theme === "light" ? tSidebar("themeLight") : tSidebar("themeDark")}`}
+                  sublabel={tSidebar("themeToggle")}
                   isCollapsed={isCollapsed}
                 >
                   <button
                     className="client-sidebar-theme flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--line)] bg-[var(--surface-soft)] text-xs font-semibold text-[var(--ink)] hover:border-emerald-500 transition cursor-pointer"
                     type="button"
                     onClick={toggleTheme}
-                    title={isCollapsed ? undefined : `Tema: ${theme}`}
+                    title={isCollapsed ? undefined : `${tSidebar("theme")}: ${theme}`}
                   >
                     {theme === "light" ? (
                       <>
                         <Sun className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                        <span className="sidebar-label">Light</span>
+                        <span className="sidebar-label">{tSidebar("themeLight")}</span>
                       </>
                     ) : (
                       <>
                         <Moon className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                        <span className="sidebar-label">Dark</span>
+                        <span className="sidebar-label">{tSidebar("themeDark")}</span>
                       </>
                     )}
                   </button>
@@ -560,10 +578,10 @@ export default function ClientDashboardShell({
                   </div>
                   <div className="min-w-0 flex-1">
                     <strong className="block text-xs font-bold text-[var(--ink)] truncate leading-tight">
-                      {activePlan.hasPlan ? `Paket ${activePlan.name}` : activePlan.name}
+                      {activePlan.hasPlan ? `${tSidebar("planPrefix")} ${activePlan.name}` : activePlan.name}
                     </strong>
                     <span className="text-[10px] text-[var(--muted)] block truncate mt-0.5">
-                      {activePlan.currentSites}/{activePlan.maxSites} halaman aktif
+                      {tSidebar("activePagesCount", { current: activePlan.currentSites, max: activePlan.maxSites })}
                     </span>
                     <div className="mt-1.5 h-1.5 rounded-full bg-[var(--line)] overflow-hidden">
                       <div
@@ -580,14 +598,14 @@ export default function ClientDashboardShell({
                   className="w-full py-2 px-3 bg-emerald-800 hover:bg-emerald-900 active:scale-95 text-white font-bold text-xs rounded-xl shadow-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <ArrowUp className="w-3.5 h-3.5" />
-                  {activePlan.hasPlan ? "Tingkatkan Paket" : "Pilih Paket"}
+                  {activePlan.hasPlan ? tSidebar("upgradePlan") : tSidebar("choosePlan")}
                 </button>
               </div>
 
               <div className="client-sidebar-plan-compact hidden border border-[var(--line)] bg-[var(--surface-soft)] rounded-2xl py-3 px-1.5">
                 <SidebarTooltip
-                  label={activePlan.hasPlan ? `Paket ${activePlan.name}` : "Belum Berlangganan"}
-                  sublabel={`${activePlan.currentSites}/${activePlan.maxSites} Halaman Aktif`}
+                  label={activePlan.hasPlan ? `${tSidebar("planPrefix")} ${activePlan.name}` : tSidebar("noPlan")}
+                  sublabel={tSidebar("activePagesCount", { current: activePlan.currentSites, max: activePlan.maxSites })}
                   badge="UPGRADE"
                   isCollapsed={isCollapsed}
                 >
@@ -595,7 +613,7 @@ export default function ClientDashboardShell({
                     type="button"
                     onClick={() => handleNavClick("billing", "/dashboard/billing")}
                     className="w-full flex flex-col items-center justify-center gap-2.5 group cursor-pointer"
-                    title={isCollapsed ? undefined : `Paket ${activePlan.name}: ${activePlan.currentSites}/${activePlan.maxSites} halaman.`}
+                    title={isCollapsed ? undefined : `${activePlan.name}: ${activePlan.currentSites}/${activePlan.maxSites}`}
                   >
                     <div
                       className="w-9 h-9 rounded-full flex items-center justify-center text-[10px] font-black text-[var(--ink)] group-hover:scale-105 transition shrink-0"
@@ -637,7 +655,7 @@ export default function ClientDashboardShell({
                 className="md:hidden p-2 rounded-xl border border-[var(--line)] text-[var(--ink)] bg-[var(--surface-soft)] hover:bg-[var(--line)] transition cursor-pointer"
                 type="button"
                 onClick={() => setSidebarOpen(!sidebarOpen)}
-                aria-label="Buka menu navigasi"
+                aria-label={tTopbar("openNav")}
               >
                 <Menu className="w-5 h-5" />
               </button>
@@ -646,8 +664,8 @@ export default function ClientDashboardShell({
                 className="hidden md:flex p-2 rounded-xl border border-[var(--line)] client-sidebar-toggle-btn bg-[var(--surface-soft)] hover:bg-emerald-500/10 hover:border-emerald-500 transition cursor-pointer"
                 type="button"
                 onClick={toggleCollapse}
-                aria-label={isCollapsed ? "Perluas Sidebar" : "Perkecil Sidebar"}
-                title={isCollapsed ? "Perluas Sidebar" : "Perkecil Sidebar"}
+                aria-label={isCollapsed ? tSidebar("expandSidebar") : tSidebar("collapseSidebar")}
+                title={isCollapsed ? tSidebar("expandSidebar") : tSidebar("collapseSidebar")}
               >
                 <Menu className="w-4 h-4" />
               </button>
@@ -657,7 +675,7 @@ export default function ClientDashboardShell({
               <Search className="w-4 h-4 text-[var(--muted)] shrink-0" />
               <input
                 type="search"
-                placeholder="Cari landing page atau slug..."
+                placeholder={tTopbar("searchPlaceholder")}
                 value={globalSearch}
                 onChange={(e) => setGlobalSearch(e.target.value)}
                 className="w-full bg-transparent text-xs text-[var(--ink)] outline-none placeholder:text-[var(--muted)]"
@@ -665,6 +683,17 @@ export default function ClientDashboardShell({
             </div>
 
             <div className="client-topbar-actions flex items-center gap-3">
+              {/* Language Switcher in Topbar */}
+              <button
+                type="button"
+                onClick={toggleLocale}
+                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-[var(--line)] bg-[var(--surface-soft)] text-xs font-bold text-[var(--ink)] hover:border-emerald-500 transition cursor-pointer"
+                title={`${tSidebar("language")}: ${locale.toUpperCase()}`}
+              >
+                <Languages className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                <span className="text-[11px] uppercase tracking-wider">{locale}</span>
+              </button>
+
               <div className="relative" ref={notifMenuRef}>
                 <button
                   className="p-2.5 rounded-xl border border-[var(--line)] text-[var(--ink)] bg-[var(--surface-soft)] hover:bg-emerald-500/10 transition relative cursor-pointer"
@@ -673,7 +702,7 @@ export default function ClientDashboardShell({
                     setAccountMenuOpen(false);
                     setNotifMenuOpen(!notifMenuOpen);
                   }}
-                  aria-label="Notifikasi"
+                  aria-label={tTopbar("notifications")}
                 >
                   <Bell className="w-4 h-4 text-[var(--ink)]" />
                   {unreadCount > 0 && (
@@ -684,17 +713,17 @@ export default function ClientDashboardShell({
                 {notifMenuOpen && (
                   <div className="absolute right-0 top-full mt-2 w-72 bg-[var(--surface)] border border-[var(--line)] rounded-2xl shadow-xl p-4 z-50 text-xs space-y-3 animate-in zoom-in-95 duration-150">
                     <div className="flex justify-between items-center border-b border-[var(--line)] pb-2">
-                      <strong className="text-[var(--ink)] font-bold">Notifikasi Sistem</strong>
+                      <strong className="text-[var(--ink)] font-bold">{tTopbar("systemNotifs")}</strong>
                       {unreadCount > 0 ? (
                         <button
                           type="button"
                           onClick={markAllNotifsRead}
                           className="text-[10px] text-emerald-700 dark:text-emerald-400 font-bold hover:underline cursor-pointer"
                         >
-                          Tandai Semua Dibaca
+                          {tTopbar("markAllRead")}
                         </button>
                       ) : (
-                        <span className="text-[10px] text-[var(--muted)]">Semua Dibaca</span>
+                        <span className="text-[10px] text-[var(--muted)]">{tTopbar("allRead")}</span>
                       )}
                     </div>
                     <div className="space-y-2">
@@ -758,7 +787,7 @@ export default function ClientDashboardShell({
                       className="w-full text-left px-3 py-2 rounded-xl hover:bg-[var(--surface-soft)] text-[var(--ink)] font-medium transition flex items-center gap-2 cursor-pointer"
                     >
                       <User className="w-3.5 h-3.5 text-[var(--muted)]" />
-                      Profil & Pengaturan
+                      {tTopbar("profileSettings")}
                     </button>
                     <button
                       onClick={() => {
@@ -768,7 +797,7 @@ export default function ClientDashboardShell({
                       className="w-full text-left px-3 py-2 rounded-xl hover:bg-[var(--surface-soft)] text-[var(--ink)] font-medium transition flex items-center gap-2 cursor-pointer"
                     >
                       <CreditCard className="w-3.5 h-3.5 text-[var(--muted)]" />
-                      Paket & Billing
+                      {tTopbar("billingMenu")}
                     </button>
                     <hr className="my-1 border-[var(--line)]" />
                     <button
@@ -779,7 +808,7 @@ export default function ClientDashboardShell({
                       className="w-full text-left px-3 py-2 rounded-xl hover:bg-rose-500/10 text-rose-600 dark:text-rose-400 font-semibold transition flex items-center gap-2 cursor-pointer"
                     >
                       <LogOut className="w-3.5 h-3.5" />
-                      Keluar Akun
+                      {tTopbar("logoutMenu")}
                     </button>
                   </div>
                 )}
@@ -802,12 +831,12 @@ export default function ClientDashboardShell({
                 <LogOut className="w-5 h-5" />
               </div>
               <h3 className="text-base font-black text-[var(--ink)] tracking-tight">
-                Konfirmasi Keluar Akun
+                {tLogout("title")}
               </h3>
             </div>
 
             <p className="text-xs text-[var(--muted)] leading-relaxed font-medium">
-              Apakah Anda yakin ingin keluar dari akun InstanPage Anda? Anda perlu login kembali untuk mengakses dashboard.
+              {tLogout("desc")}
             </p>
 
             <div className="flex items-center justify-end gap-2 pt-3 border-t border-[var(--line)]">
@@ -816,7 +845,7 @@ export default function ClientDashboardShell({
                 onClick={() => setShowLogoutModal(false)}
                 className="px-4 py-2 text-xs font-bold border border-[var(--line)] rounded-xl text-[var(--ink)] bg-[var(--surface-soft)] hover:bg-[var(--line)] transition cursor-pointer"
               >
-                Batal
+                {tLogout("cancel")}
               </button>
               <button
                 type="button"
@@ -826,7 +855,7 @@ export default function ClientDashboardShell({
                 }}
                 className="px-4 py-2 text-xs font-bold rounded-xl text-white bg-rose-600 hover:bg-rose-700 transition cursor-pointer"
               >
-                Ya, Keluar
+                {tLogout("confirm")}
               </button>
             </div>
           </div>

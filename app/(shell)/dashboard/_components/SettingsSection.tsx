@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { Settings, Lock, Bell, BellOff, Loader2, User, Trash2, AlertTriangle } from "lucide-react";
+import { useTranslations } from "next-intl";
 import PasswordInput from "@/components/ui/PasswordInput";
 import Modal from "@/components/ui/Modal";
 
@@ -49,6 +50,7 @@ export default function SettingsSection({
   notifToggleLoading,
   hasPassword,
   authProviders,
+  deletionRequestedAt,
   onProfileNameChange,
   onNewPasswordChange,
   onCurrentPasswordChange,
@@ -59,6 +61,7 @@ export default function SettingsSection({
   onExportCSV,
   onDeleteAccount,
 }: SettingsSectionProps) {
+  const t = useTranslations("Dashboard.settings");
   const [deletePassword, setDeletePassword] = useState("");
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [deleteLoading, setDeleteLoading] = useState(false);
@@ -87,31 +90,31 @@ export default function SettingsSection({
   return (
     <section className="space-y-6 max-w-3xl animate-in fade-in duration-200">
       <div className="border-b border-[var(--line)] pb-4">
-        <h1 className="text-2xl font-black text-[var(--ink)]">Pengaturan Akun</h1>
+        <h1 className="text-2xl font-black text-[var(--ink)]">{t("title")}</h1>
         <p className="text-xs text-[var(--muted)] mt-0.5">
-          Kelola informasi profil, kata sandi, dan preferensi notifikasi Anda.
+          {t("subtitle")}
         </p>
       </div>
 
       <div className="p-6 border border-[var(--line)] rounded-2xl bg-[var(--surface)] space-y-6">
         <h3 className="text-sm font-extrabold text-[var(--ink)] flex items-center gap-2 border-b border-[var(--line)] pb-3">
-          <Settings className="w-4 h-4 text-emerald-700" /> Informasi Profil
+          <Settings className="w-4 h-4 text-emerald-700" /> {t("profileTab")}
         </h3>
 
         <form onSubmit={onUpdateName} className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
           <div>
-            <label className="block font-bold text-[var(--ink)] mb-1">Nama Lengkap</label>
+            <label className="block font-bold text-[var(--ink)] mb-1">{t("nameLabel")}</label>
             <input
               type="text"
               value={profileName}
               onChange={(e) => onProfileNameChange(e.target.value)}
               required
-              placeholder="Masukkan nama lengkap Anda"
+              placeholder={t("nameLabel")}
               className="w-full px-3 py-2 border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] rounded-xl outline-hidden focus:border-emerald-700"
             />
           </div>
           <div>
-            <label className="block font-bold text-[var(--ink)] mb-1">Alamat Email</label>
+            <label className="block font-bold text-[var(--ink)] mb-1">{t("emailLabel")}</label>
             <input
               type="email"
               value={profileEmail}
@@ -120,7 +123,7 @@ export default function SettingsSection({
             />
             {authProviders.includes("google") && (
               <p className="text-[10px] text-[var(--muted)] mt-1">
-                Akun terhubung dengan Google
+                {t("googleLinked")}
               </p>
             )}
           </div>
@@ -131,7 +134,7 @@ export default function SettingsSection({
               ) : (
                 <User className="w-3.5 h-3.5" />
               )}
-              <span>Simpan Nama</span>
+              <span>{t("saveProfile")}</span>
             </button>
           </div>
         </form>
@@ -261,12 +264,12 @@ export default function SettingsSection({
           </button>
         </form>
 
-        {/* Notif Toggle */}
+          {/* Notif Toggle */}
         <div className="pt-4 border-t border-[var(--line)] flex items-center justify-between">
           <div>
-            <h4 className="text-xs font-bold text-[var(--ink)]">Notifikasi Email Prospek</h4>
+            <h4 className="text-xs font-bold text-[var(--ink)]">{t("notifTitle")}</h4>
             <p className="text-[11px] text-[var(--muted)]">
-              Terima pemberitahuan langsung saat ada prospek mengisi formulir.
+              {t("notifDesc")}
             </p>
           </div>
           <button
@@ -283,7 +286,7 @@ export default function SettingsSection({
             ) : (
               <BellOff className="w-3.5 h-3.5" />
             )}
-            <span>{leadNotifEnabled ? "Aktif" : "Nonaktif"}</span>
+            <span>{leadNotifEnabled ? t("notifOn") : t("notifOff")}</span>
           </button>
         </div>
 
@@ -301,7 +304,7 @@ export default function SettingsSection({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
             <div className="p-4 border border-[var(--line)] rounded-xl bg-[var(--surface-soft)] space-y-2">
-              <h5 className="text-[11px] font-bold text-[var(--ink)]">Ekspor Data Pribadi (JSON)</h5>
+              <h5 className="text-[11px] font-bold text-[var(--ink)]">{t("exportJsonTitle")}</h5>
               <p className="text-[10px] text-[var(--muted)]">
                 Unduh seluruh data profil, situs, media, prospek, dan invoice Anda dalam file JSON.
               </p>
@@ -310,12 +313,12 @@ export default function SettingsSection({
                 onClick={onExportJSON}
                 className="px-3 py-1.5 bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-[10px] rounded-lg transition cursor-pointer"
               >
-                Ekspor JSON
+                {t("exportJson")}
               </button>
             </div>
 
             <div className="p-4 border border-[var(--line)] rounded-xl bg-[var(--surface-soft)] space-y-2">
-              <h5 className="text-[11px] font-bold text-[var(--ink)]">Ekspor Seluruh Prospek (CSV)</h5>
+              <h5 className="text-[11px] font-bold text-[var(--ink)]">{t("exportCsvTitle")}</h5>
               <p className="text-[10px] text-[var(--muted)]">
                 Ekspor semua data leads/prospek dari semua landing page yang Anda miliki langsung ke
                 format CSV.
@@ -325,7 +328,7 @@ export default function SettingsSection({
                 onClick={onExportCSV}
                 className="px-3 py-1.5 bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-[10px] rounded-lg transition cursor-pointer"
               >
-                Ekspor CSV Prospek
+                {t("exportCsv")}
               </button>
             </div>
           </div>
@@ -334,7 +337,7 @@ export default function SettingsSection({
           <div className="p-4 border border-rose-500/20 rounded-xl bg-rose-500/5 space-y-3">
             <h5 className="text-[11px] font-bold text-rose-600 dark:text-rose-400 flex items-center gap-1.5">
               <Trash2 className="w-3.5 h-3.5" />
-              Hapus Akun Permanen
+              {t("deleteAccount")}
             </h5>
 
             <div className="text-[10px] text-[var(--muted)] space-y-1.5 bg-[var(--surface)] border border-[var(--line)] rounded-lg p-3">
@@ -351,7 +354,7 @@ export default function SettingsSection({
                   </li>
                 )}
                 <li>
-                  Klik tombol <strong>&quot;Hapus Akun&quot;</strong>, lalu konfirmasi peringatan.
+                  Klik tombol <strong>&quot;{t("deleteBtn")}&quot;</strong>, lalu konfirmasi peringatan.
                 </li>
                 <li>
                   Akun dan seluruh data akan langsung <strong>dihapus permanen</strong> dan Anda akan dialihkan ke halaman login.
@@ -375,7 +378,7 @@ export default function SettingsSection({
                 className="px-4 py-2 bg-rose-600 hover:bg-rose-700 active:scale-95 text-white font-bold text-xs rounded-xl transition cursor-pointer flex items-center justify-center gap-1.5 shadow-xs"
               >
                 <Trash2 className="w-3.5 h-3.5" />
-                <span>Hapus Akun</span>
+                <span>{t("deleteBtn")}</span>
               </button>
             </form>
           </div>
@@ -390,7 +393,7 @@ export default function SettingsSection({
         title={
           <span className="flex items-center gap-2 text-rose-600 dark:text-rose-400">
             <AlertTriangle className="w-5 h-5 text-rose-600" />
-            Konfirmasi Hapus Akun Permanen
+            {t("deleteConfirmTitle")}
           </span>
         }
         footer={
@@ -401,7 +404,7 @@ export default function SettingsSection({
               onClick={() => setShowDeleteModal(false)}
               className="px-4 py-2 border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] hover:bg-[var(--surface-soft)] text-xs font-bold rounded-xl transition cursor-pointer disabled:opacity-50"
             >
-              Batal
+              {t("cancel")}
             </button>
             <button
               type="button"
@@ -412,12 +415,12 @@ export default function SettingsSection({
               {deleteLoading ? (
                 <>
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                  <span>Menghapus Akun...</span>
+                  <span>{t("deleteLoading")}</span>
                 </>
               ) : (
                 <>
                   <Trash2 className="w-3.5 h-3.5" />
-                  <span>Ya, Hapus Akun Sekarang</span>
+                  <span>{t("deleteConfirmBtn")}</span>
                 </>
               )}
             </button>
