@@ -125,7 +125,10 @@ export default auth(async (req) => {
     pathname.startsWith("/p/") ||
     pathname.startsWith("/assets") ||
     pathname.startsWith("/themes") ||
-    pathname.startsWith("/_next");
+    pathname.startsWith("/_next") ||
+    pathname === "/robots.txt" ||
+    pathname === "/sitemap.xml" ||
+    pathname.startsWith("/sitemap");
 
   // Jika merupakan rute marketing/auth (dengan atau tanpa prefix locale) atau root "/":
   // Jalankan intlMiddleware agar ditangani oleh next-intl (redirect ke /id/login atau /en/login)
@@ -151,10 +154,12 @@ export const config = {
      * - _next/static (static files)
      * - _next/image (image optimization files)
      * - favicon.ico
+     * - robots.txt (handled by app/robots.ts)
+     * - sitemap.xml / sitemap (handled by app/sitemap.ts)
      * - assets/ (public static assets)
      * - themes/ (public theme CSS)
      * - api/ routes (handled by their own route handlers)
      */
-    "/((?!_next/static|_next/image|_next/webpack-hmr|favicon\\.ico|assets/|themes/|api/).*)",
+    "/((?!_next/static|_next/image|_next/webpack-hmr|favicon\\.ico|robots\\.txt|sitemap\\.xml|sitemap|assets/|themes/|api/).*)",
   ],
 };
