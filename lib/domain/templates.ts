@@ -1,21 +1,43 @@
 export type Template = {
   id: string;
   name: string;
+  category: string;
+  categoryName?: string;
+  categoryId?: string;
   description: string;
-  categoryId: string;
-  categoryName: string;
   previewImage: string;
+  tags: string[];
+  features?: string[];
+  targetTypes: string[]; // "produk" | "jasa" | "event" | "kelas" | "campaign"
+  targetGoals: string[]; // "leads" | "sales" | "booking" | "ticketing"
+  businessTypeId?: string;
+  layoutId?: string;
+  themeId?: string;
   sections: string[];
 };
 
 export const TEMPLATES: Template[] = [
   {
-    id: "classic",
-    name: "Classic Clinic",
-    description: "Desain profesional dan bersih untuk klinik medis umum atau klinik gigi.",
-    categoryId: "klinik-kesehatan",
+    id: "klinik-gigi",
+    name: "Klinik Gigi Promo",
+    category: "KLINIK",
     categoryName: "Klinik Kesehatan",
+    categoryId: "klinik-kesehatan",
+    description:
+      "Template klinik gigi siap pakai untuk promosi perawatan, booking pasien, benefit layanan, testimoni, dan CTA WhatsApp.",
     previewImage: "/assets/themes_thumbs/tema-klinik-gigi-thumbs.jpg",
+    tags: ["Klinik gigi", "Booking pasien", "Lead generation", "WhatsApp CTA"],
+    features: [
+      "Form reservasi jadwal konsultasi WhatsApp",
+      "Daftar dokter spesialis & jadwal praktik",
+      "Katalog layanan perawatan gigi & estetik",
+      "Galeri Before-After & ulasan pasien nyata",
+    ],
+    targetTypes: ["jasa", "kelas", "produk", "campaign"],
+    targetGoals: ["booking", "leads"],
+    businessTypeId: "klinik-gigi",
+    layoutId: "classic",
+    themeId: "emerald",
     sections: [
       "Header",
       "HeroSection",
@@ -28,12 +50,89 @@ export const TEMPLATES: Template[] = [
     ],
   },
   {
+    id: "webinar-conversion",
+    name: "Webinar Conversion",
+    category: "WEBINAR",
+    categoryName: "Edukasi & Workshop",
+    categoryId: "edukasi",
+    description:
+      "Halaman registrasi webinar dengan topik, host, hasil belajar, jadwal, dan form pendaftaran yang fokus.",
+    previewImage: "/assets/themes_thumbs/tema-webinar-thumbs.jpg",
+    tags: ["Kelas", "Webinar", "Leads", "Form registrasi"],
+    features: [
+      "Profil pembicara & praktisi industri",
+      "Silabus ringkas & benefit pembelajaran",
+      "Indikator sisa kuota tempat peserta",
+      "Form pendaftaran cepat & konfirmasi otomatis",
+    ],
+    targetTypes: ["kelas", "event", "campaign", "jasa"],
+    targetGoals: ["leads", "ticketing", "sales", "booking"],
+    businessTypeId: "webinar",
+    layoutId: "classic",
+    themeId: "forest",
+    sections: [
+      "Header",
+      "HeroSection",
+      "ServicesSection",
+      "WhySection",
+      "TestimonialsSection",
+      "FAQSection",
+      "CTASection",
+      "FooterSection",
+    ],
+  },
+  {
+    id: "taste-table",
+    name: "Taste & Table",
+    category: "CAFE & RESTO",
+    categoryName: "Kuliner & Resto",
+    categoryId: "kuliner",
+    description:
+      "Template promo restoran dengan menu unggulan, suasana tempat, lokasi, jam buka, dan reservasi WhatsApp.",
+    previewImage: "/assets/themes_thumbs/tema-cafe-thumbs.jpg",
+    tags: ["Cafe & Resto", "Reservasi", "Menu", "Lokasi"],
+    features: [
+      "Katalog menu signature lengkap foto & harga",
+      "Tombol reservasi meja langsung via WhatsApp",
+      "Galeri interior, suasana tempat, & foto hidangan",
+      "Peta interaktif, rute lokasi, & jam operasional",
+    ],
+    targetTypes: ["produk", "jasa", "campaign"],
+    targetGoals: ["booking", "sales", "leads"],
+    businessTypeId: "kuliner",
+    layoutId: "classic",
+    themeId: "forest",
+    sections: [
+      "Header",
+      "HeroSection",
+      "ServicesSection",
+      "WhySection",
+      "TestimonialsSection",
+      "CTASection",
+      "FooterSection",
+    ],
+  },
+  {
     id: "petcare",
     name: "Petcare Modern",
-    description: "Template ceria dan hangat, sangat cocok untuk petshop atau layanan grooming.",
-    categoryId: "klinik-hewan",
+    category: "KLINIK",
     categoryName: "Klinik Hewan & Petshop",
+    categoryId: "klinik-hewan",
+    description:
+      "Template ceria dan hangat, sangat cocok untuk petshop, grooming salon, atau layanan kesehatan hewan.",
     previewImage: "/assets/petcare_preview.jpg",
+    tags: ["Klinik hewan", "Booking grooming", "Pet care", "WhatsApp CTA"],
+    features: [
+      "Form janji temu jadwal dokter hewan & grooming",
+      "Daftar paket perawatan & vaksinasi",
+      "Review & testimoni pemilik anabul",
+      "Showcase tenaga medis & fasilitas lengkap",
+    ],
+    targetTypes: ["jasa", "produk"],
+    targetGoals: ["booking", "leads", "sales"],
+    businessTypeId: "klinik-hewan",
+    layoutId: "petcare",
+    themeId: "emerald",
     sections: [
       "Petcare_HeaderNav",
       "Petcare_HeroSplit",
@@ -48,10 +147,24 @@ export const TEMPLATES: Template[] = [
   {
     id: "vetcare",
     name: "Vetcare Pro",
-    description: "Desain elegan dan terpercaya khusus untuk klinik dokter hewan profesional.",
-    categoryId: "klinik-hewan",
+    category: "KLINIK",
     categoryName: "Klinik Hewan & Petshop",
+    categoryId: "klinik-hewan",
+    description:
+      "Desain elegan dan terpercaya khusus untuk klinik dokter hewan profesional dengan showcase lengkap.",
     previewImage: "/assets/vetcare_preview.jpg",
+    tags: ["Dokter hewan", "Konsultasi medis", "Jadwal dokter", "Reservasi"],
+    features: [
+      "Showcase dokter spesialis & tim medis",
+      "Fasilitas bedah, laboratorium, & rawat inap",
+      "Carousel galeri foto klinik modern",
+      "Kontak darurat & booking online 24/7",
+    ],
+    targetTypes: ["jasa"],
+    targetGoals: ["booking", "leads"],
+    businessTypeId: "klinik-hewan",
+    layoutId: "vetcare",
+    themeId: "forest",
     sections: [
       "Vetcare_Navbar",
       "Vetcare_HeroSlider",
@@ -61,8 +174,182 @@ export const TEMPLATES: Template[] = [
       "Vetcare_FooterBar",
     ],
   },
+  {
+    id: "ebook-sales",
+    name: "Digital Ebook & Lead Magnet",
+    category: "EBOOK",
+    categoryName: "Produk Digital",
+    categoryId: "digital",
+    description:
+      "Layout konversi tinggi untuk promosi dan penjualan buku digital, panduan PDF, atau materi edukasi.",
+    previewImage: "/assets/themes_thumbs/tema-ebook-thumbs.jpg",
+    tags: ["Ebook", "Produk digital", "Direct checkout", "Lead magnet"],
+    features: [
+      "Preview daftar isi & sampel bab gratis",
+      "Form Instant Download / Lead Capture",
+      "Ulasan & testimoni nyata dari pembaca",
+      "Integrasi pembelian dan konfirmasi via WhatsApp",
+    ],
+    targetTypes: ["produk", "kelas", "campaign"],
+    targetGoals: ["sales", "leads"],
+    businessTypeId: "ebook",
+    layoutId: "classic",
+    themeId: "emerald",
+    sections: [
+      "Header",
+      "HeroSection",
+      "WhySection",
+      "ServicesSection",
+      "TestimonialsSection",
+      "CTASection",
+      "FooterSection",
+    ],
+  },
+  {
+    id: "event-festival",
+    name: "Concert & Festival Ticket",
+    category: "EVENT",
+    categoryName: "Event & Hiburan",
+    categoryId: "event",
+    description:
+      "Layout dinamis dan atraktif untuk konser musik, workshop, festival, atau seminar dengan fokus penjualan tiket.",
+    previewImage: "/assets/themes_thumbs/tema-event-thumbs.jpg",
+    tags: ["Event festival", "Ticketing", "Beli tiket", "Countdown"],
+    features: [
+      "Integrasi tombol registrasi & beli tiket",
+      "Showcase line-up performer & guest star",
+      "Rundown jadwal acara & petunjuk lokasi maps",
+      "Widget hitung mundur (countdown) acara",
+    ],
+    targetTypes: ["event", "campaign", "kelas"],
+    targetGoals: ["ticketing", "sales", "leads"],
+    businessTypeId: "event",
+    layoutId: "classic",
+    themeId: "forest",
+    sections: [
+      "Header",
+      "HeroSection",
+      "ServicesSection",
+      "WhySection",
+      "TestimonialsSection",
+      "CTASection",
+      "FooterSection",
+    ],
+  },
+  {
+    id: "fashion-store",
+    name: "Urban Apparel & Lookbook",
+    category: "FASHION",
+    categoryName: "Fashion & Lifestyle",
+    categoryId: "fashion",
+    description:
+      "Katalog produk elegan dengan visual lookbook melimpah untuk brand fashion, busana, dan apparel.",
+    previewImage: "/assets/themes_thumbs/tema-fashion-thumbs.jpg",
+    tags: ["Fashion", "Lookbook", "WhatsApp order", "Katalog produk"],
+    features: [
+      "Grid photo lookbook koleksi outfit terbaru",
+      "Highlight produk best seller & promo terbatas",
+      "Fitur Quick Order via chat WhatsApp",
+      "Review pelanggan terverifikasi",
+    ],
+    targetTypes: ["produk", "campaign"],
+    targetGoals: ["sales", "leads"],
+    businessTypeId: "fashion",
+    layoutId: "classic",
+    themeId: "emerald",
+    sections: [
+      "Header",
+      "HeroSection",
+      "ServicesSection",
+      "WhySection",
+      "TestimonialsSection",
+      "CTASection",
+      "FooterSection",
+    ],
+  },
+  {
+    id: "classic",
+    name: "Classic Clinic",
+    category: "KLINIK",
+    categoryName: "Klinik Kesehatan",
+    categoryId: "klinik-kesehatan",
+    description: "Desain profesional dan bersih untuk klinik medis umum atau klinik gigi.",
+    previewImage: "/assets/themes_thumbs/tema-klinik-gigi-thumbs.jpg",
+    tags: ["Klinik", "Medis", "Booking pasien", "WhatsApp CTA"],
+    features: [
+      "Header & navigasi rapi",
+      "Hero section dengan form kontak",
+      "Daftar layanan & testimoni pasien",
+      "Footer informatif",
+    ],
+    targetTypes: ["jasa", "kelas", "produk"],
+    targetGoals: ["leads", "booking"],
+    businessTypeId: "klinik-gigi",
+    layoutId: "classic",
+    themeId: "forest",
+    sections: [
+      "Header",
+      "HeroSection",
+      "ServicesSection",
+      "WhySection",
+      "TestimonialsSection",
+      "FAQSection",
+      "CTASection",
+      "FooterSection",
+    ],
+  },
 ];
 
 export function getTemplateById(id: string): Template | undefined {
-  return TEMPLATES.find((t) => t.id === id) || TEMPLATES[0];
+  return (
+    TEMPLATES.find((t) => t.id === id) ||
+    TEMPLATES.find((t) => t.businessTypeId === id) ||
+    TEMPLATES[0]
+  );
+}
+
+/**
+ * Mendapatkan daftar template yang diurutkan berdasarkan kecocokan
+ * terhadap jenis bisnis (type) dan tujuan (goal).
+ */
+export function getRecommendedTemplates(
+  businessType?: string | null,
+  goal?: string | null
+): { templates: Template[]; bestMatchId: string } {
+  const normType = (businessType || "").toLowerCase().trim();
+  const normGoal = (goal || "").toLowerCase().trim();
+
+  // Scoring function
+  const scored = TEMPLATES.map((tpl) => {
+    let score = 0;
+    const matchesType = normType ? tpl.targetTypes.includes(normType) : false;
+    const matchesGoal = normGoal ? tpl.targetGoals.includes(normGoal) : false;
+
+    if (matchesType && matchesGoal) score += 10;
+    else if (matchesType) score += 5;
+    else if (matchesGoal) score += 4;
+
+    // Direct match overrides based on typical high-intent pairs:
+    if (normType === "kelas" && normGoal === "booking" && tpl.id === "klinik-gigi") {
+      score += 15;
+    } else if (normType === "kelas" && tpl.id === "webinar-conversion") {
+      score += 12;
+    } else if (normType === "produk" && normGoal === "sales" && tpl.id === "ebook-sales") {
+      score += 15;
+    } else if (normType === "event" && normGoal === "ticketing" && tpl.id === "event-festival") {
+      score += 15;
+    }
+
+    return { tpl, score };
+  });
+
+  // Filter out duplicates (like 'classic' which is alias for klinik)
+  const uniqueScored = scored.filter((item) => item.tpl.id !== "classic");
+
+  uniqueScored.sort((a, b) => b.score - a.score);
+
+  const templates = uniqueScored.map((item) => item.tpl);
+  const bestMatchId = templates[0]?.id || TEMPLATES[0].id;
+
+  return { templates, bestMatchId };
 }

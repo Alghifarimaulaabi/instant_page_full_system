@@ -2,15 +2,14 @@
 
 import React from "react";
 import NextLink from "next/link";
-import { Link } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
-import { useSession } from "next-auth/react";
 
 interface CtaButtonProps {
   label?: string;
   className?: string;
   variant?: "primary" | "secondary" | "light";
   showArrow?: boolean;
+  href?: string;
 }
 
 export function CtaButton({
@@ -18,10 +17,9 @@ export function CtaButton({
   className = "",
   variant = "primary",
   showArrow = false,
+  href = "/wizard",
 }: CtaButtonProps) {
   const t = useTranslations("Common");
-  const { data: session } = useSession();
-  const isLoggedIn = !!session?.user;
 
   const btnClass =
     variant === "primary"
@@ -32,21 +30,13 @@ export function CtaButton({
 
   const displayLabel = label ?? t("tryNow");
 
-  if (isLoggedIn) {
-    return (
-      <NextLink href="/dashboard" className={`${btnClass} ${className}`}>
-        <span>{displayLabel}</span>
-        {showArrow && <span aria-hidden="true">→</span>}
-      </NextLink>
-    );
-  }
-
   return (
-    <Link href="/register" className={`${btnClass} ${className}`}>
+    <NextLink href={href} className={`${btnClass} ${className}`}>
       <span>{displayLabel}</span>
       {showArrow && <span aria-hidden="true">→</span>}
-    </Link>
+    </NextLink>
   );
 }
+
 
 

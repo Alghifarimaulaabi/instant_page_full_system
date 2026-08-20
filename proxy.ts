@@ -91,9 +91,11 @@ export default auth(async (req) => {
     pathnameWithoutLocale.startsWith("/profile") ||
     pathnameWithoutLocale.startsWith("/templates");
 
-  // Jika halaman protected/dashboard diakses dengan prefix bahasa (e.g. /en/dashboard),
-  // redirect langsung ke path bersih tanpa locale (e.g. /dashboard)
-  if ((pathname.startsWith("/id/") || pathname.startsWith("/en/")) && isProtected) {
+  const isShellRoute = isProtected || pathnameWithoutLocale.startsWith("/wizard");
+
+  // Jika halaman protected/dashboard/wizard diakses dengan prefix bahasa (e.g. /en/wizard),
+  // redirect langsung ke path bersih tanpa locale (e.g. /wizard)
+  if ((pathname.startsWith("/id/") || pathname.startsWith("/en/")) && isShellRoute) {
     const cleanUrl = req.nextUrl.clone();
     cleanUrl.pathname = pathnameWithoutLocale;
     return NextResponse.redirect(cleanUrl);
@@ -121,6 +123,8 @@ export default auth(async (req) => {
   const isIntlRootPath = INTL_ROOT_PATHS.has(firstSegment.toLowerCase());
   const isShellOrSystem =
     isProtected ||
+    pathname.startsWith("/wizard") ||
+    pathnameWithoutLocale.startsWith("/wizard") ||
     pathname.startsWith("/api") ||
     pathname.startsWith("/p/") ||
     pathname.startsWith("/assets") ||

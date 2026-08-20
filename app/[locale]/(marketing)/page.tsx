@@ -266,7 +266,11 @@ export default function HomePage() {
                   })}
                 </p>
               </div>
-              <CtaButton label={t("recommendationCta")} variant="light" />
+              <CtaButton
+                label={t("recommendationCta")}
+                variant="light"
+                href={`/wizard?type=${choiceType}&goal=${choiceGoal}`}
+              />
             </article>
           </div>
         </div>
@@ -350,7 +354,11 @@ export default function HomePage() {
                 ))}
               </ul>
               <div className="template-meta">
-                <CtaButton label={t("tryTemplate")} variant="light" />
+                <CtaButton
+                  label={t("tryTemplate")}
+                  variant="light"
+                  href={`/wizard?template=${currentTemplate.id}`}
+                />
                 <span className="slide-count" id="slide-count">
                   {String(activeTemplateIdx + 1).padStart(2, "0")} / {String(templatesData.length).padStart(2, "0")}
                 </span>
