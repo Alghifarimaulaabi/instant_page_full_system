@@ -234,18 +234,27 @@ export default function PagesSection({
                       </div>
                     </div>
 
-                    {/* Today Activity Badge */}
-                    {site.analytics && (site.analytics.todayViews ?? 0) > 0 ? (
-                      <div
-                        className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold shrink-0"
-                        title={t("todayViews")}
+                    {/* Today Activity Badge & Detail Button */}
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      {site.analytics && (site.analytics.todayViews ?? 0) > 0 ? (
+                        <div
+                          className="hidden sm:flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold shrink-0"
+                          title={t("todayViews")}
+                        >
+                          <TrendingUp className="w-3 h-3" />
+                          <span>+{site.analytics.todayViews}</span>
+                        </div>
+                      ) : null}
+                      
+                      <Link
+                        href={`/dashboard/sites/${site.id}/insights`}
+                        className="px-2.5 py-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 hover:bg-emerald-600 hover:text-white border border-emerald-500/20 hover:border-emerald-600 rounded-lg transition flex items-center gap-1 cursor-pointer shadow-2xs group/btn"
+                        title="Lihat Detail Insight Performa"
                       >
-                        <TrendingUp className="w-3 h-3" />
-                        <span>+{site.analytics.todayViews} {t("todayLabel")}</span>
-                      </div>
-                    ) : (
-                      <span className="text-[10px] text-[var(--muted)] font-medium shrink-0">{t("todayZero")}</span>
-                    )}
+                        <TrendingUp className="w-3 h-3 group-hover/btn:scale-110 transition-transform" />
+                        <span>{t("detail")}</span>
+                      </Link>
+                    </div>
                   </div>
                 )}
 

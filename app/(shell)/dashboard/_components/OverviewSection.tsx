@@ -12,6 +12,8 @@ import {
   ExternalLink,
   Eye,
   Lock,
+  TrendingUp,
+  BarChart2,
 } from "lucide-react";
 import { useTranslations, useLocale } from "next-intl";
 import Badge, { BadgeVariant } from "@/components/ui/Badge";
@@ -201,6 +203,15 @@ export default function OverviewSection({
                             </span>
                           </>
                         )}
+                        <span className="hidden sm:inline text-[var(--line)]">•</span>
+                        <Link
+                          href={`/dashboard/sites/${site.id}/insights`}
+                          className="text-emerald-600 dark:text-emerald-400 hover:underline font-bold inline-flex items-center gap-0.5"
+                          title="Lihat Detail Insight Performa"
+                        >
+                          <BarChart2 className="w-3 h-3" />
+                          <span>Detail</span>
+                        </Link>
                       </div>
                     ) : (
                       <div className="flex items-center gap-1.5 mt-1.5 text-[10px] text-[var(--muted)]">
