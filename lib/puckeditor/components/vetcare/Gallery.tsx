@@ -2,12 +2,13 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import type { Config } from "@puckeditor/core";
+import { InlineImage } from "@/lib/puckeditor/InlineImage";
+import { imageField } from "@/lib/puckeditor/fields";
 
 // ==========================================================================
 // GalleryCarousel — full-width horizontal banner slides with a category
 // tag, headline, CTA, inset image, floating glass info card, and a
-// progress-bar slider navigation. Uses original classes: banner-section,
-// gallery-track, banner-card, inset-glass-card, banner-slider-bar ...
+// progress-bar slider navigation.
 // ==========================================================================
 
 type GallerySlide = {
@@ -38,13 +39,13 @@ export const galleryComponents: Config["components"] = {
         type: "array",
         label: "Slides",
         arrayFields: {
-          bgImageUrl: { type: "text", label: "Background Image URL" },
+          bgImageUrl: imageField("Background Image"),
           categoryTag: { type: "text", label: "Category Tag" },
           title: { type: "textarea", label: "Title" },
           description: { type: "textarea", label: "Description" },
           buttonLabel: { type: "text", label: "Button Label" },
           buttonHref: { type: "text", label: "Button Link" },
-          insetImageUrl: { type: "text", label: "Top-right Inset Image URL" },
+          insetImageUrl: imageField("Inset Image (kanan atas)"),
           cardTitle: { type: "text", label: "Floating Card Title" },
           cardDescription: { type: "textarea", label: "Floating Card Description" },
           cardLinkLabel: { type: "text", label: "Floating Card Link Label" },
@@ -117,8 +118,9 @@ export const galleryComponents: Config["components"] = {
         },
       ],
     },
-    render: ({ autoplayMs, slides = [] }: any) => {
+    render: ({ autoplayMs, slides = [], puck, id }: any) => {
       const [index, setIndex] = useState(0);
+      const componentId = id || puck?.id;
 
       useEffect(() => {
         if (!autoplayMs || autoplayMs <= 0 || slides.length < 2) return;
@@ -158,7 +160,14 @@ export const galleryComponents: Config["components"] = {
                     <p className="banner-description">{slide.description}</p>
 
                     <div className="inset-surgery-card">
-                      <img loading="lazy" decoding="async" src={slide.insetImageUrl} alt={slide.cardTitle} />
+                      <InlineImage
+                        id={componentId}
+                        propName="insetImageUrl"
+                        src={slide.insetImageUrl}
+                        alt={slide.cardTitle}
+                        arrayPropName="slides"
+                        arrayIndex={i}
+                      />
                     </div>
 
                     <div className="inset-glass-card">
@@ -199,4 +208,3 @@ export const galleryComponents: Config["components"] = {
     },
   },
 };
-

@@ -1,12 +1,13 @@
-﻿// @ts-nocheck
+// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
+import { InlineImage } from "@/lib/puckeditor/InlineImage";
+import { imageField } from "@/lib/puckeditor/fields";
 
 // ==========================================================================
 // DoctorsGrid — section badge + heading, grid of doctor/service cards.
-// Uses original classes: doctors-section, doctors-grid, doctor-card ...
 // ==========================================================================
 
 type Doctor = { name: string; description: string; imageUrl: string };
@@ -31,7 +32,7 @@ export const doctorsComponents: Config["components"] = {
         arrayFields: {
           name: { type: "text", label: "Name" },
           description: { type: "textarea", label: "Description" },
-          imageUrl: { type: "text", label: "Photo URL" },
+          imageUrl: imageField("Foto Dokter"),
         },
         getItemSummary: (item: Doctor) => item.name || "Doctor",
         defaultItemProps: {
@@ -77,7 +78,14 @@ export const doctorsComponents: Config["components"] = {
             {doctors.map((d, i) => (
               <div className="doctor-card" key={i}>
                 <div className="doctor-img-wrapper">
-                  <img loading="lazy" decoding="async" src={d.imageUrl} alt={d.name} />
+                  <InlineImage
+                    id={componentId}
+                    propName="imageUrl"
+                    src={d.imageUrl}
+                    alt={d.name}
+                    arrayPropName="doctors"
+                    arrayIndex={i}
+                  />
                 </div>
                 <h3 className="doctor-name">{d.name}</h3>
                 <p className="doctor-desc">{d.description}</p>
@@ -89,4 +97,3 @@ export const doctorsComponents: Config["components"] = {
     },
   },
 };
-

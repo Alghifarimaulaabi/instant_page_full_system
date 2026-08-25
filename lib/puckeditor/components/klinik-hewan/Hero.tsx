@@ -1,8 +1,10 @@
-﻿// @ts-nocheck
+// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
+import { InlineImage } from "@/lib/puckeditor/InlineImage";
+import { imageField } from "@/lib/puckeditor/fields";
 
 // ==========================================================================
 // HeroSplit — split hero card: headline + subtitle + CTA on the left,
@@ -30,7 +32,7 @@ export const heroComponents: Config["components"] = {
       ctaLabel: { type: "text", label: "CTA Button Label" },
       ctaHref: { type: "text", label: "CTA Button Link" },
       badgeText: { type: "text", label: "Trust Badge Text" },
-      imageUrl: { type: "text", label: "Hero Image URL" },
+      imageUrl: imageField("Hero Image"),
       imageAlt: { type: "text", label: "Hero Image Alt Text" },
     },
     defaultProps: {
@@ -74,7 +76,13 @@ export const heroComponents: Config["components"] = {
               </div>
             </div>
             <div className="hero-image-container">
-              <img loading="lazy" decoding="async" src={imageUrl} alt={imageAlt} className="hero-cat-image" />
+              <InlineImage
+                id={componentId}
+                propName="imageUrl"
+                src={imageUrl}
+                alt={imageAlt}
+                className="hero-cat-image"
+              />
             </div>
           </div>
         </section>
@@ -82,4 +90,3 @@ export const heroComponents: Config["components"] = {
     },
   },
 };
-

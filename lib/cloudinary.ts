@@ -1,69 +1,88 @@
 // lib/cloudinary.ts
-// Storage helper — Cloudinary (pengganti MinIO untuk deployment Vercel)
-// API contract yang dikembalikan IDENTIK dengan lib/minio.ts sebelumnya:
-//   uploadToCloudinary  → { filename: string; url: string }
-//   deleteFromCloudinary → void
-//
-// "filename" yang kita simpan di kolom Media.filename sekarang berisi
-// Cloudinary public_id (mis. "instanpage/uuid-nama-file"),
-// sehingga kita bisa memanggilnya lagi saat delete.
-
+// Storage helper — Cloudinary with local storage fallback
 import { v2 as cloudinary } from "cloudinary";
 import { randomUUID } from "crypto";
+import fs from "fs";
+import path from "path";
 
-cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME!,
-  api_key: process.env.CLOUDINARY_API_KEY!,
-  api_secret: process.env.CLOUDINARY_API_SECRET!,
-  secure: true,
-});
+if (process.env.CLOUDINARY_CLOUD_NAME) {
+  cloudinary.config({
+    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+    api_key: process.env.CLOUDINARY_API_KEY,
+    api_secret: process.env.CLOUDINARY_API_SECRET,
+    secure: true,
+  });
+}
 
 const CLOUDINARY_FOLDER = "instanpage";
 
 /**
- * Upload buffer ke Cloudinary.
- * Mengembalikan { filename, url } agar API contract tidak berubah.
- * - filename = Cloudinary public_id  (dipakai saat delete)
- * - url      = secure_url Cloudinary (disimpan di Media.url)
+ * Upload buffer ke Cloudinary (dengan fallback ke penyimpanan lokal /public/uploads).
+ * Mengembalikan { filename, url }
  */
 export async function uploadToCloudinary(
   file: Buffer,
   mimeType: string,
   originalName: string
 ): Promise<{ filename: string; url: string }> {
-  // Buat public_id dari UUID + nama asli tanpa ekstensi
   const baseName = originalName.replace(/\.[^/.]+$/, "").replace(/\s+/g, "_");
-  const publicId = `${CLOUDINARY_FOLDER}/${randomUUID()}-${baseName}`;
+  const ext = path.extname(originalName) || (mimeType.includes("png") ? ".png" : mimeType.includes("webp") ? ".webp" : ".jpg");
+  const uuid = randomUUID();
+  const publicId = `${CLOUDINARY_FOLDER}/${uuid}-${baseName}`;
 
-  return new Promise((resolve, reject) => {
-    const uploadStream = cloudinary.uploader.upload_stream(
-      {
-        public_id: publicId,
-        resource_type: "image",
-        // Cloudinary akan mendeteksi format otomatis dari mimeType
-        // (png, jpg, webp, gif semuanya didukung)
-        overwrite: false,
-        unique_filename: false,
-      },
-      (error, result) => {
-        if (error || !result) {
-          return reject(error ?? new Error("Cloudinary upload failed"));
-        }
-        resolve({
-          filename: result.public_id,   // simpan di Media.filename
-          url: result.secure_url,       // simpan di Media.url
-        });
-      }
-    );
+  if (process.env.CLOUDINARY_CLOUD_NAME && process.env.CLOUDINARY_API_KEY && process.env.CLOUDINARY_API_SECRET) {
+    try {
+      const res = await new Promise<{ filename: string; url: string }>((resolve, reject) => {
+        const uploadStream = cloudinary.uploader.upload_stream(
+          {
+            public_id: publicId,
+            resource_type: "image",
+            overwrite: false,
+            unique_filename: false,
+          },
+          (error, result) => {
+            if (error || !result) {
+              return reject(error ?? new Error("Cloudinary upload failed"));
+            }
+            resolve({
+              filename: result.public_id,
+              url: result.secure_url,
+            });
+          }
+        );
+        uploadStream.end(file);
+      });
+      return res;
+    } catch (cloudinaryErr) {
+      console.warn("Cloudinary upload error, falling back to local /public/uploads:", cloudinaryErr);
+    }
+  }
 
-    uploadStream.end(file);
-  });
+  // Fallback: local storage in public/uploads/
+  const uploadsDir = path.join(process.cwd(), "public", "uploads");
+  await fs.promises.mkdir(uploadsDir, { recursive: true });
+  const localFileName = `${uuid}-${baseName}${ext}`;
+  const localFilePath = path.join(uploadsDir, localFileName);
+  await fs.promises.writeFile(localFilePath, file);
+
+  return {
+    filename: `uploads/${localFileName}`,
+    url: `/uploads/${localFileName}`,
+  };
 }
 
 /**
- * Hapus aset dari Cloudinary berdasarkan public_id
- * (yang tersimpan di kolom Media.filename).
+ * Hapus aset dari Cloudinary atau filesystem lokal
  */
 export async function deleteFromCloudinary(publicId: string): Promise<void> {
-  await cloudinary.uploader.destroy(publicId, { resource_type: "image" });
+  if (publicId.startsWith("uploads/")) {
+    const localFilePath = path.join(process.cwd(), "public", publicId);
+    try {
+      await fs.promises.unlink(localFilePath);
+    } catch (e) {}
+    return;
+  }
+  try {
+    await cloudinary.uploader.destroy(publicId, { resource_type: "image" });
+  } catch (e) {}
 }

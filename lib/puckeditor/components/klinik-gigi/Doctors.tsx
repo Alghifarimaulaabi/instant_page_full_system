@@ -3,6 +3,8 @@
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
+import { InlineImage } from "@/lib/puckeditor/InlineImage";
+import { imageField } from "@/lib/puckeditor/fields";
 
 type Doctor = {
   name: string;
@@ -34,7 +36,7 @@ export const doctorsComponents: Config["components"] = {
         arrayFields: {
           name:      { type: "text", label: "Nama Dokter" },
           specialty: { type: "text", label: "Spesialisasi" },
-          imageUrl:  { type: "text", label: "Foto URL" },
+          imageUrl:  imageField("Foto Dokter"),
         },
       },
     },
@@ -62,11 +64,19 @@ export const doctorsComponents: Config["components"] = {
         }}>
           {doctors.map((d, i) => (
             <div key={i} style={{ textAlign: "center" }}>
-              <img src={d.imageUrl} alt={d.name} style={{
-                width: "180px", height: "180px", borderRadius: "50%",
-                objectFit: "cover", border: "4px solid #10b981",
-                marginBottom: "20px", display: "block", margin: "0 auto 20px",
-              }} />
+              <InlineImage
+                id={componentId}
+                propName="imageUrl"
+                src={d.imageUrl}
+                alt={d.name}
+                arrayPropName="doctors"
+                arrayIndex={i}
+                style={{
+                  width: "180px", height: "180px", borderRadius: "50%",
+                  objectFit: "cover", border: "4px solid #10b981",
+                  marginBottom: "20px", display: "block",
+                }}
+              />
               <h3 style={{ fontSize: "18px", fontWeight: 700, color: "#1f2937", margin: "0 0 6px" }}>{d.name}</h3>
               <p style={{ fontSize: "14px", color: "#10b981", fontWeight: 600, margin: 0 }}>{d.specialty}</p>
             </div>
@@ -77,4 +87,3 @@ export const doctorsComponents: Config["components"] = {
     },
   },
 };
-

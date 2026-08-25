@@ -1,5 +1,8 @@
-﻿import type { Config } from "@puckeditor/core";
+import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
+import { InlineImage } from "@/lib/puckeditor/InlineImage";
+import { imageField } from "@/lib/puckeditor/fields";
+
 
 export const aboutSections: Config["components"] = {
     PassionSection: {
@@ -23,7 +26,7 @@ export const aboutSections: Config["components"] = {
         },
         subtitle: { type: "text", label: "Subtitle" },
         title: { type: "text", label: "Title" },
-        dogImgSrc: { type: "text", label: "Dog Image URL" },
+        dogImgSrc: imageField("Gambar Anjing / About"),
         expYears: { type: "text", label: "Experience Years" },
         expText: { type: "text", label: "Experience Text" },
         expDesc: { type: "textarea", label: "Experience Description" },
@@ -70,7 +73,7 @@ export const aboutSections: Config["components"] = {
             <div className="container">
               <div className="passion-grid">
                 <div className="passion-left" style={{ order: imgOrder }}>
-                  <img loading="lazy" decoding="async" src={dogImgSrc} alt="Dog Passion VetPet" className="dog-passion-img" />
+                  <InlineImage id={componentId} propName="dogImgSrc" src={dogImgSrc} alt="Dog Passion VetPet" className="dog-passion-img" />
                 </div>
 
                 <div className="passion-right" style={{ order: textOrder, textAlign: textAlign }}>

@@ -1,8 +1,10 @@
-﻿// @ts-nocheck
+// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
+import { InlineImage } from "@/lib/puckeditor/InlineImage";
+import { imageField } from "@/lib/puckeditor/fields";
 
 type StatItem = { number: string; unit: string; description: string };
 
@@ -28,7 +30,7 @@ export const aboutComponents: Config["components"] = {
       badge: { type: "text", label: "Section Badge" },
       headingMain: { type: "text", label: "Heading (bold part)" },
       headingMuted: { type: "text", label: "Heading (muted part)" },
-      leftImageUrl: { type: "text", label: "Left Card Image URL" },
+      leftImageUrl: imageField("Gambar Kartu Kiri"),
       leftFeatures: {
         type: "array",
         label: "Left Card Feature Tags",
@@ -41,7 +43,7 @@ export const aboutComponents: Config["components"] = {
       leftOverlayHeading: { type: "text", label: "Left Card Bottom Heading" },
       leftCtaLabel: { type: "text", label: "Left Card CTA Label" },
       leftCtaHref: { type: "text", label: "Left Card CTA Link" },
-      rightImageUrl: { type: "text", label: "Right Card Image URL" },
+      rightImageUrl: imageField("Gambar Kartu Kanan"),
       rightOverlayDesc: { type: "textarea", label: "Right Card Overlay Description" },
       stats: {
         type: "array",
@@ -102,7 +104,14 @@ export const aboutComponents: Config["components"] = {
 
           <div className="about-grid">
             <div className="about-card-custom left-custom-card">
-              <img loading="lazy" decoding="async" src={leftImageUrl} alt={leftOverlayHeading} className="about-full-img" />
+              <InlineImage
+                id={componentId}
+                propName="leftImageUrl"
+                src={leftImageUrl}
+                alt={leftOverlayHeading}
+                className="about-full-img"
+                style={{ display: "block", width: "100%", height: "100%", objectFit: "cover" }}
+              />
               <div className="about-card-overlay">
                 <div className="overlay-top">
                   <ul className="overlay-feature-list">
@@ -130,7 +139,14 @@ export const aboutComponents: Config["components"] = {
             </div>
 
             <div className="about-card-custom right-custom-card">
-              <img loading="lazy" decoding="async" src={rightImageUrl} alt="About VetCare" className="about-full-img" />
+              <InlineImage
+                id={componentId}
+                propName="rightImageUrl"
+                src={rightImageUrl}
+                alt="About VetCare"
+                className="about-full-img"
+                style={{ display: "block", width: "100%", height: "100%", objectFit: "cover" }}
+              />
               <div className="about-card-overlay">
                 <div className="overlay-bottom-right">
                   <InlineText id={componentId} propName="rightOverlayDesc" value={rightOverlayDesc} tag="p" className="overlay-desc-text" multiline />

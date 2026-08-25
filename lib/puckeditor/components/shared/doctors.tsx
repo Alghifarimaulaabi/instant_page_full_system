@@ -1,18 +1,21 @@
-﻿import type { Config } from "@puckeditor/core";
+import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
+import { InlineImage } from "@/lib/puckeditor/InlineImage";
+import { imageField } from "@/lib/puckeditor/fields";
+
 
 export const doctorsSections: Config["components"] = {
     DoctorsSection: {
       label: "Doctors (Original 3 Cards)",
       fields: {
         titleHtml: { type: "textarea", label: "Title (HTML)" },
-        doctor1Img: { type: "text", label: "Doctor 1 Image URL" },
+        doctor1Img: imageField("Foto Dokter 1"),
         doctor1Name: { type: "text", label: "Doctor 1 Name" },
         doctor1Role: { type: "text", label: "Doctor 1 Role" },
-        doctor2Img: { type: "text", label: "Doctor 2 Image URL" },
+        doctor2Img: imageField("Foto Dokter 2"),
         doctor2Name: { type: "text", label: "Doctor 2 Name" },
         doctor2Role: { type: "text", label: "Doctor 2 Role" },
-        doctor3Img: { type: "text", label: "Doctor 3 Image URL" },
+        doctor3Img: imageField("Foto Dokter 3"),
         doctor3Name: { type: "text", label: "Doctor 3 Name" },
         doctor3Role: { type: "text", label: "Doctor 3 Role" },
         teamLink: { type: "text", label: "Team Link Text" },
@@ -30,7 +33,7 @@ export const doctorsSections: Config["components"] = {
         doctor3Name: "Dr. Jacobs Sam",
         doctor3Role: "Food Technician",
         teamLink: "Our Valuable Doctors Team",
-        seeAllLabel: "See All Doctors â†’",
+        seeAllLabel: "See All Doctors →",
       },
       render: ({
         titleHtml,
@@ -59,7 +62,7 @@ export const doctorsSections: Config["components"] = {
               <div className="doctors-grid">
                 <div className="doctor-card">
                   <div className="doctor-img-frame">
-                    <img loading="lazy" decoding="async" src={doctor1Img} alt={doctor1Name} className="doctor-img" />
+                    <InlineImage id={componentId} propName="doctor1Img" src={doctor1Img} alt={doctor1Name} className="doctor-img" />
                   </div>
                   <h3 className="doctor-name">
                     <InlineText id={componentId} propName="doctor1Name" value={doctor1Name} tag="span" />
@@ -71,7 +74,7 @@ export const doctorsSections: Config["components"] = {
 
                 <div className="doctor-card">
                   <div className="doctor-img-frame">
-                    <img loading="lazy" decoding="async" src={doctor2Img} alt={doctor2Name} className="doctor-img" />
+                    <InlineImage id={componentId} propName="doctor2Img" src={doctor2Img} alt={doctor2Name} className="doctor-img" />
                   </div>
                   <h3 className="doctor-name">
                     <InlineText id={componentId} propName="doctor2Name" value={doctor2Name} tag="span" />
@@ -83,7 +86,7 @@ export const doctorsSections: Config["components"] = {
 
                 <div className="doctor-card">
                   <div className="doctor-img-frame">
-                    <img loading="lazy" decoding="async" src={doctor3Img} alt={doctor3Name} className="doctor-img" />
+                    <InlineImage id={componentId} propName="doctor3Img" src={doctor3Img} alt={doctor3Name} className="doctor-img" />
                   </div>
                   <h3 className="doctor-name">
                     <InlineText id={componentId} propName="doctor3Name" value={doctor3Name} tag="span" />

@@ -1,8 +1,10 @@
-﻿// @ts-nocheck
+// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
+import { InlineImage } from "@/lib/puckeditor/InlineImage";
+import { imageField } from "@/lib/puckeditor/fields";
 
 // ==========================================================================
 // ServicesGrid — intro card + a repeatable grid of service cards
@@ -39,7 +41,7 @@ export const servicesComponents: Config["components"] = {
         label: "Service Cards",
         arrayFields: {
           title: { type: "text", label: "Service Name" },
-          imageUrl: { type: "text", label: "Service Image URL" },
+          imageUrl: imageField("Gambar Layanan"),
         },
         getItemSummary: (item: ServiceItem) => item.title || "Service",
         defaultItemProps: { title: "New Service", imageUrl: "" },
@@ -100,7 +102,14 @@ export const servicesComponents: Config["components"] = {
                     <h3>{service.title}</h3>
                   </div>
                   <div className="service-card-img">
-                    <img loading="lazy" decoding="async" src={service.imageUrl} alt={service.title} />
+                    <InlineImage
+                      id={componentId}
+                      propName="imageUrl"
+                      src={service.imageUrl}
+                      alt={service.title}
+                      arrayPropName="services"
+                      arrayIndex={i}
+                    />
                   </div>
                 </div>
               ))}
@@ -111,4 +120,3 @@ export const servicesComponents: Config["components"] = {
     },
   },
 };
-

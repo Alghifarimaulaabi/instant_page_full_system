@@ -1,8 +1,10 @@
-﻿// @ts-nocheck
+// @ts-nocheck
 "use client";
 import React, { useRef } from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
+import { InlineImage } from "@/lib/puckeditor/InlineImage";
+import { imageField } from "@/lib/puckeditor/fields";
 
 // ==========================================================================
 // DoctorsSlider — heading + prev/next controls + a horizontally scrollable
@@ -32,7 +34,7 @@ export const doctorsComponents: Config["components"] = {
         arrayFields: {
           name: { type: "text", label: "Name" },
           description: { type: "textarea", label: "Short Description" },
-          imageUrl: { type: "text", label: "Photo URL" },
+          imageUrl: imageField("Foto Dokter"),
         },
         getItemSummary: (item: DoctorItem) => item.name || "Doctor",
         defaultItemProps: { name: "Dr. New", description: "", imageUrl: "" },
@@ -88,7 +90,14 @@ export const doctorsComponents: Config["components"] = {
                 {doctors.map((doctor, i) => (
                   <div className="doctor-card" key={i} style={{ scrollSnapAlign: "start" }}>
                     <div className="doctor-img-wrapper">
-                      <img loading="lazy" decoding="async" src={doctor.imageUrl} alt={doctor.name} />
+                      <InlineImage
+                        id={componentId}
+                        propName="imageUrl"
+                        src={doctor.imageUrl}
+                        alt={doctor.name}
+                        arrayPropName="doctors"
+                        arrayIndex={i}
+                      />
                     </div>
                     <h3>{doctor.name}</h3>
                     <p>{doctor.description}</p>
@@ -102,4 +111,3 @@ export const doctorsComponents: Config["components"] = {
     },
   },
 };
-

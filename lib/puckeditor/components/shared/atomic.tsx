@@ -1,5 +1,8 @@
-﻿import type { Config } from "@puckeditor/core";
+import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
+import { InlineImage } from "@/lib/puckeditor/InlineImage";
+import { imageField } from "@/lib/puckeditor/fields";
+
 
 export const atomicSections: Config["components"] = {
     CustomColumns: {
@@ -25,9 +28,9 @@ export const atomicSections: Config["components"] = {
           ],
         },
         leftText: { type: "textarea", label: "Teks / Konten Kolom Kiri" },
-        leftImgSrc: { type: "text", label: "URL Gambar Kolom Kiri (opsional)" },
+        leftImgSrc: imageField("Gambar Kolom Kiri (opsional)"),
         rightText: { type: "textarea", label: "Teks / Konten Kolom Kanan" },
-        rightImgSrc: { type: "text", label: "URL Gambar Kolom Kanan (opsional)" },
+        rightImgSrc: imageField("Gambar Kolom Kanan (opsional)"),
       },
       defaultProps: {
         columnLayout: "50-50",
@@ -52,7 +55,7 @@ export const atomicSections: Config["components"] = {
             <div className="container">
               <div className="custom-columns-grid" style={{ display: "grid", gridTemplateColumns: `var(--custom-cols, ${gridCols})`, gap: 30, alignItems: "center" }}>
                 <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-                  {leftImgSrc && <img loading="lazy" decoding="async" src={leftImgSrc} alt="Left Col Image" style={{ borderRadius: 20, maxHeight: 350, objectFit: "contain" }} />}
+                  {leftImgSrc && <InlineImage id={componentId} propName="leftImgSrc" src={leftImgSrc} alt="Left Col Image" style={{ borderRadius: 20, maxHeight: 350, objectFit: "contain" }} />}
                   {leftText && (
                     <InlineText
                       id={componentId}
@@ -65,7 +68,7 @@ export const atomicSections: Config["components"] = {
                   )}
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-                  {rightImgSrc && <img loading="lazy" decoding="async" src={rightImgSrc} alt="Right Col Image" style={{ borderRadius: 20, maxHeight: 350, objectFit: "contain" }} />}
+                  {rightImgSrc && <InlineImage id={componentId} propName="rightImgSrc" src={rightImgSrc} alt="Right Col Image" style={{ borderRadius: 20, maxHeight: 350, objectFit: "contain" }} />}
                   {rightText && (
                     <InlineText
                       id={componentId}
@@ -170,9 +173,9 @@ export const atomicSections: Config["components"] = {
     },
 
     CustomImage: {
-      label: "ðŸ–¼ï¸ Custom Image Block",
+      label: "🖼️ Custom Image Block",
       fields: {
-        imgSrc: { type: "text", label: "URL Gambar" },
+        imgSrc: imageField("Gambar"),
         alt: { type: "text", label: "Alt Text" },
         alignment: {
           type: "select",
@@ -193,15 +196,20 @@ export const atomicSections: Config["components"] = {
         maxHeight: "400",
         borderRadius: "24",
       },
-      render: ({ imgSrc, alt, alignment, maxHeight, borderRadius }) => (
-        <div className="container" style={{ display: "flex", justifyContent: alignment, padding: "20px 0" }}>
-          <img loading="lazy" decoding="async"
-            src={imgSrc}
-            alt={alt}
-            style={{ maxHeight: `${maxHeight}px`, borderRadius: `${borderRadius}px`, objectFit: "contain" }}
-          />
-        </div>
-      ),
+      render: ({ imgSrc, alt, alignment, maxHeight, borderRadius, puck, id }: any) => {
+        const componentId = id || puck?.id;
+        return (
+          <div className="container" style={{ display: "flex", justifyContent: alignment, padding: "20px 0" }}>
+            <InlineImage
+              id={componentId}
+              propName="imgSrc"
+              src={imgSrc}
+              alt={alt}
+              style={{ maxHeight: `${maxHeight}px`, borderRadius: `${borderRadius}px`, objectFit: "contain" }}
+            />
+          </div>
+        );
+      },
     },
 
     CustomButton: {

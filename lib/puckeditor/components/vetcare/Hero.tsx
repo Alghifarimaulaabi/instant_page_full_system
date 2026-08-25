@@ -1,8 +1,10 @@
-﻿// @ts-nocheck
+// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
+import { InlineImage } from "@/lib/puckeditor/InlineImage";
+import { imageField } from "@/lib/puckeditor/fields";
 
 type HeroSlide = {
   title: string;
@@ -25,7 +27,7 @@ export const heroComponents: Config["components"] = {
   HeroSlider: {
     label: "Hero (Full-Bleed Slider)",
     fields: {
-      backgroundImageUrl: { type: "text", label: "Hero Background Image URL" },
+      backgroundImageUrl: imageField("Hero Background Image"),
       sideDescription: { type: "textarea", label: "Right Side Description Text" },
       ctaLabel: { type: "text", label: "CTA Button Label" },
       ctaHref: { type: "text", label: "CTA Button Link (e.g. #contact)" },
@@ -42,7 +44,7 @@ export const heroComponents: Config["components"] = {
         label: "Headline Slides",
         arrayFields: {
           title: { type: "textarea", label: "Slide Headline" },
-          videoThumbUrl: { type: "text", label: "Video Card Thumbnail URL" },
+          videoThumbUrl: imageField("Video Card Thumbnail"),
           videoUrl: { type: "text", label: "YouTube Embed URL (tanpa ?autoplay)" },
           videoTitle: { type: "text", label: "Video Card Title" },
           videoDesc: { type: "textarea", label: "Video Card Description" },
@@ -125,7 +127,14 @@ export const heroComponents: Config["components"] = {
                   {current?.videoThumbUrl && (
                     <div className="video-glass-card">
                       <div className="video-thumb">
-                        <img loading="lazy" decoding="async" src={current.videoThumbUrl} alt={current.videoTitle || "Video"} />
+                        <InlineImage
+                          id={componentId}
+                          propName="videoThumbUrl"
+                          src={current.videoThumbUrl}
+                          alt={current.videoTitle || "Video"}
+                          arrayPropName="slides"
+                          arrayIndex={0}
+                        />
                         {current?.videoUrl && (
                           <button
                             className="play-btn"

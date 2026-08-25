@@ -24,6 +24,8 @@ import Modal from "@/components/ui/Modal";
 import PublishModal from "./PublishModal";
 import UnpublishModal from "./UnpublishModal";
 import SiteSettingsModal from "./SiteSettingsModal";
+import { EditorContextProvider } from "@/lib/puckeditor/EditorContext";
+import { ImageUploadField } from "./ImageUploadField";
 
 interface PuckEditorClientProps {
   siteId: string;
@@ -409,6 +411,7 @@ export default function PuckEditorClient({
   }, []);
 
   return (
+    <EditorContextProvider siteId={siteId}>
     <div className="flex flex-col overflow-hidden bg-slate-50" style={{ height: '100dvh' }}>
       {/* Integrated Single Top Navigation Header */}
       <header className="relative px-3 sm:px-5 bg-white border-b border-slate-200 flex items-center justify-between z-30 shrink-0 h-13 shadow-[0_1px_3px_rgba(0,0,0,0.03)]">
@@ -807,6 +810,17 @@ export default function PuckEditorClient({
                 {children}
               </PuckIframeWrapper>
             ),
+            fieldTypes: {
+              custom: ({ field, value, onChange, id, readOnly }: any) => (
+                <ImageUploadField
+                  value={value ?? ""}
+                  onChange={onChange}
+                  label={(field as any).label}
+                  id={id}
+                  readOnly={readOnly}
+                />
+              ),
+            } as any,
           }}
         />
       </div>
@@ -924,5 +938,6 @@ export default function PuckEditorClient({
         />
       )}
     </div>
+    </EditorContextProvider>
   );
 }

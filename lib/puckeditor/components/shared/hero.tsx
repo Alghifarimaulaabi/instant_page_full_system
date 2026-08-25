@@ -1,5 +1,8 @@
-﻿import type { Config } from "@puckeditor/core";
+import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
+import { InlineImage } from "@/lib/puckeditor/InlineImage";
+import { imageField } from "@/lib/puckeditor/fields";
+
 
 export const heroSections: Config["components"] = {
     HeroSection: {
@@ -37,7 +40,7 @@ export const heroSections: Config["components"] = {
         description: { type: "textarea", label: "Description" },
         petAddictLabel: { type: "text", label: "Avatar Stack Label" },
         bookNowLabel: { type: "text", label: "CTA Button Text" },
-        catImgSrc: { type: "text", label: "Cat Image URL" },
+        catImgSrc: imageField("Gambar Kucing"),
         squiggleImgSrc: { type: "text", label: "Doodle Image URL" },
         discountHtml: { type: "textarea", label: "Discount Banner Text (HTML)" },
         achievementsTag: { type: "text", label: "Achievements Tag" },
@@ -123,7 +126,7 @@ export const heroSections: Config["components"] = {
               <div className="hero-grid" style={gridStyle}>
                 {imagePosition === "left" && (
                   <div className="hero-center" style={{ order: -1 }}>
-                    <img loading="lazy" decoding="async" src={catImgSrc} alt="Cat VetPet" className="hero-cat-img" />
+                    <InlineImage id={componentId} propName="catImgSrc" src={catImgSrc} alt="Cat VetPet" className="hero-cat-img" />
                   </div>
                 )}
 
@@ -163,7 +166,7 @@ export const heroSections: Config["components"] = {
 
                 {imagePosition === "center" && (
                   <div className="hero-center">
-                    <img loading="lazy" decoding="async" src={catImgSrc} alt="Cat VetPet" className="hero-cat-img" />
+                    <InlineImage id={componentId} propName="catImgSrc" src={catImgSrc} alt="Cat VetPet" className="hero-cat-img" />
                   </div>
                 )}
 
@@ -177,7 +180,7 @@ export const heroSections: Config["components"] = {
 
                 {imagePosition === "right" && (
                   <div className="hero-center" style={{ order: 3 }}>
-                    <img loading="lazy" decoding="async" src={catImgSrc} alt="Cat VetPet" className="hero-cat-img" />
+                    <InlineImage id={componentId} propName="catImgSrc" src={catImgSrc} alt="Cat VetPet" className="hero-cat-img" />
                   </div>
                 )}
               </div>
@@ -302,7 +305,7 @@ export const heroSections: Config["components"] = {
         feature1: { type: "text", label: "Feature 1" },
         feature2: { type: "text", label: "Feature 2" },
         btnText: { type: "text", label: "Button Text" },
-        imgSrc: { type: "text", label: "Showcase Image URL" },
+        imgSrc: imageField("Showcase Image"),
       },
       defaultProps: {
         imagePosition: "right",
@@ -349,7 +352,7 @@ export const heroSections: Config["components"] = {
                   </button>
                 </div>
                 <div className="why-left" style={{ order: imgOrder }}>
-                  <img loading="lazy" decoding="async" src={imgSrc} alt="Pet Showcase" style={{ borderRadius: "32px", boxShadow: "var(--shadow-lg)" }} />
+                  <InlineImage id={componentId} propName="imgSrc" src={imgSrc} alt="Pet Showcase" style={{ borderRadius: "32px", boxShadow: "var(--shadow-lg)" }} />
                 </div>
               </div>
             </div>

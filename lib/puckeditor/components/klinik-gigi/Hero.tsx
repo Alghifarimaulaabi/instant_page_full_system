@@ -1,8 +1,10 @@
-﻿// @ts-nocheck
+// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
+import { InlineImage } from "@/lib/puckeditor/InlineImage";
+import { imageField } from "@/lib/puckeditor/fields";
 
 export type KlinikGigiHeroProps = {
   badge: string;
@@ -25,7 +27,7 @@ export const heroComponents: Config["components"] = {
       subtitle:         { type: "textarea", label: "Subtitle" },
       ctaLabel:         { type: "text", label: "CTA Button Label" },
       ctaHref:          { type: "text", label: "CTA Button URL" },
-      imageUrl:         { type: "text", label: "Hero Image URL" },
+      imageUrl:         imageField("Hero Image"),
       imageAlt:         { type: "text", label: "Hero Image Alt" },
     },
     defaultProps: {
@@ -67,14 +69,19 @@ export const heroComponents: Config["components"] = {
           }}><InlineText id={componentId} propName="ctaLabel" value={ctaLabel} tag="span" /></a>
         </div>
         <div style={{ flex: 1, display: "flex", justifyContent: "center" }}>
-          <img src={imageUrl} alt={imageAlt} style={{
-            width: "100%", maxWidth: "480px", borderRadius: "24px",
-            objectFit: "cover", boxShadow: "0 20px 60px rgba(16,185,129,0.15)",
-          }} />
+          <InlineImage
+            id={componentId}
+            propName="imageUrl"
+            src={imageUrl}
+            alt={imageAlt}
+            style={{
+              width: "100%", maxWidth: "480px", borderRadius: "24px",
+              objectFit: "cover", boxShadow: "0 20px 60px rgba(16,185,129,0.15)",
+            }}
+          />
         </div>
       </section>
       );
     },
   },
 };
-
