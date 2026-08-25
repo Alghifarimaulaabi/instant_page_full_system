@@ -32,6 +32,7 @@ interface PuckEditorClientProps {
   status: string;
   slug: string;
   layoutId?: string | null;
+  themeOverrides?: any;
   seoTitle?: string | null;
   seoDescription?: string | null;
   seoKeywords?: string | null;
@@ -46,10 +47,12 @@ function PuckIframeWrapper({
   children,
   document: iframeDoc,
   layoutId,
+  themeOverrides,
 }: {
   children: React.ReactNode;
   document?: Document;
   layoutId?: string;
+  themeOverrides?: any;
 }) {
   useEffect(() => {
     if (!iframeDoc) return;
@@ -86,6 +89,59 @@ function PuckIframeWrapper({
       }
     });
   }, [iframeDoc, layoutId]);
+
+  // Inject themeOverrides CSS colors dynamically into iframe
+  useEffect(() => {
+    if (!iframeDoc || !themeOverrides) return;
+    const primary = themeOverrides.primary;
+    const secondary = themeOverrides.secondary;
+    const background = themeOverrides.background;
+
+    const id = "puck-theme-colors-custom";
+    let style = iframeDoc.getElementById(id) as HTMLStyleElement | null;
+    if (!style) {
+      style = iframeDoc.createElement("style");
+      style.id = id;
+      iframeDoc.head.appendChild(style);
+    }
+
+    let css = "";
+    if (primary) {
+      css += `
+        :root, .puck-site-render, .public-page {
+          --color-sage: ${primary} !important;
+          --primary-gold: ${primary} !important;
+          --primary-orange: ${primary} !important;
+          --ip-primary: ${primary} !important;
+        }
+        .btn-primary, .btn-hero-cta, .btn-book-consult, .btn-contact-us {
+          background-color: ${primary} !important;
+          border-color: ${primary} !important;
+        }
+      `;
+    }
+    if (secondary) {
+      css += `
+        :root, .puck-site-render, .public-page {
+          --color-terracotta: ${secondary} !important;
+          --primary-gold-light: ${secondary} !important;
+          --primary-orange-light: ${secondary} !important;
+          --color-sage-light: ${secondary} !important;
+        }
+      `;
+    }
+    if (background) {
+      css += `
+        :root, .puck-site-render, .public-page, body {
+          --color-bg: ${background} !important;
+          --bg-cream: ${background} !important;
+          --gray-bg: ${background} !important;
+          background-color: ${background} !important;
+        }
+      `;
+    }
+    style.textContent = css;
+  }, [iframeDoc, themeOverrides]);
 
   // Inject a no-breakpoint override so the editor preview always renders
   // the full desktop layout regardless of iframe width / zoom.
@@ -153,6 +209,7 @@ export default function PuckEditorClient({
   status: initialStatus,
   slug,
   layoutId,
+  themeOverrides,
   seoTitle: initialSeoTitle,
   seoDescription: initialSeoDescription,
   seoKeywords: initialSeoKeywords,
@@ -746,7 +803,7 @@ export default function PuckEditorClient({
           overrides={{
             header: () => <MobilePuckInitializer />,
             iframe: ({ children, document }) => (
-              <PuckIframeWrapper document={document} layoutId={layoutId || undefined}>
+              <PuckIframeWrapper document={document} layoutId={layoutId || undefined} themeOverrides={themeOverrides}>
                 {children}
               </PuckIframeWrapper>
             ),

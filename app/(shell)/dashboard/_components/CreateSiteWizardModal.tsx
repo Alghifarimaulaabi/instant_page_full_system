@@ -1,0 +1,1236 @@
+"use client";
+
+import React, { useState } from "react";
+import { useRouter } from "next/navigation";
+import {
+  X,
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  Eye,
+  Sparkles,
+  Loader2,
+  AlertCircle,
+  CheckCircle2,
+  Layers,
+  Palette,
+  Briefcase,
+  Layout,
+  AlignLeft,
+  AlignCenter,
+  AlignRight,
+  Heart,
+  Shield,
+  Clock,
+  ChevronRight,
+} from "lucide-react";
+import Modal from "@/components/ui/Modal";
+
+// ── COLOR PRESETS ──
+export interface ColorPreset {
+  id: string;
+  name: string;
+  badge: string;
+  primary: string;
+  secondary: string;
+  background: string;
+  text: string;
+}
+
+export const COLOR_PRESETS: ColorPreset[] = [
+  {
+    id: "emerald-fresh",
+    name: "Emerald Fresh",
+    badge: "Klinik & Medis",
+    primary: "#10B981",
+    secondary: "#065F46",
+    background: "#FFFFFF",
+    text: "#111827",
+  },
+  {
+    id: "warm-terracotta",
+    name: "Warm Terracotta",
+    badge: "Pet Care & Warmth",
+    primary: "#CD8560",
+    secondary: "#2C1A0E",
+    background: "#FAF8F5",
+    text: "#2C2C2C",
+  },
+  {
+    id: "forest-nature",
+    name: "Forest Nature",
+    badge: "Natural & Terpercaya",
+    primary: "#1E5B3E",
+    secondary: "#2F7D57",
+    background: "#FAF8F1",
+    text: "#1A1A1A",
+  },
+  {
+    id: "ocean-blue",
+    name: "Ocean Blue",
+    badge: "Kredibel & Modern",
+    primary: "#2563EB",
+    secondary: "#1E40AF",
+    background: "#FFFFFF",
+    text: "#0F172A",
+  },
+  {
+    id: "royal-purple",
+    name: "Royal Purple",
+    badge: "Premium & Elegan",
+    primary: "#7C3AED",
+    secondary: "#5B21B6",
+    background: "#FAF5FF",
+    text: "#1E1B4B",
+  },
+  {
+    id: "modern-slate",
+    name: "Modern Slate",
+    badge: "Monokrom Bersih",
+    primary: "#0F172A",
+    secondary: "#475569",
+    background: "#FFFFFF",
+    text: "#0F172A",
+  },
+];
+
+// ── TEMPLATE VERSIONS PER BUSINESS TYPE ──
+export interface TemplateVersionOption {
+  versionId: string;
+  layoutId: string;
+  name: string;
+  badge: string;
+  description: string;
+  previewImage: string;
+  tags: string[];
+  features: string[];
+}
+
+export const BUSINESS_TYPE_OPTIONS = [
+  {
+    id: "klinik-hewan",
+    name: "Klinik Hewan & Pet Care",
+    icon: "🐾",
+    badge: "3 Versi Template",
+    description: "Untuk klinik hewan, dokter hewan, pet shop, grooming salon, & rawat inap anabul.",
+    versionsCount: 3,
+    available: true,
+    versions: [
+      {
+        versionId: "v1",
+        layoutId: "petcare",
+        name: "Versi 1: Petcare Modern",
+        badge: "Ceria & Ramah",
+        description:
+          "Desain hangat dan playful sangat cocok untuk petshop, salon grooming, dan praktik dokter hewan harian.",
+        previewImage: "/assets/petcare_preview.jpg",
+        tags: ["Booking Grooming", "Konsultasi Online", "Ulasan Pemilik", "Dokter Slider"],
+        features: [
+          "Form janji temu jadwal dokter hewan & grooming WA",
+          "Daftar paket perawatan & vaksinasi berkala",
+          "Review & testimoni pemilik anabul nyata",
+          "Cek jangkauan area home visit dokter",
+        ],
+      },
+      {
+        versionId: "v2",
+        layoutId: "vetcare",
+        name: "Versi 2: Vetcare Pro",
+        badge: "Medis & Elegan",
+        description:
+          "Desain profesional dan kredibel khusus untuk klinik spesialis dokter hewan & rumah sakit hewan terpadu.",
+        previewImage: "/assets/vetcare_preview.jpg",
+        tags: ["Dokter Spesialis", "Fasilitas Medis", "Video Showcase", "Galeri Klinik"],
+        features: [
+          "Video showcase & profil tim dokter spesialis",
+          "Carousel galeri fasilitas bedah & rawat inap",
+          "Tabel jam praktik dokter & konsultasi medis",
+          "Hotline kontak darurat terhubung langsung",
+        ],
+      },
+      {
+        versionId: "v3",
+        layoutId: "anabul",
+        name: "Versi 3: Anabul Clinic & Hospital",
+        badge: "Layanan 24 Jam",
+        description:
+          "Desain komprehensif fokus pada unit darurat 24 jam, rawat inap, paket vaksinasi & operasi, serta reservasi WhatsApp cepat.",
+        previewImage: "/assets/banner_golden.jpg",
+        tags: ["Darurat 24 Jam", "Paket Rawat Inap", "Showcase Medis", "Booking Cepat"],
+        features: [
+          "Banner Hotline darurat 24 jam respons instan",
+          "Paket lengkap sterilisasi, vaksin, & rawat inap",
+          "Showcase keunggulan & sertifikasi tenaga medis",
+          "Integrasi formulir pendaftaran konsultasi WhatsApp",
+        ],
+      },
+    ] as TemplateVersionOption[],
+  },
+  {
+    id: "klinik-gigi",
+    name: "Klinik Gigi & Dental Care",
+    icon: "🦷",
+    badge: "1 Versi Template",
+    description: "Untuk klinik gigi spesialis, ortodonti, scaling, penambalan, & perawatan estetik gigi.",
+    versionsCount: 1,
+    available: true,
+    versions: [
+      {
+        versionId: "v1",
+        layoutId: "classic",
+        name: "Versi 1: Klinik Gigi Promo & Estetik",
+        badge: "Medis & Higienis",
+        description:
+          "Desain bersih & higienis untuk promosi perawatan behel, scaling, penambalan, dan reservasi jadwal pasien.",
+        previewImage: "/assets/themes_thumbs/tema-klinik-gigi-thumbs.jpg",
+        tags: ["Form WA Booking", "Jadwal Dokter", "Before-After", "Katalog Layanan"],
+        features: [
+          "Form reservasi konsultasi & janji temu dokter gigi",
+          "Katalog layanan estetik, behel, scaling & implan",
+          "Profil dokter gigi bersertifikat & jadwal praktik",
+          "Galeri ulasan & testimoni pasien nyata",
+        ],
+      },
+    ] as TemplateVersionOption[],
+  },
+  {
+    id: "kuliner",
+    name: "Restoran & Artisan Cafe",
+    icon: "☕",
+    badge: "Segera Hadir",
+    description: "Katalog menu hidangan estetik dan pemesanan meja WhatsApp.",
+    versionsCount: 0,
+    available: false,
+    versions: [],
+  },
+  {
+    id: "fashion",
+    name: "Fashion & Lifestyle Boutique",
+    icon: "👗",
+    badge: "Segera Hadir",
+    description: "Lookbook outfit modern & katalog busana terkini.",
+    versionsCount: 0,
+    available: false,
+    versions: [],
+  },
+  {
+    id: "ebook",
+    name: "Produk Digital & Ebook",
+    icon: "📖",
+    badge: "Segera Hadir",
+    description: "Halaman konversi tinggi untuk promosi buku & materi digital.",
+    versionsCount: 0,
+    available: false,
+    versions: [],
+  },
+  {
+    id: "webinar",
+    name: "Webinar & Kelas Online",
+    icon: "🎓",
+    badge: "Segera Hadir",
+    description: "Pendaftaran peserta bootcamp, workshop, & kelas online.",
+    versionsCount: 0,
+    available: false,
+    versions: [],
+  },
+];
+
+// ── LAYOUT ALIGNMENT OPTIONS ──
+export interface LayoutAlignmentOption {
+  id: "left" | "center" | "right";
+  name: string;
+  badge: string;
+  description: string;
+  icon: React.ReactNode;
+}
+
+export const LAYOUT_OPTIONS: LayoutAlignmentOption[] = [
+  {
+    id: "left",
+    name: "Layout Kiri (Left-Aligned)",
+    badge: "Paling Populer",
+    description:
+      "Teks headline, deskripsi, dan tombol aksi di sebelah kiri; gambar mockup/visual di sebelah kanan. Alur baca natural.",
+    icon: <AlignLeft className="w-5 h-5 text-emerald-600" />,
+  },
+  {
+    id: "center",
+    name: "Layout Tengah (Centered)",
+    badge: "Simetris & Fokus",
+    description:
+      "Headline, subjudul, dan tombol CTA terpusat di tengah dengan visual simetris. Sangat kuat untuk pesan utama.",
+    icon: <AlignCenter className="w-5 h-5 text-emerald-600" />,
+  },
+  {
+    id: "right",
+    name: "Layout Kanan (Right-Aligned)",
+    badge: "Visual First",
+    description:
+      "Menonjolkan foto/visual di sebelah kiri terlebih dahulu sebelum mengajak pengunjung mengisi formulir/CTA di kanan.",
+    icon: <AlignRight className="w-5 h-5 text-emerald-600" />,
+  },
+];
+
+interface CreateSiteWizardModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  onSuccess?: () => void;
+  initialBusinessType?: string;
+  initialLayoutId?: string;
+}
+
+export default function CreateSiteWizardModal({
+  isOpen,
+  onClose,
+  onSuccess,
+  initialBusinessType = "klinik-hewan",
+  initialLayoutId = "petcare",
+}: CreateSiteWizardModalProps) {
+  const router = useRouter();
+
+  // Wizard state
+  const [currentStep, setCurrentStep] = useState<1 | 2 | 3>(1);
+
+  // Step 1: Business Type & Template Version
+  const [businessType, setBusinessType] = useState<string>(initialBusinessType);
+  const [selectedVersionId, setSelectedVersionId] = useState<string>("v1");
+  const [siteTitle, setSiteTitle] = useState<string>("");
+
+  // Step 2: Layout
+  const [selectedLayoutAlignment, setSelectedLayoutAlignment] = useState<"left" | "center" | "right">("left");
+
+  // Step 3: Color Palette
+  const [selectedPresetId, setSelectedPresetId] = useState<string>("warm-terracotta");
+  const [isCustomColor, setIsCustomColor] = useState<boolean>(false);
+  const [customPrimary, setCustomPrimary] = useState<string>("#CD8560");
+  const [customSecondary, setCustomSecondary] = useState<string>("#2C1A0E");
+  const [customBg, setCustomBg] = useState<string>("#FAF8F5");
+
+  // Lightbox Preview Modal
+  const [previewVersion, setPreviewVersion] = useState<TemplateVersionOption | null>(null);
+
+  // Submission state
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+
+  if (!isOpen) return null;
+
+  // Active business type config
+  const currentBusinessObj =
+    BUSINESS_TYPE_OPTIONS.find((b) => b.id === businessType) || BUSINESS_TYPE_OPTIONS[0];
+
+  // Active version config
+  const currentVersionObj =
+    currentBusinessObj.versions.find((v) => v.versionId === selectedVersionId) ||
+    currentBusinessObj.versions[0] ||
+    BUSINESS_TYPE_OPTIONS[0].versions[0];
+
+  // Current effective colors
+  const activePreset = COLOR_PRESETS.find((p) => p.id === selectedPresetId) || COLOR_PRESETS[0];
+  const effectivePrimary = isCustomColor ? customPrimary : activePreset.primary;
+  const effectiveSecondary = isCustomColor ? customSecondary : activePreset.secondary;
+  const effectiveBg = isCustomColor ? customBg : activePreset.background;
+
+  // Handle Business Type Change
+  const handleSelectBusinessType = (bizId: string) => {
+    setBusinessType(bizId);
+    setSelectedVersionId("v1");
+    if (!siteTitle || siteTitle.startsWith("Klinik")) {
+      if (bizId === "klinik-hewan") setSiteTitle("Klinik Hewan Sahabat");
+      else if (bizId === "klinik-gigi") setSiteTitle("Klinik Gigi Sehat");
+    }
+  };
+
+  // Submit Handler
+  const handleFinalSubmit = async () => {
+    setIsSubmitting(true);
+    setSubmitError(null);
+
+    const titleToUse =
+      siteTitle.trim() ||
+      (businessType === "klinik-hewan" ? "Klinik Hewan Sahabat" : "Klinik Gigi Sehat");
+
+    const layoutIdToUse = currentVersionObj.layoutId || "petcare";
+
+    try {
+      const res = await fetch("/api/sites", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: titleToUse,
+          businessTypeId: businessType,
+          layoutId: layoutIdToUse,
+          themeId: activePreset.id,
+          themeOverrides: {
+            primary: effectivePrimary,
+            secondary: effectiveSecondary,
+            background: effectiveBg,
+            layoutAlignment: selectedLayoutAlignment,
+            templateVersion: selectedVersionId,
+          },
+        }),
+      });
+
+      const json = await res.json();
+      if (!res.ok || !json.success) {
+        throw new Error(json.error?.message || "Gagal membuat landing page");
+      }
+
+      if (onSuccess) onSuccess();
+      onClose();
+      router.push(`/editor/${json.data.id}`);
+    } catch (err: any) {
+      console.error("Create site wizard error:", err);
+      setSubmitError(err.message || "Terjadi kesalahan saat membuat landing page.");
+      setIsSubmitting(false);
+    }
+  };
+
+  return (
+    <>
+      <div className="fixed inset-0 z-[200] bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200">
+        <div className="bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] rounded-3xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200">
+          {/* ── TOP HEADER / PROGRESS BAR ── */}
+          <div className="px-6 py-5 border-b border-[var(--line)] bg-[var(--surface-soft)]/50 shrink-0">
+            <div className="flex items-center justify-between gap-4">
+              <div>
+                <span className="text-[11px] font-extrabold tracking-widest text-emerald-600 dark:text-emerald-400 uppercase flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  WIZARD PEMBUATAN LANDING PAGE
+                </span>
+                <h2 className="text-xl sm:text-2xl font-black text-[var(--ink)] tracking-tight mt-0.5">
+                  {currentStep === 1 && "Langkah 1: Pilih Jenis Bisnis & Template"}
+                  {currentStep === 2 && "Langkah 2: Tentukan Pilihan Layout"}
+                  {currentStep === 3 && "Langkah 3: Pilih Skema Warna & Gaya"}
+                </h2>
+              </div>
+
+              <button
+                type="button"
+                onClick={onClose}
+                disabled={isSubmitting}
+                className="p-2 rounded-full border border-[var(--line)] bg-[var(--surface)] hover:bg-[var(--surface-soft)] text-[var(--muted)] hover:text-[var(--ink)] transition cursor-pointer"
+                title="Tutup Wizard"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Step Progress Indicators */}
+            <div className="grid grid-cols-3 gap-2 sm:gap-4 mt-5">
+              {/* Step 1 Pill */}
+              <button
+                type="button"
+                onClick={() => setCurrentStep(1)}
+                className={`text-left p-2.5 rounded-xl border transition flex items-center gap-2.5 cursor-pointer ${
+                  currentStep === 1
+                    ? "border-emerald-500 bg-emerald-500/10 ring-2 ring-emerald-500/20"
+                    : currentStep > 1
+                    ? "border-emerald-500/40 bg-emerald-500/5 text-emerald-600"
+                    : "border-[var(--line)] bg-[var(--surface)] opacity-50"
+                }`}
+              >
+                <div
+                  className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-black shrink-0 ${
+                    currentStep > 1
+                      ? "bg-emerald-600 text-white"
+                      : currentStep === 1
+                      ? "bg-emerald-600 text-white"
+                      : "bg-[var(--surface-soft)] text-[var(--muted)]"
+                  }`}
+                >
+                  {currentStep > 1 ? <Check className="w-3.5 h-3.5" /> : "1"}
+                </div>
+                <div className="hidden sm:block min-w-0">
+                  <div className="text-xs font-bold truncate">Jenis Bisnis</div>
+                  <div className="text-[10px] text-[var(--muted)] truncate">Template & Versi</div>
+                </div>
+              </button>
+
+              {/* Step 2 Pill */}
+              <button
+                type="button"
+                onClick={() => currentStep > 2 && setCurrentStep(2)}
+                className={`text-left p-2.5 rounded-xl border transition flex items-center gap-2.5 ${
+                  currentStep === 2
+                    ? "border-emerald-500 bg-emerald-500/10 ring-2 ring-emerald-500/20 cursor-pointer"
+                    : currentStep > 2
+                    ? "border-emerald-500/40 bg-emerald-500/5 text-emerald-600 cursor-pointer"
+                    : "border-[var(--line)] bg-[var(--surface)] opacity-50 cursor-default"
+                }`}
+              >
+                <div
+                  className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-black shrink-0 ${
+                    currentStep > 2
+                      ? "bg-emerald-600 text-white"
+                      : currentStep === 2
+                      ? "bg-emerald-600 text-white"
+                      : "bg-[var(--surface-soft)] text-[var(--muted)]"
+                  }`}
+                >
+                  {currentStep > 2 ? <Check className="w-3.5 h-3.5" /> : "2"}
+                </div>
+                <div className="hidden sm:block min-w-0">
+                  <div className="text-xs font-bold truncate">Pilihan Layout</div>
+                  <div className="text-[10px] text-[var(--muted)] truncate">Tata Letak Hero</div>
+                </div>
+              </button>
+
+              {/* Step 3 Pill */}
+              <button
+                type="button"
+                className={`text-left p-2.5 rounded-xl border transition flex items-center gap-2.5 ${
+                  currentStep === 3
+                    ? "border-emerald-500 bg-emerald-500/10 ring-2 ring-emerald-500/20 cursor-pointer"
+                    : "border-[var(--line)] bg-[var(--surface)] opacity-50 cursor-default"
+                }`}
+              >
+                <div
+                  className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-black shrink-0 ${
+                    currentStep === 3
+                      ? "bg-emerald-600 text-white"
+                      : "bg-[var(--surface-soft)] text-[var(--muted)]"
+                  }`}
+                >
+                  3
+                </div>
+                <div className="hidden sm:block min-w-0">
+                  <div className="text-xs font-bold truncate">Pilihan Warna</div>
+                  <div className="text-[10px] text-[var(--muted)] truncate">Palet & Preview</div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          {/* ── SCROLLABLE CONTENT BODY ── */}
+          <div className="p-6 overflow-y-auto flex-1 space-y-6">
+            {submitError && (
+              <div className="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-600 text-xs font-bold flex items-center gap-2.5 animate-in fade-in">
+                <AlertCircle className="w-4 h-4 shrink-0" />
+                <span>{submitError}</span>
+              </div>
+            )}
+
+            {/* ========================================================= */}
+            {/* STEP 1: PILIHAN JENIS BISNIS & VERSI TEMPLATE             */}
+            {/* ========================================================= */}
+            {currentStep === 1 && (
+              <div className="space-y-6 animate-in fade-in duration-200">
+                {/* Title Input */}
+                <div className="bg-[var(--surface-soft)] p-4 rounded-2xl border border-[var(--line)] space-y-2">
+                  <label className="block text-xs font-black uppercase tracking-wider text-[var(--ink)]">
+                    Judul / Nama Landing Page
+                  </label>
+                  <input
+                    type="text"
+                    value={siteTitle}
+                    onChange={(e) => setSiteTitle(e.target.value)}
+                    placeholder={
+                      businessType === "klinik-hewan"
+                        ? "Contoh: Klinik Hewan Pet Care Sahabat"
+                        : "Contoh: Klinik Gigi Senyum Sehat"
+                    }
+                    className="w-full px-4 py-2.5 border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] rounded-xl text-xs font-semibold outline-hidden focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition"
+                  />
+                  <p className="text-[11px] text-[var(--muted)]">
+                    Nama ini akan menjadi judul utama halaman dan dapat diubah kapan saja di editor.
+                  </p>
+                </div>
+
+                {/* Business Type Selector */}
+                <div>
+                  <h3 className="text-xs font-black uppercase tracking-wider text-[var(--muted)] mb-3 flex items-center gap-2">
+                    <Briefcase className="w-3.5 h-3.5 text-emerald-500" />
+                    Pilih Kategori Bisnis
+                  </h3>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    {BUSINESS_TYPE_OPTIONS.map((biz) => {
+                      const isSelected = businessType === biz.id;
+                      return (
+                        <button
+                          key={biz.id}
+                          type="button"
+                          disabled={!biz.available}
+                          onClick={() => handleSelectBusinessType(biz.id)}
+                          className={`group text-left p-4 rounded-2xl border-2 transition-all flex items-start justify-between gap-3 ${
+                            !biz.available
+                              ? "border-[var(--line)] bg-[var(--surface-soft)] opacity-40 cursor-not-allowed"
+                              : isSelected
+                              ? "border-emerald-500 bg-emerald-500/5 ring-4 ring-emerald-500/10 shadow-sm cursor-pointer"
+                              : "border-[var(--line)] bg-[var(--surface)] hover:border-emerald-500/40 hover:bg-[var(--surface-soft)] cursor-pointer"
+                          }`}
+                        >
+                          <div className="space-y-1">
+                            <div className="flex items-center gap-2">
+                              <span className="text-xl">{biz.icon}</span>
+                              <h4 className="text-sm font-black text-[var(--ink)]">{biz.name}</h4>
+                            </div>
+                            <p className="text-[11px] text-[var(--muted)] leading-relaxed">
+                              {biz.description}
+                            </p>
+                          </div>
+
+                          <span
+                            className={`text-[10px] font-black px-2.5 py-1 rounded-full shrink-0 ${
+                              biz.available
+                                ? isSelected
+                                  ? "bg-emerald-600 text-white"
+                                  : "bg-[var(--surface-soft)] text-emerald-600 border border-emerald-500/30"
+                                : "bg-slate-200 text-slate-500"
+                            }`}
+                          >
+                            {biz.badge}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Sub-selector Template Versions */}
+                {currentBusinessObj.versions.length > 0 && (
+                  <div className="pt-2 space-y-3.5">
+                    <div className="flex items-center justify-between">
+                      <h3 className="text-xs font-black uppercase tracking-wider text-[var(--muted)] flex items-center gap-2">
+                        <Layers className="w-3.5 h-3.5 text-emerald-500" />
+                        Pilih Versi Template {currentBusinessObj.name} ({currentBusinessObj.versions.length} Pilihan)
+                      </h3>
+                      <span className="text-[11px] text-emerald-600 font-bold">
+                        Pilih salah satu versi untuk mulai
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      {currentBusinessObj.versions.map((ver) => {
+                        const isSelectedVersion = selectedVersionId === ver.versionId;
+                        return (
+                          <div
+                            key={ver.versionId}
+                            onClick={() => setSelectedVersionId(ver.versionId)}
+                            className={`group relative flex flex-col justify-between rounded-2xl bg-[var(--surface)] border-2 overflow-hidden transition-all duration-200 cursor-pointer ${
+                              isSelectedVersion
+                                ? "border-emerald-500 ring-4 ring-emerald-500/10 shadow-lg scale-[1.01]"
+                                : "border-[var(--line)] hover:border-emerald-500/40 hover:shadow-md"
+                            }`}
+                          >
+                            {/* Thumbnail Preview with Quick Lightbox Trigger */}
+                            <div className="relative w-full aspect-16/10 overflow-hidden bg-slate-900 border-b border-[var(--line)]">
+                              <img
+                                src={ver.previewImage}
+                                alt={ver.name}
+                                className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
+                                onError={(e) => {
+                                  (e.target as HTMLImageElement).src =
+                                    "/assets/themes_thumbs/tema-klinik-gigi-thumbs.jpg";
+                                }}
+                              />
+
+                              {/* Version Badge */}
+                              <div className="absolute top-2.5 left-2.5 z-10">
+                                <span className="px-2.5 py-0.5 text-[10px] font-black rounded-full bg-black/75 text-white backdrop-blur-md border border-white/20">
+                                  {ver.badge}
+                                </span>
+                              </div>
+
+                              {/* Active Checkmark Badge */}
+                              {isSelectedVersion && (
+                                <div className="absolute top-2.5 right-2.5 z-10 w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-md">
+                                  <Check className="w-3.5 h-3.5 stroke-[3]" />
+                                </div>
+                              )}
+
+                              {/* Hover Preview Button */}
+                              <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-2">
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    setPreviewVersion(ver);
+                                  }}
+                                  className="px-3 py-1.5 rounded-xl bg-white text-slate-900 font-bold text-xs shadow-lg flex items-center gap-1.5 cursor-pointer hover:bg-slate-100 active:scale-95 transition"
+                                >
+                                  <Eye className="w-3.5 h-3.5" />
+                                  <span>Lihat Preview</span>
+                                </button>
+                              </div>
+                            </div>
+
+                            {/* Card Body */}
+                            <div className="p-4 space-y-2.5 flex-1 flex flex-col justify-between">
+                              <div className="space-y-1.5">
+                                <h4 className="text-xs font-black text-[var(--ink)]">{ver.name}</h4>
+                                <p className="text-[11px] text-[var(--muted)] leading-relaxed line-clamp-2">
+                                  {ver.description}
+                                </p>
+                              </div>
+
+                              {/* Tags */}
+                              <div className="flex flex-wrap gap-1 pt-1">
+                                {ver.tags.slice(0, 3).map((t) => (
+                                  <span
+                                    key={t}
+                                    className="text-[9px] font-semibold px-2 py-0.5 rounded-md bg-[var(--surface-soft)] text-[var(--muted)] border border-[var(--line)]"
+                                  >
+                                    {t}
+                                  </span>
+                                ))}
+                              </div>
+
+                              {/* Action Row */}
+                              <div className="pt-2.5 border-t border-[var(--line)] flex items-center justify-between gap-2">
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    setPreviewVersion(ver);
+                                  }}
+                                  className="text-[11px] font-bold text-emerald-600 hover:text-emerald-700 hover:underline flex items-center gap-1"
+                                >
+                                  <Eye className="w-3 h-3" /> Preview
+                                </button>
+                                <span
+                                  className={`text-[11px] font-bold ${
+                                    isSelectedVersion ? "text-emerald-600" : "text-[var(--muted)]"
+                                  }`}
+                                >
+                                  {isSelectedVersion ? "✓ Terpilih" : "Pilih"}
+                                </span>
+                              </div>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* ========================================================= */}
+            {/* STEP 2: PILIHAN LAYOUT (LAYOUT ALIGNMENT)                  */}
+            {/* ========================================================= */}
+            {currentStep === 2 && (
+              <div className="space-y-6 animate-in fade-in duration-200">
+                <div>
+                  <h3 className="text-xs font-black uppercase tracking-wider text-[var(--muted)] mb-1">
+                    Susunan Tata Letak (Hero & Konten Utama)
+                  </h3>
+                  <p className="text-xs text-[var(--muted)]">
+                    Pilih penataan visual dan posisi konten headline yang paling cocok untuk gaya promosi Anda.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                  {LAYOUT_OPTIONS.map((layout) => {
+                    const isSelectedLayout = selectedLayoutAlignment === layout.id;
+                    return (
+                      <button
+                        key={layout.id}
+                        type="button"
+                        onClick={() => setSelectedLayoutAlignment(layout.id)}
+                        className={`group text-left p-5 rounded-2xl border-2 transition-all flex flex-col justify-between cursor-pointer space-y-4 ${
+                          isSelectedLayout
+                            ? "border-emerald-500 bg-emerald-500/5 ring-4 ring-emerald-500/10 shadow-lg scale-[1.01]"
+                            : "border-[var(--line)] bg-[var(--surface)] hover:border-emerald-500/40 hover:shadow-md"
+                        }`}
+                      >
+                        {/* Wireframe Diagram Representation */}
+                        <div className="w-full aspect-16/10 rounded-xl bg-slate-900/90 border border-slate-800 p-3 flex flex-col justify-between overflow-hidden shadow-inner">
+                          {/* Mini Header Bar */}
+                          <div className="flex items-center justify-between border-b border-slate-700/60 pb-1.5">
+                            <div className="w-8 h-2 rounded bg-emerald-400/80" />
+                            <div className="flex gap-1">
+                              <div className="w-3 h-1.5 rounded-full bg-slate-600" />
+                              <div className="w-3 h-1.5 rounded-full bg-slate-600" />
+                              <div className="w-3 h-1.5 rounded-full bg-slate-600" />
+                            </div>
+                          </div>
+
+                          {/* Mini Hero Content Wireframe */}
+                          {layout.id === "left" && (
+                            <div className="grid grid-cols-2 gap-2 items-center flex-1 py-1">
+                              <div className="space-y-1.5">
+                                <div className="w-12 h-1.5 rounded-full bg-emerald-500/80" />
+                                <div className="w-full h-2.5 rounded bg-white" />
+                                <div className="w-3/4 h-2 rounded bg-slate-400" />
+                                <div className="w-10 h-3 rounded-md bg-emerald-500 mt-1" />
+                              </div>
+                              <div className="w-full h-12 rounded-lg bg-emerald-950/60 border border-emerald-500/30 flex items-center justify-center">
+                                <span className="text-[9px] text-emerald-300 font-bold">Image</span>
+                              </div>
+                            </div>
+                          )}
+
+                          {layout.id === "center" && (
+                            <div className="flex flex-col items-center justify-center flex-1 py-1 text-center space-y-1.5">
+                              <div className="w-10 h-1.5 rounded-full bg-emerald-500/80 mx-auto" />
+                              <div className="w-4/5 h-2.5 rounded bg-white mx-auto" />
+                              <div className="w-3/5 h-2 rounded bg-slate-400 mx-auto" />
+                              <div className="w-12 h-3 rounded-md bg-emerald-500 mx-auto" />
+                            </div>
+                          )}
+
+                          {layout.id === "right" && (
+                            <div className="grid grid-cols-2 gap-2 items-center flex-1 py-1">
+                              <div className="w-full h-12 rounded-lg bg-emerald-950/60 border border-emerald-500/30 flex items-center justify-center">
+                                <span className="text-[9px] text-emerald-300 font-bold">Image</span>
+                              </div>
+                              <div className="space-y-1.5">
+                                <div className="w-12 h-1.5 rounded-full bg-emerald-500/80" />
+                                <div className="w-full h-2.5 rounded bg-white" />
+                                <div className="w-3/4 h-2 rounded bg-slate-400" />
+                                <div className="w-10 h-3 rounded-md bg-emerald-500 mt-1" />
+                              </div>
+                            </div>
+                          )}
+
+                          {/* Mini 3-columns feature boxes */}
+                          <div className="grid grid-cols-3 gap-1 pt-1 border-t border-slate-800">
+                            <div className="h-2 rounded bg-slate-800" />
+                            <div className="h-2 rounded bg-slate-800" />
+                            <div className="h-2 rounded bg-slate-800" />
+                          </div>
+                        </div>
+
+                        {/* Title & Description */}
+                        <div className="space-y-1.5">
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center gap-2">
+                              {layout.icon}
+                              <h4 className="text-xs font-black text-[var(--ink)]">{layout.name}</h4>
+                            </div>
+                            {isSelectedLayout && (
+                              <span className="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs">
+                                <Check className="w-3 h-3 stroke-[3]" />
+                              </span>
+                            )}
+                          </div>
+                          <span className="inline-block text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 border border-emerald-500/20">
+                            {layout.badge}
+                          </span>
+                          <p className="text-[11px] text-[var(--muted)] leading-relaxed">
+                            {layout.description}
+                          </p>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* ========================================================= */}
+            {/* STEP 3: PEMILIHAN WARNA (PALETTE & LIVE PREVIEW)          */}
+            {/* ========================================================= */}
+            {currentStep === 3 && (
+              <div className="space-y-6 animate-in fade-in duration-200">
+                <div>
+                  <h3 className="text-xs font-black uppercase tracking-wider text-[var(--muted)] mb-1 flex items-center gap-2">
+                    <Palette className="w-3.5 h-3.5 text-emerald-500" />
+                    Pilih Skema Warna Brand
+                  </h3>
+                  <p className="text-xs text-[var(--muted)]">
+                    Pilih palet warna siap pakai atau kustomisasi warna Primary (tombol/aksen), Secondary (badge), dan Background (latar).
+                  </p>
+                </div>
+
+                {/* Preset Palettes Grid */}
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
+                  {COLOR_PRESETS.map((preset) => {
+                    const isSelected = !isCustomColor && selectedPresetId === preset.id;
+                    return (
+                      <button
+                        key={preset.id}
+                        type="button"
+                        onClick={() => {
+                          setIsCustomColor(false);
+                          setSelectedPresetId(preset.id);
+                        }}
+                        className={`text-left p-3.5 rounded-2xl border-2 transition-all cursor-pointer flex flex-col justify-between space-y-2.5 ${
+                          isSelected
+                            ? "border-emerald-500 bg-emerald-500/5 ring-4 ring-emerald-500/10 shadow-md"
+                            : "border-[var(--line)] bg-[var(--surface)] hover:border-emerald-500/40 hover:bg-[var(--surface-soft)]"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs font-extrabold text-[var(--ink)]">{preset.name}</span>
+                          {isSelected && <Check className="w-3.5 h-3.5 text-emerald-600 stroke-[3]" />}
+                        </div>
+
+                        {/* Swatches Swatch */}
+                        <div className="flex items-center gap-1.5">
+                          <div
+                            className="w-6 h-6 rounded-full border border-black/10 shadow-xs"
+                            style={{ backgroundColor: preset.primary }}
+                            title={`Primary: ${preset.primary}`}
+                          />
+                          <div
+                            className="w-6 h-6 rounded-full border border-black/10 shadow-xs"
+                            style={{ backgroundColor: preset.secondary }}
+                            title={`Secondary: ${preset.secondary}`}
+                          />
+                          <div
+                            className="w-6 h-6 rounded-full border border-black/10 shadow-xs"
+                            style={{ backgroundColor: preset.background }}
+                            title={`Background: ${preset.background}`}
+                          />
+                        </div>
+
+                        <span className="text-[10px] text-[var(--muted)] font-medium">
+                          {preset.badge}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Custom Color Toggle & Pickers */}
+                <div className="p-4 rounded-2xl border border-[var(--line)] bg-[var(--surface-soft)] space-y-3.5">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="checkbox"
+                        id="customColorToggle"
+                        checked={isCustomColor}
+                        onChange={(e) => setIsCustomColor(e.target.checked)}
+                        className="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 cursor-pointer"
+                      />
+                      <label
+                        htmlFor="customColorToggle"
+                        className="text-xs font-black text-[var(--ink)] cursor-pointer"
+                      >
+                        Gunakan Kustom Warna Sendiri (Custom Color Picker)
+                      </label>
+                    </div>
+                    {isCustomColor && (
+                      <span className="text-[10px] font-bold text-emerald-600 uppercase tracking-wider">
+                        Mode Kustom Aktif
+                      </span>
+                    )}
+                  </div>
+
+                  {isCustomColor && (
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 animate-in fade-in">
+                      {/* Primary Color Picker */}
+                      <div className="p-3 rounded-xl border border-[var(--line)] bg-[var(--surface)] space-y-1.5">
+                        <label className="text-[11px] font-bold text-[var(--ink)] block">
+                          Warna Utama (Primary)
+                        </label>
+                        <div className="flex items-center gap-2">
+                          <input
+                            type="color"
+                            value={customPrimary}
+                            onChange={(e) => setCustomPrimary(e.target.value)}
+                            className="w-8 h-8 rounded-lg cursor-pointer border-0 bg-transparent"
+                          />
+                          <input
+                            type="text"
+                            value={customPrimary}
+                            onChange={(e) => setCustomPrimary(e.target.value)}
+                            className="w-full px-2 py-1 text-xs font-mono font-bold rounded-lg border border-[var(--line)] uppercase bg-[var(--surface-soft)]"
+                          />
+                        </div>
+                      </div>
+
+                      {/* Secondary Color Picker */}
+                      <div className="p-3 rounded-xl border border-[var(--line)] bg-[var(--surface)] space-y-1.5">
+                        <label className="text-[11px] font-bold text-[var(--ink)] block">
+                          Warna Pendukung (Secondary)
+                        </label>
+                        <div className="flex items-center gap-2">
+                          <input
+                            type="color"
+                            value={customSecondary}
+                            onChange={(e) => setCustomSecondary(e.target.value)}
+                            className="w-8 h-8 rounded-lg cursor-pointer border-0 bg-transparent"
+                          />
+                          <input
+                            type="text"
+                            value={customSecondary}
+                            onChange={(e) => setCustomSecondary(e.target.value)}
+                            className="w-full px-2 py-1 text-xs font-mono font-bold rounded-lg border border-[var(--line)] uppercase bg-[var(--surface-soft)]"
+                          />
+                        </div>
+                      </div>
+
+                      {/* Background Color Picker */}
+                      <div className="p-3 rounded-xl border border-[var(--line)] bg-[var(--surface)] space-y-1.5">
+                        <label className="text-[11px] font-bold text-[var(--ink)] block">
+                          Latar Belakang (BG)
+                        </label>
+                        <div className="flex items-center gap-2">
+                          <input
+                            type="color"
+                            value={customBg}
+                            onChange={(e) => setCustomBg(e.target.value)}
+                            className="w-8 h-8 rounded-lg cursor-pointer border-0 bg-transparent"
+                          />
+                          <input
+                            type="text"
+                            value={customBg}
+                            onChange={(e) => setCustomBg(e.target.value)}
+                            className="w-full px-2 py-1 text-xs font-mono font-bold rounded-lg border border-[var(--line)] uppercase bg-[var(--surface-soft)]"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* ── REAL-TIME INTERACTIVE LIVE MINI PREVIEW ── */}
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] font-black uppercase tracking-wider text-[var(--muted)] flex items-center gap-1.5">
+                      <Sparkles className="w-3.5 h-3.5 text-emerald-500" />
+                      Live Preview Tampilan Sesuai Pilihan Anda
+                    </span>
+                    <span className="text-[10px] text-[var(--muted)] font-medium">
+                      Layout: <strong className="capitalize">{selectedLayoutAlignment}</strong> · Versi:{" "}
+                      <strong>{currentVersionObj.name}</strong>
+                    </span>
+                  </div>
+
+                  <div
+                    className="p-5 rounded-2xl border border-[var(--line)] shadow-inner transition-colors duration-300 relative overflow-hidden"
+                    style={{ backgroundColor: effectiveBg }}
+                  >
+                    {/* Simulated Nav Bar */}
+                    <div className="flex items-center justify-between border-b border-black/10 pb-3 mb-4">
+                      <div className="flex items-center gap-2">
+                        <span className="text-base">{currentBusinessObj.icon}</span>
+                        <span className="text-xs font-black" style={{ color: effectivePrimary }}>
+                          {siteTitle.trim() || currentBusinessObj.name}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <span className="text-[10px] font-bold text-slate-500 hidden sm:inline">Layanan</span>
+                        <span className="text-[10px] font-bold text-slate-500 hidden sm:inline">Dokter</span>
+                        <button
+                          type="button"
+                          className="px-3 py-1 rounded-full text-[10px] font-bold text-white shadow-xs"
+                          style={{ backgroundColor: effectivePrimary }}
+                        >
+                          Booking WA
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Simulated Hero Section Based on Layout Alignment */}
+                    <div
+                      className={`grid gap-4 items-center py-2 ${
+                        selectedLayoutAlignment === "center"
+                          ? "grid-cols-1 text-center"
+                          : "grid-cols-1 sm:grid-cols-2"
+                      }`}
+                    >
+                      {/* Left Column in Left Alignment, or Right Column in Right Alignment */}
+                      <div
+                        className={`space-y-2 ${
+                          selectedLayoutAlignment === "right" ? "sm:order-2" : "sm:order-1"
+                        }`}
+                      >
+                        <span
+                          className="inline-block text-[10px] font-extrabold px-2.5 py-0.5 rounded-full"
+                          style={{
+                            backgroundColor: `${effectiveSecondary}20`,
+                            color: effectiveSecondary,
+                            border: `1px solid ${effectiveSecondary}40`,
+                          }}
+                        >
+                          ★ Rekomendasi Terpercaya 2026
+                        </span>
+
+                        <h3 className="text-base sm:text-lg font-black leading-tight text-slate-900">
+                          Solusi Perawatan Terbaik untuk{" "}
+                          <span style={{ color: effectivePrimary }}>
+                            {businessType === "klinik-hewan" ? "Anabul Tercinta" : "Senyum Sehat Anda"}
+                          </span>
+                        </h3>
+
+                        <p className="text-[11px] text-slate-600 leading-relaxed line-clamp-2">
+                          Layanan profesional dokter berpengalaman dengan fasilitas medis modern dan reservasi online instan.
+                        </p>
+
+                        <div
+                          className={`flex items-center gap-2 pt-1 ${
+                            selectedLayoutAlignment === "center" ? "justify-center" : ""
+                          }`}
+                        >
+                          <button
+                            type="button"
+                            className="px-4 py-2 rounded-xl text-xs font-bold text-white shadow-md transition transform active:scale-95"
+                            style={{ backgroundColor: effectivePrimary }}
+                          >
+                            Konsultasi Sekarang
+                          </button>
+                          <button
+                            type="button"
+                            className="px-3 py-2 rounded-xl text-xs font-bold border border-black/15 bg-white/80 text-slate-800 shadow-xs"
+                          >
+                            Lihat Paket
+                          </button>
+                        </div>
+                      </div>
+
+                      {/* Mockup Image Preview */}
+                      <div
+                        className={`relative rounded-xl overflow-hidden shadow-md border border-black/10 aspect-16/10 ${
+                          selectedLayoutAlignment === "right" ? "sm:order-1" : "sm:order-2"
+                        } ${selectedLayoutAlignment === "center" ? "max-w-xs mx-auto" : ""}`}
+                      >
+                        <img
+                          src={currentVersionObj.previewImage}
+                          alt="Preview"
+                          className="w-full h-full object-cover object-top"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* ── FOOTER NAVIGATION CONTROLS ── */}
+          <div className="px-6 py-4 border-t border-[var(--line)] bg-[var(--surface-soft)]/60 flex items-center justify-between shrink-0">
+            {currentStep > 1 ? (
+              <button
+                type="button"
+                disabled={isSubmitting}
+                onClick={() => setCurrentStep((s) => (s - 1) as 1 | 2 | 3)}
+                className="px-5 py-2.5 rounded-xl border border-[var(--line)] bg-[var(--surface)] hover:bg-[var(--surface-soft)] text-xs font-bold text-[var(--ink)] flex items-center gap-2 cursor-pointer transition"
+              >
+                <ArrowLeft className="w-4 h-4" />
+                <span>Sebelumnya</span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={onClose}
+                disabled={isSubmitting}
+                className="px-5 py-2.5 rounded-xl border border-[var(--line)] bg-[var(--surface)] hover:bg-[var(--surface-soft)] text-xs font-bold text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer transition"
+              >
+                Batal
+              </button>
+            )}
+
+            {currentStep < 3 ? (
+              <button
+                type="button"
+                onClick={() => setCurrentStep((s) => (s + 1) as 1 | 2 | 3)}
+                className="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-2 shadow-md transition cursor-pointer active:scale-95"
+              >
+                <span>{currentStep === 1 ? "Lanjut ke Layout" : "Lanjut ke Warna"}</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            ) : (
+              <button
+                type="button"
+                disabled={isSubmitting}
+                onClick={handleFinalSubmit}
+                className="px-7 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-2 shadow-lg transition cursor-pointer disabled:opacity-50 active:scale-95"
+              >
+                {isSubmitting ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Menyiapkan Editor...</span>
+                  </>
+                ) : (
+                  <>
+                    <Sparkles className="w-4 h-4" />
+                    <span>Buat & Buka Editor Situs →</span>
+                  </>
+                )}
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* ── FULLSCREEN LIGHTBOX PREVIEW MODAL ── */}
+      {previewVersion && (
+        <div className="fixed inset-0 z-[250] bg-black/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 animate-in fade-in duration-150">
+          <div className="bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] rounded-3xl w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col shadow-2xl animate-in zoom-in-95 duration-150">
+            {/* Header */}
+            <div className="px-6 py-4 border-b border-[var(--line)] flex items-center justify-between shrink-0 bg-[var(--surface-soft)]">
+              <div>
+                <span className="text-[10px] font-extrabold tracking-widest text-emerald-600 uppercase block">
+                  {previewVersion.badge}
+                </span>
+                <h3 className="text-lg font-black text-[var(--ink)]">{previewVersion.name}</h3>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setPreviewVersion(null)}
+                className="p-2 rounded-xl border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] hover:bg-[var(--surface-soft)] transition cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Body */}
+            <div className="p-6 overflow-y-auto space-y-5 flex-1">
+              <div className="relative w-full rounded-2xl overflow-hidden border border-[var(--line)] bg-slate-950 shadow-inner">
+                <img
+                  src={previewVersion.previewImage}
+                  alt={previewVersion.name}
+                  className="w-full h-auto object-contain max-h-[55vh] mx-auto"
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-[var(--muted)]">
+                  Deskripsi Template
+                </h4>
+                <p className="text-xs text-[var(--ink)] leading-relaxed">
+                  {previewVersion.description}
+                </p>
+              </div>
+
+              <div className="space-y-2">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-[var(--muted)]">
+                  Fitur & Komponen Siap Pakai
+                </h4>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {previewVersion.features.map((feat) => (
+                    <div
+                      key={feat}
+                      className="p-2.5 rounded-xl border border-[var(--line)] bg-[var(--surface-soft)] text-xs font-semibold text-[var(--ink)] flex items-center gap-2"
+                    >
+                      <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                      <span>{feat}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Footer */}
+            <div className="px-6 py-4 border-t border-[var(--line)] bg-[var(--surface-soft)] flex items-center justify-end gap-3 shrink-0">
+              <button
+                type="button"
+                onClick={() => setPreviewVersion(null)}
+                className="px-5 py-2.5 rounded-xl border border-[var(--line)] bg-[var(--surface)] text-xs font-bold text-[var(--ink)] hover:bg-[var(--surface-soft)] transition cursor-pointer"
+              >
+                Tutup Preview
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedVersionId(previewVersion.versionId);
+                  setPreviewVersion(null);
+                }}
+                className="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-md transition flex items-center gap-1.5 cursor-pointer"
+              >
+                <Check className="w-4 h-4" />
+                <span>Pilih Template Ini</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}

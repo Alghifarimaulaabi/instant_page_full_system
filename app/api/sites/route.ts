@@ -120,6 +120,7 @@ export async function POST(req: NextRequest) {
       layoutId,
       themeId,
       title,
+      themeOverrides,
     });
 
     const site = await prisma.site.create({

@@ -7,6 +7,7 @@ import Modal from "@/components/ui/Modal";
 import PublishModal from "@/components/Landing/editor/PublishModal";
 import UnpublishModal from "@/components/Landing/editor/UnpublishModal";
 import SiteSettingsModal from "@/components/Landing/editor/SiteSettingsModal";
+import CreateSiteWizardModal from "./CreateSiteWizardModal";
 import { Site } from "../_types";
 
 interface SiteModalsProps {
@@ -63,99 +64,14 @@ export default function SiteModals({
 
   return (
     <>
-      {/* MODAL: CREATE NEW SITE */}
-      <Modal
+      {/* ── MULTI-STEP CREATION WIZARD MODAL ── */}
+      <CreateSiteWizardModal
         isOpen={isCreateModalOpen}
         onClose={onCloseCreate}
-        title={t("createTitle")}
-        description={t("createDesc")}
-      >
-        <form onSubmit={onCreateSubmit} className="space-y-4 text-xs">
-          {createError && (
-            <div className="p-3 bg-rose-500/10 border border-rose-500/20 text-rose-600 rounded-xl font-semibold flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 shrink-0" />
-              <span>{createError}</span>
-            </div>
-          )}
-
-          <div>
-            <label className="block font-bold text-[var(--ink)] mb-1">{t("pageTitleLabel")}</label>
-            <input
-              type="text"
-              value={newTitle}
-              onChange={(e) => onNewTitleChange(e.target.value)}
-              required
-              placeholder={t("pageTitlePlaceholder")}
-              className="w-full px-3.5 py-2.5 border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] rounded-xl outline-hidden focus:border-emerald-500"
-            />
-          </div>
-
-          <div>
-            <label className="block font-bold text-[var(--ink)] mb-1">{t("businessTypeLabel")}</label>
-            <select
-              value={newBusinessType}
-              onChange={(e) => {
-                const val = e.target.value;
-                onNewBusinessTypeChange(val);
-                if (val === "klinik-gigi") {
-                  onNewLayoutChange("classic");
-                } else if (val === "klinik-hewan") {
-                  onNewLayoutChange("petcare");
-                }
-              }}
-              className="w-full px-3.5 py-2.5 border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] rounded-xl outline-hidden cursor-pointer"
-            >
-              <option value="klinik-gigi">Klinik Gigi & Kesehatan</option>
-              <option value="klinik-hewan">Klinik Hewan & Pet Care</option>
-              <option value="kuliner">Restoran & Kuliner</option>
-              <option value="fashion">Fashion & Boutique</option>
-              <option value="jasa">Jasa & Konsultan</option>
-              <option value="ebook">Ebook & Produk Digital</option>
-              <option value="webinar">Webinar & Online Class</option>
-              <option value="event">Tiket Event & Festival</option>
-            </select>
-          </div>
-
-          {newBusinessType === "klinik-hewan" && (
-            <div>
-              <label className="block font-bold text-[var(--ink)] mb-1">Pilih Template Layout</label>
-              <select
-                value={newLayout}
-                onChange={(e) => onNewLayoutChange(e.target.value)}
-                className="w-full px-3.5 py-2.5 border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] rounded-xl outline-hidden cursor-pointer"
-              >
-                <option value="petcare">Petcare Modern</option>
-                <option value="vetcare">Vetcare Pro</option>
-              </select>
-            </div>
-          )}
-
-          {!["klinik-gigi", "klinik-hewan"].includes(newBusinessType) && (
-            <div className="p-3 bg-rose-500/10 border border-rose-500/20 text-rose-600 rounded-xl font-semibold flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
-              <span>Template belum tersedia untuk kategori bisnis ini. Silakan pilih Klinik Gigi atau Klinik Hewan.</span>
-            </div>
-          )}
-
-          <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[var(--line)] w-full">
-            <button
-              type="button"
-              onClick={onCloseCreate}
-              className="px-4 py-2 border border-[var(--line)] text-[var(--muted)] hover:text-[var(--ink)] bg-[var(--surface)] hover:bg-[var(--surface-soft)] rounded-xl font-semibold shrink-0 transition"
-            >
-              {t("cancel")}
-            </button>
-            <button
-              type="submit"
-              disabled={creating || !newTitle || !["klinik-gigi", "klinik-hewan"].includes(newBusinessType)}
-              className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-1.5 cursor-pointer shrink-0 transition"
-            >
-              {creating ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Plus className="w-3.5 h-3.5" />}
-              <span>{creating ? t("creating") : t("createSubmit")}</span>
-            </button>
-          </div>
-        </form>
-      </Modal>
+        initialBusinessType={newBusinessType || "klinik-hewan"}
+        initialLayoutId={newLayout || "petcare"}
+        onSuccess={onSettingsSaved}
+      />
 
       {/* MODAL: DELETE SITE */}
       <Modal

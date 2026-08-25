@@ -9,9 +9,10 @@ import "@puckeditor/core/dist/index.css";
 interface PuckRenderClientProps {
   data: Data;
   layoutId?: string;
+  themeOverrides?: any;
 }
 
-export default function PuckRenderClient({ data, layoutId }: PuckRenderClientProps) {
+export default function PuckRenderClient({ data, layoutId, themeOverrides }: PuckRenderClientProps) {
   if (!data || !data.content) {
     return (
       <div className="min-h-screen flex items-center justify-center p-4 bg-gray-50 text-gray-500 text-sm">
@@ -92,6 +93,34 @@ export default function PuckRenderClient({ data, layoutId }: PuckRenderClientPro
           background-color: var(--white-clean) !important;
           color: var(--text-dark) !important;
         }
+        ${themeOverrides?.primary ? `
+          :root, .puck-site-render, .public-page {
+            --color-sage: ${themeOverrides.primary} !important;
+            --primary-gold: ${themeOverrides.primary} !important;
+            --primary-orange: ${themeOverrides.primary} !important;
+            --ip-primary: ${themeOverrides.primary} !important;
+          }
+          .btn-primary, .btn-hero-cta, .btn-book-consult, .btn-contact-us {
+            background-color: ${themeOverrides.primary} !important;
+            border-color: ${themeOverrides.primary} !important;
+          }
+        ` : ""}
+        ${themeOverrides?.secondary ? `
+          :root, .puck-site-render, .public-page {
+            --color-terracotta: ${themeOverrides.secondary} !important;
+            --primary-gold-light: ${themeOverrides.secondary} !important;
+            --primary-orange-light: ${themeOverrides.secondary} !important;
+            --color-sage-light: ${themeOverrides.secondary} !important;
+          }
+        ` : ""}
+        ${themeOverrides?.background ? `
+          :root, .puck-site-render, .public-page, body {
+            --color-bg: ${themeOverrides.background} !important;
+            --bg-cream: ${themeOverrides.background} !important;
+            --gray-bg: ${themeOverrides.background} !important;
+            background-color: ${themeOverrides.background} !important;
+          }
+        ` : ""}
       `}</style>
       <div className={`puck-site-render public-page min-h-screen bg-white ${layoutId}-theme`}>
         <Render config={config} data={hydratedData} />

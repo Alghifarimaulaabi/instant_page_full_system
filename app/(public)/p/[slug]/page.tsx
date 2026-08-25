@@ -29,6 +29,7 @@ const getPublicSiteBySlug = async (slug: string) => {
         suspendedReason: true,
         themeId: true,
         layoutId: true,
+        themeOverrides: true,
         publishedData: true,
         publishedAt: true,
         updatedAt: true,
@@ -52,6 +53,7 @@ const getPublicSiteBySlug = async (slug: string) => {
           suspendedReason: true,
           themeId: true,
           layoutId: true,
+          themeOverrides: true,
           publishedData: true,
           publishedAt: true,
           updatedAt: true,
@@ -186,7 +188,7 @@ export default async function PublicSlugPage({ params }: PublicPageProps) {
   return (
     <>
       <link rel="stylesheet" href={themeCssHref} precedence="high" />
-      <PuckRenderClient data={publishedData} layoutId={layoutId} />
+      <PuckRenderClient data={publishedData} layoutId={layoutId} themeOverrides={site.themeOverrides} />
       <GlobalLeadModal siteId={site.id} />
       <SiteAnalyticsTracker siteId={site.id} />
     </>

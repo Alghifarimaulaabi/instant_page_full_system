@@ -14,6 +14,7 @@ interface Site {
   businessTypeId: string;
   layoutId: string;
   themeId: string;
+  themeOverrides?: any;
   draftData: any;
   updatedAt: string;
   seoTitle?: string | null;
@@ -117,6 +118,7 @@ export default function EditorPage({
       status={site.status}
       slug={site.slug}
       layoutId={site.layoutId}
+      themeOverrides={site.themeOverrides}
       seoTitle={site.seoTitle}
       seoDescription={site.seoDescription}
       seoKeywords={site.seoKeywords}
