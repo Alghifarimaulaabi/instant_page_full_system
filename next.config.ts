@@ -1,4 +1,4 @@
-﻿import type { NextConfig } from "next";
+import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
 const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
@@ -20,7 +20,23 @@ const nextConfig: NextConfig = {
     "minio",
     "midtrans-client",
     "sharp",
+    "geoip-lite",   // Load MaxMind DB ke memori — tidak bisa di-bundle webpack
+    "ua-parser-js", // ESM-only di versi baru, biarkan runtime resolve
   ],
+
+  // ─── Webpack Externals ────────────────────────────────────────────────────
+  // geoip-lite mencoba membaca file .mmdb dari disk saat di-import.
+  // Di Vercel serverless, file ini tidak ada. Kita tandai sebagai optional
+  // agar build tidak crash — runtime fallback ke x-vercel-ip-* headers.
+  webpack: (config, { isServer }) => {
+    if (isServer) {
+      config.externals = [
+        ...(Array.isArray(config.externals) ? config.externals : []),
+        "geoip-lite",
+      ];
+    }
+    return config;
+  },
 
   // ─── Image Optimization ───────────────────────────────────────────────────
   images: {

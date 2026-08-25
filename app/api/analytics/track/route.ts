@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import crypto from "crypto";
 import { prisma } from "@/lib/prisma";
+import { recordAnalyticsEvent } from "@/lib/services/analytics/analytics-service";
 
 // List of known bot / crawler keywords in user agent
 const BOT_PATTERNS = [
@@ -62,7 +62,17 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: false, reason: "invalid_json" }, { status: 200 });
     }
 
-    const { siteId } = body;
+    const {
+      siteId,
+      path,
+      referrer,
+      utmSource,
+      utmMedium,
+      utmCampaign,
+      utmTerm,
+      utmContent,
+    } = body;
+
     if (!siteId || typeof siteId !== "string") {
       return NextResponse.json({ success: false, reason: "missing_site_id" }, { status: 200 });
     }
@@ -88,50 +98,18 @@ export async function POST(req: NextRequest) {
       ? forwardedFor.split(",")[0].trim()
       : req.headers.get("x-real-ip") || req.headers.get("cf-connecting-ip") || "127.0.0.1";
 
-    // Build privacy-friendly daily salt hash
-    const today = new Date();
-    const todayDateStr = today.toISOString().slice(0, 10); // YYYY-MM-DD
-    const todayMidnight = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate()));
-
-    const salt = process.env.AUTH_SECRET || "instan-analytics-salt";
-    const visitorHash = crypto
-      .createHash("sha256")
-      .update(`${todayDateStr}:${siteId}:${ip}:${userAgent}:${salt}`)
-      .digest("hex");
-
-    // Check / record unique daily visitor
-    let isNewVisitor = false;
-    try {
-      await prisma.siteVisitorLog.create({
-        data: {
-          siteId,
-          visitorHash,
-        },
-      });
-      isNewVisitor = true;
-    } catch {
-      // Duplicate constraint violation means visitor already visited today
-      isNewVisitor = false;
-    }
-
-    // Atomic rollup in SiteAnalyticsDaily
-    await prisma.siteAnalyticsDaily.upsert({
-      where: {
-        siteId_date: {
-          siteId,
-          date: todayMidnight,
-        },
-      },
-      create: {
-        siteId,
-        date: todayMidnight,
-        views: 1,
-        visitors: isNewVisitor ? 1 : 0,
-      },
-      update: {
-        views: { increment: 1 },
-        ...(isNewVisitor ? { visitors: { increment: 1 } } : {}),
-      },
+    const { isNewVisitor } = await recordAnalyticsEvent({
+      siteId,
+      path,
+      referrer,
+      utmSource,
+      utmMedium,
+      utmCampaign,
+      utmTerm,
+      utmContent,
+      ip,
+      userAgent,
+      headers: req.headers,
     });
 
     return NextResponse.json(

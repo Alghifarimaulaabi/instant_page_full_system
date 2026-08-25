@@ -160,6 +160,14 @@ const getSourceIcon = (key: string) => {
       return <MessageCircle className="w-3.5 h-3.5 text-emerald-600" />;
     case "tiktok":
       return <Video className="w-3.5 h-3.5 text-purple-500" />;
+    case "facebook":
+      return <Share2 className="w-3.5 h-3.5 text-blue-600" />;
+    case "youtube":
+      return <Video className="w-3.5 h-3.5 text-red-500" />;
+    case "twitter":
+      return <Share2 className="w-3.5 h-3.5 text-sky-500" />;
+    case "linkedin":
+      return <Share2 className="w-3.5 h-3.5 text-sky-700" />;
     default:
       return <Share2 className="w-3.5 h-3.5 text-slate-500" />;
   }
@@ -680,36 +688,42 @@ export default function SiteInsightsPage({ params }: { params: Promise<{ id: str
                   <p className="text-xs text-[var(--muted)] mt-0.5">{t("trafficSourcesSubtitle")}</p>
                 </div>
 
-                <div className="space-y-3.5">
-                  {data.trafficSources.map((source) => (
-                    <div key={source.key} className="space-y-1.5">
-                      <div className="flex items-center justify-between text-xs">
-                        <div className="flex items-center gap-2">
-                          <div className="p-1 rounded-md bg-[var(--surface-soft)] border border-[var(--line)] shrink-0">
-                            {getSourceIcon(source.key)}
+                {data.trafficSources.length === 0 ? (
+                  <div className="py-8 text-center text-xs text-[var(--muted)]">
+                    Belum ada data sumber trafik untuk periode ini.
+                  </div>
+                ) : (
+                  <div className="space-y-3.5">
+                    {data.trafficSources.map((source) => (
+                      <div key={source.key} className="space-y-1.5">
+                        <div className="flex items-center justify-between text-xs">
+                          <div className="flex items-center gap-2">
+                            <div className="p-1 rounded-md bg-[var(--surface-soft)] border border-[var(--line)] shrink-0">
+                              {getSourceIcon(source.key)}
+                            </div>
+                            <span className="font-bold text-[var(--ink)]">{source.name}</span>
                           </div>
-                          <span className="font-bold text-[var(--ink)]">{source.name}</span>
+                          <div className="flex items-center gap-2 font-mono">
+                            <span className="text-[var(--muted)]">
+                              {source.visitors.toLocaleString(locale === "id" ? "id-ID" : "en-US")} user
+                            </span>
+                            <strong className="text-[var(--ink)]">{source.percentage}%</strong>
+                          </div>
                         </div>
-                        <div className="flex items-center gap-2 font-mono">
-                          <span className="text-[var(--muted)]">
-                            {source.visitors.toLocaleString(locale === "id" ? "id-ID" : "en-US")} user
-                          </span>
-                          <strong className="text-[var(--ink)]">{source.percentage}%</strong>
+                        {/* Meter bar */}
+                        <div className="w-full h-2 rounded-full bg-[var(--surface-soft)] overflow-hidden border border-[var(--line)]/50">
+                          <div
+                            className="h-full rounded-full transition-all duration-500"
+                            style={{
+                              width: `${Math.max(source.percentage, 1)}%`,
+                              backgroundColor: source.color,
+                            }}
+                          />
                         </div>
                       </div>
-                      {/* Meter bar */}
-                      <div className="w-full h-2 rounded-full bg-[var(--surface-soft)] overflow-hidden border border-[var(--line)]/50">
-                        <div
-                          className="h-full rounded-full transition-all duration-500"
-                          style={{
-                            width: `${Math.max(source.percentage, 1)}%`,
-                            backgroundColor: source.color,
-                          }}
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </div>
+                    ))}
+                  </div>
+                )}
               </div>
 
               {/* Geographic Regions Panel */}
@@ -722,34 +736,40 @@ export default function SiteInsightsPage({ params }: { params: Promise<{ id: str
                   <p className="text-xs text-[var(--muted)] mt-0.5">{t("regionsSubtitle")}</p>
                 </div>
 
-                <div className="space-y-3">
-                  {data.regions.map((region, idx) => (
-                    <div key={`region-${idx}`} className="space-y-1.5">
-                      <div className="flex items-center justify-between text-xs">
-                        <div className="flex items-center gap-2 min-w-0">
-                          <span className="w-4 text-[10px] font-bold text-[var(--muted)]">#{idx + 1}</span>
-                          <span className="font-bold text-[var(--ink)] truncate">{region.name}</span>
+                {data.regions.length === 0 ? (
+                  <div className="py-8 text-center text-xs text-[var(--muted)]">
+                    Belum ada data lokasi untuk periode ini.
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {data.regions.map((region, idx) => (
+                      <div key={`region-${idx}`} className="space-y-1.5">
+                        <div className="flex items-center justify-between text-xs">
+                          <div className="flex items-center gap-2 min-w-0">
+                            <span className="w-4 text-[10px] font-bold text-[var(--muted)]">#{idx + 1}</span>
+                            <span className="font-bold text-[var(--ink)] truncate">{region.name}</span>
+                          </div>
+                          <div className="flex items-center gap-2 font-mono shrink-0">
+                            <span className="text-[var(--muted)]">
+                              {region.visitors.toLocaleString(locale === "id" ? "id-ID" : "en-US")} user
+                            </span>
+                            <strong className="text-[var(--ink)]">{region.percentage}%</strong>
+                          </div>
                         </div>
-                        <div className="flex items-center gap-2 font-mono shrink-0">
-                          <span className="text-[var(--muted)]">
-                            {region.visitors.toLocaleString(locale === "id" ? "id-ID" : "en-US")} user
-                          </span>
-                          <strong className="text-[var(--ink)]">{region.percentage}%</strong>
+                        {/* Meter bar */}
+                        <div className="w-full h-2 rounded-full bg-[var(--surface-soft)] overflow-hidden border border-[var(--line)]/50">
+                          <div
+                            className="h-full rounded-full transition-all duration-500"
+                            style={{
+                              width: `${Math.max(region.percentage, 1)}%`,
+                              backgroundColor: region.color,
+                            }}
+                          />
                         </div>
                       </div>
-                      {/* Meter bar */}
-                      <div className="w-full h-2 rounded-full bg-[var(--surface-soft)] overflow-hidden border border-[var(--line)]/50">
-                        <div
-                          className="h-full rounded-full transition-all duration-500"
-                          style={{
-                            width: `${Math.max(region.percentage, 1)}%`,
-                            backgroundColor: region.color,
-                          }}
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </div>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
 

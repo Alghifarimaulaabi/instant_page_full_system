@@ -91,6 +91,7 @@ model Site {
   customDomain    CustomDomain?
   analytics       SiteAnalyticsDaily[]
   visitorLogs     SiteVisitorLog[]
+  events          SiteAnalyticsEvent[]
 
   @@index([userId])
   @@index([updatedAt])
@@ -120,6 +121,38 @@ model SiteVisitorLog {
 
   @@unique([siteId, visitorHash])
   @@index([siteId, createdAt])
+}
+
+model SiteAnalyticsEvent {
+  id           String   @id @default(uuid()) @db.Uuid
+  siteId       String   @db.Uuid
+  visitorHash  String
+  eventType    String   @default("pageview") // pageview, click, lead, etc.
+  path         String?
+  referrer     String?
+  source       String   @default("direct") // google, direct, instagram, tiktok, whatsapp, facebook, youtube, twitter, other, etc.
+  sourceDomain String?
+  utmSource    String?
+  utmMedium    String?
+  utmCampaign  String?
+  utmTerm      String?
+  utmContent   String?
+  deviceType   String   @default("desktop") // mobile, desktop, tablet
+  browser      String?
+  os           String?
+  country      String?
+  countryName  String?
+  region       String?
+  city         String?
+  createdAt    DateTime @default(now())
+  site         Site     @relation(fields: [siteId], references: [id], onDelete: Cascade)
+
+  @@index([siteId])
+  @@index([siteId, createdAt])
+  @@index([siteId, source, createdAt])
+  @@index([siteId, deviceType, createdAt])
+  @@index([siteId, country, createdAt])
+  @@index([siteId, eventType, createdAt])
 }
 
 model Media {

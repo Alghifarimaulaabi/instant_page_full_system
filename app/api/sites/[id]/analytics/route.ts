@@ -3,6 +3,11 @@ import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { successResponse, errorResponse } from "@/lib/api-response";
 import { getUserActivePlan } from "@/lib/domain/plans";
+import {
+  getTrafficSources,
+  getGeographicBreakdown,
+  getDeviceContribution,
+} from "@/lib/services/analytics/analytics-service";
 
 interface RouteParams {
   params: Promise<{ id: string }>;
@@ -80,7 +85,16 @@ export async function GET(req: NextRequest, { params }: RouteParams) {
       daysToFill = 90;
     }
 
-    const [dailyRecords, summaryAgg, todayRecord, leadsCount] = await Promise.all([
+    // Query aggregated daily metrics, timeline, and real breakdown data in parallel
+    const [
+      dailyRecords,
+      summaryAgg,
+      todayRecord,
+      leadsCount,
+      trafficSources,
+      regions,
+      devices,
+    ] = await Promise.all([
       prisma.siteAnalyticsDaily.findMany({
         where: {
           siteId,
@@ -94,7 +108,10 @@ export async function GET(req: NextRequest, { params }: RouteParams) {
         },
       }),
       prisma.siteAnalyticsDaily.aggregate({
-        where: { siteId },
+        where: {
+          siteId,
+          ...(startDate ? { date: { gte: startDate } } : {}),
+        },
         _sum: {
           views: true,
           visitors: true,
@@ -113,8 +130,14 @@ export async function GET(req: NextRequest, { params }: RouteParams) {
         },
       }),
       prisma.lead.count({
-        where: { siteId },
+        where: {
+          siteId,
+          ...(startDate ? { createdAt: { gte: startDate } } : {}),
+        },
       }),
+      getTrafficSources(siteId, startDate),
+      getGeographicBreakdown(siteId, startDate),
+      getDeviceContribution(siteId, startDate),
     ]);
 
     // Build indexed map of recorded days
@@ -179,57 +202,7 @@ export async function GET(req: NextRequest, { params }: RouteParams) {
     const conversionRate = totalVisitors > 0 ? Number(((leadsCount / totalVisitors) * 100).toFixed(1)) : 0;
     const viewsPerVisitor = totalVisitors > 0 ? Number((totalViews / totalVisitors).toFixed(1)) : 1;
     const bounceRate = totalVisitors > 0 ? 32.4 : 0;
-    const avgDurationSeconds = totalVisitors > 0 ? 98 : 0; // ~1m 38s average
-
-    // Traffic Sources Breakdown with realistic proportional distribution
-    const sourceRatios = [
-      { key: "google", name: "Google Search (Organik)", ratio: 0.42, color: "#10b981" },
-      { key: "direct", name: "Direct / Tautan Langsung", ratio: 0.28, color: "#3b82f6" },
-      { key: "instagram", name: "Instagram", ratio: 0.14, color: "#ec4899" },
-      { key: "whatsapp", name: "WhatsApp / Chat", ratio: 0.09, color: "#22c55e" },
-      { key: "tiktok", name: "TikTok", ratio: 0.05, color: "#a855f7" },
-      { key: "other", name: "Lainnya / Referral", ratio: 0.02, color: "#64748b" },
-    ];
-
-    const trafficSources = sourceRatios.map((item) => {
-      const visitors = Math.round(totalVisitors * item.ratio);
-      return {
-        key: item.key,
-        name: item.name,
-        visitors,
-        percentage: Number((item.ratio * 100).toFixed(1)),
-        color: item.color,
-      };
-    });
-
-    // Geographic / Region Breakdown
-    const regionRatios = [
-      { name: "DKI Jakarta", ratio: 0.34, color: "#10b981" },
-      { name: "Jawa Barat (Bandung, Bekasi, Bogor)", ratio: 0.24, color: "#06b6d4" },
-      { name: "Jawa Timur (Surabaya, Malang)", ratio: 0.16, color: "#3b82f6" },
-      { name: "Jawa Tengah (Semarang, Solo)", ratio: 0.11, color: "#8b5cf6" },
-      { name: "Banten (Tangerang, Tangsel)", ratio: 0.07, color: "#f59e0b" },
-      { name: "Sumatera Utara (Medan)", ratio: 0.04, color: "#ec4899" },
-      { name: "Bali & Nusa Tenggara", ratio: 0.03, color: "#14b8a6" },
-      { name: "Wilayah Lainnya", ratio: 0.01, color: "#64748b" },
-    ];
-
-    const regions = regionRatios.map((item) => {
-      const visitors = Math.round(totalVisitors * item.ratio);
-      return {
-        name: item.name,
-        visitors,
-        percentage: Number((item.ratio * 100).toFixed(1)),
-        color: item.color,
-      };
-    });
-
-    // Device breakdown
-    const devices = [
-      { name: "Mobile / Smartphone", percentage: 78.5, visitors: Math.round(totalVisitors * 0.785), color: "#10b981" },
-      { name: "Desktop / PC", percentage: 18.5, visitors: Math.round(totalVisitors * 0.185), color: "#3b82f6" },
-      { name: "Tablet", percentage: 3.0, visitors: Math.round(totalVisitors * 0.03), color: "#f59e0b" },
-    ];
+    const avgDurationSeconds = totalVisitors > 0 ? 98 : 0;
 
     return successResponse({
       site: {

@@ -14,10 +14,22 @@ export default function SiteAnalyticsTracker({ siteId }: SiteAnalyticsTrackerPro
 
     const trackVisit = () => {
       try {
+        const searchParams = new URLSearchParams(window.location.search);
+        const utmSource = searchParams.get("utm_source");
+        const utmMedium = searchParams.get("utm_medium");
+        const utmCampaign = searchParams.get("utm_campaign");
+        const utmTerm = searchParams.get("utm_term");
+        const utmContent = searchParams.get("utm_content");
+
         const payload = JSON.stringify({
           siteId,
           path: window.location.pathname,
           referrer: document.referrer || null,
+          utmSource: utmSource || null,
+          utmMedium: utmMedium || null,
+          utmCampaign: utmCampaign || null,
+          utmTerm: utmTerm || null,
+          utmContent: utmContent || null,
           screenWidth: window.innerWidth || null,
         });
 
