@@ -27,7 +27,17 @@ export function ImageUploadField({
   id,
   readOnly,
 }: ImageUploadFieldProps) {
-  const { siteId } = useEditorContext();
+  const { siteId: ctxSiteId } = useEditorContext();
+
+  const getSiteId = () => {
+    if (ctxSiteId) return ctxSiteId;
+    if (typeof window !== "undefined") {
+      const match = window.location.pathname.match(/\/editor\/([^\/]+)/);
+      if (match) return match[1];
+    }
+    return "";
+  };
+
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
   const [urlInput, setUrlInput] = useState(value || "");
@@ -40,28 +50,32 @@ export function ImageUploadField({
       setUploading(true);
       setError(null);
       try {
+        const siteId = getSiteId();
         const form = new FormData();
         form.append("file", file);
         if (siteId) form.append("siteId", siteId);
 
         const res = await fetch("/api/uploads", { method: "POST", body: form });
-        const json = await res.json();
+        const json = await res.json().catch(() => null);
 
-        if (!res.ok || !json.success) {
-          setError(json.error?.message || "Upload gagal");
+        if (!res.ok || !json?.success) {
+          const errMsg =
+            json?.error?.message ||
+            `Upload gagal (Status ${res.status}: ${res.statusText || "Server error"})`;
+          setError(errMsg);
           return;
         }
 
         const newUrl: string = json.data.url;
         setUrlInput(newUrl);
         onChange(newUrl);
-      } catch (err) {
-        setError("Terjadi kesalahan saat upload.");
+      } catch (err: any) {
+        setError(`Terjadi kesalahan saat upload: ${err?.message || "Koneksi terputus"}`);
       } finally {
         setUploading(false);
       }
     },
-    [siteId, uploading, onChange]
+    [ctxSiteId, uploading, onChange]
   );
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -80,7 +94,7 @@ export function ImageUploadField({
       <input
         ref={fileInputRef}
         type="file"
-        accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml"
+        accept="image/png,image/jpeg,image/jpg,image/webp,image/gif,image/svg+xml"
         style={{ display: "none" }}
         onChange={handleFileChange}
         disabled={readOnly}

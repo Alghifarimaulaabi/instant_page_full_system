@@ -40,7 +40,7 @@ function updateContentItem(
       if (arrayPropName !== undefined && arrayIndex !== undefined) {
         // Update a value inside a nested array prop
         const arr: any[] = [...(item.props?.[arrayPropName] ?? [])];
-        arr[arrayIndex] = { ...arr[arrayIndex], [propName]: newValue };
+        arr[arrayIndex] = { ...(arr[arrayIndex] || {}), [propName]: newValue };
         return {
           ...item,
           props: { ...(item.props || {}), [arrayPropName]: arr },
@@ -52,7 +52,7 @@ function updateContentItem(
       };
     }
 
-    // Recurse into nested zones
+    // Recurse into nested zones or child props
     if (item.props) {
       let propsCopy = { ...item.props };
       let changed = false;
@@ -77,6 +77,32 @@ function updateContentItem(
 
     return item;
   });
+}
+
+function updateZones(
+  zones: Record<string, any[]> | undefined,
+  targetId: string,
+  propName: string,
+  newValue: string,
+  arrayPropName?: string,
+  arrayIndex?: number
+) {
+  if (!zones) return zones;
+  const newZones: Record<string, any[]> = {};
+  let changed = false;
+  for (const zoneKey of Object.keys(zones)) {
+    const updated = updateContentItem(
+      zones[zoneKey],
+      targetId,
+      propName,
+      newValue,
+      arrayPropName,
+      arrayIndex
+    );
+    newZones[zoneKey] = updated;
+    if (updated !== zones[zoneKey]) changed = true;
+  }
+  return changed ? newZones : zones;
 }
 
 // ─── component ───────────────────────────────────────────────────────────────
@@ -109,7 +135,17 @@ export function InlineImage({
   }
 
   const isEditing = Boolean(puck?.appState);
-  const { siteId } = useEditorContext();
+  const { siteId: ctxSiteId } = useEditorContext();
+
+  // Robust siteId resolution from context or URL path (/editor/[id])
+  const getSiteId = () => {
+    if (ctxSiteId) return ctxSiteId;
+    if (typeof window !== "undefined") {
+      const match = window.location.pathname.match(/\/editor\/([^\/]+)/);
+      if (match) return match[1];
+    }
+    return "";
+  };
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
@@ -127,15 +163,19 @@ export function InlineImage({
       if (!file || uploading) return;
       setUploading(true);
       try {
+        const siteId = getSiteId();
         const form = new FormData();
         form.append("file", file);
         if (siteId) form.append("siteId", siteId);
 
         const res = await fetch("/api/uploads", { method: "POST", body: form });
-        const json = await res.json();
+        const json = await res.json().catch(() => null);
 
-        if (!res.ok || !json.success) {
-          alert(json.error?.message || "Upload gagal");
+        if (!res.ok || !json?.success) {
+          const errMsg =
+            json?.error?.message ||
+            `Upload gagal (Status ${res.status}: ${res.statusText || "Server error"})`;
+          alert(errMsg);
           return;
         }
 
@@ -145,6 +185,7 @@ export function InlineImage({
           puck.dispatch({
             type: "setData",
             data: (prevData: any) => {
+              if (!prevData) return prevData;
               const updatedContent = updateContentItem(
                 prevData.content || [],
                 targetId,
@@ -153,24 +194,40 @@ export function InlineImage({
                 arrayPropName,
                 arrayIndex
               );
-              return { ...prevData, content: updatedContent };
+              const updatedZones = updateZones(
+                prevData.zones,
+                targetId,
+                propName,
+                newUrl,
+                arrayPropName,
+                arrayIndex
+              );
+              return {
+                ...prevData,
+                content: updatedContent,
+                zones: updatedZones,
+              };
             },
           });
         }
-      } catch (err) {
+      } catch (err: any) {
         console.error("InlineImage upload error:", err);
-        alert("Terjadi kesalahan saat upload.");
+        alert(`Terjadi kesalahan saat upload: ${err?.message || "Koneksi terputus"}`);
       } finally {
         setUploading(false);
       }
     },
-    [siteId, targetId, propName, arrayPropName, arrayIndex, puck, uploading]
+    [targetId, propName, arrayPropName, arrayIndex, puck, uploading, ctxSiteId]
   );
 
-  const handleClick = useCallback(() => {
-    if (!isEditing) return;
-    fileInputRef.current?.click();
-  }, [isEditing]);
+  const handleClick = useCallback(
+    (e: React.MouseEvent) => {
+      if (!isEditing) return;
+      e.stopPropagation();
+      fileInputRef.current?.click();
+    },
+    [isEditing]
+  );
 
   const handleFileChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -184,6 +241,7 @@ export function InlineImage({
   const handleDrop = useCallback(
     (e: React.DragEvent) => {
       e.preventDefault();
+      e.stopPropagation();
       setDragging(false);
       const file = e.dataTransfer.files?.[0];
       if (file) doUpload(file);
@@ -193,10 +251,15 @@ export function InlineImage({
 
   const handleDragOver = (e: React.DragEvent) => {
     e.preventDefault();
+    e.stopPropagation();
     if (isEditing) setDragging(true);
   };
 
-  const handleDragLeave = () => setDragging(false);
+  const handleDragLeave = (e: React.DragEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setDragging(false);
+  };
 
   if (!isEditing) {
     return (
@@ -219,6 +282,7 @@ export function InlineImage({
         cursor: "pointer",
         outline: dragging ? "2px dashed #3b82f6" : undefined,
         borderRadius: style?.borderRadius || 0,
+        maxWidth: "100%",
       }}
       onClick={handleClick}
       onDrop={handleDrop}
@@ -229,7 +293,7 @@ export function InlineImage({
       <input
         ref={fileInputRef}
         type="file"
-        accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml"
+        accept="image/png,image/jpeg,image/jpg,image/webp,image/gif,image/svg+xml"
         style={{ display: "none" }}
         onChange={handleFileChange}
       />
@@ -272,7 +336,7 @@ export function InlineImage({
               alignItems: "center",
               gap: 4,
               opacity: 0,
-              background: "rgba(0,0,0,0.55)",
+              background: "rgba(0,0,0,0.65)",
               color: "#fff",
               padding: "8px 14px",
               borderRadius: 10,
@@ -311,22 +375,28 @@ export function InlineImage({
             position: "absolute",
             inset: 0,
             display: "flex",
+            flexDirection: "column",
             alignItems: "center",
             justifyContent: "center",
-            background: "rgba(0,0,0,0.4)",
+            background: "rgba(0,0,0,0.5)",
             borderRadius: style?.borderRadius || 0,
+            gap: 8,
+            color: "#fff",
+            fontSize: 12,
+            fontWeight: 600,
           }}
         >
           <div
             style={{
-              width: 32,
-              height: 32,
+              width: 28,
+              height: 28,
               border: "3px solid rgba(255,255,255,0.4)",
               borderTopColor: "#fff",
               borderRadius: "50%",
               animation: "spin .7s linear infinite",
             }}
           />
+          <span>Mengunggah...</span>
         </div>
       )}
 
