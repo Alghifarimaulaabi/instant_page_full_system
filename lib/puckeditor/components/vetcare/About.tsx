@@ -2,6 +2,7 @@
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
+import { InlineText } from "../../../InlineText";
 
 // ==========================================================================
 // AboutSection — section badge + heading, two overlay image cards (left:
@@ -97,9 +98,9 @@ export const aboutComponents: Config["components"] = {
       stats = [],
     }: any) => (
       <section className="about-section container" id="about">
-        <div className="section-badge">{badge}</div>
+        <InlineText id={componentId} propName="badge" value={badge} tag="div" className="section-badge" />
         <h2 className="section-heading">
-          <span>{headingMain}</span> <span className="muted-text">{headingMuted}</span>
+          <InlineText id={componentId} propName="headingMain" value={headingMain} tag="span" /> <InlineText id={componentId} propName="headingMuted" value={headingMuted} tag="span" className="muted-text" />
         </h2>
 
         <div className="about-grid">
@@ -119,13 +120,13 @@ export const aboutComponents: Config["components"] = {
                     </li>
                   ))}
                 </ul>
-                <p className="overlay-desc-text">{leftOverlayDesc}</p>
+                <InlineText id={componentId} propName="leftOverlayDesc" value={leftOverlayDesc} tag="p" className="overlay-desc-text" multiline />
               </div>
 
               <div className="overlay-bottom">
-                <h3 className="overlay-heading">{leftOverlayHeading}</h3>
+                <InlineText id={componentId} propName="leftOverlayHeading" value={leftOverlayHeading} tag="h3" className="overlay-heading" />
                 <a className="btn-primary-orange overlay-cta open-booking-modal" href={leftCtaHref}>
-                  {leftCtaLabel}
+                  <InlineText id={componentId} propName="leftCtaLabel" value={leftCtaLabel} tag="span" />
                 </a>
               </div>
             </div>
@@ -135,7 +136,7 @@ export const aboutComponents: Config["components"] = {
             <img loading="lazy" decoding="async" src={rightImageUrl} alt="About VetCare" className="about-full-img" />
             <div className="about-card-overlay">
               <div className="overlay-bottom-right">
-                <p className="overlay-desc-text">{rightOverlayDesc}</p>
+                <InlineText id={componentId} propName="rightOverlayDesc" value={rightOverlayDesc} tag="p" className="overlay-desc-text" multiline />
               </div>
             </div>
           </div>

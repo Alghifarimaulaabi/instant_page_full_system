@@ -1,7 +1,8 @@
-// @ts-nocheck
+﻿// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
+import { InlineText } from "../../../InlineText";
 
 // ==========================================================================
 // FooterBar — logo + a repeatable grid of info items (address, hours,
@@ -86,51 +87,53 @@ export const footerComponents: Config["components"] = {
         { icon: "phone", label: "Call Us:", value: "+62 3213 2313 09", href: "tel:+623213231309" },
       ],
     },
-    render: ({ logoTextDark, logoTextHighlight, infoItems = [] }: any) => (
-      <footer className="footer-bar" id="footer">
-        <div className="footer-container">
-          <div className="footer-logo-col">
-            <a href="#" className="logo">
-              <svg className="logo-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                <ellipse cx="12" cy="17" rx="5.5" ry="4.5" />
-                <ellipse cx="5.2" cy="10.5" rx="2.1" ry="2.7" transform="rotate(-25 5.2 10.5)" />
-                <ellipse cx="9.7" cy="6.3" rx="2.1" ry="2.8" transform="rotate(-8 9.7 6.3)" />
-                <ellipse cx="14.3" cy="6.3" rx="2.1" ry="2.8" transform="rotate(8 14.3 6.3)" />
-                <ellipse cx="18.8" cy="10.5" rx="2.1" ry="2.7" transform="rotate(25 18.8 10.5)" />
-              </svg>
-              <span className="logo-text">
-                {logoTextDark}
-                <span className="logo-highlight">{logoTextHighlight}</span>
-              </span>
-            </a>
-          </div>
+    render: ({ logoTextDark, logoTextHighlight, infoItems = [], puck, id }: any) => {
+      const componentId = id || puck?.id;
+      return (
+        <footer className="footer-bar" id="footer">
+          <div className="footer-container">
+            <div className="footer-logo-col">
+              <a href="#" className="logo">
+                <svg className="logo-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                  <ellipse cx="12" cy="17" rx="5.5" ry="4.5" />
+                  <ellipse cx="5.2" cy="10.5" rx="2.1" ry="2.7" transform="rotate(-25 5.2 10.5)" />
+                  <ellipse cx="9.7" cy="6.3" rx="2.1" ry="2.8" transform="rotate(-8 9.7 6.3)" />
+                  <ellipse cx="14.3" cy="6.3" rx="2.1" ry="2.8" transform="rotate(8 14.3 6.3)" />
+                  <ellipse cx="18.8" cy="10.5" rx="2.1" ry="2.7" transform="rotate(25 18.8 10.5)" />
+                </svg>
+                <span className="logo-text">
+                  <InlineText id={componentId} propName="logoTextDark" value={logoTextDark} tag="span" />
+                  <InlineText id={componentId} propName="logoTextHighlight" value={logoTextHighlight} tag="span" className="logo-highlight" />
+                </span>
+              </a>
+            </div>
 
-          <div className="footer-info-grid">
-            {infoItems.map((item, i) => {
-              const valueNode = item.value.split("\n").map((line, li, arr) => (
-                <React.Fragment key={li}>
-                  {line}
-                  {li < arr.length - 1 && <br />}
-                </React.Fragment>
-              ));
-              const content = (
-                <p>
-                  {item.label && <strong>{item.label}</strong>}
-                  {item.label && <br />}
-                  {item.href ? <a href={item.href}>{valueNode}</a> : valueNode}
-                </p>
-              );
-              return (
-                <div className="info-item" key={i}>
-                  <div className="info-icon">{icons[item.icon]}</div>
-                  <div className="info-text">{content}</div>
-                </div>
-              );
-            })}
+            <div className="footer-info-grid">
+              {infoItems.map((item, i) => {
+                const valueNode = item.value.split("\n").map((line, li, arr) => (
+                  <React.Fragment key={li}>
+                    {line}
+                    {li < arr.length - 1 && <br />}
+                  </React.Fragment>
+                ));
+                const content = (
+                  <p>
+                    {item.label && <strong>{item.label}</strong>}
+                    {item.label && <br />}
+                    {item.href ? <a href={item.href}>{valueNode}</a> : valueNode}
+                  </p>
+                );
+                return (
+                  <div className="info-item" key={i}>
+                    <div className="info-icon">{icons[item.icon]}</div>
+                    <div className="info-text">{content}</div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
-        </div>
-      </footer>
-    ),
+        </footer>
+      );
+    },
   },
 };
-

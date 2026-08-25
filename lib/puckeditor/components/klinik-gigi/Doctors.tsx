@@ -2,6 +2,7 @@
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
+import { InlineText } from "../../../InlineText";
 
 type Doctor = {
   name: string;
@@ -42,14 +43,16 @@ export const doctorsComponents: Config["components"] = {
       subheading: "Berpengalaman, bersertifikat, dan berdedikasi untuk kesehatan gigi Anda.",
       doctors:    defaultDoctors,
     },
-    render: ({ heading, subheading, doctors }: KlinikGigiDoctorsProps) => (
+    render: ({ heading, subheading, doctors, puck, id }: any) => {
+      const componentId = id || puck?.id;
+      return (
       <section style={{
         padding: "80px 60px", backgroundColor: "#f0fdf4",
         fontFamily: "'Plus Jakarta Sans', sans-serif",
       }}>
         <div style={{ textAlign: "center", marginBottom: "56px" }}>
-          <h2 style={{ fontSize: "40px", fontWeight: 800, color: "#1f2937", margin: "0 0 12px" }}>{heading}</h2>
-          <p style={{ fontSize: "16px", color: "#6b7280", maxWidth: "560px", margin: "0 auto" }}>{subheading}</p>
+          <h2 style={{ fontSize: "40px", fontWeight: 800, color: "#1f2937", margin: "0 0 12px" }}><InlineText id={componentId} propName="heading" value={heading} tag="span" /></h2>
+          <p style={{ fontSize: "16px", color: "#6b7280", maxWidth: "560px", margin: "0 auto" }}><InlineText id={componentId} propName="subheading" value={subheading} tag="span" multiline /></p>
         </div>
         <div style={{
           display: "grid",
@@ -70,6 +73,7 @@ export const doctorsComponents: Config["components"] = {
           ))}
         </div>
       </section>
-    ),
+      );
+    },
   },
 };

@@ -1,7 +1,8 @@
-// @ts-nocheck
+﻿// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
+import { InlineText } from "../../../InlineText";
 
 // ==========================================================================
 // DoctorsGrid — section badge + heading, grid of doctor/service cards.
@@ -63,26 +64,28 @@ export const doctorsComponents: Config["components"] = {
         },
       ],
     },
-    render: ({ badge, headingMain, headingMuted, doctors = [] }: any) => (
-      <section className="doctors-section container" id="service">
-        <div className="section-badge">{badge}</div>
-        <h2 className="section-heading">
-          <span>{headingMain}</span> <span className="muted-text">{headingMuted}</span>
-        </h2>
+    render: ({ badge, headingMain, headingMuted, doctors = [], puck, id }: any) => {
+      const componentId = id || puck?.id;
+      return (
+        <section className="doctors-section container" id="service">
+          <InlineText id={componentId} propName="badge" value={badge} tag="div" className="section-badge" />
+          <h2 className="section-heading">
+            <InlineText id={componentId} propName="headingMain" value={headingMain} tag="span" /> <InlineText id={componentId} propName="headingMuted" value={headingMuted} tag="span" className="muted-text" />
+          </h2>
 
-        <div className="doctors-grid">
-          {doctors.map((d, i) => (
-            <div className="doctor-card" key={i}>
-              <div className="doctor-img-wrapper">
-                <img loading="lazy" decoding="async" src={d.imageUrl} alt={d.name} />
+          <div className="doctors-grid">
+            {doctors.map((d, i) => (
+              <div className="doctor-card" key={i}>
+                <div className="doctor-img-wrapper">
+                  <img loading="lazy" decoding="async" src={d.imageUrl} alt={d.name} />
+                </div>
+                <h3 className="doctor-name">{d.name}</h3>
+                <p className="doctor-desc">{d.description}</p>
               </div>
-              <h3 className="doctor-name">{d.name}</h3>
-              <p className="doctor-desc">{d.description}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-    ),
+            ))}
+          </div>
+        </section>
+      );
+    },
   },
 };
-

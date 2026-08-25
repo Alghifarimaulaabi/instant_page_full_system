@@ -2,6 +2,7 @@
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
+import { InlineText } from "../../../InlineText";
 
 // ==========================================================================
 // FooterBar — 5-column footer (brand, quick links, services, contact,
@@ -135,9 +136,9 @@ export const footerComponents: Config["components"] = {
                 <path d="M6 8A2 2 0 1 0 6 12 2 2 0 1 0 6 8Z" />
                 <path d="M18 8A2 2 0 1 0 18 12 2 2 0 1 0 18 8Z" />
               </svg>
-              <span>{logoText}</span>
+              <InlineText id={componentId} propName="logoText" value={logoText} tag="span" />
             </div>
-            <p className="footer-about-text">{aboutText}</p>
+            <InlineText id={componentId} propName="aboutText" value={aboutText} tag="p" className="footer-about-text" multiline />
             <div className="social-links">
               <a href={facebookHref} className="social-circle" aria-label="Facebook">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -250,7 +251,7 @@ export const footerComponents: Config["components"] = {
         </div>
 
         <div className="footer-copyright">
-          <p>{copyrightText}</p>
+          <InlineText id={componentId} propName="copyrightText" value={copyrightText} tag="p" multiline />
         </div>
       </footer>
     ),

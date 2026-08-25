@@ -1,7 +1,8 @@
-// @ts-nocheck
+﻿// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
+import { InlineText } from "../../../InlineText";
 
 // ==========================================================================
 // ServicesGrid — intro card + a repeatable grid of service cards
@@ -69,40 +70,44 @@ export const servicesComponents: Config["components"] = {
       introButtonLabel,
       introButtonHref,
       services = [],
-    }: any) => (
-      <section className="services-section" id="services">
-        <div className="section-container">
-          <div className="services-header">
-            <h2>
-              <span>{heading}</span>
-              <br />
-              <span className="highlight-green">{headingHighlight}</span>
-            </h2>
-          </div>
-
-          <div className="services-grid">
-            <div className="service-card service-card-intro">
-              <h3>{introTitle}</h3>
-              <p>{introDesc}</p>
-              <a className="btn btn-terracotta btn-book-now" href={introButtonHref}>
-                {introButtonLabel}
-              </a>
+      puck,
+      id,
+    }: any) => {
+      const componentId = id || puck?.id;
+      return (
+        <section className="services-section" id="services">
+          <div className="section-container">
+            <div className="services-header">
+              <h2>
+                <InlineText id={componentId} propName="heading" value={heading} tag="span" multiline />
+                <br />
+                <InlineText id={componentId} propName="headingHighlight" value={headingHighlight} tag="span" className="highlight-green" multiline />
+              </h2>
             </div>
 
-            {services.map((service, i) => (
-              <div className="service-card service-card-animal" key={i}>
-                <div className="service-card-info">
-                  <h3>{service.title}</h3>
-                </div>
-                <div className="service-card-img">
-                  <img loading="lazy" decoding="async" src={service.imageUrl} alt={service.title} />
-                </div>
+            <div className="services-grid">
+              <div className="service-card service-card-intro">
+                <InlineText id={componentId} propName="introTitle" value={introTitle} tag="h3" />
+                <InlineText id={componentId} propName="introDesc" value={introDesc} tag="p" multiline />
+                <a className="btn btn-terracotta btn-book-now" href={introButtonHref}>
+                  <InlineText id={componentId} propName="introButtonLabel" value={introButtonLabel} tag="span" />
+                </a>
               </div>
-            ))}
+
+              {services.map((service, i) => (
+                <div className="service-card service-card-animal" key={i}>
+                  <div className="service-card-info">
+                    <h3>{service.title}</h3>
+                  </div>
+                  <div className="service-card-img">
+                    <img loading="lazy" decoding="async" src={service.imageUrl} alt={service.title} />
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
-    ),
+        </section>
+      );
+    },
   },
 };
-

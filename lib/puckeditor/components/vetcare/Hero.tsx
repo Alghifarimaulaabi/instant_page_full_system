@@ -2,6 +2,7 @@
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
+import { InlineText } from "../../../InlineText";
 
 // ==========================================================================
 // HeroSlider — full-bleed background hero with rotating headline slides,
@@ -161,7 +162,7 @@ export const heroComponents: Config["components"] = {
 
               <div className="hero-cta-group">
                 <a className="btn-book-consult open-booking-modal" href={ctaHref}>
-                  <span>{ctaLabel}</span>
+                  <InlineText id={componentId} propName="ctaLabel" value={ctaLabel} tag="span" />
                   <span className="arrow-circle">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                       <line x1="5" y1="12" x2="19" y2="12" />
@@ -173,7 +174,7 @@ export const heroComponents: Config["components"] = {
             </div>
 
             <div className="hero-right">
-              <p className="hero-side-desc">{sideDescription}</p>
+              <InlineText id={componentId} propName="sideDescription" value={sideDescription} tag="p" className="hero-side-desc" multiline />
             </div>
           </div>
 

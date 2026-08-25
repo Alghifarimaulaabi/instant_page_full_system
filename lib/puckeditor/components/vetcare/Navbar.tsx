@@ -2,6 +2,7 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import type { Config } from "@puckeditor/core";
+import { InlineText } from "../../../InlineText";
 
 // ==========================================================================
 // Navbar — fixed glass-pill navbar with mobile burger toggle.
@@ -52,7 +53,8 @@ export const navbarComponents: Config["components"] = {
       contactLabel: "Contact Us",
       contactHref: "#contact",
     },
-    render: ({ logoText, navLinks = [], contactLabel, contactHref }: any) => {
+    render: ({ logoText, navLinks = [], contactLabel, contactHref, puck, id }: any) => {
+      const componentId = id || puck?.id;
       const [scrolled, setScrolled] = useState(false);
       const [navOpen, setNavOpen] = useState(false);
 
@@ -84,7 +86,7 @@ export const navbarComponents: Config["components"] = {
                 <path d="M20 14.5A2 2 0 1 0 20 18.5 2 2 0 1 0 20 14.5Z" />
                 <path d="M12 13c-3.5 0-6.5 2-6.5 5 0 1.5 1.5 2.5 3.5 2.5h6c2 0 3.5-1 3.5-2.5 0-3-3-5-6.5-5Z" />
               </svg>
-              <span>{logoText}</span>
+              <InlineText id={componentId} propName="logoText" value={logoText} tag="span" />
             </a>
 
             <div className="nav-divider" />
@@ -105,7 +107,7 @@ export const navbarComponents: Config["components"] = {
 
           <div className="nav-right-group">
             <a href={contactHref} className="btn-contact-us">
-              {contactLabel}
+              <InlineText id={componentId} propName="contactLabel" value={contactLabel} tag="span" />
             </a>
 
             <button

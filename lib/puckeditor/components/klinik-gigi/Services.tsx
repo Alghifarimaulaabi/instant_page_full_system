@@ -2,6 +2,7 @@
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
+import { InlineText } from "../../../InlineText";
 
 type ServiceItem = {
   icon: string;
@@ -45,15 +46,17 @@ export const servicesComponents: Config["components"] = {
       headingHighlight: "Profesional & Terpercaya",
       services: defaultServices,
     },
-    render: ({ heading, headingHighlight, services }: KlinikGigiServicesProps) => (
+    render: ({ heading, headingHighlight, services, puck, id }: any) => {
+      const componentId = id || puck?.id;
+      return (
       <section style={{
         padding: "80px 60px", backgroundColor: "#ffffff",
         fontFamily: "'Plus Jakarta Sans', sans-serif",
       }}>
         <div style={{ textAlign: "center", marginBottom: "60px" }}>
           <h2 style={{ fontSize: "40px", fontWeight: 800, color: "#1f2937", margin: 0 }}>
-            {heading}{" "}
-            <span style={{ color: "#10b981" }}>{headingHighlight}</span>
+            <InlineText id={componentId} propName="heading" value={heading} tag="span" />{" "}
+            <InlineText id={componentId} propName="headingHighlight" value={headingHighlight} tag="span" style={{ color: "#10b981" }} />
           </h2>
         </div>
         <div style={{
@@ -74,6 +77,7 @@ export const servicesComponents: Config["components"] = {
           ))}
         </div>
       </section>
-    ),
+      );
+    },
   },
 };

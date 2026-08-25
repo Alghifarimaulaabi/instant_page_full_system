@@ -1,7 +1,8 @@
-// @ts-nocheck
+﻿// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
+import { InlineText } from "../../../InlineText";
 
 // ==========================================================================
 // HeroSplit — split hero card: headline + subtitle + CTA on the left,
@@ -52,28 +53,32 @@ export const heroComponents: Config["components"] = {
       badgeText,
       imageUrl,
       imageAlt,
-    }: any) => (
-      <section className="hero-section" id="hero">
-        <div className="hero-card">
-          <div className="hero-content">
-            <h1 className="hero-title">
-              <span className="title-dark">{titleDark}</span>{" "}
-              <span className="title-light">{titleLight}</span>
-            </h1>
-            <p className="hero-subtitle">{subtitle}</p>
-            <a className="btn btn-terracotta btn-hero-cta" href={ctaHref}>
-              {ctaLabel}
-            </a>
-            <div className="hero-badge">
-              <p>{badgeText}</p>
+      puck,
+      id,
+    }: any) => {
+      const componentId = id || puck?.id;
+      return (
+        <section className="hero-section" id="hero">
+          <div className="hero-card">
+            <div className="hero-content">
+              <h1 className="hero-title">
+                <InlineText id={componentId} propName="titleDark" value={titleDark} tag="span" className="title-dark" />{" "}
+                <InlineText id={componentId} propName="titleLight" value={titleLight} tag="span" className="title-light" />
+              </h1>
+              <InlineText id={componentId} propName="subtitle" value={subtitle} tag="p" className="hero-subtitle" multiline />
+              <a className="btn btn-terracotta btn-hero-cta" href={ctaHref}>
+                <InlineText id={componentId} propName="ctaLabel" value={ctaLabel} tag="span" />
+              </a>
+              <div className="hero-badge">
+                <InlineText id={componentId} propName="badgeText" value={badgeText} tag="p" />
+              </div>
+            </div>
+            <div className="hero-image-container">
+              <img loading="lazy" decoding="async" src={imageUrl} alt={imageAlt} className="hero-cat-image" />
             </div>
           </div>
-          <div className="hero-image-container">
-            <img loading="lazy" decoding="async" src={imageUrl} alt={imageAlt} className="hero-cat-image" />
-          </div>
-        </div>
-      </section>
-    ),
+        </section>
+      );
+    },
   },
 };
-

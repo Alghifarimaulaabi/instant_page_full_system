@@ -2,6 +2,7 @@
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
+import { InlineText } from "../../../InlineText";
 
 export type KlinikGigiHeroProps = {
   badge: string;
@@ -40,7 +41,9 @@ export const heroComponents: Config["components"] = {
     render: ({
       badge, heading, headingHighlight, subtitle,
       ctaLabel, ctaHref, imageUrl, imageAlt,
-    }: KlinikGigiHeroProps) => (
+    puck, id }: any) => {
+      const componentId = id || puck?.id;
+      return (
       <section style={{
         display: "flex", alignItems: "center", justifyContent: "space-between",
         padding: "80px 60px", gap: "48px", backgroundColor: "#f0fdf4",
@@ -51,17 +54,17 @@ export const heroComponents: Config["components"] = {
             display: "inline-block", backgroundColor: "#d1fae5", color: "#065f46",
             borderRadius: "999px", padding: "4px 16px", fontSize: "13px",
             fontWeight: 600, marginBottom: "20px",
-          }}>{badge}</span>
+          }}><InlineText id={componentId} propName="badge" value={badge} tag="span" /></span>
           <h1 style={{ fontSize: "clamp(36px,5vw,56px)", fontWeight: 800, lineHeight: 1.15, color: "#1f2937", margin: "0 0 16px" }}>
-            {heading}{" "}
-            <span style={{ color: "#10b981" }}>{headingHighlight}</span>
+            <InlineText id={componentId} propName="heading" value={heading} tag="span" />{" "}
+            <InlineText id={componentId} propName="headingHighlight" value={headingHighlight} tag="span" style={{ color: "#10b981" }} />
           </h1>
-          <p style={{ fontSize: "17px", color: "#6b7280", lineHeight: 1.7, marginBottom: "32px" }}>{subtitle}</p>
+          <p style={{ fontSize: "17px", color: "#6b7280", lineHeight: 1.7, marginBottom: "32px" }}><InlineText id={componentId} propName="subtitle" value={subtitle} tag="span" multiline /></p>
           <a href={ctaHref} style={{
             display: "inline-block", backgroundColor: "#10b981", color: "#fff",
             padding: "14px 32px", borderRadius: "12px", fontWeight: 700,
             fontSize: "15px", textDecoration: "none",
-          }}>{ctaLabel}</a>
+          }}><InlineText id={componentId} propName="ctaLabel" value={ctaLabel} tag="span" /></a>
         </div>
         <div style={{ flex: 1, display: "flex", justifyContent: "center" }}>
           <img src={imageUrl} alt={imageAlt} style={{
@@ -70,6 +73,7 @@ export const heroComponents: Config["components"] = {
           }} />
         </div>
       </section>
-    ),
+      );
+    },
   },
 };

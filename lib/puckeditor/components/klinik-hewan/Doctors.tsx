@@ -1,7 +1,8 @@
-// @ts-nocheck
+﻿// @ts-nocheck
 "use client";
 import React, { useRef } from "react";
 import type { Config } from "@puckeditor/core";
+import { InlineText } from "../../../InlineText";
 
 // ==========================================================================
 // DoctorsSlider — heading + prev/next controls + a horizontally scrollable
@@ -49,8 +50,9 @@ export const doctorsComponents: Config["components"] = {
         { name: "Dr. Hana", description: "General practitioner covering wellness checkups and nutrition plans.", imageUrl: "/assets/dr_hana.png" },
       ],
     },
-    render: ({ heading, doctors = [] }: any) => {
+    render: ({ heading, doctors = [], puck, id }: any) => {
       const trackRef = useRef<HTMLDivElement>(null);
+      const componentId = id || puck?.id;
 
       const scrollByCard = (direction: 1 | -1) => {
         const track = trackRef.current;
@@ -64,7 +66,7 @@ export const doctorsComponents: Config["components"] = {
         <section className="professionals-section" id="professionals">
           <div className="professionals-container">
             <div className="professionals-header">
-              <h2>{heading}</h2>
+              <InlineText id={componentId} propName="heading" value={heading} tag="h2" />
               <div className="slider-controls">
                 <button className="slider-btn btn-prev" aria-label="Previous" onClick={() => scrollByCard(-1)}>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -100,4 +102,3 @@ export const doctorsComponents: Config["components"] = {
     },
   },
 };
-

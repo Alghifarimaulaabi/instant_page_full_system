@@ -1,7 +1,8 @@
-// @ts-nocheck
+﻿// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
+import { InlineText } from "../../../InlineText";
 
 // ==========================================================================
 // ReviewsSection — decorative side image + heading + a repeatable grid of
@@ -94,39 +95,41 @@ export const reviewsComponents: Config["components"] = {
         },
       ],
     },
-    render: ({ sideImageUrl, title, subtitle, reviews = [] }: any) => (
-      <section className="reviews-section" id="reviews">
-        <div className="reviews-wrapper">
-          <div className="reviews-dogs-container">
-            <img loading="lazy" decoding="async" src={sideImageUrl} alt="Reviews illustration" className="reviews-dogs-img" />
-          </div>
-          <div className="reviews-card-container">
-            <h2 className="reviews-title">{title}</h2>
-            <p className="reviews-subtitle">{subtitle}</p>
+    render: ({ sideImageUrl, title, subtitle, reviews = [], puck, id }: any) => {
+      const componentId = id || puck?.id;
+      return (
+        <section className="reviews-section" id="reviews">
+          <div className="reviews-wrapper">
+            <div className="reviews-dogs-container">
+              <img loading="lazy" decoding="async" src={sideImageUrl} alt="Reviews illustration" className="reviews-dogs-img" />
+            </div>
+            <div className="reviews-card-container">
+              <InlineText id={componentId} propName="title" value={title} tag="h2" className="reviews-title" />
+              <InlineText id={componentId} propName="subtitle" value={subtitle} tag="p" className="reviews-subtitle" multiline />
 
-            <div className="reviews-grid">
-              {reviews.map((review, i) => (
-                <div className="review-item-card" key={i}>
-                  <div className="stars">
-                    {Array.from({ length: review.rating }).map((_, s) => (
-                      <Star key={s} />
-                    ))}
-                  </div>
-                  <p className="review-text">{review.text}</p>
-                  <div className="reviewer-info">
-                    <img loading="lazy" decoding="async" src={review.avatarUrl} alt={review.name} className="reviewer-avatar" />
-                    <div className="reviewer-details">
-                      <h4>{review.name}</h4>
-                      <p>{review.role}</p>
+              <div className="reviews-grid">
+                {reviews.map((review, i) => (
+                  <div className="review-item-card" key={i}>
+                    <div className="stars">
+                      {Array.from({ length: review.rating }).map((_, s) => (
+                        <Star key={s} />
+                      ))}
+                    </div>
+                    <p className="review-text">{review.text}</p>
+                    <div className="reviewer-info">
+                      <img loading="lazy" decoding="async" src={review.avatarUrl} alt={review.name} className="reviewer-avatar" />
+                      <div className="reviewer-details">
+                        <h4>{review.name}</h4>
+                        <p>{review.role}</p>
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </div>
-        </div>
-      </section>
-    ),
+        </section>
+      );
+    },
   },
 };
-

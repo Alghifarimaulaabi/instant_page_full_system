@@ -1,7 +1,8 @@
-// @ts-nocheck
+﻿// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
+import { InlineText } from "../../../InlineText";
 
 // ==========================================================================
 // WhyUsList — sticky heading on the left, numbered list of reasons on the
@@ -60,26 +61,28 @@ export const whyUsComponents: Config["components"] = {
         },
       ],
     },
-    render: ({ heading, items = [] }: any) => (
-      <section className="why-us-section" id="why-us">
-        <div className="why-us-container">
-          <div className="why-us-left">
-            <h2>{heading}</h2>
-          </div>
-          <div className="why-us-right">
-            {items.map((item, i) => (
-              <div className="why-item" key={i}>
-                <span className="why-number">{String(i + 1).padStart(2, "0")}</span>
-                <div className="why-text">
-                  <h3>{item.title}</h3>
-                  <p>{item.description}</p>
+    render: ({ heading, items = [], puck, id }: any) => {
+      const componentId = id || puck?.id;
+      return (
+        <section className="why-us-section" id="why-us">
+          <div className="why-us-container">
+            <div className="why-us-left">
+              <InlineText id={componentId} propName="heading" value={heading} tag="h2" />
+            </div>
+            <div className="why-us-right">
+              {items.map((item, i) => (
+                <div className="why-item" key={i}>
+                  <span className="why-number">{String(i + 1).padStart(2, "0")}</span>
+                  <div className="why-text">
+                    <h3>{item.title}</h3>
+                    <p>{item.description}</p>
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
-    ),
+        </section>
+      );
+    },
   },
 };
-

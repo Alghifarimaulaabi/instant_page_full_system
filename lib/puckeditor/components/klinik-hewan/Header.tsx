@@ -1,7 +1,8 @@
-// @ts-nocheck
+﻿// @ts-nocheck
 "use client";
 import React, { useState } from "react";
 import type { Config } from "@puckeditor/core";
+import { InlineText } from "../../../InlineText";
 
 // ==========================================================================
 // HeaderNav — sticky top navigation with logo, phone, "Book Now" CTA,
@@ -69,8 +70,11 @@ export const headerComponents: Config["components"] = {
       bookNowLabel,
       bookNowHref,
       navLinks = [],
+      puck,
+      id,
     }: any) => {
       const [menuOpen, setMenuOpen] = useState(false);
+      const componentId = id || puck?.id;
 
       return (
         <>
@@ -90,17 +94,17 @@ export const headerComponents: Config["components"] = {
                   <ellipse cx="18.8" cy="10.5" rx="2.1" ry="2.7" transform="rotate(25 18.8 10.5)" />
                 </svg>
                 <span className="logo-text">
-                  {logoTextDark}
-                  <span className="logo-highlight">{logoTextHighlight}</span>
+                  <InlineText id={componentId} propName="logoTextDark" value={logoTextDark} tag="span" />
+                  <InlineText id={componentId} propName="logoTextHighlight" value={logoTextHighlight} tag="span" className="logo-highlight" />
                 </span>
               </a>
 
               <div className="header-right">
                 <a href={phoneHref} className="phone-link">
-                  <span className="phone-number">{phoneNumber}</span>
+                  <InlineText id={componentId} propName="phoneNumber" value={phoneNumber} tag="span" className="phone-number" />
                 </a>
                 <a className="btn btn-terracotta btn-book-now" href={bookNowHref}>
-                  {bookNowLabel}
+                  <InlineText id={componentId} propName="bookNowLabel" value={bookNowLabel} tag="span" />
                 </a>
                 <button
                   className="menu-toggle"
@@ -140,4 +144,3 @@ export const headerComponents: Config["components"] = {
     },
   },
 };
-

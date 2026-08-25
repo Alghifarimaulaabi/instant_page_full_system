@@ -1,7 +1,8 @@
-// @ts-nocheck
+﻿// @ts-nocheck
 "use client";
 import React, { useState } from "react";
 import type { Config } from "@puckeditor/core";
+import { InlineText } from "../../../InlineText";
 
 // ==========================================================================
 // AreasWeServe — heading + description + a self-contained zip-code coverage
@@ -75,7 +76,10 @@ export const contactComponents: Config["components"] = {
       errorMessage,
       mapImageUrl,
       coverageZips = [],
+      puck,
+      id,
     }: any) => {
+      const componentId = id || puck?.id;
       const [zipInput, setZipInput] = useState("");
       const [result, setResult] = useState<{ status: "success" | "error"; message: string } | null>(null);
 
@@ -97,8 +101,8 @@ export const contactComponents: Config["components"] = {
       return (
         <section className="map-section" id="map-section">
           <div className="map-header">
-            <h2>{heading}</h2>
-            <p>{description}</p>
+            <InlineText id={componentId} propName="heading" value={heading} tag="h2" />
+            <InlineText id={componentId} propName="description" value={description} tag="p" multiline />
           </div>
 
           <div className="zip-check-container">
@@ -130,4 +134,3 @@ export const contactComponents: Config["components"] = {
     },
   },
 };
-
