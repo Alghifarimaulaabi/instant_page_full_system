@@ -30,6 +30,7 @@ import {
   LAYOUT_OPTIONS,
   TemplateVersionOption,
 } from "@/app/(shell)/dashboard/_components/CreateSiteWizardModal";
+import WizardTemplatePreview from "@/components/Landing/WizardTemplatePreview";
 
 function WizardContent() {
   const router = useRouter();
@@ -735,108 +736,23 @@ function WizardContent() {
               <div className="flex items-center justify-between">
                 <span className="text-xs font-black uppercase tracking-wider text-[#66736F] flex items-center gap-2">
                   <Sparkles className="w-4 h-4 text-emerald-600" />
-                  Live Preview Halaman Sesuai Pilihan Wizard
+                  Live Preview Template & Skema Warna Pilihan Anda
                 </span>
                 <span className="text-xs text-[#66736F]">
-                  Layout: <strong className="capitalize">{selectedLayoutAlignment}</strong> · Versi:{" "}
+                  Layout: <strong className="capitalize">{selectedLayoutAlignment}</strong> · Template:{" "}
                   <strong>{currentVersionObj.name}</strong>
                 </span>
               </div>
 
-              <div
-                className="p-6 rounded-3xl border-2 border-[#DDE8E1] shadow-md transition-colors duration-300 overflow-hidden"
-                style={{ backgroundColor: effectiveBg }}
-              >
-                {/* Mini Navbar */}
-                <div className="flex items-center justify-between border-b border-black/10 pb-4 mb-5">
-                  <div className="flex items-center gap-2">
-                    <span className="text-xl">{currentBusinessObj.icon}</span>
-                    <span className="text-sm font-black" style={{ color: effectivePrimary }}>
-                      {siteTitle.trim() || currentBusinessObj.name}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <span className="text-xs font-bold text-slate-600 hidden sm:inline">Layanan</span>
-                    <span className="text-xs font-bold text-slate-600 hidden sm:inline">Dokter</span>
-                    <button
-                      type="button"
-                      className="px-4 py-1.5 rounded-full text-xs font-bold text-white shadow-xs"
-                      style={{ backgroundColor: effectivePrimary }}
-                    >
-                      Booking WA
-                    </button>
-                  </div>
-                </div>
-
-                {/* Mini Hero */}
-                <div
-                  className={`grid gap-6 items-center py-4 ${
-                    selectedLayoutAlignment === "center"
-                      ? "grid-cols-1 text-center"
-                      : "grid-cols-1 sm:grid-cols-2"
-                  }`}
-                >
-                  <div
-                    className={`space-y-3 ${
-                      selectedLayoutAlignment === "right" ? "sm:order-2" : "sm:order-1"
-                    }`}
-                  >
-                    <span
-                      className="inline-block text-xs font-extrabold px-3 py-1 rounded-full"
-                      style={{
-                        backgroundColor: `${effectiveSecondary}20`,
-                        color: effectiveSecondary,
-                        border: `1px solid ${effectiveSecondary}40`,
-                      }}
-                    >
-                      ★ Rekomendasi Terpercaya 2026
-                    </span>
-
-                    <h3 className="text-xl sm:text-2xl font-black leading-tight text-slate-900">
-                      Solusi Perawatan Terbaik untuk{" "}
-                      <span style={{ color: effectivePrimary }}>
-                        {businessType === "klinik-hewan" ? "Anabul Tercinta" : "Senyum Sehat Anda"}
-                      </span>
-                    </h3>
-
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                      Layanan dokter berpengalaman dengan fasilitas medis modern dan reservasi online instan.
-                    </p>
-
-                    <div
-                      className={`flex items-center gap-3 pt-2 ${
-                        selectedLayoutAlignment === "center" ? "justify-center" : ""
-                      }`}
-                    >
-                      <button
-                        type="button"
-                        className="px-5 py-2.5 rounded-xl text-xs font-bold text-white shadow-md"
-                        style={{ backgroundColor: effectivePrimary }}
-                      >
-                        Konsultasi Sekarang
-                      </button>
-                      <button
-                        type="button"
-                        className="px-4 py-2.5 rounded-xl text-xs font-bold border border-black/15 bg-white text-slate-800 shadow-xs"
-                      >
-                        Lihat Paket
-                      </button>
-                    </div>
-                  </div>
-
-                  <div
-                    className={`relative rounded-2xl overflow-hidden shadow-lg border border-black/10 aspect-16/10 ${
-                      selectedLayoutAlignment === "right" ? "sm:order-1" : "sm:order-2"
-                    } ${selectedLayoutAlignment === "center" ? "max-w-md mx-auto" : ""}`}
-                  >
-                    <img
-                      src={currentVersionObj.previewImage}
-                      alt="Preview"
-                      className="w-full h-full object-cover object-top"
-                    />
-                  </div>
-                </div>
-              </div>
+              <WizardTemplatePreview
+                businessType={businessType}
+                templateVersionId={selectedVersionId}
+                layoutAlignment={selectedLayoutAlignment}
+                siteTitle={siteTitle}
+                primaryColor={effectivePrimary}
+                secondaryColor={effectiveSecondary}
+                backgroundColor={effectiveBg}
+              />
             </div>
 
             {/* Step 3 Footer Actions */}

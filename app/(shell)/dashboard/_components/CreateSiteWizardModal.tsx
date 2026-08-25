@@ -25,6 +25,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import Modal from "@/components/ui/Modal";
+import WizardTemplatePreview from "@/components/Landing/WizardTemplatePreview";
 
 // ── COLOR PRESETS ──
 export interface ColorPreset {
@@ -983,110 +984,23 @@ export default function CreateSiteWizardModal({
                   <div className="flex items-center justify-between">
                     <span className="text-[11px] font-black uppercase tracking-wider text-[var(--muted)] flex items-center gap-1.5">
                       <Sparkles className="w-3.5 h-3.5 text-emerald-500" />
-                      Live Preview Tampilan Sesuai Pilihan Anda
+                      Live Preview Template Sesuai Pilihan Anda
                     </span>
                     <span className="text-[10px] text-[var(--muted)] font-medium">
-                      Layout: <strong className="capitalize">{selectedLayoutAlignment}</strong> · Versi:{" "}
+                      Layout: <strong className="capitalize">{selectedLayoutAlignment}</strong> · Template:{" "}
                       <strong>{currentVersionObj.name}</strong>
                     </span>
                   </div>
 
-                  <div
-                    className="p-5 rounded-2xl border border-[var(--line)] shadow-inner transition-colors duration-300 relative overflow-hidden"
-                    style={{ backgroundColor: effectiveBg }}
-                  >
-                    {/* Simulated Nav Bar */}
-                    <div className="flex items-center justify-between border-b border-black/10 pb-3 mb-4">
-                      <div className="flex items-center gap-2">
-                        <span className="text-base">{currentBusinessObj.icon}</span>
-                        <span className="text-xs font-black" style={{ color: effectivePrimary }}>
-                          {siteTitle.trim() || currentBusinessObj.name}
-                        </span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-bold text-slate-500 hidden sm:inline">Layanan</span>
-                        <span className="text-[10px] font-bold text-slate-500 hidden sm:inline">Dokter</span>
-                        <button
-                          type="button"
-                          className="px-3 py-1 rounded-full text-[10px] font-bold text-white shadow-xs"
-                          style={{ backgroundColor: effectivePrimary }}
-                        >
-                          Booking WA
-                        </button>
-                      </div>
-                    </div>
-
-                    {/* Simulated Hero Section Based on Layout Alignment */}
-                    <div
-                      className={`grid gap-4 items-center py-2 ${
-                        selectedLayoutAlignment === "center"
-                          ? "grid-cols-1 text-center"
-                          : "grid-cols-1 sm:grid-cols-2"
-                      }`}
-                    >
-                      {/* Left Column in Left Alignment, or Right Column in Right Alignment */}
-                      <div
-                        className={`space-y-2 ${
-                          selectedLayoutAlignment === "right" ? "sm:order-2" : "sm:order-1"
-                        }`}
-                      >
-                        <span
-                          className="inline-block text-[10px] font-extrabold px-2.5 py-0.5 rounded-full"
-                          style={{
-                            backgroundColor: `${effectiveSecondary}20`,
-                            color: effectiveSecondary,
-                            border: `1px solid ${effectiveSecondary}40`,
-                          }}
-                        >
-                          ★ Rekomendasi Terpercaya 2026
-                        </span>
-
-                        <h3 className="text-base sm:text-lg font-black leading-tight text-slate-900">
-                          Solusi Perawatan Terbaik untuk{" "}
-                          <span style={{ color: effectivePrimary }}>
-                            {businessType === "klinik-hewan" ? "Anabul Tercinta" : "Senyum Sehat Anda"}
-                          </span>
-                        </h3>
-
-                        <p className="text-[11px] text-slate-600 leading-relaxed line-clamp-2">
-                          Layanan profesional dokter berpengalaman dengan fasilitas medis modern dan reservasi online instan.
-                        </p>
-
-                        <div
-                          className={`flex items-center gap-2 pt-1 ${
-                            selectedLayoutAlignment === "center" ? "justify-center" : ""
-                          }`}
-                        >
-                          <button
-                            type="button"
-                            className="px-4 py-2 rounded-xl text-xs font-bold text-white shadow-md transition transform active:scale-95"
-                            style={{ backgroundColor: effectivePrimary }}
-                          >
-                            Konsultasi Sekarang
-                          </button>
-                          <button
-                            type="button"
-                            className="px-3 py-2 rounded-xl text-xs font-bold border border-black/15 bg-white/80 text-slate-800 shadow-xs"
-                          >
-                            Lihat Paket
-                          </button>
-                        </div>
-                      </div>
-
-                      {/* Mockup Image Preview */}
-                      <div
-                        className={`relative rounded-xl overflow-hidden shadow-md border border-black/10 aspect-16/10 ${
-                          selectedLayoutAlignment === "right" ? "sm:order-1" : "sm:order-2"
-                        } ${selectedLayoutAlignment === "center" ? "max-w-xs mx-auto" : ""}`}
-                      >
-                        <img
-                          src={currentVersionObj.previewImage}
-                          alt="Preview"
-                          className="w-full h-full object-cover object-top"
-                        />
-                      </div>
-                    </div>
-                  </div>
+                  <WizardTemplatePreview
+                    businessType={businessType}
+                    templateVersionId={selectedVersionId}
+                    layoutAlignment={selectedLayoutAlignment}
+                    siteTitle={siteTitle}
+                    primaryColor={effectivePrimary}
+                    secondaryColor={effectiveSecondary}
+                    backgroundColor={effectiveBg}
+                  />
                 </div>
               </div>
             )}

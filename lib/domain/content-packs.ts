@@ -5,6 +5,27 @@ import klinikHewanData from "@/lib/puckeditor/components/klinik-hewan/data.json"
 import klinikGigiData from "@/lib/puckeditor/components/klinik-gigi/data.json";
 import vetcareData from "@/lib/puckeditor/components/vetcare/data.json";
 
+function normalizeAssetUrls<T>(obj: T): T {
+  if (!obj) return obj;
+  if (typeof obj === "string") {
+    if (obj.startsWith("assets/")) {
+      return `/${obj}` as unknown as T;
+    }
+    return obj;
+  }
+  if (Array.isArray(obj)) {
+    return obj.map((item) => normalizeAssetUrls(item)) as unknown as T;
+  }
+  if (typeof obj === "object") {
+    const result: Record<string, any> = {};
+    for (const [key, value] of Object.entries(obj)) {
+      result[key] = normalizeAssetUrls(value);
+    }
+    return result as T;
+  }
+  return obj;
+}
+
 export function buildInitialPuckData(params: {
   businessTypeId: string;
   layoutId: string;
@@ -21,11 +42,11 @@ export function buildInitialPuckData(params: {
   let baseData: Data | null = null;
 
   if (params.layoutId === "petcare" || (params.businessTypeId === "klinik-hewan" && params.layoutId === "v1")) {
-    baseData = JSON.parse(JSON.stringify(klinikHewanData));
+    baseData = normalizeAssetUrls(JSON.parse(JSON.stringify(klinikHewanData)));
   } else if (params.layoutId === "vetcare" || (params.businessTypeId === "klinik-hewan" && params.layoutId === "v2")) {
-    baseData = JSON.parse(JSON.stringify(vetcareData));
+    baseData = normalizeAssetUrls(JSON.parse(JSON.stringify(vetcareData)));
   } else if (params.layoutId === "anabul" || (params.businessTypeId === "klinik-hewan" && params.layoutId === "v3")) {
-    baseData = JSON.parse(JSON.stringify(klinikHewanData));
+    baseData = normalizeAssetUrls(JSON.parse(JSON.stringify(klinikHewanData)));
     if (baseData && baseData.content) {
       baseData.content.splice(3, 0, {
         type: "CTASection",
@@ -39,7 +60,7 @@ export function buildInitialPuckData(params: {
       });
     }
   } else if (params.businessTypeId === "klinik-gigi" || params.layoutId === "classic" || params.layoutId === "klinik-gigi") {
-    baseData = JSON.parse(JSON.stringify(klinikGigiData));
+    baseData = normalizeAssetUrls(JSON.parse(JSON.stringify(klinikGigiData)));
   }
 
   if (baseData && baseData.content && baseData.content.length > 0) {
