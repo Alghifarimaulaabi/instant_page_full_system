@@ -2,7 +2,7 @@
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
-import { InlineText } from "../../../InlineText";
+import { InlineText } from "@/lib/puckeditor/InlineText";
 
 // ==========================================================================
 // FooterBar — logo + a repeatable grid of info items (address, hours,
@@ -137,3 +137,4 @@ export const footerComponents: Config["components"] = {
     },
   },
 };
+

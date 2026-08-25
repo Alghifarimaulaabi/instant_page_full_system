@@ -2,7 +2,7 @@
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
-import { InlineText } from "../../../InlineText";
+import { InlineText } from "@/lib/puckeditor/InlineText";
 
 export type KlinikGigiFooterProps = {
   clinicName: string;
@@ -74,3 +74,4 @@ export const footerComponents: Config["components"] = {
     },
   },
 };
+

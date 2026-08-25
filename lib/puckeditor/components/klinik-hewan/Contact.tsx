@@ -2,7 +2,7 @@
 "use client";
 import React, { useState } from "react";
 import type { Config } from "@puckeditor/core";
-import { InlineText } from "../../../InlineText";
+import { InlineText } from "@/lib/puckeditor/InlineText";
 
 // ==========================================================================
 // AreasWeServe — heading + description + a self-contained zip-code coverage
@@ -134,3 +134,4 @@ export const contactComponents: Config["components"] = {
     },
   },
 };
+

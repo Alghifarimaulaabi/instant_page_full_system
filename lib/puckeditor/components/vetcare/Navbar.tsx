@@ -1,11 +1,11 @@
-// @ts-nocheck
+﻿// @ts-nocheck
 "use client";
 import React, { useEffect, useState } from "react";
 import type { Config } from "@puckeditor/core";
-import { InlineText } from "../../../InlineText";
+import { InlineText } from "@/lib/puckeditor/InlineText";
 
 // ==========================================================================
-// Navbar — fixed glass-pill navbar with mobile burger toggle.
+// Navbar â€” fixed glass-pill navbar with mobile burger toggle.
 // Uses original classes: navbar, nav-pill-menu, nav-link, btn-contact-us...
 // (see styles/vetcare-theme.css). Scroll state adds the "scrolled" class,
 // burger toggle adds "nav-open" on the navbar itself, matching script.js.
@@ -126,4 +126,5 @@ export const navbarComponents: Config["components"] = {
     },
   },
 };
+
 

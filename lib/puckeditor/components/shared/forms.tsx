@@ -2,7 +2,7 @@
 
 import type { Config } from "@puckeditor/core";
 import { useState } from "react";
-import { InlineText } from "../../InlineText";
+import { InlineText } from "@/lib/puckeditor/InlineText";
 
 export type FormProps = {
   title: string;
@@ -130,4 +130,5 @@ export const formSections: Config["components"] = {
     },
   },
 };
+
 

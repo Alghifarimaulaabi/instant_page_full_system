@@ -1,5 +1,5 @@
 ﻿import type { Config } from "@puckeditor/core";
-import { InlineText } from "../../InlineText";
+import { InlineText } from "@/lib/puckeditor/InlineText";
 
 export const aboutSections: Config["components"] = {
     PassionSection: {
@@ -196,4 +196,5 @@ export const aboutSections: Config["components"] = {
       },
     },
 };
+
 

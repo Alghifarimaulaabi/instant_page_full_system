@@ -2,7 +2,7 @@
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
-import { InlineText } from "../../../InlineText";
+import { InlineText } from "@/lib/puckeditor/InlineText";
 
 export type KlinikGigiHeroProps = {
   badge: string;
@@ -77,3 +77,4 @@ export const heroComponents: Config["components"] = {
     },
   },
 };
+

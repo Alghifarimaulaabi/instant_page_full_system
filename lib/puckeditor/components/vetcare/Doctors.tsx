@@ -2,7 +2,7 @@
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
-import { InlineText } from "../../../InlineText";
+import { InlineText } from "@/lib/puckeditor/InlineText";
 
 // ==========================================================================
 // DoctorsGrid — section badge + heading, grid of doctor/service cards.
@@ -89,3 +89,4 @@ export const doctorsComponents: Config["components"] = {
     },
   },
 };
+

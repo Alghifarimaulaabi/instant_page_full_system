@@ -2,7 +2,7 @@
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
-import { InlineText } from "../../../InlineText";
+import { InlineText } from "@/lib/puckeditor/InlineText";
 
 type ServiceItem = {
   icon: string;
@@ -81,3 +81,4 @@ export const servicesComponents: Config["components"] = {
     },
   },
 };
+

@@ -2,7 +2,7 @@
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
-import { InlineText } from "../../../InlineText";
+import { InlineText } from "@/lib/puckeditor/InlineText";
 
 // ==========================================================================
 // HeroSplit — split hero card: headline + subtitle + CTA on the left,
@@ -82,3 +82,4 @@ export const heroComponents: Config["components"] = {
     },
   },
 };
+

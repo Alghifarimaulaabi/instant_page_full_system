@@ -2,7 +2,7 @@
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
-import { InlineText } from "../../../InlineText";
+import { InlineText } from "@/lib/puckeditor/InlineText";
 
 // ==========================================================================
 // ReviewsSection — decorative side image + heading + a repeatable grid of
@@ -133,3 +133,4 @@ export const reviewsComponents: Config["components"] = {
     },
   },
 };
+

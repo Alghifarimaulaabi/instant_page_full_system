@@ -1,5 +1,5 @@
 ﻿import type { Config } from "@puckeditor/core";
-import { InlineText } from "../../InlineText";
+import { InlineText } from "@/lib/puckeditor/InlineText";
 
 export const servicesSections: Config["components"] = {
     ServicesSection: {
@@ -287,4 +287,5 @@ export const servicesSections: Config["components"] = {
       },
     },
 };
+
 

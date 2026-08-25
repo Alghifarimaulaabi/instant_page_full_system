@@ -1,5 +1,5 @@
 ﻿import type { Config } from "@puckeditor/core";
-import { InlineText } from "../../InlineText";
+import { InlineText } from "@/lib/puckeditor/InlineText";
 
 export const layoutSections: Config["components"] = {
     Header: {
@@ -371,4 +371,5 @@ export const layoutSections: Config["components"] = {
       },
     },
 };
+
 

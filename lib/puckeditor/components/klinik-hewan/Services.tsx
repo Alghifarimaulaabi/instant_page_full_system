@@ -2,7 +2,7 @@
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
-import { InlineText } from "../../../InlineText";
+import { InlineText } from "@/lib/puckeditor/InlineText";
 
 // ==========================================================================
 // ServicesGrid — intro card + a repeatable grid of service cards
@@ -111,3 +111,4 @@ export const servicesComponents: Config["components"] = {
     },
   },
 };
+

@@ -2,7 +2,7 @@
 "use client";
 import React, { useRef } from "react";
 import type { Config } from "@puckeditor/core";
-import { InlineText } from "../../../InlineText";
+import { InlineText } from "@/lib/puckeditor/InlineText";
 
 // ==========================================================================
 // DoctorsSlider — heading + prev/next controls + a horizontally scrollable
@@ -102,3 +102,4 @@ export const doctorsComponents: Config["components"] = {
     },
   },
 };
+

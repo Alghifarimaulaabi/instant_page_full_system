@@ -1,11 +1,11 @@
-// @ts-nocheck
+﻿// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
-import { InlineText } from "../../../InlineText";
+import { InlineText } from "@/lib/puckeditor/InlineText";
 
 // ==========================================================================
-// AboutSection — section badge + heading, two overlay image cards (left:
+// AboutSection â€” section badge + heading, two overlay image cards (left:
 // wellness CTA card, right: personalized-care tabs card), and a 3-column
 // stats divider row. Uses original classes: about-section, about-grid,
 // about-card-custom, about-card-overlay, stats-grid, stat-item ...
@@ -160,4 +160,5 @@ export const aboutComponents: Config["components"] = {
     ),
   },
 };
+
 

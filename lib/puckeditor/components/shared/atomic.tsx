@@ -1,5 +1,5 @@
 ﻿import type { Config } from "@puckeditor/core";
-import { InlineText } from "../../InlineText";
+import { InlineText } from "@/lib/puckeditor/InlineText";
 
 export const atomicSections: Config["components"] = {
     CustomColumns: {
@@ -243,4 +243,5 @@ export const atomicSections: Config["components"] = {
       },
     },
 };
+
 

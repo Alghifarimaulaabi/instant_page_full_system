@@ -1,11 +1,11 @@
-// @ts-nocheck
+﻿// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
-import { InlineText } from "../../../InlineText";
+import { InlineText } from "@/lib/puckeditor/InlineText";
 
 // ==========================================================================
-// FooterBar — 5-column footer (brand, quick links, services, contact,
+// FooterBar â€” 5-column footer (brand, quick links, services, contact,
 // photo card) + a bottom feature strip + copyright line. Uses original
 // classes: main-footer, footer-col, footer-links, footer-features-bar ...
 // ==========================================================================
@@ -108,7 +108,7 @@ export const footerComponents: Config["components"] = {
         { label: "Personalized Treatment" },
         { label: "Continuity of Care" },
       ],
-      copyrightText: "© 2026 VetCare. All Rights Reserved.",
+      copyrightText: "Â© 2026 VetCare. All Rights Reserved.",
     },
     render: ({
       logoText,
@@ -257,4 +257,5 @@ export const footerComponents: Config["components"] = {
     ),
   },
 };
+
 

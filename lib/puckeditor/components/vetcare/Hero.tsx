@@ -1,15 +1,15 @@
-// @ts-nocheck
+﻿// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
-import { InlineText } from "../../../InlineText";
+import { InlineText } from "@/lib/puckeditor/InlineText";
 
 // ==========================================================================
-// HeroSlider — full-bleed background hero with rotating headline slides,
+// HeroSlider â€” full-bleed background hero with rotating headline slides,
 // a floating "video card" per slide (opens a lightweight video modal), a
 // CTA button, and bottom tag pills. Uses original classes: hero-section,
 // hero-bg, hero-overlay, hero-content, hero-title, video-glass-card,
-// btn-book-consult, tag-pill, hero-dots …
+// btn-book-consult, tag-pill, hero-dots â€¦
 //
 // NOTE: Video modal uses pure DOM onclick (no useState) so it works both
 // in the Puck editor and on SSR-rendered published pages.
@@ -32,7 +32,7 @@ export type HeroSliderProps = {
   slides: HeroSlide[];
 };
 
-// Unique id helper for modal — avoids collision when multiple hero sections exist
+// Unique id helper for modal â€” avoids collision when multiple hero sections exist
 const heroModalId = "vc-hero-video-modal";
 
 export const heroComponents: Config["components"] = {
@@ -129,7 +129,7 @@ export const heroComponents: Config["components"] = {
                 <div className="hero-slide-item active" style={{ position: "relative", transform: "none", visibility: "visible", pointerEvents: "auto" }}>
                   {current?.title && <h1 className="hero-title">{current.title}</h1>}
 
-                  {/* Video glass card — always renders if videoThumbUrl is set */}
+                  {/* Video glass card â€” always renders if videoThumbUrl is set */}
                   {current?.videoThumbUrl && (
                     <div className="video-glass-card">
                       <div className="video-thumb">
@@ -186,7 +186,7 @@ export const heroComponents: Config["components"] = {
             </div>
           </div>
 
-          {/* Video Modal — controlled via pure DOM classList, no React state */}
+          {/* Video Modal â€” controlled via pure DOM classList, no React state */}
           <div
             id={uniqueModalId}
             className="modal"
@@ -227,3 +227,4 @@ export const heroComponents: Config["components"] = {
     },
   },
 };
+
