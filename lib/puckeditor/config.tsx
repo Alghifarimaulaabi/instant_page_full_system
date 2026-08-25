@@ -1,4 +1,4 @@
-﻿import type { Config } from "@puckeditor/core";
+import type { Config } from "@puckeditor/core";
 
 // ── Shared / Generic sections ─────────────────────────────────────────────────
 import { sharedComponents } from "./components/shared";
@@ -58,8 +58,26 @@ const sharedCategories: Config["categories"] = {
 };
 
 // =============================================================================
-// Master Puck Config  —  Satu config untuk semua template
+// Backward Compatibility Aliases
+// Site lama di DB mungkin masih menyimpan type "Petcare_HeaderNav" (prefix lama).
+// Alias ini memastikan komponen tersebut tetap bisa dirender tanpa migrasi DB.
 // =============================================================================
+const petcareAliases: Config["components"] = {
+  Petcare_HeaderNav:      klinikHewanComponents["KlinikHewan_HeaderNav"],
+  Petcare_HeroSplit:      klinikHewanComponents["KlinikHewan_HeroSplit"],
+  Petcare_ServicesGrid:   klinikHewanComponents["KlinikHewan_ServicesGrid"],
+  Petcare_WhyUsList:      klinikHewanComponents["KlinikHewan_WhyUsList"],
+  Petcare_DoctorsSlider:  klinikHewanComponents["KlinikHewan_DoctorsSlider"],
+  Petcare_ReviewsSection: klinikHewanComponents["KlinikHewan_ReviewsSection"],
+  Petcare_AreasWeServe:   klinikHewanComponents["KlinikHewan_AreasWeServe"],
+  Petcare_Contact:        klinikHewanComponents["KlinikHewan_AreasWeServe"],
+  Petcare_FooterBar:      klinikHewanComponents["KlinikHewan_FooterBar"],
+};
+
+const vetcareAliases: Config["components"] = {
+  Vetcare_AboutUs: vetcareComponents["Vetcare_AboutSection"],
+};
+
 export const config: Config = {
   root: {
     fields: {
@@ -84,7 +102,11 @@ export const config: Config = {
     ...klinikHewanComponents,
     ...klinikGigiComponents,
     ...vetcareComponents,
+    // Alias backward compat untuk site lama
+    ...petcareAliases,
+    ...vetcareAliases,
   },
 };
 
 export default config;
+
