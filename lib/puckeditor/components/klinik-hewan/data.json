@@ -1,0 +1,140 @@
+﻿{
+  "root": {
+    "props": {
+      "title": "PetCare - Professional Pet Care Services"
+    }
+  },
+  "content": [
+    {
+      "type": "KlinikHewan_HeaderNav",
+      "props": {
+        "id": "HeaderNav-1",
+        "logoTextDark": "Pet",
+        "logoTextHighlight": "Care",
+        "phoneNumber": "+62 231 23 2324",
+        "phoneHref": "tel:+62231232324",
+        "bookNowLabel": "Book Now",
+        "bookNowHref": "#book",
+        "navLinks": [
+          { "label": "Home", "href": "#hero" },
+          { "label": "Services", "href": "#services" },
+          { "label": "About Us", "href": "#why-us" },
+          { "label": "Reviews", "href": "#reviews" },
+          { "label": "Our Doctors", "href": "#professionals" },
+          { "label": "Contact", "href": "#footer" }
+        ]
+      }
+    },
+    {
+      "type": "KlinikHewan_HeroSplit",
+      "props": {
+        "id": "HeroSplit-1",
+        "titleDark": "PetCare",
+        "titleLight": "your animal devoted",
+        "subtitle": "\"Neque porro quisquam est qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit...\"",
+        "ctaLabel": "Book Now",
+        "ctaHref": "#book",
+        "badgeText": "Succesfully treating your friends since 2001",
+        "imageUrl": "assets/home_cat.png",
+        "imageAlt": "PetCare hero pet"
+      }
+    },
+    {
+      "type": "KlinikHewan_ServicesGrid",
+      "props": {
+        "id": "ServicesGrid-1",
+        "heading": "Our goal is to provide tailored care, ensuring",
+        "headingHighlight": "each pet receives the attention",
+        "introTitle": "Our services",
+        "introDesc": "From routine checkups to specialist care, we cover every need your pet may have under one roof.",
+        "introButtonLabel": "Book Now",
+        "introButtonHref": "#book",
+        "services": [
+          { "title": "Neurology", "imageUrl": "assets/service_neurology.png" },
+          { "title": "Ophthalmology", "imageUrl": "assets/service_ophthalmology.png" },
+          { "title": "Surgery", "imageUrl": "assets/service_surgery.png" },
+          { "title": "Consultant", "imageUrl": "assets/service_consultant.png" },
+          { "title": "Cardiology", "imageUrl": "assets/service_cardiology.png" }
+        ]
+      }
+    },
+    {
+      "type": "KlinikHewan_WhyUsList",
+      "props": {
+        "id": "WhyUsList-1",
+        "heading": "Why us?",
+        "items": [
+          { "title": "Tailored Approach to Each Pet", "description": "Every pet is different, so every treatment plan is too. We take the time to understand your pet's breed, age, and temperament before recommending any care." },
+          { "title": "Ease and Convenience for Pet Owners", "description": "Book a visit online in minutes, choose a home visit or clinic appointment, and get reminders so you never miss a checkup." },
+          { "title": "Comprehensive Care and Expert Advice", "description": "Our licensed veterinarians cover everything from vaccinations to surgery, and are always ready to answer your questions before and after every visit." },
+          { "title": "State-of-the-Art Equipment and Advanced Techniques", "description": "From digital X-rays to in-house lab testing, our clinic is equipped to diagnose and treat your pet quickly and accurately." }
+        ]
+      }
+    },
+    {
+      "type": "KlinikHewan_ReviewsSection",
+      "props": {
+        "id": "ReviewsSection-1",
+        "sideImageUrl": "assets/reviews_dogs.png",
+        "title": "Happy pets, happier people",
+        "subtitle": "See why thousands of pet owners trust us with the care of their furry, feathered, and scaled family members.",
+        "reviews": [
+          { "rating": 5, "text": "The vet noticed my dog's limp within minutes and had a treatment plan ready the same day. Genuinely caring staff from check-in to check-out.", "avatarUrl": "assets/avatar1.png", "name": "Daniel Corg", "role": "Dog owner from Austin" },
+          { "rating": 5, "text": "Booking a home visit was so easy, and my cat barely noticed she was being examined. This is exactly the kind of stress-free care we needed.", "avatarUrl": "assets/avatar2.png", "name": "Maria Fields", "role": "Cat owner from Getzville" },
+          { "rating": 5, "text": "Our rabbit needed surgery and the team walked us through every step beforehand. Recovery went smoothly and the follow-up calls meant a lot.", "avatarUrl": "assets/avatar3.png", "name": "Priya Shah", "role": "Rabbit owner from Manhattan" }
+        ]
+      }
+    },
+    {
+      "type": "KlinikHewan_DoctorsSlider",
+      "props": {
+        "id": "DoctorsSlider-1",
+        "heading": "Professionals",
+        "doctors": [
+          { "name": "Dr. Reina", "description": "Neurology specialist with a gentle touch for anxious patients.", "imageUrl": "assets/dr_reina.png" },
+          { "name": "Dr. Joseph", "description": "Ophthalmology expert helping pets see clearly at every age.", "imageUrl": "assets/dr_joseph.png" },
+          { "name": "Dr. Lukas", "description": "Skilled surgeon focused on fast, low-stress recoveries.", "imageUrl": "assets/dr_lukas.png" },
+          { "name": "Dr. Windy", "description": "Friendly consultant who takes time to answer every question.", "imageUrl": "assets/dr_Windy.png" },
+          { "name": "Dr. Adrian", "description": "Cardiology specialist dedicated to keeping every heartbeat healthy.", "imageUrl": "assets/dr_adrian.png" },
+          { "name": "Dr. Hana", "description": "General practitioner covering wellness checkups and nutrition plans.", "imageUrl": "assets/dr_hana.png" }
+        ]
+      }
+    },
+    {
+      "type": "KlinikHewan_AreasWeServe",
+      "props": {
+        "id": "AreasWeServe-1",
+        "heading": "Areas we serve",
+        "description": "We offer both in-clinic visits and home service across several cities. Enter your zip code below to see if we cover your area.",
+        "inputPlaceholder": "Enter Zip code to check service",
+        "successMessage": "âœ“ Service is available in your area ({area})! Contact us to schedule a home visit.",
+        "errorMessage": "âœ— The {zip} area is not yet covered by our Home Service. But you can still bring your pet directly to our clinic!",
+        "mapImageUrl": "assets/map.png",
+        "coverageZips": [
+          { "zip": "14221", "area": "Getzville, New York" },
+          { "zip": "90123", "area": "BarkTown, California" },
+          { "zip": "10001", "area": "Manhattan, New York" },
+          { "zip": "90210", "area": "Beverly Hills, California" },
+          { "zip": "30301", "area": "Atlanta, Georgia" },
+          { "zip": "12345", "area": "Paw City, California" }
+        ]
+      }
+    },
+    {
+      "type": "KlinikHewan_FooterBar",
+      "props": {
+        "id": "FooterBar-1",
+        "logoTextDark": "Pet",
+        "logoTextHighlight": "Care",
+        "infoItems": [
+          { "icon": "address", "label": "", "value": "1234 Paw Lane,\nBarkTown Ca, 90123", "href": "" },
+          { "icon": "hours", "label": "Mon to Sun:", "value": "05:00 AM - 09:00 PM", "href": "" },
+          { "icon": "email", "label": "Email:", "value": "info@petcare.com", "href": "mailto:info@petcare.com" },
+          { "icon": "phone", "label": "Call Us:", "value": "+62 3213 2313 09", "href": "tel:+623213231309" }
+        ]
+      }
+    }
+  ],
+  "zones": {}
+}
+

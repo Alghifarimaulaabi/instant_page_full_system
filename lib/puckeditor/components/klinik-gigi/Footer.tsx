@@ -1,0 +1,72 @@
+﻿// @ts-nocheck
+"use client";
+import React from "react";
+import type { Config } from "@puckeditor/core";
+
+export type KlinikGigiFooterProps = {
+  clinicName: string;
+  tagline: string;
+  address: string;
+  phone: string;
+  email: string;
+  hours: string;
+  copyrightText: string;
+};
+
+export const footerComponents: Config["components"] = {
+  KlinikGigiFooter: {
+    label: "🦷 Footer — Klinik Gigi",
+    fields: {
+      clinicName:    { type: "text", label: "Nama Klinik" },
+      tagline:       { type: "text", label: "Tagline" },
+      address:       { type: "textarea", label: "Alamat" },
+      phone:         { type: "text", label: "Nomor Telepon" },
+      email:         { type: "text", label: "Email" },
+      hours:         { type: "text", label: "Jam Operasional" },
+      copyrightText: { type: "text", label: "Teks Copyright" },
+    },
+    defaultProps: {
+      clinicName:    "Klinik Gigi Sehat",
+      tagline:       "Senyum Terbaik untuk Hari-hari Terbaik Anda.",
+      address:       "Jl. Diponegoro No. 45, Jakarta Pusat 10310",
+      phone:         "+62 21 1234 5678",
+      email:         "info@klinikgigisehat.com",
+      hours:         "Senin – Sabtu: 08.00 – 20.00",
+      copyrightText: "© 2026 Klinik Gigi Sehat. All rights reserved.",
+    },
+    render: ({ clinicName, tagline, address, phone, email, hours, copyrightText }: KlinikGigiFooterProps) => (
+      <footer style={{
+        backgroundColor: "#065f46", color: "#d1fae5",
+        padding: "60px 60px 30px",
+        fontFamily: "'Plus Jakarta Sans', sans-serif",
+      }}>
+        <div style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+          gap: "40px", marginBottom: "48px",
+        }}>
+          <div>
+            <h2 style={{ fontSize: "24px", fontWeight: 800, color: "#fff", margin: "0 0 12px" }}>{clinicName}</h2>
+            <p style={{ fontSize: "14px", lineHeight: 1.7, margin: "0 0 20px", opacity: 0.8 }}>{tagline}</p>
+          </div>
+          <div>
+            <h4 style={{ fontSize: "14px", fontWeight: 700, color: "#6ee7b7", textTransform: "uppercase", letterSpacing: "1px", margin: "0 0 16px" }}>Kontak</h4>
+            <p style={{ fontSize: "14px", lineHeight: 1.9, margin: 0, opacity: 0.85 }}>
+              📍 {address}<br />
+              📞 {phone}<br />
+              ✉️ {email}<br />
+              🕐 {hours}
+            </p>
+          </div>
+        </div>
+        <div style={{
+          borderTop: "1px solid rgba(255,255,255,0.15)",
+          paddingTop: "24px", textAlign: "center",
+          fontSize: "13px", opacity: 0.6,
+        }}>
+          {copyrightText}
+        </div>
+      </footer>
+    ),
+  },
+};

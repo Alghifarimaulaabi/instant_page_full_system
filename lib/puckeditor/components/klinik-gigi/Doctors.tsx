@@ -1,0 +1,75 @@
+﻿// @ts-nocheck
+"use client";
+import React from "react";
+import type { Config } from "@puckeditor/core";
+
+type Doctor = {
+  name: string;
+  specialty: string;
+  imageUrl: string;
+};
+
+export type KlinikGigiDoctorsProps = {
+  heading: string;
+  subheading: string;
+  doctors: Doctor[];
+};
+
+const defaultDoctors: Doctor[] = [
+  { name: "drg. Anisa Putri", specialty: "Spesialis Orthodonti", imageUrl: "https://placehold.co/320x360/10b981/ffffff?text=drg.+Anisa" },
+  { name: "drg. Budi Santoso", specialty: "Bedah Mulut & Implantologi", imageUrl: "https://placehold.co/320x360/10b981/ffffff?text=drg.+Budi" },
+  { name: "drg. Clara Wati", specialty: "Dokter Gigi Anak", imageUrl: "https://placehold.co/320x360/10b981/ffffff?text=drg.+Clara" },
+];
+
+export const doctorsComponents: Config["components"] = {
+  KlinikGigiDoctors: {
+    label: "🦷 Dokter Gigi — Klinik Gigi",
+    fields: {
+      heading:    { type: "text", label: "Judul" },
+      subheading: { type: "text", label: "Sub-judul" },
+      doctors: {
+        type: "array",
+        label: "Daftar Dokter",
+        arrayFields: {
+          name:      { type: "text", label: "Nama Dokter" },
+          specialty: { type: "text", label: "Spesialisasi" },
+          imageUrl:  { type: "text", label: "Foto URL" },
+        },
+      },
+    },
+    defaultProps: {
+      heading:    "Tim Dokter Gigi Kami",
+      subheading: "Berpengalaman, bersertifikat, dan berdedikasi untuk kesehatan gigi Anda.",
+      doctors:    defaultDoctors,
+    },
+    render: ({ heading, subheading, doctors }: KlinikGigiDoctorsProps) => (
+      <section style={{
+        padding: "80px 60px", backgroundColor: "#f0fdf4",
+        fontFamily: "'Plus Jakarta Sans', sans-serif",
+      }}>
+        <div style={{ textAlign: "center", marginBottom: "56px" }}>
+          <h2 style={{ fontSize: "40px", fontWeight: 800, color: "#1f2937", margin: "0 0 12px" }}>{heading}</h2>
+          <p style={{ fontSize: "16px", color: "#6b7280", maxWidth: "560px", margin: "0 auto" }}>{subheading}</p>
+        </div>
+        <div style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+          gap: "32px",
+          maxWidth: "1000px", margin: "0 auto",
+        }}>
+          {doctors.map((d, i) => (
+            <div key={i} style={{ textAlign: "center" }}>
+              <img src={d.imageUrl} alt={d.name} style={{
+                width: "180px", height: "180px", borderRadius: "50%",
+                objectFit: "cover", border: "4px solid #10b981",
+                marginBottom: "20px", display: "block", margin: "0 auto 20px",
+              }} />
+              <h3 style={{ fontSize: "18px", fontWeight: 700, color: "#1f2937", margin: "0 0 6px" }}>{d.name}</h3>
+              <p style={{ fontSize: "14px", color: "#10b981", fontWeight: 600, margin: 0 }}>{d.specialty}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    ),
+  },
+};

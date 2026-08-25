@@ -19,7 +19,7 @@ import {
   X,
   MoreHorizontal,
 } from "lucide-react";
-import { config } from "@/lib/puck/config";
+import { config } from "@/lib/puckeditor/config";
 import Modal from "@/components/ui/Modal";
 import PublishModal from "./PublishModal";
 import UnpublishModal from "./UnpublishModal";

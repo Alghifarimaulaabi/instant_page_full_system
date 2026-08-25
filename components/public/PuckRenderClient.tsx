@@ -4,7 +4,7 @@ import React from "react";
 
 import { Render } from "@puckeditor/core";
 import type { Data } from "@puckeditor/core";
-import { config } from "@/lib/puck/config";
+import { config } from "@/lib/puckeditor/config";
 import "@puckeditor/core/dist/index.css";
 interface PuckRenderClientProps {
   data: Data;

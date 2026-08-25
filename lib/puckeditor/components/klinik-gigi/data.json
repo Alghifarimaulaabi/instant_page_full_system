@@ -1,0 +1,66 @@
+﻿{
+  "root": {
+    "props": {
+      "title": "Klinik Gigi Sehat — Senyum Terbaik untuk Anda"
+    }
+  },
+  "content": [
+    {
+      "type": "KlinikGigiHero",
+      "props": {
+        "id": "KlinikGigiHero-1",
+        "badge": "Klinik Gigi Terpercaya",
+        "heading": "Senyum Sehat,",
+        "headingHighlight": "Hidup Bahagia",
+        "subtitle": "Kami memberikan perawatan gigi terbaik dengan teknologi modern dan dokter gigi berpengalaman yang peduli kesehatan Anda.",
+        "ctaLabel": "Buat Janji Sekarang",
+        "ctaHref": "#kontak",
+        "imageUrl": "https://placehold.co/800x600/10b981/ffffff?text=Klinik+Gigi",
+        "imageAlt": "Klinik Gigi Hero"
+      }
+    },
+    {
+      "type": "KlinikGigiServices",
+      "props": {
+        "id": "KlinikGigiServices-1",
+        "heading": "Layanan Gigi",
+        "headingHighlight": "Profesional & Terpercaya",
+        "services": [
+          { "icon": "🦷", "title": "Cabut Gigi", "description": "Prosedur pencabutan gigi susu maupun gigi dewasa yang aman dan nyaman." },
+          { "icon": "🪥", "title": "Tambal Gigi", "description": "Penambalan gigi berlubang dengan bahan komposit berkualitas tinggi." },
+          { "icon": "😁", "title": "Behel / Orthodonti", "description": "Pemasangan kawat gigi untuk merapikan susunan gigi dan gigitan." },
+          { "icon": "✨", "title": "Scaling & Bleaching", "description": "Pembersihan karang gigi dan pemutihan untuk senyum yang cerah." },
+          { "icon": "🦷", "title": "Implan Gigi", "description": "Penggantian gigi yang hilang dengan implan titanium tahan lama." },
+          { "icon": "👶", "title": "Gigi Anak", "description": "Perawatan khusus gigi anak dengan pendekatan ramah dan menyenangkan." }
+        ]
+      }
+    },
+    {
+      "type": "KlinikGigiDoctors",
+      "props": {
+        "id": "KlinikGigiDoctors-1",
+        "heading": "Tim Dokter Gigi Kami",
+        "subheading": "Berpengalaman, bersertifikat, dan berdedikasi untuk kesehatan gigi Anda.",
+        "doctors": [
+          { "name": "drg. Anisa Putri", "specialty": "Spesialis Orthodonti", "imageUrl": "https://placehold.co/320x360/10b981/ffffff?text=drg.+Anisa" },
+          { "name": "drg. Budi Santoso", "specialty": "Bedah Mulut & Implantologi", "imageUrl": "https://placehold.co/320x360/10b981/ffffff?text=drg.+Budi" },
+          { "name": "drg. Clara Wati", "specialty": "Dokter Gigi Anak", "imageUrl": "https://placehold.co/320x360/10b981/ffffff?text=drg.+Clara" }
+        ]
+      }
+    },
+    {
+      "type": "KlinikGigiFooter",
+      "props": {
+        "id": "KlinikGigiFooter-1",
+        "clinicName": "Klinik Gigi Sehat",
+        "tagline": "Senyum Terbaik untuk Hari-hari Terbaik Anda.",
+        "address": "Jl. Diponegoro No. 45, Jakarta Pusat 10310",
+        "phone": "+62 21 1234 5678",
+        "email": "info@klinikgigisehat.com",
+        "hours": "Senin – Sabtu: 08.00 – 20.00",
+        "copyrightText": "© 2026 Klinik Gigi Sehat. All rights reserved."
+      }
+    }
+  ],
+  "zones": {}
+}

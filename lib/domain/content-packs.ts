@@ -1,5 +1,5 @@
 import type { Data } from "@puckeditor/core";
-import { config as puckConfig } from "@/lib/puck/config";
+import { config as puckConfig } from "@/lib/puckeditor/config";
 import { getTemplateById } from "./templates";
 
 export function buildInitialPuckData(params: {
