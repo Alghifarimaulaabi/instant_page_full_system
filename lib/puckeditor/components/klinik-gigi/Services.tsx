@@ -46,39 +46,38 @@ export const servicesComponents: Config["components"] = {
       headingHighlight: "Profesional & Terpercaya",
       services: defaultServices,
     },
-    render: ({ heading, headingHighlight, services, puck, id }: any) => {
+    render: ({ heading = "Layanan Gigi", headingHighlight = "", services = [], puck, id }: any) => {
       const componentId = id || puck?.id;
       return (
-      <section style={{
-        padding: "80px 60px", backgroundColor: "#ffffff",
-        fontFamily: "'Plus Jakarta Sans', sans-serif",
-      }}>
-        <div style={{ textAlign: "center", marginBottom: "60px" }}>
-          <h2 style={{ fontSize: "40px", fontWeight: 800, color: "#1f2937", margin: 0 }}>
-            <InlineText id={componentId} propName="heading" value={heading} tag="span" />{" "}
-            <InlineText id={componentId} propName="headingHighlight" value={headingHighlight} tag="span" style={{ color: "#10b981" }} />
-          </h2>
-        </div>
-        <div style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-          gap: "28px",
+        <section style={{
+          padding: "80px 60px", backgroundColor: "#ffffff",
+          fontFamily: "'Plus Jakarta Sans', sans-serif",
         }}>
-          {services.map((s, i) => (
-            <div key={i} style={{
-              border: "1px solid #e5e7eb", borderRadius: "16px",
-              padding: "32px 28px", backgroundColor: "#f9fafb",
-              transition: "box-shadow .2s",
-            }}>
-              <div style={{ fontSize: "40px", marginBottom: "16px" }}>{s.icon}</div>
-              <h3 style={{ fontSize: "18px", fontWeight: 700, color: "#1f2937", margin: "0 0 10px" }}>{s.title}</h3>
-              <p style={{ fontSize: "14px", color: "#6b7280", lineHeight: 1.65, margin: 0 }}>{s.description}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+          <div style={{ textAlign: "center", marginBottom: "60px" }}>
+            <h2 style={{ fontSize: "40px", fontWeight: 800, color: "#1f2937", margin: 0 }}>
+              <InlineText id={componentId} propName="heading" value={heading} tag="span" />{" "}
+              <InlineText id={componentId} propName="headingHighlight" value={headingHighlight} tag="span" style={{ color: "#10b981" }} />
+            </h2>
+          </div>
+          <div style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+            gap: "28px",
+          }}>
+            {services.map((s, i) => (
+              <div key={i} style={{
+                border: "1px solid #e5e7eb", borderRadius: "16px",
+                padding: "32px 28px", backgroundColor: "#f9fafb",
+                transition: "box-shadow .2s",
+              }}>
+                <div style={{ fontSize: "40px", marginBottom: "16px" }}>{s.icon}</div>
+                <h3 style={{ fontSize: "18px", fontWeight: 700, color: "#1f2937", margin: "0 0 10px" }}>{s.title}</h3>
+                <p style={{ fontSize: "14px", color: "#6b7280", lineHeight: 1.65, margin: 0 }}>{s.description}</p>
+              </div>
+            ))}
+          </div>
+        </section>
       );
     },
   },
 };
-

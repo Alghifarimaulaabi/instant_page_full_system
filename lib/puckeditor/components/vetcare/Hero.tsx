@@ -4,17 +4,6 @@ import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
 
-// ==========================================================================
-// HeroSlider â€” full-bleed background hero with rotating headline slides,
-// a floating "video card" per slide (opens a lightweight video modal), a
-// CTA button, and bottom tag pills. Uses original classes: hero-section,
-// hero-bg, hero-overlay, hero-content, hero-title, video-glass-card,
-// btn-book-consult, tag-pill, hero-dots â€¦
-//
-// NOTE: Video modal uses pure DOM onclick (no useState) so it works both
-// in the Puck editor and on SSR-rendered published pages.
-// ==========================================================================
-
 type HeroSlide = {
   title: string;
   videoThumbUrl: string;
@@ -32,31 +21,28 @@ export type HeroSliderProps = {
   slides: HeroSlide[];
 };
 
-// Unique id helper for modal â€” avoids collision when multiple hero sections exist
-const heroModalId = "vc-hero-video-modal";
-
 export const heroComponents: Config["components"] = {
   HeroSlider: {
-    label: "Hero (Slider + Video Card)",
+    label: "Hero (Full-Bleed Slider)",
     fields: {
-      backgroundImageUrl: { type: "text", label: "Background Image URL" },
-      sideDescription: { type: "textarea", label: "Right Side Description" },
+      backgroundImageUrl: { type: "text", label: "Hero Background Image URL" },
+      sideDescription: { type: "textarea", label: "Right Side Description Text" },
       ctaLabel: { type: "text", label: "CTA Button Label" },
-      ctaHref: { type: "text", label: "CTA Button Link" },
+      ctaHref: { type: "text", label: "CTA Button Link (e.g. #contact)" },
       tagPills: {
         type: "array",
-        label: "Bottom Tag Pills",
-        arrayFields: { label: { type: "text", label: "Tag" } },
+        label: "Feature Tag Pills (top of bottom card)",
+        arrayFields: { label: { type: "text", label: "Tag Label" } },
         getItemSummary: (item: { label: string }) => item.label || "Tag",
-        defaultItemProps: { label: "Tag" },
-        max: 8,
+        defaultItemProps: { label: "Quality" },
+        max: 6,
       },
       slides: {
         type: "array",
-        label: "Slides",
+        label: "Headline Slides",
         arrayFields: {
-          title: { type: "textarea", label: "Headline" },
-          videoThumbUrl: { type: "text", label: "Video Thumbnail URL" },
+          title: { type: "textarea", label: "Slide Headline" },
+          videoThumbUrl: { type: "text", label: "Video Card Thumbnail URL" },
           videoUrl: { type: "text", label: "YouTube Embed URL (tanpa ?autoplay)" },
           videoTitle: { type: "text", label: "Video Card Title" },
           videoDesc: { type: "textarea", label: "Video Card Description" },
@@ -97,18 +83,24 @@ export const heroComponents: Config["components"] = {
       ],
     },
     render: ({
-      backgroundImageUrl,
-      sideDescription,
-      ctaLabel,
-      ctaHref,
+      backgroundImageUrl = "/assets/hero_cat.jpg",
+      sideDescription = "",
+      ctaLabel = "Book Consult Now",
+      ctaHref = "#contact",
       tagPills = [],
       slides = [],
+      puck,
       id,
     }: any) => {
-      if (!slides || slides.length === 0)
-        return <div style={{ padding: "2rem", textAlign: "center", color: "#6b7280" }}>No slides configured</div>;
+      const componentId = id || puck?.id;
 
-      const current = slides[0];
+      const current = slides.length > 0 ? slides[0] : {
+        title: "Give your fur-friend the care they deserve",
+        videoThumbUrl: "/assets/doctor_risa.jpg",
+        videoUrl: "",
+        videoTitle: "Superior Pet Care",
+        videoDesc: "Complete consult services with high standards in every detail.",
+      };
       const uniqueModalId = `vc-hero-video-modal-${id || 'default'}`;
 
       return (
@@ -129,7 +121,7 @@ export const heroComponents: Config["components"] = {
                 <div className="hero-slide-item active" style={{ position: "relative", transform: "none", visibility: "visible", pointerEvents: "auto" }}>
                   {current?.title && <h1 className="hero-title">{current.title}</h1>}
 
-                  {/* Video glass card â€” always renders if videoThumbUrl is set */}
+                  {/* Video glass card */}
                   {current?.videoThumbUrl && (
                     <div className="video-glass-card">
                       <div className="video-thumb">
@@ -178,47 +170,39 @@ export const heroComponents: Config["components"] = {
             </div>
           </div>
 
+          {/* Bottom highlight bar */}
           <div className="hero-bottom-bar container">
-            <div className="tag-pills">
-              {tagPills.map((t: any, i: number) => (
-                <span key={i} className="tag-pill">{t.label}</span>
+            <div className="hero-tags-pill">
+              {tagPills.map((pill: any, i: number) => (
+                <span key={i} className="tag-pill-item">
+                  <svg className="pill-paw" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 5.5A2.5 2.5 0 1 0 12 10.5 2.5 2.5 0 1 0 12 5.5Z" />
+                    <path d="M6 8A2 2 0 1 0 6 12 2 2 0 1 0 6 8Z" />
+                    <path d="M18 8A2 2 0 1 0 18 12 2 2 0 1 0 18 8Z" />
+                  </svg>
+                  {pill.label}
+                </span>
               ))}
             </div>
           </div>
 
-          {/* Video Modal â€” controlled via pure DOM classList, no React state */}
-          <div
-            id={uniqueModalId}
-            className="modal"
-            onClick={(e) => {
-              if (e.target === e.currentTarget) {
-                const iframe = (e.currentTarget as HTMLElement).querySelector("iframe") as HTMLIFrameElement | null;
-                if (iframe) iframe.src = "about:blank";
-                (e.currentTarget as HTMLElement).classList.remove("active");
-              }
-            }}
-          >
-            <div className="modal-content video-modal-content" onClick={(e) => e.stopPropagation()}>
-              <span
-                className="close-modal"
-                onClick={(e) => {
+          {/* Video modal container */}
+          <div id={uniqueModalId} className="video-modal-backdrop">
+            <div className="video-modal-box">
+              <button
+                className="video-modal-close"
+                aria-label="Close Video"
+                onClick={() => {
                   const modal = document.getElementById(uniqueModalId);
                   const iframe = modal?.querySelector("iframe") as HTMLIFrameElement | null;
-                  if (iframe) iframe.src = "about:blank";
+                  if (iframe) iframe.src = "";
                   if (modal) modal.classList.remove("active");
                 }}
               >
                 &times;
-              </span>
-              <div className="video-responsive">
-                <iframe
-                  width="560"
-                  height="315"
-                  src="about:blank"
-                  title="VetCare Video"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
+              </button>
+              <div className="video-modal-iframe-wrap">
+                <iframe src="" title="Video Player" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
               </div>
             </div>
           </div>
@@ -227,4 +211,3 @@ export const heroComponents: Config["components"] = {
     },
   },
 };
-

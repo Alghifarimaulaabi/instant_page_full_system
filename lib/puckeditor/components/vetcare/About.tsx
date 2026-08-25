@@ -4,13 +4,6 @@ import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
 
-// ==========================================================================
-// AboutSection â€” section badge + heading, two overlay image cards (left:
-// wellness CTA card, right: personalized-care tabs card), and a 3-column
-// stats divider row. Uses original classes: about-section, about-grid,
-// about-card-custom, about-card-overlay, stats-grid, stat-item ...
-// ==========================================================================
-
 type StatItem = { number: string; unit: string; description: string };
 
 export type AboutSectionProps = {
@@ -96,69 +89,72 @@ export const aboutComponents: Config["components"] = {
       rightImageUrl,
       rightOverlayDesc,
       stats = [],
-    }: any) => (
-      <section className="about-section container" id="about">
-        <InlineText id={componentId} propName="badge" value={badge} tag="div" className="section-badge" />
-        <h2 className="section-heading">
-          <InlineText id={componentId} propName="headingMain" value={headingMain} tag="span" /> <InlineText id={componentId} propName="headingMuted" value={headingMuted} tag="span" className="muted-text" />
-        </h2>
+      puck,
+      id,
+    }: any) => {
+      const componentId = id || puck?.id;
+      return (
+        <section className="about-section container" id="about">
+          <InlineText id={componentId} propName="badge" value={badge} tag="div" className="section-badge" />
+          <h2 className="section-heading">
+            <InlineText id={componentId} propName="headingMain" value={headingMain} tag="span" /> <InlineText id={componentId} propName="headingMuted" value={headingMuted} tag="span" className="muted-text" />
+          </h2>
 
-        <div className="about-grid">
-          <div className="about-card-custom left-custom-card">
-            <img loading="lazy" decoding="async" src={leftImageUrl} alt={leftOverlayHeading} className="about-full-img" />
-            <div className="about-card-overlay">
-              <div className="overlay-top">
-                <ul className="overlay-feature-list">
-                  {leftFeatures.map((f, i) => (
-                    <li key={i}>
-                      <svg viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 5.5A2.5 2.5 0 1 0 12 10.5 2.5 2.5 0 1 0 12 5.5Z" />
-                        <path d="M6 8A2 2 0 1 0 6 12 2 2 0 1 0 6 8Z" />
-                        <path d="M18 8A2 2 0 1 0 18 12 2 2 0 1 0 18 8Z" />
-                      </svg>
-                      <span>{f.label}</span>
-                    </li>
-                  ))}
-                </ul>
-                <InlineText id={componentId} propName="leftOverlayDesc" value={leftOverlayDesc} tag="p" className="overlay-desc-text" multiline />
-              </div>
-
-              <div className="overlay-bottom">
-                <InlineText id={componentId} propName="leftOverlayHeading" value={leftOverlayHeading} tag="h3" className="overlay-heading" />
-                <a className="btn-primary-orange overlay-cta open-booking-modal" href={leftCtaHref}>
-                  <InlineText id={componentId} propName="leftCtaLabel" value={leftCtaLabel} tag="span" />
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div className="about-card-custom right-custom-card">
-            <img loading="lazy" decoding="async" src={rightImageUrl} alt="About VetCare" className="about-full-img" />
-            <div className="about-card-overlay">
-              <div className="overlay-bottom-right">
-                <InlineText id={componentId} propName="rightOverlayDesc" value={rightOverlayDesc} tag="p" className="overlay-desc-text" multiline />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="stats-grid">
-          {stats.map((s, i) => (
-            <React.Fragment key={i}>
-              <div className="stat-item">
-                <div className="stat-number">
-                  {s.number}
-                  <span className="unit">{s.unit}</span>
+          <div className="about-grid">
+            <div className="about-card-custom left-custom-card">
+              <img loading="lazy" decoding="async" src={leftImageUrl} alt={leftOverlayHeading} className="about-full-img" />
+              <div className="about-card-overlay">
+                <div className="overlay-top">
+                  <ul className="overlay-feature-list">
+                    {leftFeatures.map((f, i) => (
+                      <li key={i}>
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M12 5.5A2.5 2.5 0 1 0 12 10.5 2.5 2.5 0 1 0 12 5.5Z" />
+                          <path d="M6 8A2 2 0 1 0 6 12 2 2 0 1 0 6 8Z" />
+                          <path d="M18 8A2 2 0 1 0 18 12 2 2 0 1 0 18 8Z" />
+                        </svg>
+                        <span>{f.label}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <InlineText id={componentId} propName="leftOverlayDesc" value={leftOverlayDesc} tag="p" className="overlay-desc-text" multiline />
                 </div>
-                <p className="stat-desc">{s.description}</p>
+
+                <div className="overlay-bottom">
+                  <InlineText id={componentId} propName="leftOverlayHeading" value={leftOverlayHeading} tag="h3" className="overlay-heading" />
+                  <a className="btn-primary-orange overlay-cta open-booking-modal" href={leftCtaHref}>
+                    <InlineText id={componentId} propName="leftCtaLabel" value={leftCtaLabel} tag="span" />
+                  </a>
+                </div>
               </div>
-              {i < stats.length - 1 && <div className="stat-divider" />}
-            </React.Fragment>
-          ))}
-        </div>
-      </section>
-    ),
+            </div>
+
+            <div className="about-card-custom right-custom-card">
+              <img loading="lazy" decoding="async" src={rightImageUrl} alt="About VetCare" className="about-full-img" />
+              <div className="about-card-overlay">
+                <div className="overlay-bottom-right">
+                  <InlineText id={componentId} propName="rightOverlayDesc" value={rightOverlayDesc} tag="p" className="overlay-desc-text" multiline />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="stats-grid">
+            {stats.map((s, i) => (
+              <React.Fragment key={i}>
+                <div className="stat-item">
+                  <div className="stat-number">
+                    {s.number}
+                    <span className="unit">{s.unit}</span>
+                  </div>
+                  <p className="stat-desc">{s.description}</p>
+                </div>
+                {i < stats.length - 1 && <div className="stat-divider" />}
+              </React.Fragment>
+            ))}
+          </div>
+        </section>
+      );
+    },
   },
 };
-
-
