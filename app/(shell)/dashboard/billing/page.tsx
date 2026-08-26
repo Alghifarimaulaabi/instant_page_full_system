@@ -179,7 +179,7 @@ export default function BillingDashboardPage() {
         } else if (status === "success" || status === "finish" || status === "settlement" || orderId) {
           syncStatusAndRefresh(orderId || undefined, "Pembayaran berhasil diproses dan paket langganan aktif!");
 
-          // Check if there is a pending wizard draft and auto-create the site
+          // Check if there is a pending wizard draft and auto-create the site, then redirect to editor
           const savedDraftStr = localStorage.getItem("instanpage-pending-wizard-draft");
           if (savedDraftStr) {
             try {
@@ -191,10 +191,9 @@ export default function BillingDashboardPage() {
               })
                 .then((r) => r.json())
                 .then((json) => {
-                  if (json.success && json.data) {
+                  if (json.success && json.data?.id) {
                     localStorage.removeItem("instanpage-pending-wizard-draft");
-                    setCreatedSiteFromDraft(json.data);
-                    setShowCreatedSiteModal(true);
+                    router.push(`/editor/${json.data.id}`);
                   }
                 })
                 .catch((e) => console.error("Error creating site from draft in billing page:", e));

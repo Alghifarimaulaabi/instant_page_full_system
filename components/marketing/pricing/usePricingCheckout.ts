@@ -194,9 +194,10 @@ export function usePricingCheckout({
     }
   };
 
-  // Payment Success Handler
+  // Payment Success Handler - Direct redirect to editor client
   const handlePaymentSuccess = async (orderId: string, callbackResult: any) => {
     try {
+      setPaymentLoading(true);
       await fetch("/api/billing/sync-status", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -214,9 +215,13 @@ export function usePricingCheckout({
             body: JSON.stringify(draftPayload),
           });
           const siteJson = await siteRes.json();
-          if (siteRes.ok && siteJson.success) {
-            siteResult = siteJson.data;
-            setCreatedSite(siteResult);
+          if (siteRes.ok && siteJson.success && siteJson.data?.id) {
+            const newSite: CreatedSiteData = siteJson.data;
+            setCreatedSite(newSite);
+            localStorage.removeItem("instanpage-pending-wizard-draft");
+            // Langsung arahkan ke halaman editor client sesuai template yang dipilih
+            router.push(`/editor/${newSite.id}`);
+            return;
           }
         } catch (e) {
           console.error("Gagal auto-create site dari draft:", e);
@@ -224,11 +229,11 @@ export function usePricingCheckout({
       }
 
       setPaymentLoading(false);
-      setModalStep("SUCCESS_EDIT");
+      router.push("/dashboard");
     } catch (err: any) {
       console.error("Error on payment success processing:", err);
       setPaymentLoading(false);
-      setModalStep("SUCCESS_EDIT");
+      router.push("/dashboard");
     }
   };
 
