@@ -18,6 +18,11 @@ export async function GET() {
       dbStatus = "error";
     }
 
+    const isStorageOperational = Boolean(
+      (process.env.CLOUDINARY_CLOUD_NAME && process.env.CLOUDINARY_API_KEY) ||
+      (process.env.MINIO_ENDPOINT && (process.env.MINIO_ACCESS_KEY || process.env.MINIO_ROOT_USER))
+    );
+
     return successResponse({
       system: {
         platformName: "InstanPage Core Engine",
@@ -27,7 +32,7 @@ export async function GET() {
       },
       health: {
         database: dbStatus,
-        storage: process.env.MINIO_ENDPOINT ? "operational" : "not_configured",
+        storage: isStorageOperational ? "operational" : "not_configured",
         mailer: process.env.SMTP_HOST ? "operational" : "mock_active",
         paymentGateway: process.env.MIDTRANS_SERVER_KEY ? "operational" : "sandbox_active",
       },

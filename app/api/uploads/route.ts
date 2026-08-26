@@ -2,7 +2,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
-import { uploadToCloudinary } from "@/lib/cloudinary";
+import { uploadFile } from "@/lib/storage";
 import { logActivity } from "@/lib/activity-logger";
 
 const MAX_SIZE = 5 * 1024 * 1024; // 5MB
@@ -51,7 +51,7 @@ export async function POST(req: NextRequest) {
     }
 
     const buffer = Buffer.from(await file.arrayBuffer());
-    const { filename, url } = await uploadToCloudinary(buffer, mime, file.name);
+    const { filename, url } = await uploadFile(buffer, mime, file.name);
 
     // Save to Media table if valid site is found
     try {

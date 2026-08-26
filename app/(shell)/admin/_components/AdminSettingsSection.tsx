@@ -104,13 +104,13 @@ export default function AdminSettingsSection({
             </div>
           </div>
 
-          {/* Storage MinIO */}
+          {/* Storage (Cloudinary / MinIO) */}
           <div className="p-4 bg-[var(--surface)] border border-[var(--line)] rounded-2xl flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-600 dark:text-blue-400 shrink-0">
               <HardDrive className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-xs font-extrabold text-[var(--ink)]">Object Storage (MinIO)</p>
+              <p className="text-xs font-extrabold text-[var(--ink)]">Object Storage (Cloudinary / MinIO)</p>
               <div className="flex items-center gap-1.5 mt-0.5">
                 <span className="w-2 h-2 rounded-full bg-emerald-500" />
                 <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-bold uppercase">
