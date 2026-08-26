@@ -197,7 +197,7 @@ export default function TemplatesSection({ onUseTemplate }: TemplatesSectionProp
             className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap cursor-pointer ${
               selectedCategory === cat
                 ? "bg-emerald-600 text-white shadow-xs"
-                : "bg-[var(--surface-soft)] text-[var(--muted)] hover:text-[var(--ink)] border border-[var(--line)] hover:border-emerald-500/40"
+                : "bg-[var(--surface-soft)] text-[var(--ink)] border border-[var(--line)] hover:border-emerald-500/40"
             }`}
           >
             {cat}
@@ -292,7 +292,7 @@ export default function TemplatesSection({ onUseTemplate }: TemplatesSectionProp
                   </h3>
                 </div>
 
-                <p className="text-xs text-[var(--muted)] leading-relaxed line-clamp-2">
+                <p className="text-xs text-[var(--ink)] opacity-70 leading-relaxed line-clamp-2">
                   {tpl.desc}
                 </p>
 
@@ -301,7 +301,7 @@ export default function TemplatesSection({ onUseTemplate }: TemplatesSectionProp
                   {tpl.features.map((feat) => (
                     <span
                       key={feat}
-                      className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-[var(--surface-soft)] text-[var(--muted)] border border-[var(--line)] flex items-center gap-1"
+                      className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-emerald-500/10 text-[var(--ink)] border border-emerald-500/20 flex items-center gap-1"
                     >
                       <Check className="w-2.5 h-2.5 text-emerald-500 shrink-0" />
                       {feat}

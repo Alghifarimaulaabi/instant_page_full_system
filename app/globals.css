@@ -39,17 +39,12 @@
 }
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 body {
   margin: 0;
   color: var(--ink);
-  background:
-    radial-gradient(
-      circle at 10% 4%,
-      rgba(52, 211, 153, 0.08),
-      transparent 26rem
-    ),
-    var(--bg);
+  background: var(--bg);
   font-family: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
   line-height: 1.55;
   transition:
@@ -58,6 +53,9 @@ body {
 }
 body.menu-open {
   overflow: hidden;
+}
+main {
+  overflow-x: clip;
 }
 button,
 a {
@@ -83,10 +81,13 @@ svg {
 }
 
 .container {
+  position: relative;
+  z-index: 1;
   width: min(calc(100% - 48px), var(--container));
   margin-inline: auto;
 }
 .section {
+  position: relative;
   padding-block: 116px;
 }
 .eyebrow {
@@ -103,6 +104,7 @@ svg {
 .eyebrow::before {
   width: 7px;
   height: 7px;
+  flex-shrink: 0;
   border-radius: 50%;
   background: var(--accent);
   content: "";
@@ -208,6 +210,37 @@ svg {
 }
 [data-theme="dark"] .brand-logo-dark {
   display: block;
+}
+/* Dashboard sidebar logo — light mode = logo-light.svg, dark mode = logo-dark.svg */
+.dashboard-logo-light {
+  display: block;
+  height: 28px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+.dashboard-logo-dark {
+  display: none;
+  height: 28px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+[data-theme="dark"] .dashboard-logo-light {
+  display: none;
+}
+[data-theme="dark"] .dashboard-logo-dark {
+  display: block;
+}
+.client-sidebar .brand {
+  min-width: fit-content;
+  overflow: visible;
+}
+.client-sidebar .brand-full {
+  display: flex;
+  align-items: center;
+  min-width: fit-content;
+  overflow: visible;
 }
 .footer-intro .brand-logo {
   height: 36px;
@@ -375,7 +408,7 @@ svg {
   left: 0;
 }
 .metric-two {
-  right: -20px;
+  right: 0;
   bottom: 72px;
   animation-delay: -2s;
 }
@@ -387,11 +420,7 @@ svg {
 
 /* Landing page benefits */
 .why {
-  background: linear-gradient(
-    180deg,
-    transparent,
-    color-mix(in srgb, var(--surface-soft) 75%, transparent)
-  );
+  background: var(--surface-soft);
 }
 .feature-grid {
   display: grid;
@@ -780,6 +809,7 @@ svg {
   display: grid;
   width: 20px;
   height: 20px;
+  flex-shrink: 0;
   place-items: center;
   border-radius: 50%;
   color: #071a17;
@@ -811,13 +841,8 @@ svg {
   overflow: hidden;
   border-radius: var(--radius-lg);
   color: #fffdf7;
-  background:
-    radial-gradient(
-      circle at 92% 12%,
-      rgba(52, 211, 153, 0.24),
-      transparent 19rem
-    ),
-    #071a17;
+  background: #071a17;
+  box-shadow: var(--shadow);
 }
 .promo-copy h2 {
   max-width: 620px;
@@ -993,6 +1018,7 @@ svg {
   border-radius: var(--radius-lg);
   color: #fffdf7;
   background: #071a17;
+  box-shadow: var(--shadow);
 }
 .cta-inner {
   display: flex;
@@ -1261,9 +1287,7 @@ footer {
   overflow: hidden;
   border-radius: var(--radius-lg);
   color: #fffdf7;
-  background:
-    radial-gradient(circle at 85% 15%, rgba(52, 211, 153, 0.22), transparent 30%),
-    #071a17;
+  background: #071a17;
   box-shadow: var(--shadow);
 }
 .about-visual-label {
@@ -1914,9 +1938,7 @@ footer {
 .pricing-page-hero {
   padding: 120px 0 190px;
   color: #fffdf7;
-  background:
-    radial-gradient(circle at 50% 20%, rgba(52, 211, 153, 0.18), transparent 35%),
-    #071a17;
+  background: #071a17;
 }
 .pricing-page-hero-inner {
   max-width: 900px;
@@ -1949,10 +1971,10 @@ footer {
   margin-top: -108px;
   padding-bottom: 110px;
 }
-.pricing-page .pricing-card {
+.pricing-page-plans .pricing-card {
   box-shadow: 0 24px 70px rgba(7, 26, 23, 0.12);
 }
-.pricing-page .pricing-card h2 {
+.pricing-page-plans .pricing-card h2 {
   margin: 14px 0 22px;
   font-size: 26px;
 }

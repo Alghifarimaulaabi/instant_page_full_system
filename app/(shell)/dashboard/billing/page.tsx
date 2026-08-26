@@ -412,24 +412,24 @@ export default function BillingDashboardPage() {
 
   return (
     <DashboardShell activeView="billing">
-      <div className="client-view max-w-6xl mx-auto space-y-8">
+      <div className="client-view max-w-6xl mx-auto space-y-6">
         {/* HEADER SECTION */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[var(--line)]">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-[var(--line)]">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 rounded-full border border-emerald-500/20 text-xs font-bold uppercase tracking-wider mb-2">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-500/15 text-emerald-900 dark:text-emerald-200 rounded-full border border-emerald-600/40 dark:border-emerald-500/30 text-xs font-bold uppercase tracking-wider mb-2.5">
               <CreditCard className="w-3.5 h-3.5" />
               <span>Paket & Billing</span>
             </div>
             <h1 className="text-2xl md:text-3xl font-extrabold text-[var(--ink)] tracking-tight">
               Billing & Paket Langganan
             </h1>
-            <p className="text-[var(--muted)] text-xs md:text-sm mt-1">
+            <p className="text-[var(--muted)] text-xs md:text-sm mt-1.5 leading-relaxed">
               Kelola paket langganan Anda, kuota pemakaian situs, dan riwayat tagihan pembayaran Midtrans.
             </p>
           </div>
           <button
             onClick={() => setShowPlanModal(true)}
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs md:text-sm font-bold rounded-xl transition shadow-xs hover:shadow-md cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs md:text-sm font-bold rounded-xl transition shadow-xs hover:shadow-md cursor-pointer shrink-0"
           >
             <Sparkles className="w-4 h-4" />
             <span>Ubah / Tingkatkan Paket</span>
@@ -438,7 +438,7 @@ export default function BillingDashboardPage() {
 
         {/* ALERT MESSAGES */}
         {successMessage && (
-          <div className="p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl text-emerald-900 dark:text-emerald-200 text-xs md:text-sm flex items-start gap-3">
+          <div className="p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl text-emerald-900 dark:text-emerald-100 text-xs md:text-sm flex items-start gap-3">
             <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
             <div className="flex-1 font-medium">{successMessage}</div>
             <button onClick={() => setSuccessMessage(null)} className="text-emerald-700 dark:text-emerald-300 font-bold p-1 hover:opacity-75">
@@ -448,7 +448,7 @@ export default function BillingDashboardPage() {
         )}
 
         {errorMessage && (
-          <div className="p-4 bg-rose-500/10 border border-rose-500/30 rounded-2xl text-rose-900 dark:text-rose-200 text-xs md:text-sm flex items-start gap-3">
+          <div className="p-4 bg-rose-500/10 border border-rose-500/30 rounded-2xl text-rose-900 dark:text-rose-100 text-xs md:text-sm flex items-start gap-3">
             <AlertCircle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
             <div className="flex-1 font-medium">{errorMessage}</div>
             <button onClick={() => setErrorMessage(null)} className="text-rose-700 dark:text-rose-300 font-bold p-1 hover:opacity-75">
@@ -468,12 +468,12 @@ export default function BillingDashboardPage() {
             {/* GRID STATUS PAKET & KUOTA PEMAKAIAN */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {/* Card 1: Paket Aktif (Gradient Forest Theme) */}
-              <div className="bg-gradient-to-br from-[#071a17] via-[#0e2621] to-[#12352a] text-white rounded-3xl p-6 border border-[var(--line)] shadow-xl relative overflow-hidden flex flex-col justify-between">
-                <div className="absolute top-0 right-0 p-8 opacity-10 pointer-events-none">
-                  <Zap className="w-40 h-40 text-emerald-400" />
+              <div className="bg-gradient-to-br from-[#071a17] via-[#0e2621] to-[#12352a] text-white rounded-2xl p-5 border border-[var(--line)] shadow-xl relative overflow-hidden flex flex-col justify-between">
+                <div className="absolute top-0 right-0 p-6 opacity-10 pointer-events-none">
+                  <Zap className="w-32 h-32 text-emerald-400" />
                 </div>
                 <div>
-                  <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center justify-between mb-3">
                     <span className="text-[10px] uppercase font-bold tracking-wider px-3 py-1 bg-white/10 text-emerald-300 rounded-full border border-white/20 backdrop-blur-xs">
                       Paket Aktif
                     </span>
@@ -481,11 +481,11 @@ export default function BillingDashboardPage() {
                       {currentPlan.price === 0 ? "Gratis" : `${formatRupiah(currentPlan.price)}/bln`}
                     </span>
                   </div>
-                  <h3 className="text-3xl font-black text-white tracking-tight mb-2">{currentPlan.name}</h3>
-                  <p className="text-emerald-100/80 text-xs leading-relaxed mb-6">{currentPlan.description}</p>
+                  <h3 className="text-3xl font-black text-white tracking-tight mb-1.5">{currentPlan.name}</h3>
+                  <p className="text-emerald-100/80 text-xs leading-relaxed mb-4">{currentPlan.description}</p>
                 </div>
 
-                <div className="border-t border-white/10 pt-4 mt-auto">
+                <div className="border-t border-white/10 pt-3 mt-auto">
                   <div className="flex items-center justify-between text-xs text-emerald-200">
                     <span>Status Masa Aktif</span>
                     <span className="font-bold text-white">
@@ -502,7 +502,7 @@ export default function BillingDashboardPage() {
               </div>
 
               {/* Card 2: Kuota Total Situs */}
-              <div className="bg-[var(--surface)] border border-[var(--line)] rounded-3xl p-6 shadow-xs flex flex-col justify-between">
+              <div className="bg-[var(--surface)] border border-[var(--line)] rounded-2xl p-5 shadow-xs flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-3">
                     <span className="text-xs font-bold text-[var(--ink)] flex items-center gap-2">
@@ -515,9 +515,9 @@ export default function BillingDashboardPage() {
                       {data?.siteQuota.currentCount} / {data?.siteQuota.limit} Situs
                     </span>
                   </div>
-                  <div className="w-full bg-[var(--surface-soft)] rounded-full h-2.5 mb-4 overflow-hidden border border-[var(--line)]">
+                  <div className="w-full bg-[var(--surface-soft)] rounded-full h-2 mb-3 overflow-hidden border border-[var(--line)]">
                     <div
-                      className="bg-emerald-600 h-2.5 rounded-full transition-all duration-500"
+                      className="bg-emerald-600 h-2 rounded-full transition-all duration-500"
                       style={{
                         width: `${Math.min(
                           100,
@@ -531,7 +531,7 @@ export default function BillingDashboardPage() {
                   </p>
                 </div>
                 {!data?.siteQuota.allowed && (
-                  <div className="mt-4 p-2.5 bg-amber-500/10 text-amber-800 dark:text-amber-300 text-xs rounded-xl border border-amber-500/20 flex items-center gap-2">
+                  <div className="mt-3 p-2.5 bg-amber-500/10 text-amber-800 dark:text-amber-300 text-xs rounded-xl border border-amber-500/20 flex items-center gap-2">
                     <AlertCircle className="w-4 h-4 shrink-0 text-amber-600" />
                     <span>Kuota pembuatan situs penuh.</span>
                   </div>
@@ -539,7 +539,7 @@ export default function BillingDashboardPage() {
               </div>
 
               {/* Card 3: Kuota Situs Published (Online) */}
-              <div className="bg-[var(--surface)] border border-[var(--line)] rounded-3xl p-6 shadow-xs flex flex-col justify-between">
+              <div className="bg-[var(--surface)] border border-[var(--line)] rounded-2xl p-5 shadow-xs flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-3">
                     <span className="text-xs font-bold text-[var(--ink)] flex items-center gap-2">
@@ -552,9 +552,9 @@ export default function BillingDashboardPage() {
                       {data?.publishQuota.currentPublishedCount} / {data?.publishQuota.limit} Online
                     </span>
                   </div>
-                  <div className="w-full bg-[var(--surface-soft)] rounded-full h-2.5 mb-4 overflow-hidden border border-[var(--line)]">
+                  <div className="w-full bg-[var(--surface-soft)] rounded-full h-2 mb-3 overflow-hidden border border-[var(--line)]">
                     <div
-                      className="bg-emerald-500 h-2.5 rounded-full transition-all duration-500"
+                      className="bg-emerald-500 h-2 rounded-full transition-all duration-500"
                       style={{
                         width: `${Math.min(
                           100,
@@ -570,7 +570,7 @@ export default function BillingDashboardPage() {
                   </p>
                 </div>
                 {!data?.publishQuota.allowed && (
-                  <div className="mt-4 p-2.5 bg-amber-500/10 text-amber-800 dark:text-amber-300 text-xs rounded-xl border border-amber-500/20 flex items-center gap-2">
+                  <div className="mt-3 p-2.5 bg-amber-500/10 text-amber-800 dark:text-amber-300 text-xs rounded-xl border border-amber-500/20 flex items-center gap-2">
                     <AlertCircle className="w-4 h-4 shrink-0 text-amber-600" />
                     <span>Kuota publikasi online penuh.</span>
                   </div>
@@ -579,8 +579,8 @@ export default function BillingDashboardPage() {
             </div>
 
             {/* TABEL RIWAYAT TAGIHAN & INVOICE */}
-            <div className="bg-[var(--surface)] border border-[var(--line)] rounded-3xl shadow-xs overflow-hidden">
-              <div className="p-6 border-b border-[var(--line)] flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="bg-[var(--surface)] border border-[var(--line)] rounded-2xl shadow-xs overflow-hidden">
+              <div className="p-5 border-b border-[var(--line)] flex flex-col md:flex-row md:items-center justify-between gap-3">
                 <div>
                   <h2 className="text-lg font-bold text-[var(--ink)] flex items-center gap-2">
                     <Clock className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
@@ -609,12 +609,12 @@ export default function BillingDashboardPage() {
                   <table className="w-full text-left text-xs text-[var(--ink)]">
                     <thead className="bg-[var(--surface-soft)] text-[var(--muted)] text-[11px] uppercase font-bold tracking-wider border-b border-[var(--line)]">
                       <tr>
-                        <th className="py-4 px-6">Order ID</th>
-                        <th className="py-4 px-6">Tanggal</th>
-                        <th className="py-4 px-6">Paket</th>
-                        <th className="py-4 px-6">Nominal</th>
-                        <th className="py-4 px-6">Status</th>
-                        <th className="py-4 px-6 text-right">Aksi</th>
+                        <th className="py-3.5 px-5">Order ID</th>
+                        <th className="py-3.5 px-5">Tanggal</th>
+                        <th className="py-3.5 px-5">Paket</th>
+                        <th className="py-3.5 px-5">Nominal</th>
+                        <th className="py-3.5 px-5">Status</th>
+                        <th className="py-3.5 px-5 text-right">Aksi</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[var(--line)]">

@@ -219,7 +219,7 @@ export default function PricingPage() {
               <h2 data-i18n="ctaTitle">Pilih template sebelum menentukan paket.</h2>
               <p data-i18n="ctaCopy">Jelajahi katalog dan temukan tampilan yang sesuai dengan kebutuhan promosimu.</p>
             </div>
-            <Link className="btn btn-light" href="/#template" data-i18n="viewTemplates">
+            <Link className="btn btn-light" href="/template" data-i18n="viewTemplates">
               Lihat Template →
             </Link>
           </div>

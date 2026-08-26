@@ -92,23 +92,23 @@ export default function PagesSection({
       {/* Filter Toolbar */}
       <div className="p-3 border border-[var(--line)] rounded-2xl bg-[var(--surface)] flex flex-col md:flex-row items-center justify-between gap-3">
         <div className="flex items-center gap-1.5 overflow-x-auto w-full md:w-auto pb-1 md:pb-0">
-          {[
-            { id: "all", label: "Semua" },
-            { id: "published", label: `Live (${publishedCount})` },
-            { id: "draft", label: `Draft (${draftCount})` },
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => setPageFilter(tab.id)}
-              className={`px-3 py-1.5 text-xs font-bold rounded-xl transition cursor-pointer whitespace-nowrap ${
-                pageFilter === tab.id
-                  ? "bg-emerald-600 text-white border border-emerald-600 shadow-xs"
-                  : "text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-soft)]"
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
+              {[
+                { id: "all", label: "Semua" },
+                { id: "published", label: `Live (${publishedCount})` },
+                { id: "draft", label: `Draft (${draftCount})` },
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  onClick={() => setPageFilter(tab.id)}
+                  className={`px-3 py-1.5 text-xs font-bold rounded-xl transition cursor-pointer whitespace-nowrap ${
+                    pageFilter === tab.id
+                      ? "bg-emerald-600 text-white border border-emerald-600 shadow-xs"
+                      : "text-[var(--ink)] hover:text-emerald-700 hover:bg-emerald-500/10 border border-transparent"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
         </div>
 
         <div className="flex items-center gap-2 w-full md:w-auto justify-end">

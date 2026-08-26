@@ -197,15 +197,23 @@ export default function ClientDashboardShell({
         <aside className={`client-sidebar ${sidebarOpen ? "open" : ""} ${isCollapsed ? "collapsed" : ""} bg-[var(--surface)] border-r border-[var(--line)] flex flex-col justify-between`}>
           <div>
             <div className="client-sidebar-head flex items-center justify-between">
-              <Link href="/dashboard" className="brand flex items-center group" title="instan.page">
-                <div className="brand-full flex items-center">
-                  <Image
-                    src={theme === "dark" ? "/assets/logo/logo-light.svg" : "/assets/logo/logo-dark.svg"}
+              <Link href="/dashboard" className="brand flex items-center group min-w-0" title="instan.page">
+                <div className="brand-full flex items-center min-w-0">
+                  {/* logo-light.svg = dark text for light mode */}
+                  <img
+                    src="/assets/logo/logo-light.svg"
                     alt="instan.page"
-                    width={130}
-                    height={30}
-                    className="h-7 w-auto object-contain"
-                    priority
+                    width={480}
+                    height={107}
+                    className="dashboard-logo-light"
+                  />
+                  {/* logo-dark.svg = light text for dark mode */}
+                  <img
+                    src="/assets/logo/logo-dark.svg"
+                    alt="instan.page"
+                    width={480}
+                    height={107}
+                    className="dashboard-logo-dark"
                   />
                 </div>
                 <div className="brand-compact items-center justify-center hidden">

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { MarketingNavbar } from "@/components/marketing/MarketingNavbar";
 import { MarketingFooter } from "@/components/marketing/MarketingFooter";
+import { RevealObserver } from "@/components/marketing/RevealObserver";
 
 export const metadata: Metadata = {
   title: {
@@ -50,6 +51,7 @@ export default function MarketingLayout({
       <MarketingNavbar />
       {children}
       <MarketingFooter />
+      <RevealObserver />
     </>
   );
 }

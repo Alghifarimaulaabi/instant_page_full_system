@@ -9,24 +9,17 @@ export function MarketingNavbar() {
   const pathname = usePathname();
   const { data: session } = useSession();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [mounted, setMounted] = useState(false);
   const [lang, setLang] = useState<"id" | "en">("id");
 
   useEffect(() => {
+    setMounted(true);
     const savedTheme = (localStorage.getItem("instanpage-theme") as "light" | "dark") || "light";
     const savedLang = (localStorage.getItem("instanpage-language") as "id" | "en") || "id";
-    setTheme(savedTheme);
     setLang(savedLang);
     document.documentElement.setAttribute("data-theme", savedTheme);
     document.documentElement.setAttribute("data-language", savedLang);
   }, []);
-
-  const toggleTheme = () => {
-    const nextTheme = theme === "light" ? "dark" : "light";
-    setTheme(nextTheme);
-    localStorage.setItem("instanpage-theme", nextTheme);
-    document.documentElement.setAttribute("data-theme", nextTheme);
-  };
 
   const toggleLang = () => {
     const nextLang = lang === "id" ? "en" : "id";
@@ -56,14 +49,14 @@ export function MarketingNavbar() {
         <Link href="/" className="brand" onClick={closeMenu} aria-label="Instanpage, kembali ke beranda">
           <img
             className="brand-logo brand-logo-light"
-            src="/assets/logo/logo-dark.svg"
+            src="/assets/logo/logo-light.svg"
             alt="Instan[page]"
             width="480"
             height="107"
           />
           <img
             className="brand-logo brand-logo-dark"
-            src="/assets/logo/logo-light.svg"
+            src="/assets/logo/logo-dark.svg"
             alt="Instan[page]"
             width="480"
             height="107"
@@ -85,20 +78,20 @@ export function MarketingNavbar() {
             Fitur
           </Link>
           <Link
+            href="/template"
+            onClick={closeMenu}
+            className={pathname === "/template" ? "active" : ""}
+          >
+            Template
+          </Link>
+          <Link
             href="/harga"
             onClick={closeMenu}
             className={pathname === "/harga" ? "active" : ""}
           >
             Harga
           </Link>
-          <Link
-            href="/faq"
-            onClick={closeMenu}
-            className={pathname === "/faq" ? "active" : ""}
-          >
-            FAQ
-          </Link>
-          {session?.user ? (
+          {mounted && session?.user ? (
             <Link href="/dashboard" onClick={closeMenu} className="nav-cta">
               Dashboard
             </Link>

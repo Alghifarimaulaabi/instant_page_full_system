@@ -70,24 +70,24 @@ export default function LeadsSection({
       {/* Filter Bar */}
       <div className="p-3 border border-[var(--line)] rounded-2xl bg-[var(--surface)] flex flex-col md:flex-row items-center justify-between gap-3">
         <div className="flex items-center gap-1.5 overflow-x-auto w-full md:w-auto">
-          {[
-            { id: "all", label: "Semua Status" },
-            { id: "new", label: "Baru" },
-            { id: "contacted", label: "Sudah Dihubungi" },
-            { id: "closed", label: "Selesai" },
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => onStatusFilterChange(tab.id)}
-              className={`px-3 py-1.5 text-xs font-bold rounded-xl transition cursor-pointer whitespace-nowrap ${
-                leadStatusFilter === tab.id
-                  ? "bg-emerald-600 text-white border border-emerald-600 shadow-xs"
-                  : "text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-soft)]"
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
+              {[
+                { id: "all", label: "Semua Status" },
+                { id: "new", label: "Baru" },
+                { id: "contacted", label: "Sudah Dihubungi" },
+                { id: "closed", label: "Selesai" },
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  onClick={() => onStatusFilterChange(tab.id)}
+                  className={`px-3 py-1.5 text-xs font-bold rounded-xl transition cursor-pointer whitespace-nowrap ${
+                    leadStatusFilter === tab.id
+                      ? "bg-emerald-600 text-white border border-emerald-600 shadow-xs"
+                      : "text-[var(--ink)] hover:text-emerald-700 hover:bg-emerald-500/10 border border-transparent"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
         </div>
 
         <div className="flex items-center gap-2 w-full md:w-auto">
@@ -121,7 +121,7 @@ export default function LeadsSection({
         <div className="border border-[var(--line)] rounded-2xl bg-[var(--surface)] overflow-hidden shadow-xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs text-[var(--ink)]">
-              <thead className="bg-[var(--surface-soft)] border-b border-[var(--line)] text-[10px] uppercase tracking-wider text-[var(--muted)] font-extrabold">
+              <thead className="bg-[var(--surface-soft)] border-b border-[var(--line)] text-[10px] uppercase tracking-wider text-[var(--ink)] font-extrabold">
                 <tr>
                   <th className="p-3.5">Nama Kontak</th>
                   <th className="p-3.5">Nomor WhatsApp</th>
