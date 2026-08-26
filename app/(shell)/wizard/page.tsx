@@ -58,11 +58,9 @@ function WizardContent() {
   // Lightbox Preview Modal
   const [previewVersion, setPreviewVersion] = useState<TemplateVersionOption | null>(null);
 
-  // Submission & Auth states
+  // Submission states
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [showAuthModal, setShowAuthModal] = useState(false);
-  const [pendingDraft, setPendingDraft] = useState<any>(null);
 
   // Sync with searchParams on mount if provided
   useEffect(() => {
@@ -172,16 +170,41 @@ function WizardContent() {
       },
     };
 
+    if (typeof window !== "undefined") {
+      localStorage.setItem("instanpage-pending-wizard-draft", JSON.stringify(payload));
+    }
+
     if (authStatus !== "authenticated") {
-      if (typeof window !== "undefined") {
-        localStorage.setItem("instanpage-pending-wizard-draft", JSON.stringify(payload));
-      }
-      setPendingDraft(payload);
-      setShowAuthModal(true);
+      // Langsung arahkan ke halaman harga/pricing di marketing page tanpa popup login
+      router.push("/harga?from=wizard");
       return;
     }
 
-    await handleCreateSiteDirect(payload);
+    // Jika sudah terautentikasi, coba buat situs langsung atau arahkan ke harga jika belum berlangganan
+    setSubmitting(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/sites", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      const json = await res.json();
+      if (!res.ok || !json.success) {
+        if (res.status === 402 || json.error?.code === "QUOTA_EXCEEDED") {
+          router.push("/harga?from=wizard");
+          return;
+        }
+        throw new Error(json.error?.message || "Gagal membuat situs");
+      }
+
+      localStorage.removeItem("instanpage-pending-wizard-draft");
+      router.push(`/editor/${json.data.id}`);
+    } catch (e: any) {
+      setError(e.message || "Gagal membuat landing page. Silakan coba lagi.");
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -867,51 +890,6 @@ function WizardContent() {
                 <span>Pilih Template Ini</span>
               </button>
             </div>
-          </div>
-        </div>
-      )}
-
-      {/* ── AUTH PROMPT MODAL (FOR GUEST USERS) ── */}
-      {showAuthModal && (
-        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-200">
-          <div className="bg-white text-[#071A17] border border-slate-200 rounded-3xl w-full max-w-md p-6 shadow-2xl space-y-5 animate-in zoom-in-95 duration-200 text-center">
-            <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto">
-              <Lock className="w-6 h-6" />
-            </div>
-
-            <div className="space-y-1">
-              <h3 className="text-xl font-black text-[#071A17]">Mulai Buat Landing Page</h3>
-              <p className="text-xs text-[#66736F]">
-                Daftar atau masuk ke akun InstanPage untuk mengedit template{" "}
-                <span className="font-bold text-[#071A17]">
-                  {pendingDraft?.title || currentVersionObj.name}
-                </span>
-                .
-              </p>
-            </div>
-
-            <div className="space-y-2.5 pt-2">
-              <Link
-                href="/register?callbackUrl=/wizard"
-                className="w-full py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2"
-              >
-                <span>Daftar Akun Baru (Gratis)</span>
-              </Link>
-              <Link
-                href="/login?callbackUrl=/wizard"
-                className="w-full py-3 rounded-full border border-[#DDE8E1] bg-white hover:bg-slate-50 text-[#071A17] font-bold text-sm shadow-xs transition flex items-center justify-center gap-2"
-              >
-                <span>Sudah Punya Akun? Masuk</span>
-              </Link>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setShowAuthModal(false)}
-              className="text-xs font-semibold text-[#66736F] hover:text-[#071A17] transition pt-2 cursor-pointer"
-            >
-              Nanti saja
-            </button>
           </div>
         </div>
       )}

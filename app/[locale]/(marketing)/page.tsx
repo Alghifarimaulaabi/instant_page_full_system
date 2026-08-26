@@ -5,6 +5,7 @@ import { Link } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
 import { CtaButton } from "@/components/marketing/CtaButton";
 import { ChevronLeft, ChevronRight, Check } from "lucide-react";
+import PricingCheckoutFlow from "@/components/marketing/PricingCheckoutFlow";
 
 export default function HomePage() {
   const t = useTranslations("HomePage");
@@ -398,89 +399,12 @@ export default function HomePage() {
       {/* ── PRICING ── */}
       <section className="section" id="harga">
         <div className="container">
-          <div className="pricing-top">
-            <div className="section-heading reveal">
-              <span className="eyebrow" data-i18n="pricingEyebrow">{t("pricingEyebrow")}</span>
-              <h2 data-i18n="pricingTitle">{t("pricingTitle")}</h2>
-              <p data-i18n="pricingCopy">{t("pricingCopy")}</p>
-            </div>
-            <div
-              className="currency-toggle reveal"
-              id="currency-toggle"
-              role="group"
-              aria-label="Pilih mata uang"
-            >
-              <button
-                className={currency === "idr" ? "active" : ""}
-                type="button"
-                onClick={() => setCurrency("idr")}
-                aria-pressed={currency === "idr"}
-              >
-                IDR
-              </button>
-              <button
-                className={currency === "usd" ? "active" : ""}
-                type="button"
-                onClick={() => setCurrency("usd")}
-                aria-pressed={currency === "usd"}
-              >
-                USD
-              </button>
-            </div>
+          <div className="section-heading text-center max-w-2xl mx-auto mb-10 reveal">
+            <span className="eyebrow" data-i18n="pricingEyebrow">{t("pricingEyebrow")}</span>
+            <h2 data-i18n="pricingTitle">{t("pricingTitle")}</h2>
+            <p data-i18n="pricingCopy">{t("pricingCopy")}</p>
           </div>
-          <div className="pricing-grid">
-            <article className="pricing-card reveal">
-              <span className="plan-label" data-i18n="plan1">{t("plan1")}</span>
-              <h3>Starter</h3>
-              <div className="price">
-                <strong>{currency === "idr" ? "Rp 99rb" : "$6"}</strong>
-                <span data-i18n="per3Months">{t("per3Months")}</span>
-              </div>
-              <p className="plan-description" data-i18n="starterDescription">{t("starterDescription")}</p>
-              <ul className="plan-benefits">
-                <li data-i18n="starterBenefit1">✓ {t("starterBenefit1")}</li>
-                <li data-i18n="starterBenefit2">✓ {t("starterBenefit2")}</li>
-                <li data-i18n="starterBenefit3">✓ {t("starterBenefit3")}</li>
-                <li>✓ {t("starterBenefit4")}</li>
-              </ul>
-              <CtaButton label={tCommon("selectPlan")} variant="secondary" />
-            </article>
-
-            <article className="pricing-card featured reveal">
-              <span className="plan-label" data-i18n="plan2">{t("plan2")}</span>
-              <span className="recommended" data-i18n="recommended">{t("recommended")}</span>
-              <h3>Growth</h3>
-              <div className="price">
-                <strong>{currency === "idr" ? "Rp 249rb" : "$15"}</strong>
-                <span data-i18n="per3Months">{t("per3Months")}</span>
-              </div>
-              <p className="plan-description" data-i18n="growthDescription">{t("growthDescription")}</p>
-              <ul className="plan-benefits">
-                <li data-i18n="growthBenefit1">✓ {t("growthBenefit1")}</li>
-                <li>✓ {t("growthBenefit2")}</li>
-                <li data-i18n="growthBenefit3">✓ {t("growthBenefit3")}</li>
-                <li data-i18n="growthBenefit4">✓ {t("growthBenefit4")}</li>
-              </ul>
-              <CtaButton label={tCommon("selectPlan")} variant="primary" />
-            </article>
-
-            <article className="pricing-card reveal">
-              <span className="plan-label" data-i18n="plan3">{t("plan3")}</span>
-              <h3>Pro</h3>
-              <div className="price">
-                <strong>{currency === "idr" ? "Rp 799rb" : "$49"}</strong>
-                <span data-i18n="perYear">{t("perYear")}</span>
-              </div>
-              <p className="plan-description" data-i18n="proDescription">{t("proDescription")}</p>
-              <ul className="plan-benefits">
-                <li data-i18n="proBenefit1">✓ {t("proBenefit1")}</li>
-                <li data-i18n="proBenefit2">✓ {t("proBenefit2")}</li>
-                <li data-i18n="proBenefit3">✓ {t("proBenefit3")}</li>
-                <li data-i18n="proBenefit4">✓ {t("proBenefit4")}</li>
-              </ul>
-              <CtaButton label={tCommon("selectPlan")} variant="secondary" />
-            </article>
-          </div>
+          <PricingCheckoutFlow initialCurrency="idr" showCurrencyToggle={true} />
         </div>
       </section>
 

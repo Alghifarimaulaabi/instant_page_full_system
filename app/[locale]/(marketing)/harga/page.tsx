@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { Link } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
 import { CtaButton } from "@/components/marketing/CtaButton";
+import PricingCheckoutFlow from "@/components/marketing/PricingCheckoutFlow";
 
 export default function PricingPage() {
   const t = useTranslations("PricingPage");
@@ -45,58 +46,8 @@ export default function PricingPage() {
 
       {/* ── PLANS ── */}
       <section className="pricing-page-plans">
-        <div className="container pricing-grid">
-          <article className="pricing-card reveal">
-            <span className="plan-label" data-i18n="plan1">{t("plan1")}</span>
-            <h2>Starter</h2>
-            <div className="price">
-              <strong>{currency === "idr" ? "Rp 99rb" : "$6"}</strong>
-              <span data-i18n="per3Months">{t("per3Months")}</span>
-            </div>
-            <p className="plan-description" data-i18n="starterDescription">{t("starterDescription")}</p>
-            <ul className="plan-benefits">
-              <li data-i18n="starterBenefit1">✓ {t("starterBenefit1")}</li>
-              <li data-i18n="starterBenefit2">✓ {t("starterBenefit2")}</li>
-              <li data-i18n="starterBenefit3">✓ {t("starterBenefit3")}</li>
-              <li>✓ {t("starterBenefit4")}</li>
-            </ul>
-            <CtaButton label={t("selectStarter")} variant="secondary" />
-          </article>
-
-          <article className="pricing-card featured reveal">
-            <span className="plan-label" data-i18n="plan2">{t("plan2")}</span>
-            <span className="recommended" data-i18n="recommended">{t("recommended")}</span>
-            <h2>Growth</h2>
-            <div className="price">
-              <strong>{currency === "idr" ? "Rp 249rb" : "$15"}</strong>
-              <span data-i18n="per3Months">{t("per3Months")}</span>
-            </div>
-            <p className="plan-description" data-i18n="growthDescription">{t("growthDescription")}</p>
-            <ul className="plan-benefits">
-              <li data-i18n="growthBenefit1">✓ {t("growthBenefit1")}</li>
-              <li>✓ {t("growthBenefit2")}</li>
-              <li data-i18n="growthBenefit3">✓ {t("growthBenefit3")}</li>
-              <li data-i18n="growthBenefit4">✓ {t("growthBenefit4")}</li>
-            </ul>
-            <CtaButton label={t("selectGrowth")} variant="primary" />
-          </article>
-
-          <article className="pricing-card reveal">
-            <span className="plan-label" data-i18n="plan3">{t("plan3")}</span>
-            <h2>Pro</h2>
-            <div className="price">
-              <strong>{currency === "idr" ? "Rp 799rb" : "$49"}</strong>
-              <span data-i18n="perYear">{t("perYear")}</span>
-            </div>
-            <p className="plan-description" data-i18n="proDescription">{t("proDescription")}</p>
-            <ul className="plan-benefits">
-              <li data-i18n="proBenefit1">✓ {t("proBenefit1")}</li>
-              <li data-i18n="proBenefit2">✓ {t("proBenefit2")}</li>
-              <li data-i18n="proBenefit3">✓ {t("proBenefit3")}</li>
-              <li data-i18n="proBenefit4">✓ {t("proBenefit4")}</li>
-            </ul>
-            <CtaButton label={t("selectPro")} variant="secondary" />
-          </article>
+        <div className="container">
+          <PricingCheckoutFlow initialCurrency={currency} showCurrencyToggle={false} />
         </div>
         <p className="pricing-fixed-note container" data-i18n="currencyNote">
           {t("currencyNote")}
