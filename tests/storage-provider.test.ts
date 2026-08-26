@@ -119,4 +119,18 @@ describe("Storage Provider & Multi-Target Upload Architecture", () => {
     expect(result.url).toContain("https://cdn.mycustomdomain.com/instanpage/");
     expect(result.url).toContain("sample.jpg");
   });
+
+  it("7. Extracts and sanitizes credentials from CLOUDINARY_URL or quoted strings", async () => {
+    process.env.CLOUDINARY_URL = 'cloudinary://mykey123:mysecret456@mycloud789';
+    delete process.env.CLOUDINARY_CLOUD_NAME;
+    delete process.env.CLOUDINARY_API_KEY;
+    delete process.env.CLOUDINARY_API_SECRET;
+
+    const { getCleanCloudinaryCredentials } = await import("@/lib/storage");
+    const creds = getCleanCloudinaryCredentials();
+
+    expect(creds.apiKey).toBe("mykey123");
+    expect(creds.apiSecret).toBe("mysecret456");
+    expect(creds.cloudName).toBe("mycloud789");
+  });
 });

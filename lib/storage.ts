@@ -29,39 +29,60 @@ export function isServerlessEnvironment(): boolean {
 
 /**
  * Sanitizes and extracts Cloudinary credentials from either individual env vars or CLOUDINARY_URL.
+ * Supports multiple environment variable conventions and cleans up quotes/whitespace.
  */
 export function getCleanCloudinaryCredentials(): {
   cloudName: string;
   apiKey: string;
   apiSecret: string;
 } {
-  const sanitize = (val?: string) =>
-    val?.trim().replace(/^["']|["']$/g, "").trim() || "";
+  const sanitize = (val?: string) => {
+    if (!val) return "";
+    let clean = val.trim();
+    if (
+      (clean.startsWith('"') && clean.endsWith('"')) ||
+      (clean.startsWith("'") && clean.endsWith("'"))
+    ) {
+      clean = clean.slice(1, -1).trim();
+    }
+    return clean;
+  };
 
-  let cloudName = sanitize(process.env.CLOUDINARY_CLOUD_NAME);
-  let apiKey = sanitize(process.env.CLOUDINARY_API_KEY);
-  let apiSecret = sanitize(process.env.CLOUDINARY_API_SECRET);
-  const cloudinaryUrl = sanitize(process.env.CLOUDINARY_URL);
+  const cloudinaryUrl =
+    sanitize(process.env.CLOUDINARY_URL) ||
+    sanitize(process.env.NEXT_PUBLIC_CLOUDINARY_URL);
 
-  // If CLOUDINARY_URL is provided, extract credentials from it
+  let cloudName =
+    sanitize(process.env.CLOUDINARY_CLOUD_NAME) ||
+    sanitize(process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME) ||
+    sanitize(process.env.CLOUDINARY_NAME);
+  let apiKey =
+    sanitize(process.env.CLOUDINARY_API_KEY) ||
+    sanitize(process.env.NEXT_PUBLIC_CLOUDINARY_API_KEY);
+  let apiSecret =
+    sanitize(process.env.CLOUDINARY_API_SECRET) ||
+    sanitize(process.env.CLOUDINARY_SECRET);
+
+  // If CLOUDINARY_URL is provided, extract credentials from it (takes precedence as coherent set)
+  // Format: cloudinary://<api_key>:<api_secret>@<cloud_name>
   if (cloudinaryUrl && cloudinaryUrl.startsWith("cloudinary://")) {
     try {
       const match = cloudinaryUrl.match(/^cloudinary:\/\/([^:]+):([^@]+)@(.+)$/);
       if (match) {
-        if (!apiKey) apiKey = match[1];
-        if (!apiSecret) apiSecret = match[2];
-        if (!cloudName) cloudName = match[3];
+        apiKey = match[1].trim();
+        apiSecret = match[2].trim();
+        cloudName = match[3].trim();
       }
     } catch {}
   }
 
   // If user accidentally pasted the full CLOUDINARY_URL into CLOUDINARY_CLOUD_NAME or CLOUDINARY_API_KEY
-  if (cloudName.startsWith("cloudinary://")) {
+  if (cloudName && cloudName.startsWith("cloudinary://")) {
     const match = cloudName.match(/^cloudinary:\/\/([^:]+):([^@]+)@(.+)$/);
     if (match) {
-      apiKey = match[1];
-      apiSecret = match[2];
-      cloudName = match[3];
+      apiKey = match[1].trim();
+      apiSecret = match[2].trim();
+      cloudName = match[3].trim();
     }
   }
 
@@ -105,12 +126,12 @@ export function getStorageProvider(): StorageProvider {
 
 // ─── Cloudinary Implementation ───────────────────────────────────────────────
 
-function configureCloudinary() {
+function configureCloudinary(): { cloudName: string; apiKey: string; apiSecret: string } {
   const { cloudName, apiKey, apiSecret } = getCleanCloudinaryCredentials();
 
   if (!cloudName || !apiKey || !apiSecret) {
     throw new Error(
-      "Konfigurasi Cloudinary belum lengkap. Harap tambahkan CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, dan CLOUDINARY_API_SECRET (atau CLOUDINARY_URL) di Environment Variables Vercel."
+      "Konfigurasi Cloudinary belum lengkap. Harap pastikan CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, dan CLOUDINARY_API_SECRET (atau CLOUDINARY_URL) sudah diatur di Environment Variables Vercel."
     );
   }
 
@@ -129,7 +150,7 @@ export async function uploadToCloudinary(
   mimeType: string,
   originalName: string
 ): Promise<StorageUploadResult> {
-  configureCloudinary();
+  const { cloudName, apiKey } = configureCloudinary();
 
   const safeName = (originalName || "image")
     .replace(/\.[^/.]+$/, "")
@@ -141,44 +162,58 @@ export async function uploadToCloudinary(
     .replace(/^["'/]+|["'/]+$/g, "");
   const publicId = `${uuid}-${safeName}`;
 
-  return new Promise<StorageUploadResult>((resolve, reject) => {
-    const uploadStream = cloudinary.uploader.upload_stream(
-      {
-        folder: folder || undefined,
-        public_id: publicId,
-        resource_type: "auto",
-        overwrite: true,
-      },
-      (error, result) => {
-        if (error || !result) {
-          const is403 =
-            error?.http_code === 403 ||
-            error?.message?.includes("403") ||
-            error?.message?.toLowerCase().includes("signature");
-          if (is403) {
-            return reject(
-              new Error(
-                `Cloudinary upload gagal (403 Forbidden): Kredensial tidak cocok atau akses ditolak. Periksa CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, dan CLOUDINARY_API_SECRET di Vercel Dashboard. Pastikan akun Cloudinary aktif, tidak ada spasi/petik ekstra, dan lakukan REDEPLOY di Vercel setelah mengubah env vars.`
-              )
-            );
-          }
-          return reject(
-            new Error(`Cloudinary upload gagal: ${error?.message || "Unknown error"}`)
-          );
-        }
-        resolve({
-          filename: result.public_id,
-          url: result.secure_url,
-        });
-      }
-    );
+  const uploadOptions: Record<string, any> = {
+    public_id: publicId,
+    resource_type: "auto",
+    overwrite: true,
+  };
 
-    uploadStream.on("error", (err) => {
-      reject(new Error(`Cloudinary stream error: ${err?.message || err}`));
-    });
+  if (folder) {
+    uploadOptions.folder = folder;
+  }
 
-    uploadStream.end(file);
-  });
+  if (process.env.CLOUDINARY_UPLOAD_PRESET) {
+    uploadOptions.upload_preset = process.env.CLOUDINARY_UPLOAD_PRESET.trim();
+  }
+
+  // Convert Buffer to Data URI base64 string for standard REST upload (most reliable in serverless)
+  const base64Data = `data:${mimeType};base64,${file.toString("base64")}`;
+
+  try {
+    const result = await cloudinary.uploader.upload(base64Data, uploadOptions);
+    return {
+      filename: result.public_id,
+      url: result.secure_url,
+    };
+  } catch (uploadErr: any) {
+    console.error("Cloudinary upload error:", uploadErr);
+
+    const rawMsg = uploadErr?.message || String(uploadErr);
+    const httpCode = uploadErr?.http_code;
+
+    const is403 =
+      httpCode === 403 ||
+      rawMsg.includes("403") ||
+      rawMsg.toLowerCase().includes("signature") ||
+      rawMsg.toLowerCase().includes("forbidden");
+
+    if (is403) {
+      const maskedKey = apiKey
+        ? `${apiKey.slice(0, Math.min(4, apiKey.length))}***${apiKey.slice(-3)}`
+        : "(kosong)";
+      throw new Error(
+        `Cloudinary upload gagal (403 Forbidden).\n` +
+        `Penyebab: Cloudinary menolak autentikasi dengan pesan: "${rawMsg}".\n` +
+        `Data yang terdeteksi: Cloud Name = "${cloudName}", API Key = "${maskedKey}".\n` +
+        `Langkah perbaikan:\n` +
+        `1. Buka console.cloudinary.com dan pastikan nilai Cloud Name, API Key, dan API Secret sama persis.\n` +
+        `2. Pastikan akun Cloudinary aktif dan email sudah diverifikasi.\n` +
+        `3. Setelah menyimpan Environment Variables di Vercel, lakukan REDEPLOY di Vercel Dashboard agar perubahan berlaku.`
+      );
+    }
+
+    throw new Error(`Cloudinary upload gagal: ${rawMsg}`);
+  }
 }
 
 export async function deleteFromCloudinary(publicId: string): Promise<void> {
