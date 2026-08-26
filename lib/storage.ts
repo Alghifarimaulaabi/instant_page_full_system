@@ -28,6 +28,47 @@ export function isServerlessEnvironment(): boolean {
 }
 
 /**
+ * Sanitizes and extracts Cloudinary credentials from either individual env vars or CLOUDINARY_URL.
+ */
+export function getCleanCloudinaryCredentials(): {
+  cloudName: string;
+  apiKey: string;
+  apiSecret: string;
+} {
+  const sanitize = (val?: string) =>
+    val?.trim().replace(/^["']|["']$/g, "").trim() || "";
+
+  let cloudName = sanitize(process.env.CLOUDINARY_CLOUD_NAME);
+  let apiKey = sanitize(process.env.CLOUDINARY_API_KEY);
+  let apiSecret = sanitize(process.env.CLOUDINARY_API_SECRET);
+  const cloudinaryUrl = sanitize(process.env.CLOUDINARY_URL);
+
+  // If CLOUDINARY_URL is provided, extract credentials from it
+  if (cloudinaryUrl && cloudinaryUrl.startsWith("cloudinary://")) {
+    try {
+      const match = cloudinaryUrl.match(/^cloudinary:\/\/([^:]+):([^@]+)@(.+)$/);
+      if (match) {
+        if (!apiKey) apiKey = match[1];
+        if (!apiSecret) apiSecret = match[2];
+        if (!cloudName) cloudName = match[3];
+      }
+    } catch {}
+  }
+
+  // If user accidentally pasted the full CLOUDINARY_URL into CLOUDINARY_CLOUD_NAME or CLOUDINARY_API_KEY
+  if (cloudName.startsWith("cloudinary://")) {
+    const match = cloudName.match(/^cloudinary:\/\/([^:]+):([^@]+)@(.+)$/);
+    if (match) {
+      apiKey = match[1];
+      apiSecret = match[2];
+      cloudName = match[3];
+    }
+  }
+
+  return { cloudName, apiKey, apiSecret };
+}
+
+/**
  * Determines which storage provider to use.
  * 1. If STORAGE_PROVIDER is explicitly set ("cloudinary" | "minio" | "local"), respect it.
  * 2. If Cloudinary credentials are fully provided, use "cloudinary".
@@ -42,11 +83,8 @@ export function getStorageProvider(): StorageProvider {
   }
 
   // Auto-detection
-  const hasCloudinary = Boolean(
-    process.env.CLOUDINARY_CLOUD_NAME &&
-    process.env.CLOUDINARY_API_KEY &&
-    process.env.CLOUDINARY_API_SECRET
-  );
+  const { cloudName, apiKey, apiSecret } = getCleanCloudinaryCredentials();
+  const hasCloudinary = Boolean(cloudName && apiKey && apiSecret);
 
   const hasMinio = Boolean(
     process.env.MINIO_ENDPOINT &&
@@ -68,13 +106,11 @@ export function getStorageProvider(): StorageProvider {
 // ─── Cloudinary Implementation ───────────────────────────────────────────────
 
 function configureCloudinary() {
-  const cloudName = process.env.CLOUDINARY_CLOUD_NAME;
-  const apiKey = process.env.CLOUDINARY_API_KEY;
-  const apiSecret = process.env.CLOUDINARY_API_SECRET;
+  const { cloudName, apiKey, apiSecret } = getCleanCloudinaryCredentials();
 
   if (!cloudName || !apiKey || !apiSecret) {
     throw new Error(
-      "Konfigurasi Cloudinary belum lengkap. Harap tambahkan CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, dan CLOUDINARY_API_SECRET di Environment Variables (Vercel Project Settings)."
+      "Konfigurasi Cloudinary belum lengkap. Harap tambahkan CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, dan CLOUDINARY_API_SECRET (atau CLOUDINARY_URL) di Environment Variables Vercel."
     );
   }
 
@@ -84,6 +120,8 @@ function configureCloudinary() {
     api_secret: apiSecret,
     secure: true,
   });
+
+  return { cloudName, apiKey, apiSecret };
 }
 
 export async function uploadToCloudinary(
@@ -98,19 +136,32 @@ export async function uploadToCloudinary(
     .replace(/[^a-zA-Z0-9_-]/g, "_")
     .slice(0, 50) || "upload";
   const uuid = randomUUID();
-  const folder = process.env.CLOUDINARY_FOLDER || "instanpage";
-  const publicId = `${folder}/${uuid}-${safeName}`;
+  const folder = (process.env.CLOUDINARY_FOLDER || "instanpage")
+    .trim()
+    .replace(/^["'/]+|["'/]+$/g, "");
+  const publicId = `${uuid}-${safeName}`;
 
   return new Promise<StorageUploadResult>((resolve, reject) => {
     const uploadStream = cloudinary.uploader.upload_stream(
       {
+        folder: folder || undefined,
         public_id: publicId,
         resource_type: "auto",
-        overwrite: false,
-        unique_filename: false,
+        overwrite: true,
       },
       (error, result) => {
         if (error || !result) {
+          const is403 =
+            error?.http_code === 403 ||
+            error?.message?.includes("403") ||
+            error?.message?.toLowerCase().includes("signature");
+          if (is403) {
+            return reject(
+              new Error(
+                `Cloudinary upload gagal (403 Forbidden): Kredensial tidak cocok atau akses ditolak. Periksa CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, dan CLOUDINARY_API_SECRET di Vercel Dashboard. Pastikan akun Cloudinary aktif, tidak ada spasi/petik ekstra, dan lakukan REDEPLOY di Vercel setelah mengubah env vars.`
+              )
+            );
+          }
           return reject(
             new Error(`Cloudinary upload gagal: ${error?.message || "Unknown error"}`)
           );
@@ -146,7 +197,6 @@ let minioBucketInitialized = false;
 
 function getMinioClient(): { client: Minio.Client; bucket: string } {
   const rawEndpoint = process.env.MINIO_ENDPOINT || "localhost";
-  // Strip protocol and port if user passed full URL in MINIO_ENDPOINT
   const cleanEndpoint = rawEndpoint
     .replace(/^https?:\/\//, "")
     .split("/")[0]
@@ -156,9 +206,9 @@ function getMinioClient(): { client: Minio.Client; bucket: string } {
   const useSSL = process.env.MINIO_USE_SSL === "true" || envPort === 443;
   const port = envPort || (useSSL ? 443 : 9000);
 
-  const accessKey = process.env.MINIO_ACCESS_KEY || process.env.MINIO_ROOT_USER || "";
-  const secretKey = process.env.MINIO_SECRET_KEY || process.env.MINIO_ROOT_PASSWORD || "";
-  const bucket = process.env.MINIO_BUCKET || "instanpage";
+  const accessKey = (process.env.MINIO_ACCESS_KEY || process.env.MINIO_ROOT_USER || "").trim();
+  const secretKey = (process.env.MINIO_SECRET_KEY || process.env.MINIO_ROOT_PASSWORD || "").trim();
+  const bucket = (process.env.MINIO_BUCKET || "instanpage").trim();
 
   if (!accessKey || !secretKey) {
     throw new Error(
@@ -185,7 +235,6 @@ async function ensureMinioBucket(client: Minio.Client, bucket: string): Promise<
     const exists = await client.bucketExists(bucket);
     if (!exists) {
       await client.makeBucket(bucket, "us-east-1");
-      // Set bucket policy for public anonymous read access
       const policy = {
         Version: "2012-10-17",
         Statement: [
@@ -237,7 +286,6 @@ export async function uploadToMinio(
     "Content-Type": mimeType,
   });
 
-  // Determine public URL
   let publicUrl: string;
   if (process.env.MINIO_PUBLIC_URL) {
     const baseUrl = process.env.MINIO_PUBLIC_URL.replace(/\/+$/, "");
