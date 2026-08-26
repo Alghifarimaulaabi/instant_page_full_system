@@ -4,35 +4,41 @@ import React, { useState, Suspense, useEffect } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { signIn, signOut, useSession } from "next-auth/react";
+import { useTranslations } from "next-intl";
 import PasswordInput from "@/components/ui/PasswordInput";
 
-function getAuthErrorMessage(errorCode: string | null, errorCodeDetail?: string | null): string | null {
+function getAuthErrorMessage(
+  errorCode: string | null,
+  t: (key: string) => string,
+  errorCodeDetail?: string | null
+): string | null {
   if (!errorCode) return null;
 
   if (errorCode === "CredentialsSignin") {
     if (errorCodeDetail === "no_password") {
-      return "Akun Google ini belum memiliki kata sandi email. Login dengan Google, lalu atur kata sandi di Pengaturan.";
+      return t("errors.noPassword");
     }
-    return "Email atau kata sandi tidak cocok. Silakan coba lagi.";
+    return t("errors.invalidCredentials");
   }
 
   if (errorCode === "OAuthAccountNotLinked") {
-    return "Email sudah terdaftar dengan metode login lain. Gunakan email & password.";
+    return t("errors.accountNotLinked");
   }
 
   if (errorCode === "Configuration") {
-    return "Login Google belum dikonfigurasi. Hubungi administrator.";
+    return t("errors.oauthConfiguration");
   }
 
   if (errorCode.startsWith("OAuth")) {
-    return "Login Google gagal. Silakan coba lagi atau gunakan email & password.";
+    return t("errors.oauthFailed");
   }
 
-  return "Login gagal. Silakan coba lagi.";
+  return t("errors.failed");
 }
 
 function LoginFormContent() {
   const router = useRouter();
+  const t = useTranslations("Auth");
   const searchParams = useSearchParams();
   const { data: session, status } = useSession();
   const callbackUrl = searchParams.get("callbackUrl") || "/dashboard";
@@ -56,7 +62,7 @@ function LoginFormContent() {
 
   const urlErrorCode = searchParams.get("error");
   const urlErrorDetail = searchParams.get("code");
-  const urlErrorMessage = getAuthErrorMessage(urlErrorCode, urlErrorDetail);
+  const urlErrorMessage = getAuthErrorMessage(urlErrorCode, t, urlErrorDetail);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -72,14 +78,14 @@ function LoginFormContent() {
       });
 
       if (!res) {
-        setError("Gagal memproses login. Silakan muat ulang halaman dan coba lagi.");
+        setError(t("errors.processLogin"));
         return;
       }
 
       if (res.error || !res.url) {
         setError(
-          getAuthErrorMessage(res.error ?? "CredentialsSignin", res.code) ||
-            "Email atau kata sandi tidak cocok. Silakan coba lagi."
+          getAuthErrorMessage(res.error ?? "CredentialsSignin", t, res.code) ||
+            t("errors.invalidCredentials")
         );
         return;
       }
@@ -88,7 +94,7 @@ function LoginFormContent() {
       router.refresh();
     } catch (err) {
       console.error(err);
-      setError("Terjadi kesalahan saat membuat sesi login.");
+      setError(t("errors.createSession"));
     } finally {
       setLoading(false);
     }
@@ -101,7 +107,7 @@ function LoginFormContent() {
       await signIn("google", { callbackUrl });
     } catch (err) {
       console.error(err);
-      setError("Login Google gagal. Silakan coba lagi.");
+      setError(t("errors.oauthFailed"));
       setGoogleLoading(false);
     }
   };
@@ -118,21 +124,21 @@ function LoginFormContent() {
   if (status === "authenticated" && session) {
     return (
       <>
-        <span className="eyebrow">Masuk</span>
-        <h1>Anda sudah login.</h1>
+        <span className="eyebrow">{t("login")}</span>
+        <h1>{t("alreadyLoggedIn")}</h1>
         <p className="flow-subtitle">
-          Sesi aktif sebagai <strong>{session.user?.email}</strong>.
+          {t("activeSession")} <strong>{session.user?.email}</strong>.
         </p>
         <div className="flex flex-col gap-3 mt-6">
           <Link href="/dashboard" className="btn btn-primary auth-submit text-center">
-            Lanjut ke Dashboard
+            {t("goToDashboard")}
           </Link>
           <button
             type="button"
             className="btn btn-secondary auth-submit"
             onClick={handleSwitchAccount}
           >
-            Ganti akun / Keluar
+            {t("switchAccount")}
           </button>
         </div>
       </>
@@ -141,10 +147,10 @@ function LoginFormContent() {
 
   return (
     <>
-      <span className="eyebrow">Masuk</span>
-      <h1>Masuk ke akun kamu.</h1>
+      <span className="eyebrow">{t("login")}</span>
+      <h1>{t("title")}</h1>
       <p className="flow-subtitle">
-        Lanjutkan mengelola dan publish landing page kamu.
+        {t("subtitle")}
       </p>
 
       {loggedOut && (
@@ -161,7 +167,7 @@ function LoginFormContent() {
             color: "#10b981",
           }}
         >
-          Anda telah keluar. Silakan masuk kembali.
+          {t("loggedOut")}
         </div>
       )}
 
@@ -228,19 +234,19 @@ function LoginFormContent() {
           />
         </label>
         <div className="auth-form-link">
-          <Link href="/forgot-password">Lupa password?</Link>
+          <Link href="/forgot-password">{t("forgotPassword")}</Link>
         </div>
         <button
           type="submit"
           className="btn btn-primary auth-submit"
           disabled={loading}
         >
-          {loading ? "Memproses..." : "Masuk"}
+          {loading ? t("processing") : t("login")}
         </button>
       </form>
 
       <div className="auth-divider">
-        <span>atau</span>
+        <span>{t("or")}</span>
       </div>
 
       {googleAvailable ? (
@@ -269,17 +275,17 @@ function LoginFormContent() {
               d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.8-2.8A10 10 0 0 0 3.1 7.4L6.4 10c.8-2.4 3-4.1 5.6-4.1Z"
             />
           </svg>
-          <span>{googleLoading ? "Mengarahkan ke Google..." : "Lanjut dengan Google"}</span>
+          <span>{googleLoading ? t("redirectingGoogle") : t("continueWithGoogle")}</span>
         </button>
       ) : (
         <p className="text-xs text-center" style={{ color: "var(--ip-muted)" }}>
-          Login Google belum tersedia. Gunakan email &amp; password.
+          {t("googleUnavailable")}
         </p>
       )}
 
       <p className="auth-switch">
-        <span>Belum punya akun?</span>{" "}
-        <Link href="/register">Daftar</Link>
+        <span>{t("noAccount")}</span>{" "}
+        <Link href="/register">{t("register")}</Link>
       </p>
     </>
   );
@@ -287,7 +293,7 @@ function LoginFormContent() {
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={<p className="flow-subtitle">Memuat...</p>}>
+    <Suspense fallback={<p className="flow-subtitle">Loading...</p>}>
       <LoginFormContent />
     </Suspense>
   );

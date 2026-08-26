@@ -11,6 +11,7 @@ const checkoutSchema = z.object({
   plan: z.enum(["starter", "growth", "pro"], {
     message: "Paket berbayar yang valid adalah 'starter', 'growth', atau 'pro'",
   }),
+  finishUrl: z.string().optional(),
 });
 
 export async function POST(req: NextRequest) {
@@ -80,6 +81,7 @@ export async function POST(req: NextRequest) {
       customerName: session.user.name || session.user.email,
       customerEmail: session.user.email,
       originUrl,
+      finishUrl: parsed.data.finishUrl,
       itemDetails: [
         {
           id: planConfig.id,

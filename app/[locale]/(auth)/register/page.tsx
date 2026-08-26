@@ -4,10 +4,12 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
+import { useTranslations } from "next-intl";
 import PasswordInput from "@/components/ui/PasswordInput";
 
 export default function RegisterPage() {
   const router = useRouter();
+  const t = useTranslations("Auth");
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -41,15 +43,15 @@ export default function RegisterPage() {
       const data = await res.json();
 
       if (!res.ok || !data.success) {
-        setError(data.error?.message || "Gagal membuat akun.");
+        setError(data.error?.message || t("errors.createAccount"));
         setLoading(false);
         return;
       }
 
-      router.push("/login?message=Pendaftaran+berhasil.+Silakan+masuk.");
+      router.push(`/login?message=${encodeURIComponent(t("registrationSuccess"))}`);
     } catch (err) {
       console.error(err);
-      setError("Terjadi kesalahan koneksi saat pendaftaran.");
+      setError(t("errors.registrationConnection"));
       setLoading(false);
     }
   };
@@ -61,17 +63,17 @@ export default function RegisterPage() {
       await signIn("google", { callbackUrl: "/dashboard" });
     } catch (err) {
       console.error(err);
-      setError("Login Google gagal. Silakan coba lagi.");
+      setError(t("errors.oauthFailed"));
       setGoogleLoading(false);
     }
   };
 
   return (
     <>
-      <span className="eyebrow">Daftar</span>
-      <h1>Bikin akun Instan[page].</h1>
+      <span className="eyebrow">{t("register")}</span>
+      <h1>{t("registerTitle")}</h1>
       <p className="flow-subtitle">
-        Bikin akun dulu biar template kamu bisa disimpan.
+        {t("registerSubtitle")}
       </p>
 
       {error && (
@@ -94,7 +96,7 @@ export default function RegisterPage() {
 
       <form className="auth-form" id="auth-form" onSubmit={handleSubmit} noValidate>
         <label>
-          <span>Nama</span>
+          <span>{t("name")}</span>
           <input
             type="text"
             name="name"
@@ -102,7 +104,7 @@ export default function RegisterPage() {
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="Nama lengkap kamu"
+            placeholder={t("fullNamePlaceholder")}
           />
         </label>
         <label>
@@ -135,16 +137,16 @@ export default function RegisterPage() {
           className="btn btn-primary auth-submit"
           disabled={loading}
         >
-          {loading ? "Mendaftar..." : "Daftar"}
+          {loading ? t("registering") : t("register")}
         </button>
       </form>
 
       <p className="auth-support">
-        Setelah login, kamu bisa lanjut edit dan publish landing page kamu.
+        {t("afterRegister")}
       </p>
 
       <div className="auth-divider">
-        <span>atau</span>
+        <span>{t("or")}</span>
       </div>
 
       {googleAvailable ? (
@@ -173,17 +175,17 @@ export default function RegisterPage() {
               d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.8-2.8A10 10 0 0 0 3.1 7.4L6.4 10c.8-2.4 3-4.1 5.6-4.1Z"
             />
           </svg>
-          <span>{googleLoading ? "Mengarahkan ke Google..." : "Lanjut dengan Google"}</span>
+          <span>{googleLoading ? t("redirectingGoogle") : t("continueWithGoogle")}</span>
         </button>
       ) : (
         <p className="text-xs text-center" style={{ color: "var(--ip-muted)" }}>
-          Login Google belum tersedia. Daftar dengan email &amp; password.
+          {t("googleRegisterUnavailable")}
         </p>
       )}
 
       <p className="auth-switch">
-        <span>Sudah punya akun?</span>{" "}
-        <Link href="/login">Masuk</Link>
+        <span>{t("hasAccount")}</span>{" "}
+        <Link href="/login">{t("login")}</Link>
       </p>
     </>
   );

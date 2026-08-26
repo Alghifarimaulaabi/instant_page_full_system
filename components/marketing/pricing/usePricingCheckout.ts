@@ -38,7 +38,7 @@ export function usePricingCheckout({
   const [paymentLoading, setPaymentLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  // Read pending wizard draft from localStorage
+  // Read pending wizard draft from localStorage & check redirect from Midtrans
   useEffect(() => {
     if (typeof window !== "undefined") {
       try {
@@ -48,6 +48,16 @@ export function usePricingCheckout({
         }
       } catch (e) {
         console.error("Error reading wizard draft from localStorage", e);
+      }
+
+      // Check if redirected back from Midtrans with payment status
+      const urlParams = new URLSearchParams(window.location.search);
+      const orderId = urlParams.get("order_id");
+      const status = urlParams.get("status");
+
+      if (orderId && (status === "success" || status === "finish" || status === "settlement" || !status)) {
+        handlePaymentSuccess(orderId, { order_id: orderId, transaction_status: status });
+        window.history.replaceState({}, "", window.location.pathname);
       }
     }
   }, []);
@@ -230,10 +240,14 @@ export function usePricingCheckout({
     setErrorMessage(null);
 
     try {
+      const origin = typeof window !== "undefined" ? window.location.origin : "";
       const res = await fetch("/api/billing/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ plan: selectedPlan.id }),
+        body: JSON.stringify({
+          plan: selectedPlan.id,
+          finishUrl: `${origin}/harga?status=success`,
+        }),
       });
 
       const result = await res.json();

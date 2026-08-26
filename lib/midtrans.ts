@@ -35,6 +35,9 @@ export interface CreateSnapTransactionParams {
   customerEmail: string;
   itemDetails: SnapTransactionItem[];
   originUrl?: string;
+  finishUrl?: string;
+  unfinishUrl?: string;
+  errorUrl?: string;
 }
 
 export async function createSnapTransaction(params: CreateSnapTransactionParams): Promise<{
@@ -67,9 +70,9 @@ export async function createSnapTransaction(params: CreateSnapTransactionParams)
     },
     item_details: params.itemDetails,
     callbacks: {
-      finish: `${baseUrl}/dashboard/billing?status=success&order_id=${params.orderId}`,
-      unfinish: `${baseUrl}/dashboard/billing?status=unfinish&order_id=${params.orderId}`,
-      error: `${baseUrl}/dashboard/billing?status=error&order_id=${params.orderId}`,
+      finish: params.finishUrl || `${baseUrl}/dashboard/billing?status=success&order_id=${params.orderId}`,
+      unfinish: params.unfinishUrl || `${baseUrl}/dashboard/billing?status=unfinish&order_id=${params.orderId}`,
+      error: params.errorUrl || `${baseUrl}/dashboard/billing?status=error&order_id=${params.orderId}`,
     },
   };
 

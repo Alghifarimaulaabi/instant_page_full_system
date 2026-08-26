@@ -26,6 +26,7 @@ export default async function AuthLayout({
   const layoutMessages = {
     Navbar: (messages as Record<string, unknown>).Navbar,
     Footer: (messages as Record<string, unknown>).Footer,
+    Auth: (messages as Record<string, unknown>).Auth,
   };
 
   return (

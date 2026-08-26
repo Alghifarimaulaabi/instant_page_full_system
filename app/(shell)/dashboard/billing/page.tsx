@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useSWRConfig } from "swr";
 import {
   CreditCard,
@@ -140,6 +141,7 @@ declare global {
 }
 
 export default function BillingDashboardPage() {
+  const router = useRouter();
   const [data, setData] = useState<SubscriptionData | null>(null);
   const [invoices, setInvoices] = useState<InvoiceItem[]>([]);
   const [userSites, setUserSites] = useState<SiteItem[]>([]);
@@ -154,6 +156,10 @@ export default function BillingDashboardPage() {
   const [downgradeSubmitting, setDowngradeSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
+
+  // Created Site From Wizard Draft State
+  const [createdSiteFromDraft, setCreatedSiteFromDraft] = useState<any>(null);
+  const [showCreatedSiteModal, setShowCreatedSiteModal] = useState(false);
 
   useEffect(() => {
     fetchBillingData();
@@ -170,8 +176,32 @@ export default function BillingDashboardPage() {
         } else if (status === "error") {
           syncStatusAndRefresh(orderId || undefined);
           setErrorMessage("Pembayaran gagal atau dibatalkan.");
-        } else if (status === "success" || status === "finish" || orderId) {
+        } else if (status === "success" || status === "finish" || status === "settlement" || orderId) {
           syncStatusAndRefresh(orderId || undefined, "Pembayaran berhasil diproses dan paket langganan aktif!");
+
+          // Check if there is a pending wizard draft and auto-create the site
+          const savedDraftStr = localStorage.getItem("instanpage-pending-wizard-draft");
+          if (savedDraftStr) {
+            try {
+              const draftPayload = JSON.parse(savedDraftStr);
+              fetch("/api/sites", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(draftPayload),
+              })
+                .then((r) => r.json())
+                .then((json) => {
+                  if (json.success && json.data) {
+                    localStorage.removeItem("instanpage-pending-wizard-draft");
+                    setCreatedSiteFromDraft(json.data);
+                    setShowCreatedSiteModal(true);
+                  }
+                })
+                .catch((e) => console.error("Error creating site from draft in billing page:", e));
+            } catch (e) {
+              console.error("Failed to parse draft in billing page", e);
+            }
+          }
         }
         window.history.replaceState({}, "", window.location.pathname);
       }
@@ -923,6 +953,51 @@ export default function BillingDashboardPage() {
                   ) : (
                     "Konfirmasi Perubahan Status"
                   )}
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* MODAL: SUKSES PEMBUATAN SITUS DARI DRAFT WIZARD */}
+        {showCreatedSiteModal && createdSiteFromDraft && (
+          <div className="fixed inset-0 z-[200] bg-black/60 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 animate-in fade-in duration-200">
+            <div className="bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] rounded-3xl max-w-md w-full p-6 md:p-8 shadow-2xl relative my-auto animate-in zoom-in-95 duration-200 text-center space-y-5">
+              <div className="w-16 h-16 rounded-full bg-emerald-500/10 text-emerald-600 flex items-center justify-center mx-auto ring-8 ring-emerald-500/5">
+                <Sparkles className="w-8 h-8" />
+              </div>
+
+              <div className="space-y-1">
+                <h3 className="text-xl font-black text-[var(--ink)]">
+                  Pembayaran Berhasil & Landing Page Siap! 🎉
+                </h3>
+                <p className="text-xs text-[var(--muted)]">
+                  Situs <strong className="text-[var(--ink)]">"{createdSiteFromDraft.title}"</strong> telah berhasil dibuat sesuai template pilihan Anda.
+                </p>
+              </div>
+
+              {createdSiteFromDraft.slug && (
+                <div className="p-3 rounded-xl bg-[var(--surface-soft)] border border-[var(--line)] text-xs font-mono text-emerald-700 dark:text-emerald-300">
+                  instan.page/{createdSiteFromDraft.slug}
+                </div>
+              )}
+
+              <div className="space-y-2.5 pt-2">
+                <button
+                  type="button"
+                  onClick={() => router.push(`/editor/${createdSiteFromDraft.id}`)}
+                  className="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl transition shadow-xl flex items-center justify-center gap-2 cursor-pointer active:scale-95"
+                >
+                  <Sparkles className="w-4 h-4" />
+                  <span>Edit Halaman di Editor Situs →</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setShowCreatedSiteModal(false)}
+                  className="w-full py-2.5 bg-transparent hover:bg-[var(--surface-soft)] text-[var(--ink)] font-bold text-xs rounded-xl border border-[var(--line)] transition flex items-center justify-center cursor-pointer"
+                >
+                  <span>Tetap di Dashboard Billing</span>
                 </button>
               </div>
             </div>

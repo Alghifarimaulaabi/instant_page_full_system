@@ -4,6 +4,7 @@ import React, { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
+import { useTranslations } from "next-intl";
 import {
   Sparkles,
   Eye,
@@ -34,6 +35,7 @@ import WizardTemplatePreview from "@/components/Landing/WizardTemplatePreview";
 
 function WizardContent() {
   const router = useRouter();
+  const t = useTranslations("Wizard");
   const searchParams = useSearchParams();
   const { data: session, status: authStatus } = useSession();
 
@@ -115,6 +117,15 @@ function WizardContent() {
   const effectivePrimary = isCustomColor ? customPrimary : activePreset.primary;
   const effectiveSecondary = isCustomColor ? customSecondary : activePreset.secondary;
   const effectiveBg = isCustomColor ? customBg : activePreset.background;
+
+  const businessLabel = (id: string, fallback: string) => t(`business.${id}.name`, { fallback });
+  const businessDescription = (id: string, fallback: string) => t(`business.${id}.description`, { fallback });
+  const businessBadge = (id: string, fallback: string) => t(`business.${id}.badge`, { fallback });
+  const versionLabel = (id: string, fallback: string) => t(`versions.${id}.name`, { fallback });
+  const versionDescription = (id: string, fallback: string) => t(`versions.${id}.description`, { fallback });
+  const versionBadge = (id: string, fallback: string) => t(`versions.${id}.badge`, { fallback });
+  const presetLabel = (id: string, fallback: string) => t(`colors.${id}.name`, { fallback });
+  const presetBadge = (id: string, fallback: string) => t(`colors.${id}.badge`, { fallback });
 
   const handleSelectBusinessType = (bizId: string) => {
     setBusinessType(bizId);
@@ -234,16 +245,16 @@ function WizardContent() {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 text-xs font-black tracking-widest text-emerald-600 uppercase">
             <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
-            {currentStep === 1 && "LANGKAH 1 DARI 3: JENIS BISNIS & TEMPLATE"}
-            {currentStep === 2 && "LANGKAH 2 DARI 3: PILIHAN LAYOUT"}
-            {currentStep === 3 && "LANGKAH 3 DARI 3: SKEMA WARNA & GAYA"}
+            {currentStep === 1 && t("step1")}
+            {currentStep === 2 && t("step2")}
+            {currentStep === 3 && t("step3")}
           </div>
 
           <Link
             href="/dashboard"
             className="text-xs font-bold text-slate-600 hover:text-black transition"
           >
-            ← Kembali ke Dashboard
+            {t("backToDashboard")}
           </Link>
         </div>
       </header>
@@ -266,17 +277,17 @@ function WizardContent() {
           <div className="animate-in fade-in slide-in-from-bottom-2 duration-300 space-y-8">
             <div>
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#071A17] tracking-tight leading-tight">
-                Pilih template bisnis yang ingin kamu buat
+                {t("step1Title")}
               </h1>
               <p className="text-base sm:text-lg text-[#66736F] mt-2 font-medium">
-                Pilih kategori dan tentukan versi desain yang paling pas untuk bisnismu.
+                {t("step1Subtitle")}
               </p>
             </div>
 
             {/* Title Input Card */}
             <div className="p-6 rounded-3xl bg-white border-2 border-[#DDE8E1] shadow-xs space-y-2">
               <label className="block text-xs font-black uppercase tracking-wider text-[#071A17]">
-                Judul / Nama Landing Page
+                {t("siteTitleLabel")}
               </label>
               <input
                 type="text"
@@ -284,8 +295,8 @@ function WizardContent() {
                 onChange={(e) => setSiteTitle(e.target.value)}
                 placeholder={
                   businessType === "klinik-hewan"
-                    ? "Contoh: Klinik Hewan Pet Care Sahabat"
-                    : "Contoh: Klinik Gigi Senyum Sehat"
+                    ? t("petTitlePlaceholder")
+                    : t("dentalTitlePlaceholder")
                 }
                 className="w-full px-4 py-3 border border-[#DDE8E1] rounded-2xl text-sm font-semibold outline-hidden focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 transition"
               />
@@ -295,7 +306,7 @@ function WizardContent() {
             <div className="space-y-3">
               <h3 className="text-xs font-black uppercase tracking-wider text-[#66736F] flex items-center gap-2">
                 <Briefcase className="w-4 h-4 text-emerald-600" />
-                Pilih Kategori Bisnis
+                {t("businessCategory")}
               </h3>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -318,10 +329,10 @@ function WizardContent() {
                       <div className="space-y-1.5">
                         <div className="flex items-center gap-2.5">
                           <span className="text-2xl">{biz.icon}</span>
-                          <h4 className="text-base font-black text-[#071A17]">{biz.name}</h4>
+                          <h4 className="text-base font-black text-[#071A17]">{businessLabel(biz.id, biz.name)}</h4>
                         </div>
                         <p className="text-xs text-[#66736F] leading-relaxed">
-                          {biz.description}
+                          {businessDescription(biz.id, biz.description)}
                         </p>
                       </div>
 
@@ -334,7 +345,7 @@ function WizardContent() {
                             : "bg-slate-200 text-slate-500"
                         }`}
                       >
-                        {biz.badge}
+                        {businessBadge(biz.id, biz.badge)}
                       </span>
                     </button>
                   );
@@ -348,10 +359,10 @@ function WizardContent() {
                 <div className="flex items-center justify-between">
                   <h3 className="text-xs font-black uppercase tracking-wider text-[#66736F] flex items-center gap-2">
                     <Layers className="w-4 h-4 text-emerald-600" />
-                    Pilihan Versi Desain Template ({currentBusinessObj.versions.length} Versi Tersedia)
+                    {t("templateVersions", { count: currentBusinessObj.versions.length })}
                   </h3>
                   <span className="text-xs font-bold text-emerald-600">
-                    Klik preview untuk melihat mockup
+                    {t("clickPreview")}
                   </span>
                 </div>
 
@@ -405,7 +416,7 @@ function WizardContent() {
                               className="px-4 py-2 rounded-full bg-white text-slate-900 font-bold text-xs shadow-xl flex items-center gap-1.5 cursor-pointer hover:bg-slate-100 transition"
                             >
                               <Eye className="w-4 h-4" />
-                              <span>Lihat Preview</span>
+                              <span>{t("viewPreview")}</span>
                             </button>
                           </div>
                         </div>
@@ -413,9 +424,9 @@ function WizardContent() {
                         {/* Card Details */}
                         <div className="p-5 space-y-3 flex-1 flex flex-col justify-between">
                           <div className="space-y-1.5">
-                            <h4 className="text-sm font-black text-[#071A17]">{ver.name}</h4>
+                            <h4 className="text-sm font-black text-[#071A17]">{versionLabel(ver.versionId, ver.name)}</h4>
                             <p className="text-xs text-[#66736F] leading-relaxed line-clamp-3">
-                              {ver.description}
+                              {versionDescription(ver.versionId, ver.description)}
                             </p>
 
                             <div className="flex flex-wrap gap-1 pt-2">
@@ -439,14 +450,14 @@ function WizardContent() {
                               }}
                               className="text-xs font-bold text-emerald-600 hover:text-emerald-700 hover:underline flex items-center gap-1 cursor-pointer"
                             >
-                              <Eye className="w-3.5 h-3.5" /> Preview Lengkap
+                              <Eye className="w-3.5 h-3.5" /> {t("fullPreview")}
                             </button>
                             <span
                               className={`text-xs font-bold ${
                                 isSelectedVersion ? "text-emerald-600" : "text-[#66736F]"
                               }`}
                             >
-                              {isSelectedVersion ? "✓ Terpilih" : "Pilih"}
+                              {isSelectedVersion ? `✓ ${t("selected")}` : t("choose")}
                             </span>
                           </div>
                         </div>
@@ -464,7 +475,7 @@ function WizardContent() {
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[#DDE8E1] bg-white text-sm font-bold text-[#071A17] hover:bg-slate-50 transition shadow-xs"
               >
                 <ArrowLeft className="w-4 h-4" />
-                <span>Dashboard</span>
+                <span>{t("dashboard")}</span>
               </Link>
 
               <button
@@ -472,7 +483,7 @@ function WizardContent() {
                 onClick={() => setCurrentStep(2)}
                 className="inline-flex items-center gap-2 px-8 py-3 rounded-full bg-[#071A17] hover:bg-black text-white text-sm font-bold shadow-lg transition cursor-pointer active:scale-95"
               >
-                <span>Lanjut ke Pilihan Layout</span>
+                <span>{t("continueLayout")}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
@@ -486,10 +497,10 @@ function WizardContent() {
           <div className="animate-in fade-in slide-in-from-bottom-2 duration-300 space-y-8">
             <div>
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#071A17] tracking-tight leading-tight">
-                Pilih susunan tata letak (Layout Alignment)
+                {t("step2Title")}
               </h1>
               <p className="text-base sm:text-lg text-[#66736F] mt-2 font-medium">
-                Tentukan penempatan teks headline dan visual utama halamanmu.
+                {t("step2Subtitle")}
               </p>
             </div>
 
@@ -566,7 +577,7 @@ function WizardContent() {
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
                           {layout.icon}
-                          <h4 className="text-base font-black text-[#071A17]">{layout.name}</h4>
+                          <h4 className="text-base font-black text-[#071A17]">{t(`layouts.${layout.id}.name`, { fallback: layout.name })}</h4>
                         </div>
                         {isSelectedLayout && (
                           <span className="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs">
@@ -575,10 +586,10 @@ function WizardContent() {
                         )}
                       </div>
                       <span className="inline-block text-[10px] font-extrabold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                        {layout.badge}
+                        {t(`layouts.${layout.id}.badge`, { fallback: layout.badge })}
                       </span>
                       <p className="text-xs text-[#66736F] leading-relaxed">
-                        {layout.description}
+                        {t(`layouts.${layout.id}.description`, { fallback: layout.description })}
                       </p>
                     </div>
                   </button>
@@ -594,7 +605,7 @@ function WizardContent() {
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[#DDE8E1] bg-white text-sm font-bold text-[#071A17] hover:bg-slate-50 transition shadow-xs cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4" />
-                <span>Sebelumnya</span>
+                <span>{t("previous")}</span>
               </button>
 
               <button
@@ -602,7 +613,7 @@ function WizardContent() {
                 onClick={() => setCurrentStep(3)}
                 className="inline-flex items-center gap-2 px-8 py-3 rounded-full bg-[#071A17] hover:bg-black text-white text-sm font-bold shadow-lg transition cursor-pointer active:scale-95"
               >
-                <span>Lanjut ke Pilihan Warna</span>
+                <span>{t("continueColors")}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
@@ -616,10 +627,10 @@ function WizardContent() {
           <div className="animate-in fade-in slide-in-from-bottom-2 duration-300 space-y-8 pb-12">
             <div>
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#071A17] tracking-tight leading-tight">
-                Pilih palet warna & gaya identitasmu
+                {t("step3Title")}
               </h1>
               <p className="text-base sm:text-lg text-[#66736F] mt-2 font-medium">
-                Sesuaikan warna Primary, Secondary, dan Background yang selaras dengan brand kamu.
+                {t("step3Subtitle")}
               </p>
             </div>
 
@@ -642,7 +653,7 @@ function WizardContent() {
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-sm font-black text-[#071A17]">{preset.name}</span>
+                      <span className="text-sm font-black text-[#071A17]">{presetLabel(preset.id, preset.name)}</span>
                       {isSelected && <Check className="w-4 h-4 text-emerald-600 stroke-[3]" />}
                     </div>
 
@@ -664,7 +675,7 @@ function WizardContent() {
                       />
                     </div>
 
-                    <span className="text-[11px] text-[#66736F] font-semibold">{preset.badge}</span>
+                    <span className="text-[11px] text-[#66736F] font-semibold">{presetBadge(preset.id, preset.badge)}</span>
                   </button>
                 );
               })}
@@ -685,12 +696,12 @@ function WizardContent() {
                     htmlFor="customColorToggleWizard"
                     className="text-sm font-black text-[#071A17] cursor-pointer"
                   >
-                    Kustom Warna Sendiri (Color Picker HEX)
+                    {t("customColors")}
                   </label>
                 </div>
                 {isCustomColor && (
                   <span className="text-xs font-black text-emerald-600 uppercase">
-                    Mode Kustom Aktif
+                    {t("customModeActive")}
                   </span>
                 )}
               </div>
@@ -698,7 +709,7 @@ function WizardContent() {
               {isCustomColor && (
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 animate-in fade-in">
                   <div className="p-4 rounded-2xl border border-[#DDE8E1] bg-[#F4FAF7] space-y-2">
-                    <label className="text-xs font-bold text-[#071A17] block">Warna Utama (Primary)</label>
+                    <label className="text-xs font-bold text-[#071A17] block">{t("primaryColor")}</label>
                     <div className="flex items-center gap-2">
                       <input
                         type="color"
@@ -716,7 +727,7 @@ function WizardContent() {
                   </div>
 
                   <div className="p-4 rounded-2xl border border-[#DDE8E1] bg-[#F4FAF7] space-y-2">
-                    <label className="text-xs font-bold text-[#071A17] block">Warna Pendukung (Secondary)</label>
+                    <label className="text-xs font-bold text-[#071A17] block">{t("secondaryColor")}</label>
                     <div className="flex items-center gap-2">
                       <input
                         type="color"
@@ -734,7 +745,7 @@ function WizardContent() {
                   </div>
 
                   <div className="p-4 rounded-2xl border border-[#DDE8E1] bg-[#F4FAF7] space-y-2">
-                    <label className="text-xs font-bold text-[#071A17] block">Latar Belakang (BG)</label>
+                    <label className="text-xs font-bold text-[#071A17] block">{t("backgroundColor")}</label>
                     <div className="flex items-center gap-2">
                       <input
                         type="color"
@@ -759,10 +770,10 @@ function WizardContent() {
               <div className="flex items-center justify-between">
                 <span className="text-xs font-black uppercase tracking-wider text-[#66736F] flex items-center gap-2">
                   <Sparkles className="w-4 h-4 text-emerald-600" />
-                  Live Preview Template & Skema Warna Pilihan Anda
+                  {t("livePreview")}
                 </span>
                 <span className="text-xs text-[#66736F]">
-                  Layout: <strong className="capitalize">{selectedLayoutAlignment}</strong> · Template:{" "}
+                  {t("layoutLabel")}: <strong className="capitalize">{selectedLayoutAlignment}</strong> · {t("templateLabel")}:{" "}
                   <strong>{currentVersionObj.name}</strong>
                 </span>
               </div>
@@ -787,7 +798,7 @@ function WizardContent() {
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[#DDE8E1] bg-white text-sm font-bold text-[#071A17] hover:bg-slate-50 transition shadow-xs cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4" />
-                <span>Sebelumnya</span>
+                <span>{t("previous")}</span>
               </button>
 
               <button
@@ -799,12 +810,12 @@ function WizardContent() {
                 {submitting ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>Menyiapkan Landing Page...</span>
+                    <span>{t("preparing")}</span>
                   </>
                 ) : (
                   <>
                     <Sparkles className="w-4 h-4" />
-                    <span>Buat & Buka Editor Situs →</span>
+                    <span>{t("createAndOpenEditor")}</span>
                   </>
                 )}
               </button>
@@ -845,7 +856,7 @@ function WizardContent() {
 
               <div className="space-y-1.5">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-[#66736F]">
-                  Deskripsi Template
+                  {t("templateDescription")}
                 </h4>
                 <p className="text-xs text-[#071A17] leading-relaxed">
                   {previewVersion.description}
@@ -854,7 +865,7 @@ function WizardContent() {
 
               <div className="space-y-2">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-[#66736F]">
-                  Fitur & Komponen Siap Pakai
+                  {t("featuresAndComponents")}
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {previewVersion.features.map((feat) => (
@@ -876,7 +887,7 @@ function WizardContent() {
                 onClick={() => setPreviewVersion(null)}
                 className="px-5 py-2.5 rounded-xl border border-[#DDE8E1] bg-white text-xs font-bold text-[#071A17] hover:bg-slate-50 transition cursor-pointer"
               >
-                Tutup Preview
+                {t("closePreview")}
               </button>
               <button
                 type="button"
@@ -887,7 +898,7 @@ function WizardContent() {
                 className="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-md transition flex items-center gap-1.5 cursor-pointer"
               >
                 <Check className="w-4 h-4" />
-                <span>Pilih Template Ini</span>
+                <span>{t("chooseThisTemplate")}</span>
               </button>
             </div>
           </div>
