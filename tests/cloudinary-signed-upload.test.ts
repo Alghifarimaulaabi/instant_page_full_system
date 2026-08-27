@@ -33,7 +33,7 @@ describe("Cloudinary Signed Upload Audit & Security", () => {
     const result = await uploadToCloudinary(dummyBuffer, "image/png", "logo.png");
 
     expect(uploadSpy).toHaveBeenCalledTimes(1);
-    const [calledDataUri, calledOptions] = uploadSpy.mock.calls[0];
+    const [calledDataUri, calledOptions] = uploadSpy.mock.calls[0] as unknown as [string, Record<string, any>];
 
     // Data URI format
     expect(calledDataUri).toContain("data:image/png;base64,");

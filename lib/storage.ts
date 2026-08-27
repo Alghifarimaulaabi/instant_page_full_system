@@ -208,13 +208,10 @@ export async function uploadToCloudinary(
 
 export async function deleteFromCloudinary(publicId: string): Promise<void> {
   try {
-    const { cloudName, apiKey, apiSecret } = configureCloudinary();
-    await cloudinary.uploader.destroy(publicId, {
-      cloud_name: cloudName,
-      api_key: apiKey,
-      api_secret: apiSecret,
-      resource_type: "image",
-    });
+    // configureCloudinary() sets credentials via cloudinary.config() globally.
+    // uploader.destroy() only accepts resource_type, type, and invalidate — no credential fields.
+    configureCloudinary();
+    await cloudinary.uploader.destroy(publicId, { resource_type: "image" });
   } catch (err) {
     console.warn("deleteFromCloudinary warning:", err);
   }
