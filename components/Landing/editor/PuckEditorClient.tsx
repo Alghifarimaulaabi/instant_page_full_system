@@ -26,6 +26,7 @@ import UnpublishModal from "./UnpublishModal";
 import SiteSettingsModal from "./SiteSettingsModal";
 import { EditorContextProvider } from "@/lib/puckeditor/EditorContext";
 import { ImageUploadField } from "./ImageUploadField";
+import GlobalLeadModal from "@/components/public/GlobalLeadModal";
 
 interface PuckEditorClientProps {
   siteId: string;
@@ -900,44 +901,46 @@ export default function PuckEditorClient({
       )}
 
       {/* MODAL 4: SEO & Site Settings Modal */}
-      {showSeoModal && (
-        <SiteSettingsModal
-          site={{
-            id: siteId,
-            title: title,
-            slug: currentSlug,
-            seoTitle: seoData.seoTitle || null,
-            seoDescription: seoData.seoDescription || null,
-            seoKeywords: seoData.seoKeywords || null,
-            seoOgImage: seoData.seoOgImage || null,
-            socialWhatsapp: seoData.socialWhatsapp || null,
-            socialInstagram: seoData.socialInstagram || null,
-          }}
-          open={showSeoModal}
-          onClose={() => setShowSeoModal(false)}
-          onSaved={() => {
-            // Re-fetch SEO data from server after saving
-            fetch(`/api/sites/${siteId}`)
-              .then((r) => r.json())
-              .then((json) => {
-                if (json.success && json.data) {
-                  const d = json.data;
-                  setSeoData({
-                    seoTitle: d.seoTitle || "",
-                    seoDescription: d.seoDescription || "",
-                    seoKeywords: d.seoKeywords || "",
-                    seoOgImage: d.seoOgImage || "",
-                    socialWhatsapp: d.socialWhatsapp || "",
-                    socialInstagram: d.socialInstagram || "",
-                  });
-                  if (onSaveCompleted) onSaveCompleted(d);
-                }
-              })
-              .catch(() => {});
-          }}
-        />
-      )}
-    </div>
-    </EditorContextProvider>
-  );
-}
+       {showSeoModal && (
+         <SiteSettingsModal
+           site={{
+             id: siteId,
+             title: title,
+             slug: currentSlug,
+             seoTitle: seoData.seoTitle || null,
+             seoDescription: seoData.seoDescription || null,
+             seoKeywords: seoData.seoKeywords || null,
+             seoOgImage: seoData.seoOgImage || null,
+             socialWhatsapp: seoData.socialWhatsapp || null,
+             socialInstagram: seoData.socialInstagram || null,
+           }}
+           open={showSeoModal}
+           onClose={() => setShowSeoModal(false)}
+           onSaved={() => {
+             // Re-fetch SEO data from server after saving
+             fetch(`/api/sites/${siteId}`)
+               .then((r) => r.json())
+               .then((json) => {
+                 if (json.success && json.data) {
+                   const d = json.data;
+                   setSeoData({
+                     seoTitle: d.seoTitle || "",
+                     seoDescription: d.seoDescription || "",
+                     seoKeywords: d.seoKeywords || "",
+                     seoOgImage: d.seoOgImage || "",
+                     socialWhatsapp: d.socialWhatsapp || "",
+                     socialInstagram: d.socialInstagram || "",
+                   });
+                   if (onSaveCompleted) onSaveCompleted(d);
+                 }
+               })
+               .catch(() => {});
+           }}
+         />
+       )}
+       {/* Global Lead Modal for booking in editor */}
+       <GlobalLeadModal siteId={siteId} />
+     </div>
+     </EditorContextProvider>
+   );
+ }
