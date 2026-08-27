@@ -1,10 +1,9 @@
 // lib/storage.ts
-// Unified storage manager supporting Cloudinary (Vercel/Production), MinIO (Local/VPS), and Local filesystem fallback.
+// Unified storage manager supporting Cloudinary Signed Upload (Vercel/Production), MinIO (Local/VPS), and Local filesystem fallback.
 
 import { v2 as cloudinary } from "cloudinary";
 import * as Minio from "minio";
 import { randomUUID } from "crypto";
-import crypto from "crypto";
 import fs from "fs";
 import path from "path";
 
@@ -112,109 +111,37 @@ export function getStorageProvider(): StorageProvider {
   return "minio";
 }
 
-// ─── Cloudinary Implementation ───────────────────────────────────────────────
+// ─── Cloudinary Signed Upload Implementation ─────────────────────────────────
 
 function configureCloudinary(): { cloudName: string; apiKey: string; apiSecret: string } {
   const { cloudName, apiKey, apiSecret } = getCleanCloudinaryCredentials();
 
-  if (!cloudName) {
+  if (!cloudName || !apiKey || !apiSecret) {
     throw new Error(
-      "CLOUDINARY_CLOUD_NAME belum diatur di Environment Variables Vercel. Harap isi Cloud Name Anda."
+      "Konfigurasi Cloudinary belum lengkap. Harap pastikan CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, dan CLOUDINARY_API_SECRET (atau CLOUDINARY_URL) sudah diatur di Environment Variables Vercel."
     );
   }
 
-  // If api_key and api_secret are provided, configure SDK
-  if (apiKey && apiSecret) {
-    cloudinary.config({
-      cloud_name: cloudName,
-      api_key: apiKey,
-      api_secret: apiSecret,
-      secure: true,
-    });
-  }
+  cloudinary.config({
+    cloud_name: cloudName,
+    api_key: apiKey,
+    api_secret: apiSecret,
+    secure: true,
+  });
 
   return { cloudName, apiKey, apiSecret };
 }
 
 /**
- * Direct REST upload to Cloudinary using standard HTTPS POST (bypasses SDK stream issues on serverless)
+ * Upload buffer to Cloudinary using Signed Upload with the official Cloudinary SDK.
+ * Kredensial (API Key & Secret) diproses 100% di server dan diinjeksi langsung ke options.
  */
-async function directCloudinaryUpload(
-  file: Buffer,
-  mimeType: string,
-  cloudName: string,
-  apiKey: string,
-  apiSecret: string,
-  publicId: string,
-  folder?: string,
-  preset?: string
-): Promise<StorageUploadResult> {
-  const formData = new FormData();
-  const base64Data = `data:${mimeType};base64,${file.toString("base64")}`;
-  formData.append("file", base64Data);
-
-  // If unsigned preset is provided, use unsigned endpoint
-  if (preset) {
-    formData.append("upload_preset", preset);
-    if (folder) formData.append("folder", folder);
-  } else {
-    // Signed upload: generate HMAC SHA-1 signature
-    const timestamp = Math.floor(Date.now() / 1000).toString();
-    const paramsToSign: Record<string, string> = {
-      overwrite: "true",
-      public_id: publicId,
-      timestamp: timestamp,
-    };
-    if (folder) {
-      paramsToSign.folder = folder;
-    }
-
-    const sortedKeys = Object.keys(paramsToSign).sort();
-    const stringToSign = sortedKeys.map((k) => `${k}=${paramsToSign[k]}`).join("&") + apiSecret;
-    const signature = crypto.createHash("sha1").update(stringToSign).digest("hex");
-
-    formData.append("api_key", apiKey);
-    formData.append("timestamp", timestamp);
-    formData.append("signature", signature);
-    formData.append("overwrite", "true");
-    formData.append("public_id", publicId);
-    if (folder) formData.append("folder", folder);
-  }
-
-  const endpoint = `https://api.cloudinary.com/v1_1/${cloudName}/image/upload`;
-  const res = await fetch(endpoint, {
-    method: "POST",
-    body: formData,
-  });
-
-  const json = await res.json().catch(() => null);
-
-  if (!res.ok || json?.error) {
-    const errMessage = json?.error?.message || `HTTP ${res.status}: ${res.statusText || "Forbidden"}`;
-    const errObj: any = new Error(errMessage);
-    errObj.http_code = res.status;
-    throw errObj;
-  }
-
-  return {
-    filename: json.public_id,
-    url: json.secure_url || json.url,
-  };
-}
-
 export async function uploadToCloudinary(
   file: Buffer,
   mimeType: string,
   originalName: string
 ): Promise<StorageUploadResult> {
   const { cloudName, apiKey, apiSecret } = configureCloudinary();
-  const preset = process.env.CLOUDINARY_UPLOAD_PRESET?.trim();
-
-  if (!preset && (!apiKey || !apiSecret)) {
-    throw new Error(
-      "Konfigurasi Cloudinary belum lengkap. Harap pastikan CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, dan CLOUDINARY_API_SECRET (atau CLOUDINARY_URL / CLOUDINARY_UPLOAD_PRESET) sudah diisi di Vercel Environment Variables."
-    );
-  }
 
   const safeName = (originalName || "image")
     .replace(/\.[^/.]+$/, "")
@@ -226,75 +153,68 @@ export async function uploadToCloudinary(
     .replace(/^["'/]+|["'/]+$/g, "");
   const publicId = `${uuid}-${safeName}`;
 
-  // Strategy 1: Direct HTTP REST upload (most reliable on AWS Lambda / Vercel)
+  // Convert buffer to Data URI for official signed upload
+  const base64Data = `data:${mimeType};base64,${file.toString("base64")}`;
+
+  const uploadOptions: Record<string, any> = {
+    cloud_name: cloudName,
+    api_key: apiKey,
+    api_secret: apiSecret,
+    public_id: publicId,
+    resource_type: "auto",
+    overwrite: true,
+  };
+
+  if (folder) {
+    uploadOptions.folder = folder;
+  }
+
   try {
-    return await directCloudinaryUpload(
-      file,
-      mimeType,
-      cloudName,
-      apiKey,
-      apiSecret,
-      publicId,
-      folder || undefined,
-      preset || undefined
-    );
-  } catch (directErr: any) {
-    console.warn("Cloudinary direct REST upload error, trying SDK uploader:", directErr?.message);
+    const result = await cloudinary.uploader.upload(base64Data, uploadOptions);
+    return {
+      filename: result.public_id,
+      url: result.secure_url || result.url,
+    };
+  } catch (uploadErr: any) {
+    console.error("Cloudinary Signed Upload error:", uploadErr);
 
-    // Strategy 2: Fallback to Cloudinary SDK upload
-    try {
-      const base64Data = `data:${mimeType};base64,${file.toString("base64")}`;
-      const uploadOptions: Record<string, any> = {
-        cloud_name: cloudName,
-        api_key: apiKey,
-        api_secret: apiSecret,
-        public_id: publicId,
-        resource_type: "auto",
-        overwrite: true,
-      };
-      if (folder) uploadOptions.folder = folder;
-      if (preset) uploadOptions.upload_preset = preset;
+    const rawMsg = uploadErr?.message || String(uploadErr);
+    const httpCode = uploadErr?.http_code;
 
-      const sdkResult = await cloudinary.uploader.upload(base64Data, uploadOptions);
-      return {
-        filename: sdkResult.public_id,
-        url: sdkResult.secure_url,
-      };
-    } catch (sdkErr: any) {
-      console.error("Cloudinary SDK upload also failed:", sdkErr);
+    const is403 =
+      httpCode === 403 ||
+      rawMsg.includes("403") ||
+      rawMsg.toLowerCase().includes("signature") ||
+      rawMsg.toLowerCase().includes("forbidden");
 
-      const rawMsg = directErr?.message || sdkErr?.message || "Unknown error";
-      const is403 =
-        directErr?.http_code === 403 ||
-        sdkErr?.http_code === 403 ||
-        rawMsg.includes("403") ||
-        rawMsg.toLowerCase().includes("signature") ||
-        rawMsg.toLowerCase().includes("forbidden");
-
-      if (is403) {
-        const maskedKey = apiKey
-          ? `${apiKey.slice(0, Math.min(4, apiKey.length))}***${apiKey.slice(-3)}`
-          : "(kosong)";
-        throw new Error(
-          `Cloudinary upload gagal (403 Forbidden).\n` +
-          `Respon Cloudinary: "${rawMsg}".\n` +
-          `Kredensial terbaca: Cloud Name = "${cloudName}", API Key = "${maskedKey}".\n` +
-          `Panduan perbaikan:\n` +
-          `1. Pastikan Cloud Name di Vercel sama dengan yang tertera di console.cloudinary.com (bukan username/email login Anda).\n` +
-          `2. Atau gunakan Unsigned Upload Preset: Buat Upload Preset di Cloudinary (Settings -> Upload -> Add upload preset, pilih Unsigned), lalu tambahkan env CLOUDINARY_UPLOAD_PRESET di Vercel.\n` +
-          `3. Lakukan REDEPLOY di Vercel setelah mengubah Environment Variables.`
-        );
-      }
-
-      throw new Error(`Cloudinary upload gagal: ${rawMsg}`);
+    if (is403) {
+      const maskedKey = apiKey
+        ? `${apiKey.slice(0, Math.min(4, apiKey.length))}***${apiKey.slice(-3)}`
+        : "(kosong)";
+      throw new Error(
+        `Cloudinary Signed Upload gagal (403 Forbidden).\n` +
+        `Respon Cloudinary: "${rawMsg}".\n` +
+        `Kredensial terbaca: Cloud Name = "${cloudName}", API Key = "${maskedKey}".\n` +
+        `Panduan perbaikan:\n` +
+        `1. Pastikan Cloud Name di Vercel sama dengan yang tertera di Product Environment pada console.cloudinary.com (bukan username/email login).\n` +
+        `2. Pastikan API Key dan API Secret dari Product Environment tersebut disalin secara lengkap.\n` +
+        `3. Lakukan REDEPLOY di Vercel Dashboard setelah menyimpan Environment Variables agar perubahan aktif.`
+      );
     }
+
+    throw new Error(`Cloudinary Signed Upload gagal: ${rawMsg}`);
   }
 }
 
 export async function deleteFromCloudinary(publicId: string): Promise<void> {
   try {
-    configureCloudinary();
-    await cloudinary.uploader.destroy(publicId, { resource_type: "image" });
+    const { cloudName, apiKey, apiSecret } = configureCloudinary();
+    await cloudinary.uploader.destroy(publicId, {
+      cloud_name: cloudName,
+      api_key: apiKey,
+      api_secret: apiSecret,
+      resource_type: "image",
+    });
   } catch (err) {
     console.warn("deleteFromCloudinary warning:", err);
   }
@@ -501,7 +421,7 @@ export async function deleteFromLocal(filename: string): Promise<void> {
 /**
  * Upload an image buffer using the active storage provider.
  * Provider is selected based on environment:
- * - Vercel / Serverless -> Cloudinary
+ * - Vercel / Serverless -> Cloudinary Signed Upload
  * - Localhost / VPS -> MinIO (with graceful local disk fallback if MinIO is not running)
  */
 export async function uploadFile(
