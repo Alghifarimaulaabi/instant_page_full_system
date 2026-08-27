@@ -68,7 +68,7 @@ export const heroComponents: Config["components"] = {
                 <InlineText id={componentId} propName="titleLight" value={titleLight} tag="span" className="title-light" />
               </h1>
               <InlineText id={componentId} propName="subtitle" value={subtitle} tag="p" className="hero-subtitle" multiline />
-              <a className="btn btn-terracotta btn-hero-cta" href={ctaHref}>
+              <a className="btn btn-terracotta btn-hero-cta open-booking-modal" href={ctaHref || "#book"}>
                 <InlineText id={componentId} propName="ctaLabel" value={ctaLabel} tag="span" />
               </a>
               <div className="hero-badge">

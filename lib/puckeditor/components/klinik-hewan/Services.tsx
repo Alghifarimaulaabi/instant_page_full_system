@@ -91,7 +91,7 @@ export const servicesComponents: Config["components"] = {
               <div className="service-card service-card-intro">
                 <InlineText id={componentId} propName="introTitle" value={introTitle} tag="h3" />
                 <InlineText id={componentId} propName="introDesc" value={introDesc} tag="p" multiline />
-                <a className="btn btn-terracotta btn-book-now" href={introButtonHref}>
+                <a className="btn btn-terracotta btn-book-now open-booking-modal" href={introButtonHref || "#book"}>
                   <InlineText id={componentId} propName="introButtonLabel" value={introButtonLabel} tag="span" />
                 </a>
               </div>

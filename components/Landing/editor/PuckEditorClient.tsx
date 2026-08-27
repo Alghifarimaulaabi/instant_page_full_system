@@ -173,6 +173,62 @@ function PuckIframeWrapper({
     iframeDoc.head.appendChild(style);
   }, [iframeDoc]);
 
+  // Intercept all link clicks inside the editor iframe to prevent nested editor looping
+  useEffect(() => {
+    if (!iframeDoc) return;
+
+    const handleIframeClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement;
+      if (!target) return;
+
+      // If clicking inside an active inline text editor, let user edit without opening modal or navigating
+      const isEditable = Boolean(
+        target.isContentEditable ||
+        target.closest("[contenteditable='true']") ||
+        target.closest(".puck-inline-text")
+      );
+
+      // Check if target or any parent is an anchor or booking CTA
+      const anchor = target.closest("a") as HTMLAnchorElement | null;
+      const bookingEl = target.closest(
+        ".open-booking-modal, .btn-book-now, .btn-hero-cta, .btn-book-consult, [href='#book'], [href='#booking'], [href='#contact-btn']"
+      );
+
+      // 1. If clicking a booking CTA and NOT editing text, open the GlobalLeadModal
+      if (bookingEl && !isEditable) {
+        e.preventDefault();
+        e.stopPropagation();
+        window.dispatchEvent(new CustomEvent("open-global-lead-modal"));
+        return;
+      }
+
+      // 2. If it's an anchor tag (or inside one)
+      if (anchor) {
+        const href = anchor.getAttribute("href");
+
+        // Always prevent default link navigation in the editor canvas!
+        e.preventDefault();
+
+        // If not editing text, handle in-page section scrolling
+        if (!isEditable && href && href.startsWith("#") && href.length > 1) {
+          try {
+            const targetSection = iframeDoc.querySelector(href);
+            if (targetSection) {
+              targetSection.scrollIntoView({ behavior: "smooth" });
+            }
+          } catch (err) {
+            // ignore invalid selectors
+          }
+        }
+      }
+    };
+
+    iframeDoc.addEventListener("click", handleIframeClick, true);
+    return () => {
+      iframeDoc.removeEventListener("click", handleIframeClick, true);
+    };
+  }, [iframeDoc]);
+
   return (
     <div className="puck-site-render public-page" style={{ minHeight: "100vh", overflow: "visible" }}>
       {children}

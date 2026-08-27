@@ -9,19 +9,31 @@ export default function GlobalLeadModal({ siteId }: { siteId: string }) {
   const [formOpenTime, setFormOpenTime] = useState<number>(0);
 
   useEffect(() => {
+    const handleOpen = () => {
+      setIsOpen(true);
+      setFormOpenTime(Date.now());
+    };
+
     const handleClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
+      if (!target) return;
       if (
-        target.closest(".open-booking-modal") ||
+        target.closest(
+          ".open-booking-modal, .btn-book-now, .btn-hero-cta, .btn-book-consult, .btn-contact-us, [href='#book'], [href='#booking'], [href='#contact-btn']"
+        ) ||
         target.classList.contains("open-booking-modal")
       ) {
         e.preventDefault();
-        setIsOpen(true);
-        setFormOpenTime(Date.now());
+        handleOpen();
       }
     };
+
+    window.addEventListener("open-global-lead-modal", handleOpen);
     document.addEventListener("click", handleClick);
-    return () => document.removeEventListener("click", handleClick);
+    return () => {
+      window.removeEventListener("open-global-lead-modal", handleOpen);
+      document.removeEventListener("click", handleClick);
+    };
   }, []);
 
   if (!isOpen) return null;

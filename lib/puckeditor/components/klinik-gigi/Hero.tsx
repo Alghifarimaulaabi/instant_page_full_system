@@ -62,7 +62,7 @@ export const heroComponents: Config["components"] = {
             <InlineText id={componentId} propName="headingHighlight" value={headingHighlight} tag="span" style={{ color: "#10b981" }} />
           </h1>
           <p style={{ fontSize: "17px", color: "#6b7280", lineHeight: 1.7, marginBottom: "32px" }}><InlineText id={componentId} propName="subtitle" value={subtitle} tag="span" multiline /></p>
-          <a href={ctaHref} style={{
+          <a href={ctaHref || "#kontak"} className="open-booking-modal" style={{
             display: "inline-block", backgroundColor: "#10b981", color: "#fff",
             padding: "14px 32px", borderRadius: "12px", fontWeight: 700,
             fontSize: "15px", textDecoration: "none",

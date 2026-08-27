@@ -1,4 +1,4 @@
-﻿// @ts-nocheck
+// @ts-nocheck
 "use client";
 import React, { useState } from "react";
 import type { Config } from "@puckeditor/core";
@@ -103,7 +103,7 @@ export const headerComponents: Config["components"] = {
                 <a href={phoneHref} className="phone-link">
                   <InlineText id={componentId} propName="phoneNumber" value={phoneNumber} tag="span" className="phone-number" />
                 </a>
-                <a className="btn btn-terracotta btn-book-now" href={bookNowHref}>
+                <a className="btn btn-terracotta btn-book-now open-booking-modal" href={bookNowHref || "#book"}>
                   <InlineText id={componentId} propName="bookNowLabel" value={bookNowLabel} tag="span" />
                 </a>
                 <button
