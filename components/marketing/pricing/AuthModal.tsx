@@ -150,10 +150,10 @@ export function AuthModal({
               <input
                 type={showPassword ? "text" : "password"}
                 required
-                minLength={6}
+                minLength={8}
                 value={regPassword}
                 onChange={(e) => setRegPassword(e.target.value)}
-                placeholder="Minimal 6 karakter"
+                placeholder="Minimal 8 karakter"
                 className="w-full pl-10 pr-10 py-2.5 bg-[var(--surface-soft)] border border-[var(--line)] rounded-xl text-xs font-semibold outline-hidden focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/10 transition"
               />
               <button

@@ -7,7 +7,7 @@ import { successResponse, errorResponse } from "@/lib/api-response";
 const resetPasswordSchema = z.object({
   email: z.string().email("Format email tidak valid"),
   token: z.string().min(1, "Token reset wajib diisi"),
-  password: z.string().min(6, "Password minimal 6 karakter"),
+  password: z.string().min(8, "Password minimal 8 karakter"),
 });
 
 export async function POST(req: NextRequest) {
