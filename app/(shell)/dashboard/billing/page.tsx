@@ -193,13 +193,47 @@ export default function BillingDashboardPage() {
                 .then((json) => {
                   if (json.success && json.data?.id) {
                     localStorage.removeItem("instanpage-pending-wizard-draft");
-                    router.push(`/editor/${json.data.id}`);
+                    window.location.href = `/editor/${json.data.id}`;
                   }
                 })
                 .catch((e) => console.error("Error creating site from draft in billing page:", e));
             } catch (e) {
               console.error("Failed to parse draft in billing page", e);
             }
+          } else {
+            // Fallback: If no draft exists, redirect to editor of user's latest site or create default site
+            fetch("/api/sites")
+              .then((r) => r.json())
+              .then((json) => {
+                if (json.success && Array.isArray(json.data) && json.data.length > 0) {
+                  window.location.href = `/editor/${json.data[0].id}`;
+                } else {
+                  fetch("/api/sites", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                      title: "Landing Page Saya",
+                      businessTypeId: "klinik-hewan",
+                      layoutId: "petcare",
+                      themeId: "warm-terracotta",
+                      themeOverrides: {
+                        primary: "#CD8560",
+                        secondary: "#2C1A0E",
+                        background: "#FAF8F5",
+                        layoutAlignment: "left",
+                        templateVersion: "v1",
+                      },
+                    }),
+                  })
+                    .then((r) => r.json())
+                    .then((res) => {
+                      if (res.success && res.data?.id) {
+                        window.location.href = `/editor/${res.data.id}`;
+                      }
+                    });
+                }
+              })
+              .catch((e) => console.error("Error fetching user sites in billing page:", e));
           }
         }
         window.history.replaceState({}, "", window.location.pathname);

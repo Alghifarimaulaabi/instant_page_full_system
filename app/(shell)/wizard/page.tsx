@@ -118,14 +118,22 @@ function WizardContent() {
   const effectiveSecondary = isCustomColor ? customSecondary : activePreset.secondary;
   const effectiveBg = isCustomColor ? customBg : activePreset.background;
 
-  const businessLabel = (id: string, fallback: string) => t(`business.${id}.name`, { fallback });
-  const businessDescription = (id: string, fallback: string) => t(`business.${id}.description`, { fallback });
-  const businessBadge = (id: string, fallback: string) => t(`business.${id}.badge`, { fallback });
-  const versionLabel = (id: string, fallback: string) => t(`versions.${id}.name`, { fallback });
-  const versionDescription = (id: string, fallback: string) => t(`versions.${id}.description`, { fallback });
-  const versionBadge = (id: string, fallback: string) => t(`versions.${id}.badge`, { fallback });
-  const presetLabel = (id: string, fallback: string) => t(`colors.${id}.name`, { fallback });
-  const presetBadge = (id: string, fallback: string) => t(`colors.${id}.badge`, { fallback });
+  const safeT = (key: string, fallback: string) => {
+    try {
+      return t.has(key) ? t(key) : fallback;
+    } catch {
+      return fallback;
+    }
+  };
+
+  const businessLabel = (id: string, fallback: string) => safeT(`business.${id}.name`, fallback);
+  const businessDescription = (id: string, fallback: string) => safeT(`business.${id}.description`, fallback);
+  const businessBadge = (id: string, fallback: string) => safeT(`business.${id}.badge`, fallback);
+  const versionLabel = (id: string, fallback: string) => safeT(`versions.${id}.name`, fallback);
+  const versionDescription = (id: string, fallback: string) => safeT(`versions.${id}.description`, fallback);
+  const versionBadge = (id: string, fallback: string) => safeT(`versions.${id}.badge`, fallback);
+  const presetLabel = (id: string, fallback: string) => safeT(`colors.${id}.name`, fallback);
+  const presetBadge = (id: string, fallback: string) => safeT(`colors.${id}.badge`, fallback);
 
   const handleSelectBusinessType = (bizId: string) => {
     setBusinessType(bizId);

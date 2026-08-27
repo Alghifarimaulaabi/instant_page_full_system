@@ -102,13 +102,7 @@ html {
 body {
   margin: 0;
   color: var(--ink);
-  background:
-    radial-gradient(
-      circle at 10% 4%,
-      rgba(52, 211, 153, 0.08),
-      transparent 26rem
-    ),
-    var(--bg);
+  background: var(--bg);
   font-family: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
   line-height: 1.55;
   transition:
@@ -418,7 +412,7 @@ svg {
   inset: 0 0 0 36px;
   overflow: hidden;
   border-radius: 42px 42px 42px 110px;
-  background: var(--accent-soft);
+  background: var(--surface);
   box-shadow: var(--shadow);
 }
 .hero-photo img {
@@ -433,15 +427,10 @@ svg {
   min-width: 172px;
   gap: 4px;
   padding: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.7);
+  border: 1px solid var(--line);
   border-radius: 20px;
-  color: #071a17;
   background: rgba(255, 255, 255, 0.88);
-  box-shadow: 0 16px 45px rgba(7, 26, 23, 0.18);
   backdrop-filter: blur(16px);
-  animation: float 5s ease-in-out infinite;
-}
-.metric-card span {
   color: #66736f;
   font-size: 11px;
   font-weight: 700;
@@ -471,11 +460,7 @@ svg {
 
 /* Landing page benefits */
 .why {
-  background: linear-gradient(
-    180deg,
-    transparent,
-    color-mix(in srgb, var(--surface-soft) 75%, transparent)
-  );
+  background: transparent;
 }
 .feature-grid {
   display: grid;
@@ -820,28 +805,6 @@ svg {
   border-radius: 80px 18px 18px 18px;
   background: var(--preview-soft);
 }
-.mock-image::before {
-  position: absolute;
-  width: 160px;
-  height: 160px;
-  right: 14%;
-  bottom: -30px;
-  border: 24px solid white;
-  border-radius: 50%;
-  opacity: 0.75;
-  content: "";
-}
-.mock-image::after {
-  position: absolute;
-  width: 80px;
-  height: 80px;
-  top: 22px;
-  left: 24px;
-  border-radius: 50% 50% 12px 50%;
-  background: var(--preview-accent);
-  opacity: 0.65;
-  content: "";
-}
 .mock-section {
   padding: 24px 28px;
   background: white;
@@ -957,13 +920,7 @@ svg {
   overflow: hidden;
   border-radius: var(--radius-lg);
   color: #fffdf7;
-  background:
-    radial-gradient(
-      circle at 92% 12%,
-      rgba(52, 211, 153, 0.24),
-      transparent 19rem
-    ),
-    #071a17;
+  background: #071a17;
 }
 .promo-copy h2 {
   max-width: 620px;
@@ -1067,8 +1024,8 @@ svg {
 }
 .pricing-card.featured {
   border-color: var(--accent);
-  background: var(--accent-soft);
-  box-shadow: 0 25px 70px rgba(52, 211, 153, 0.17);
+  background: var(--surface);
+  box-shadow: var(--shadow);
   transform: translateY(-12px);
 }
 .plan-label {
@@ -1189,9 +1146,7 @@ footer {
 
 /* FAQ and legal information pages */
 .info-page {
-  background:
-    radial-gradient(circle at 85% 8%, rgba(52, 211, 153, 0.11), transparent 28rem),
-    var(--bg);
+  background: var(--bg);
 }
 .info-hero {
   padding: 110px 0 80px;
@@ -1407,9 +1362,7 @@ footer {
   overflow: hidden;
   border-radius: var(--radius-lg);
   color: #fffdf7;
-  background:
-    radial-gradient(circle at 85% 15%, rgba(52, 211, 153, 0.22), transparent 30%),
-    #071a17;
+  background: #071a17;
   box-shadow: var(--shadow);
 }
 .about-visual-label {
@@ -1445,16 +1398,6 @@ footer {
 }
 .about-principle-three {
   margin-left: 56px;
-}
-.about-visual-mark {
-  position: absolute;
-  right: -30px;
-  bottom: -72px;
-  color: var(--accent);
-  font-size: 230px;
-  line-height: 1;
-  opacity: 0.08;
-  transform: rotate(12deg);
 }
 .about-story {
   background: var(--surface-soft);
@@ -2010,9 +1953,24 @@ footer {
 }
 .catalog-card-body > a {
   display: inline-flex;
-  margin-top: 24px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px 20px;
+  border-radius: var(--radius-sm);
+  color: #ffffff !important;
+  background: var(--accent);
   font-size: 13px;
   font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.catalog-card-body > a:hover {
+  background: #108056;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(22, 156, 106, 0.25);
 }
 .template-empty {
   margin: 40px 0 0;
@@ -2060,9 +2018,7 @@ footer {
 .pricing-page-hero {
   padding: 120px 0 190px;
   color: #fffdf7;
-  background:
-    radial-gradient(circle at 50% 20%, rgba(52, 211, 153, 0.18), transparent 35%),
-    #071a17;
+  background: #071a17;
 }
 .pricing-page-hero-inner {
   max-width: 900px;
@@ -4719,9 +4675,7 @@ footer {
   padding: 32px;
   border: 1px solid var(--accent);
   border-radius: 24px;
-  background:
-    radial-gradient(circle at 90% 10%, rgba(52, 211, 153, 0.2), transparent 18rem),
-    var(--surface);
+  background: var(--surface);
 }
 .client-current-plan-head {
   display: flex;

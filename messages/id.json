@@ -127,7 +127,8 @@
     },
     "versions": {
       "v1": { "name": "Versi 1: Petcare Modern", "badge": "Ceria & Ramah", "description": "Desain hangat dan playful untuk petshop, salon grooming, dan praktik dokter hewan harian." },
-      "v2": { "name": "Versi 2: Vetcare Pro", "badge": "Medis & Elegan", "description": "Desain profesional dan kredibel untuk klinik spesialis dokter hewan dan rumah sakit hewan terpadu." }
+      "v2": { "name": "Versi 2: Vetcare Pro", "badge": "Medis & Elegan", "description": "Desain profesional dan kredibel untuk klinik spesialis dokter hewan dan rumah sakit hewan terpadu." },
+      "v3": { "name": "Versi 3: Anabul Clinic & Hospital", "badge": "Layanan 24 Jam", "description": "Desain komprehensif fokus pada unit darurat 24 jam, rawat inap, paket vaksinasi & operasi, serta reservasi WhatsApp cepat." }
     },
     "colors": {
       "emerald-fresh": { "name": "Emerald Fresh", "badge": "Klinik & Medis" },

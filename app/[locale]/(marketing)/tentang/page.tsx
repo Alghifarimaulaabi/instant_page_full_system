@@ -45,9 +45,6 @@ export default function AboutPage() {
               <strong>03</strong>
               <span data-i18n="oneGoal">{t("oneGoal")}</span>
             </div>
-            <div className="about-visual-mark" aria-hidden="true">
-              ▲
-            </div>
           </div>
         </div>
       </section>

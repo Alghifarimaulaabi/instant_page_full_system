@@ -52,11 +52,15 @@ export function usePricingCheckout({
 
       // Check if redirected back from Midtrans with payment status
       const urlParams = new URLSearchParams(window.location.search);
-      const orderId = urlParams.get("order_id");
-      const status = urlParams.get("status");
+      const orderId = urlParams.get("order_id") || urlParams.get("orderId");
+      const status = urlParams.get("status") || urlParams.get("transaction_status");
+      const statusCode = urlParams.get("status_code");
 
-      if (orderId && (status === "success" || status === "finish" || status === "settlement" || !status)) {
-        handlePaymentSuccess(orderId, { order_id: orderId, transaction_status: status });
+      if (
+        (orderId || status === "success" || statusCode === "200") &&
+        (status === "success" || status === "finish" || status === "settlement" || statusCode === "200" || !status)
+      ) {
+        handlePaymentSuccess(orderId || "latest", { order_id: orderId, transaction_status: status, status_code: statusCode });
         window.history.replaceState({}, "", window.location.pathname);
       }
     }
@@ -198,14 +202,17 @@ export function usePricingCheckout({
   const handlePaymentSuccess = async (orderId: string, callbackResult: any) => {
     try {
       setPaymentLoading(true);
-      await fetch("/api/billing/sync-status", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ orderId, callbackResult }),
-      });
+      if (orderId && orderId !== "latest") {
+        await fetch("/api/billing/sync-status", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ orderId, callbackResult }),
+        });
+      }
 
-      let siteResult: CreatedSiteData | null = null;
-      const savedDraftStr = localStorage.getItem("instanpage-pending-wizard-draft");
+      let targetSiteId: string | null = null;
+      const savedDraftStr = typeof window !== "undefined" ? localStorage.getItem("instanpage-pending-wizard-draft") : null;
+
       if (savedDraftStr) {
         try {
           const draftPayload = JSON.parse(savedDraftStr);
@@ -216,24 +223,70 @@ export function usePricingCheckout({
           });
           const siteJson = await siteRes.json();
           if (siteRes.ok && siteJson.success && siteJson.data?.id) {
-            const newSite: CreatedSiteData = siteJson.data;
-            setCreatedSite(newSite);
-            localStorage.removeItem("instanpage-pending-wizard-draft");
-            // Langsung arahkan ke halaman editor client sesuai template yang dipilih
-            router.push(`/editor/${newSite.id}`);
-            return;
+            targetSiteId = siteJson.data.id;
+            if (typeof window !== "undefined") {
+              localStorage.removeItem("instanpage-pending-wizard-draft");
+            }
           }
         } catch (e) {
           console.error("Gagal auto-create site dari draft:", e);
         }
       }
 
+      // If site creation from draft didn't produce an ID, fetch user's most recent site
+      if (!targetSiteId) {
+        try {
+          const sitesRes = await fetch("/api/sites");
+          const sitesJson = await sitesRes.json();
+          if (sitesRes.ok && sitesJson.success && Array.isArray(sitesJson.data) && sitesJson.data.length > 0) {
+            targetSiteId = sitesJson.data[0].id;
+          }
+        } catch (e) {
+          console.error("Gagal mengambil situs pengguna:", e);
+        }
+      }
+
+      // If user still has no site, automatically create a new landing page site from default template
+      if (!targetSiteId) {
+        try {
+          const defaultPayload = {
+            title: "Landing Page Saya",
+            businessTypeId: "klinik-hewan",
+            layoutId: "petcare",
+            themeId: "warm-terracotta",
+            themeOverrides: {
+              primary: "#CD8560",
+              secondary: "#2C1A0E",
+              background: "#FAF8F5",
+              layoutAlignment: "left",
+              templateVersion: "v1",
+            },
+          };
+          const createRes = await fetch("/api/sites", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(defaultPayload),
+          });
+          const createJson = await createRes.json();
+          if (createRes.ok && createJson.success && createJson.data?.id) {
+            targetSiteId = createJson.data.id;
+          }
+        } catch (e) {
+          console.error("Gagal auto-create default site:", e);
+        }
+      }
+
+      if (targetSiteId) {
+        window.location.href = `/editor/${targetSiteId}`;
+        return;
+      }
+
       setPaymentLoading(false);
-      router.push("/dashboard");
+      window.location.href = "/dashboard";
     } catch (err: any) {
       console.error("Error on payment success processing:", err);
       setPaymentLoading(false);
-      router.push("/dashboard");
+      window.location.href = "/dashboard";
     }
   };
 
