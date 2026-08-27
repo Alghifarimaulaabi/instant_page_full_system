@@ -10,7 +10,7 @@ export default function FeaturesPage() {
   const tCommon = useTranslations("Common");
 
   return (
-    <main id="top">
+    <main id="top" className="features-page">
       {/* ── HERO ── */}
       <section className="features-hero">
         <div className="container features-hero-grid">

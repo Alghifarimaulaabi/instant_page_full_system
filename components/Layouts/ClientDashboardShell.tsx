@@ -106,14 +106,14 @@ function SidebarTooltip({
             <span
               className={`text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider ${
                 isActive
-                  ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30"
+                  ? "bg-emerald-500/15 text-emerald-900 dark:text-emerald-300 font-extrabold border border-emerald-500/30"
                   : "bg-[var(--surface-soft)] text-[var(--muted)] border border-[var(--line)]"
               }`}
             >
               {badge}
             </span>
           ) : isActive ? (
-            <span className="text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
+            <span className="text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider bg-emerald-500/15 text-emerald-900 dark:text-emerald-300 font-extrabold border border-emerald-500/30">
               Aktif
             </span>
           ) : null}

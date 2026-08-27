@@ -238,7 +238,7 @@ export default function PagesSection({
                     <div className="flex items-center gap-1.5 shrink-0">
                       {site.analytics && (site.analytics.todayViews ?? 0) > 0 ? (
                         <div
-                          className="hidden sm:flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold shrink-0"
+                          className="hidden sm:flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-900 dark:text-emerald-300 text-[10px] font-extrabold shrink-0"
                           title={t("todayViews")}
                         >
                           <TrendingUp className="w-3 h-3" />

@@ -7,7 +7,7 @@ export default function FaqPage() {
   const t = useTranslations("FaqPage");
 
   return (
-    <main id="top">
+    <main id="top" className="info-page">
       {/* ── HERO ── */}
       <section className="info-hero">
         <div className="container info-hero-inner reveal">

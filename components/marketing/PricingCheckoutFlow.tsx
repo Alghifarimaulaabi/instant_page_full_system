@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect } from "react";
 import { usePricingCheckout } from "./pricing/usePricingCheckout";
 import { PendingDraftBanner } from "./pricing/PendingDraftBanner";
 import { PricingCardList } from "./pricing/PricingCardList";
@@ -10,18 +10,28 @@ import { PaymentSuccessModal } from "./pricing/PaymentSuccessModal";
 
 interface PricingCheckoutFlowProps {
   initialCurrency?: "idr" | "usd";
+  activeCurrency?: "idr" | "usd";
+  onCurrencyChange?: (curr: "idr" | "usd") => void;
   showCurrencyToggle?: boolean;
+  headerHeading?: {
+    eyebrow: string;
+    title: string;
+    copy: string;
+  };
   className?: string;
 }
 
 export default function PricingCheckoutFlow({
   initialCurrency = "idr",
+  activeCurrency,
+  onCurrencyChange,
   showCurrencyToggle = true,
+  headerHeading,
   className = "",
 }: PricingCheckoutFlowProps) {
   const {
-    currency,
-    setCurrency,
+    currency: internalCurrency,
+    setCurrency: setInternalCurrency,
     selectedPlan,
     modalStep,
     setModalStep,
@@ -49,33 +59,96 @@ export default function PricingCheckoutFlow({
     handleCloseModal,
   } = usePricingCheckout({ initialCurrency });
 
+  // Sync activeCurrency if passed from parent
+  const currency = activeCurrency !== undefined ? activeCurrency : internalCurrency;
+  const setCurrency = (c: "idr" | "usd") => {
+    setInternalCurrency(c);
+    if (onCurrencyChange) {
+      onCurrencyChange(c);
+    }
+  };
+
+  useEffect(() => {
+    if (activeCurrency !== undefined && activeCurrency !== internalCurrency) {
+      setInternalCurrency(activeCurrency);
+    }
+  }, [activeCurrency, internalCurrency, setInternalCurrency]);
+
   return (
     <div className={`w-full ${className}`}>
       {/* ── 1. Pending Wizard Draft Banner ── */}
       <PendingDraftBanner draft={pendingDraft} />
 
-      {/* ── 2. Currency Switcher ── */}
-      {showCurrencyToggle && (
-        <div className="flex justify-center mb-8">
-          <div className="currency-toggle" role="group" aria-label="Pilih mata uang">
-            <button
-              className={currency === "idr" ? "active" : ""}
-              type="button"
-              onClick={() => setCurrency("idr")}
-              aria-pressed={currency === "idr"}
-            >
-              IDR (Rp)
-            </button>
-            <button
-              className={currency === "usd" ? "active" : ""}
-              type="button"
-              onClick={() => setCurrency("usd")}
-              aria-pressed={currency === "usd"}
-            >
-              USD ($)
-            </button>
+      {/* ── 2. Pricing Top Header (Homepage style: Heading + Currency Switcher) ── */}
+      {headerHeading ? (
+        <div className="pricing-top">
+          <div className="section-heading reveal">
+            <span className="eyebrow" data-i18n="pricingEyebrow">
+              {headerHeading.eyebrow}
+            </span>
+            <h2 data-i18n="pricingTitle">{headerHeading.title}</h2>
+            <p data-i18n="pricingCopy">{headerHeading.copy}</p>
           </div>
+          {showCurrencyToggle && (
+            <div
+              className="currency-toggle reveal"
+              id="currency-toggle"
+              role="group"
+              aria-label="Pilih mata uang"
+              data-i18n-aria-label="currencyToggle"
+            >
+              <button
+                className={currency === "idr" ? "active" : ""}
+                type="button"
+                onClick={() => setCurrency("idr")}
+                aria-pressed={currency === "idr"}
+                data-currency="idr"
+              >
+                IDR
+              </button>
+              <button
+                className={currency === "usd" ? "active" : ""}
+                type="button"
+                onClick={() => setCurrency("usd")}
+                aria-pressed={currency === "usd"}
+                data-currency="usd"
+              >
+                USD
+              </button>
+            </div>
+          )}
         </div>
+      ) : (
+        /* Standalone Currency Switcher (if no headerHeading and showCurrencyToggle is true) */
+        showCurrencyToggle && (
+          <div className="flex justify-center mb-8">
+            <div
+              className="currency-toggle reveal"
+              id="currency-toggle"
+              role="group"
+              aria-label="Pilih mata uang"
+            >
+              <button
+                className={currency === "idr" ? "active" : ""}
+                type="button"
+                onClick={() => setCurrency("idr")}
+                aria-pressed={currency === "idr"}
+                data-currency="idr"
+              >
+                IDR
+              </button>
+              <button
+                className={currency === "usd" ? "active" : ""}
+                type="button"
+                onClick={() => setCurrency("usd")}
+                aria-pressed={currency === "usd"}
+                data-currency="usd"
+              >
+                USD
+              </button>
+            </div>
+          </div>
+        )
       )}
 
       {/* ── 3. Pricing Cards Grid ── */}

@@ -50,7 +50,7 @@ export default function OverviewSection({
       {/* Welcome Banner */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[var(--line)] pb-6">
         <div>
-          <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 block mb-1">
+          <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-900 dark:text-emerald-300 font-extrabold block mb-1">
             {t("eyebrow")}
           </span>
           <h1 className="text-2xl md:text-3xl font-black tracking-tight text-[var(--ink)]">
@@ -93,7 +93,7 @@ export default function OverviewSection({
           </div>
           <div>
             <strong className="text-2xl font-black text-[var(--ink)] block">{publishedCount}</strong>
-            <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">
+            <span className="text-[11px] text-emerald-900 dark:text-emerald-300 font-extrabold font-semibold">
               {publishedCount > 0 ? t("sitesLive") : t("noLiveSites")}
             </span>
           </div>
@@ -198,7 +198,7 @@ export default function OverviewSection({
                         {(site.analytics?.todayViews ?? 0) > 0 && (
                           <>
                             <span className="hidden sm:inline text-[var(--line)]">•</span>
-                            <span className="text-emerald-600 dark:text-emerald-400 font-bold shrink-0">
+                            <span className="text-emerald-900 dark:text-emerald-300 font-extrabold font-bold shrink-0">
                               +{site.analytics?.todayViews}
                             </span>
                           </>
@@ -206,7 +206,7 @@ export default function OverviewSection({
                         <span className="hidden sm:inline text-[var(--line)]">•</span>
                         <Link
                           href={`/dashboard/sites/${site.id}/insights`}
-                          className="text-emerald-600 dark:text-emerald-400 hover:underline font-bold inline-flex items-center gap-0.5"
+                          className="text-emerald-900 dark:text-emerald-300 font-extrabold hover:underline font-bold inline-flex items-center gap-0.5"
                           title="Lihat Detail Insight Performa"
                         >
                           <BarChart2 className="w-3 h-3" />

@@ -92,6 +92,13 @@ export function MarketingNavbar() {
             {t("features")}
           </Link>
           <Link
+            href="/template"
+            onClick={closeMenu}
+            className={pathname === "/template" || pathname === "/templates" ? "active" : ""}
+          >
+            {t("templates")}
+          </Link>
+          <Link
             href="/harga"
             onClick={closeMenu}
             className={pathname === "/harga" || pathname === "/pricing" ? "active" : ""}
@@ -198,6 +205,14 @@ export function MarketingNavbar() {
               className={`mobile-nav-item ${pathname === "/fitur" || pathname === "/features" ? "active" : ""}`}
             >
               <span>{t("features")}</span>
+              <span className="mobile-arrow">→</span>
+            </Link>
+            <Link
+              href="/template"
+              onClick={closeMenu}
+              className={`mobile-nav-item ${pathname === "/template" || pathname === "/templates" ? "active" : ""}`}
+            >
+              <span>{t("templates")}</span>
               <span className="mobile-arrow">→</span>
             </Link>
             <Link

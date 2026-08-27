@@ -7,7 +7,7 @@ export default function PrivacyPage() {
   const t = useTranslations("PrivacyPolicy");
 
   return (
-    <main id="top">
+    <main id="top" className="info-page">
       {/* ── HERO ── */}
       <section className="info-hero">
         <div className="container info-hero-inner reveal">

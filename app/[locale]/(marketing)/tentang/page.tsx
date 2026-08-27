@@ -10,7 +10,7 @@ export default function AboutPage() {
   const tCommon = useTranslations("Common");
 
   return (
-    <main id="top">
+    <main id="top" className="about-page">
       {/* ── HERO ── */}
       <section className="about-hero">
         <div className="container about-hero-grid">

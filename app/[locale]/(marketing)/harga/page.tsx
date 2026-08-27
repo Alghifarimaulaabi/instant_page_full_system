@@ -11,7 +11,7 @@ export default function PricingPage() {
   const [currency, setCurrency] = useState<"idr" | "usd">("idr");
 
   return (
-    <main id="top">
+    <main id="top" className="pricing-page">
       {/* ── HERO ── */}
       <section className="pricing-page-hero">
         <div className="container pricing-page-hero-inner reveal">
@@ -47,7 +47,11 @@ export default function PricingPage() {
       {/* ── PLANS ── */}
       <section className="pricing-page-plans">
         <div className="container">
-          <PricingCheckoutFlow initialCurrency={currency} showCurrencyToggle={false} />
+          <PricingCheckoutFlow
+            activeCurrency={currency}
+            onCurrencyChange={setCurrency}
+            showCurrencyToggle={false}
+          />
         </div>
         <p className="pricing-fixed-note container" data-i18n="currencyNote">
           {t("currencyNote")}

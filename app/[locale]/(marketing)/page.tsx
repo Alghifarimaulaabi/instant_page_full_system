@@ -399,12 +399,15 @@ export default function HomePage() {
       {/* ── PRICING ── */}
       <section className="section" id="harga">
         <div className="container">
-          <div className="section-heading text-center max-w-2xl mx-auto mb-10 reveal">
-            <span className="eyebrow" data-i18n="pricingEyebrow">{t("pricingEyebrow")}</span>
-            <h2 data-i18n="pricingTitle">{t("pricingTitle")}</h2>
-            <p data-i18n="pricingCopy">{t("pricingCopy")}</p>
-          </div>
-          <PricingCheckoutFlow initialCurrency="idr" showCurrencyToggle={true} />
+          <PricingCheckoutFlow
+            initialCurrency="idr"
+            showCurrencyToggle={true}
+            headerHeading={{
+              eyebrow: t("pricingEyebrow"),
+              title: t("pricingTitle"),
+              copy: t("pricingCopy"),
+            }}
+          />
         </div>
       </section>
 

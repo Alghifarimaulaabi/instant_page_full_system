@@ -48,6 +48,7 @@ export function MarketingFooter() {
           <div className="footer-column">
             <h3>{t("colProduct")}</h3>
             <Link href="/fitur">{t("features")}</Link>
+            <Link href="/template">{t("templates")}</Link>
             <Link href="/harga">{t("pricing")}</Link>
           </div>
           <div className="footer-column">
