@@ -414,7 +414,7 @@ export default function SiteInsightsPage({ params }: { params: Promise<{ id: str
               <span>{t("backToPages")}</span>
             </button>
             <div className="flex items-center gap-2.5 flex-wrap">
-              <h1 className="text-2xl md:text-3xl font-black text-[var(--ink)] tracking-tight">
+              <h1 className="text-xl sm:text-2xl md:text-3xl font-black text-[var(--ink)] tracking-tight break-words">
                 {data?.site?.title || t("title")}
               </h1>
               {data?.site && (
@@ -447,13 +447,13 @@ export default function SiteInsightsPage({ params }: { params: Promise<{ id: str
           {/* Controls: Period Selector & Refresh */}
           <div className="flex items-center gap-2 self-start sm:self-auto flex-wrap">
             {/* Period Switcher */}
-            <div className="flex items-center gap-1 bg-[var(--surface-soft)] border border-[var(--line)] rounded-xl p-1 shadow-2xs">
+            <div className="flex items-center gap-0.5 sm:gap-1 bg-[var(--surface-soft)] border border-[var(--line)] rounded-xl p-1 shadow-2xs flex-wrap">
               {PERIOD_OPTIONS.map((opt) => (
                 <button
                   key={opt.value}
                   type="button"
                   onClick={() => setPeriod(opt.value)}
-                  className={`px-3 py-1.5 text-xs font-bold rounded-lg transition cursor-pointer ${
+                  className={`px-2.5 sm:px-3 py-1.5 text-[10px] sm:text-xs font-bold rounded-lg transition cursor-pointer ${
                     period === opt.value
                       ? "bg-emerald-600 text-white shadow-xs"
                       : "text-[var(--muted)] hover:text-[var(--ink)]"
@@ -469,10 +469,10 @@ export default function SiteInsightsPage({ params }: { params: Promise<{ id: str
               type="button"
               onClick={fetchAnalytics}
               disabled={loading}
-              className="p-2.5 border border-[var(--line)] rounded-xl bg-[var(--surface-soft)] text-[var(--ink)] hover:bg-[var(--line)] transition cursor-pointer shadow-2xs disabled:opacity-50"
+              className="p-2 sm:p-2.5 border border-[var(--line)] rounded-xl bg-[var(--surface-soft)] text-[var(--ink)] hover:bg-[var(--line)] transition cursor-pointer shadow-2xs disabled:opacity-50"
               title={t("refresh")}
             >
-              <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin text-emerald-500" : ""}`} />
+              <RefreshCw className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${loading ? "animate-spin text-emerald-500" : ""}`} />
             </button>
           </div>
         </div>
@@ -599,9 +599,9 @@ export default function SiteInsightsPage({ params }: { params: Promise<{ id: str
 
             {/* 2. RECHARTS VISITOR & VIEW TIMELINE CHART */}
             <div className="border border-[var(--line)] rounded-2xl bg-[var(--surface)] p-5 md:p-6 shadow-xs space-y-4">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[var(--line)] pb-4">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 border-b border-[var(--line)] pb-4">
                 <div>
-                  <h3 className="text-base font-extrabold text-[var(--ink)] flex items-center gap-2">
+                  <h3 className="text-sm sm:text-base font-extrabold text-[var(--ink)] flex items-center gap-2">
                     <TrendingUp className="w-4 h-4 text-emerald-500" />
                     <span>{t("chartTitle")}</span>
                   </h3>
@@ -610,13 +610,13 @@ export default function SiteInsightsPage({ params }: { params: Promise<{ id: str
 
                 <div className="flex items-center gap-2 flex-wrap">
                   {/* Metric Display Switcher */}
-                  <div className="flex items-center gap-1 bg-[var(--surface-soft)] border border-[var(--line)] rounded-xl p-1">
+                  <div className="flex items-center gap-0.5 sm:gap-1 bg-[var(--surface-soft)] border border-[var(--line)] rounded-xl p-1">
                     {METRIC_OPTIONS.map((opt) => (
                       <button
                         key={opt.value}
                         type="button"
                         onClick={() => setMetricFilter(opt.value)}
-                        className={`px-2.5 py-1 text-[11px] font-bold rounded-lg transition cursor-pointer ${
+                        className={`px-2 sm:px-2.5 py-1 text-[10px] sm:text-[11px] font-bold rounded-lg transition cursor-pointer ${
                           metricFilter === opt.value
                             ? "bg-emerald-600 text-white shadow-xs"
                             : "text-[var(--muted)] hover:text-[var(--ink)]"
@@ -628,7 +628,7 @@ export default function SiteInsightsPage({ params }: { params: Promise<{ id: str
                   </div>
 
                   {/* Chart Type Switcher */}
-                  <div className="flex items-center gap-1 bg-[var(--surface-soft)] border border-[var(--line)] rounded-xl p-1">
+                  <div className="flex items-center gap-0.5 sm:gap-1 bg-[var(--surface-soft)] border border-[var(--line)] rounded-xl p-1">
                     {CHART_OPTIONS.map(({ value, label, Icon }) => (
                       <button
                         key={value}
@@ -664,13 +664,13 @@ export default function SiteInsightsPage({ params }: { params: Promise<{ id: str
               </div>
 
               {/* Chart Legend Footer */}
-              <div className="flex items-center justify-center gap-6 pt-2 border-t border-[var(--line)]/50 text-xs">
+              <div className="flex items-center justify-center gap-4 sm:gap-6 flex-wrap pt-2 border-t border-[var(--line)]/50 text-xs">
                 <div className="flex items-center gap-2">
-                  <span className="w-3 h-3 rounded-full bg-emerald-500" />
+                  <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-emerald-500 shrink-0" />
                   <span className="font-semibold text-[var(--ink)]">Pengunjung Unik</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="w-3 h-3 rounded-full bg-sky-500" />
+                  <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-sky-500 shrink-0" />
                   <span className="font-semibold text-[var(--ink)]">Total Tayangan</span>
                 </div>
               </div>
@@ -791,12 +791,12 @@ export default function SiteInsightsPage({ params }: { params: Promise<{ id: str
                     return (
                       <div
                         key={`dev-${idx}`}
-                        className="p-3.5 rounded-xl border border-[var(--line)] bg-[var(--surface-soft)] flex flex-col items-center justify-between space-y-2"
+                        className="p-2.5 sm:p-3.5 rounded-xl border border-[var(--line)] bg-[var(--surface-soft)] flex flex-col items-center justify-between space-y-1.5 sm:space-y-2"
                       >
-                        <DevIcon className="w-5 h-5 text-[var(--ink)]" />
+                        <DevIcon className="w-4 h-4 sm:w-5 sm:h-5 text-[var(--ink)]" />
                         <div>
-                          <strong className="text-base font-black text-[var(--ink)] block">{dev.percentage}%</strong>
-                          <span className="text-[10px] font-bold text-[var(--muted)] block truncate">{dev.name}</span>
+                          <strong className="text-sm sm:text-base font-black text-[var(--ink)] block">{dev.percentage}%</strong>
+                          <span className="text-[9px] sm:text-[10px] font-bold text-[var(--muted)] block truncate">{dev.name}</span>
                         </div>
                       </div>
                     );

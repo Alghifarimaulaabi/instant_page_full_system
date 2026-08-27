@@ -389,17 +389,17 @@ export default function CreateSiteWizardModal({
 
   return (
     <>
-      <div className="fixed inset-0 z-[200] bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200">
-        <div className="bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] rounded-3xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200">
+      <div className="fixed inset-0 z-[200] bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 md:p-6 animate-in fade-in duration-200">
+        <div className="bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] rounded-t-3xl sm:rounded-3xl w-full max-w-4xl max-h-[95dvh] sm:max-h-[92vh] flex flex-col shadow-2xl overflow-hidden animate-in slide-in-from-bottom-4 sm:zoom-in-95 duration-200">
           {/* ── TOP HEADER / PROGRESS BAR ── */}
-          <div className="px-6 py-5 border-b border-[var(--line)] bg-[var(--surface-soft)]/50 shrink-0">
-            <div className="flex items-center justify-between gap-4">
-              <div>
-                <span className="text-[11px] font-extrabold tracking-widest text-emerald-600 dark:text-emerald-400 uppercase flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  WIZARD PEMBUATAN LANDING PAGE
+          <div className="px-4 sm:px-6 py-4 sm:py-5 border-b border-[var(--line)] bg-[var(--surface-soft)]/50 shrink-0">
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0 flex-1">
+                <span className="text-[10px] sm:text-[11px] font-extrabold tracking-widest text-emerald-600 dark:text-emerald-400 uppercase flex items-center gap-1.5">
+                  <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
+                  <span className="truncate">WIZARD PEMBUATAN LANDING PAGE</span>
                 </span>
-                <h2 className="text-xl sm:text-2xl font-black text-[var(--ink)] tracking-tight mt-0.5">
+                <h2 className="text-sm sm:text-xl md:text-2xl font-black text-[var(--ink)] tracking-tight mt-0.5 leading-tight">
                   {currentStep === 1 && "Langkah 1: Pilih Jenis Bisnis & Template"}
                   {currentStep === 2 && "Langkah 2: Tentukan Pilihan Layout"}
                   {currentStep === 3 && "Langkah 3: Pilih Skema Warna & Gaya"}
@@ -410,20 +410,20 @@ export default function CreateSiteWizardModal({
                 type="button"
                 onClick={onClose}
                 disabled={isSubmitting}
-                className="p-2 rounded-full border border-[var(--line)] bg-[var(--surface)] hover:bg-[var(--surface-soft)] text-[var(--muted)] hover:text-[var(--ink)] transition cursor-pointer"
+                className="p-1.5 sm:p-2 rounded-full border border-[var(--line)] bg-[var(--surface)] hover:bg-[var(--surface-soft)] text-[var(--muted)] hover:text-[var(--ink)] transition cursor-pointer shrink-0 mt-0.5"
                 title="Tutup Wizard"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4 sm:w-5 sm:h-5" />
               </button>
             </div>
 
             {/* Step Progress Indicators */}
-            <div className="grid grid-cols-3 gap-2 sm:gap-4 mt-5">
+            <div className="grid grid-cols-3 gap-1.5 sm:gap-3 md:gap-4 mt-4 sm:mt-5">
               {/* Step 1 Pill */}
               <button
                 type="button"
                 onClick={() => setCurrentStep(1)}
-                className={`text-left p-2.5 rounded-xl border transition flex items-center gap-2.5 cursor-pointer ${
+                className={`text-left p-2 sm:p-2.5 rounded-xl border transition flex items-center gap-1.5 sm:gap-2.5 cursor-pointer ${
                   currentStep === 1
                     ? "border-emerald-500 bg-emerald-500/10 ring-2 ring-emerald-500/20"
                     : currentStep > 1
@@ -432,7 +432,7 @@ export default function CreateSiteWizardModal({
                 }`}
               >
                 <div
-                  className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-black shrink-0 ${
+                  className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center text-[10px] sm:text-xs font-black shrink-0 ${
                     currentStep > 1
                       ? "bg-emerald-600 text-white"
                       : currentStep === 1
@@ -440,11 +440,14 @@ export default function CreateSiteWizardModal({
                       : "bg-[var(--surface-soft)] text-[var(--muted)]"
                   }`}
                 >
-                  {currentStep > 1 ? <Check className="w-3.5 h-3.5" /> : "1"}
+                  {currentStep > 1 ? <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5" /> : "1"}
                 </div>
-                <div className="hidden sm:block min-w-0">
-                  <div className="text-xs font-bold truncate">Jenis Bisnis</div>
-                  <div className="text-[10px] text-[var(--muted)] truncate">Template & Versi</div>
+                <div className="min-w-0 flex-1">
+                  <div className="text-[10px] sm:text-xs font-bold truncate">
+                    <span className="sm:hidden">Bisnis</span>
+                    <span className="hidden sm:inline">Jenis Bisnis</span>
+                  </div>
+                  <div className="hidden sm:block text-[10px] text-[var(--muted)] truncate">Template & Versi</div>
                 </div>
               </button>
 
@@ -452,7 +455,7 @@ export default function CreateSiteWizardModal({
               <button
                 type="button"
                 onClick={() => currentStep > 2 && setCurrentStep(2)}
-                className={`text-left p-2.5 rounded-xl border transition flex items-center gap-2.5 ${
+                className={`text-left p-2 sm:p-2.5 rounded-xl border transition flex items-center gap-1.5 sm:gap-2.5 ${
                   currentStep === 2
                     ? "border-emerald-500 bg-emerald-500/10 ring-2 ring-emerald-500/20 cursor-pointer"
                     : currentStep > 2
@@ -461,7 +464,7 @@ export default function CreateSiteWizardModal({
                 }`}
               >
                 <div
-                  className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-black shrink-0 ${
+                  className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center text-[10px] sm:text-xs font-black shrink-0 ${
                     currentStep > 2
                       ? "bg-emerald-600 text-white"
                       : currentStep === 2
@@ -469,25 +472,28 @@ export default function CreateSiteWizardModal({
                       : "bg-[var(--surface-soft)] text-[var(--muted)]"
                   }`}
                 >
-                  {currentStep > 2 ? <Check className="w-3.5 h-3.5" /> : "2"}
+                  {currentStep > 2 ? <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5" /> : "2"}
                 </div>
-                <div className="hidden sm:block min-w-0">
-                  <div className="text-xs font-bold truncate">Pilihan Layout</div>
-                  <div className="text-[10px] text-[var(--muted)] truncate">Tata Letak Hero</div>
+                <div className="min-w-0 flex-1">
+                  <div className="text-[10px] sm:text-xs font-bold truncate">
+                    <span className="sm:hidden">Layout</span>
+                    <span className="hidden sm:inline">Pilihan Layout</span>
+                  </div>
+                  <div className="hidden sm:block text-[10px] text-[var(--muted)] truncate">Tata Letak Hero</div>
                 </div>
               </button>
 
               {/* Step 3 Pill */}
               <button
                 type="button"
-                className={`text-left p-2.5 rounded-xl border transition flex items-center gap-2.5 ${
+                className={`text-left p-2 sm:p-2.5 rounded-xl border transition flex items-center gap-1.5 sm:gap-2.5 ${
                   currentStep === 3
                     ? "border-emerald-500 bg-emerald-500/10 ring-2 ring-emerald-500/20 cursor-pointer"
                     : "border-[var(--line)] bg-[var(--surface)] opacity-50 cursor-default"
                 }`}
               >
                 <div
-                  className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-black shrink-0 ${
+                  className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center text-[10px] sm:text-xs font-black shrink-0 ${
                     currentStep === 3
                       ? "bg-emerald-600 text-white"
                       : "bg-[var(--surface-soft)] text-[var(--muted)]"
@@ -495,16 +501,19 @@ export default function CreateSiteWizardModal({
                 >
                   3
                 </div>
-                <div className="hidden sm:block min-w-0">
-                  <div className="text-xs font-bold truncate">Pilihan Warna</div>
-                  <div className="text-[10px] text-[var(--muted)] truncate">Palet & Preview</div>
+                <div className="min-w-0 flex-1">
+                  <div className="text-[10px] sm:text-xs font-bold truncate">
+                    <span className="sm:hidden">Warna</span>
+                    <span className="hidden sm:inline">Pilihan Warna</span>
+                  </div>
+                  <div className="hidden sm:block text-[10px] text-[var(--muted)] truncate">Palet & Preview</div>
                 </div>
               </button>
             </div>
           </div>
 
           {/* ── SCROLLABLE CONTENT BODY ── */}
-          <div className="p-6 overflow-y-auto flex-1 space-y-6">
+          <div className="p-4 sm:p-6 overflow-y-auto flex-1 space-y-5 sm:space-y-6">
             {submitError && (
               <div className="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-600 text-xs font-bold flex items-center gap-2.5 animate-in fade-in">
                 <AlertCircle className="w-4 h-4 shrink-0" />
@@ -722,7 +731,7 @@ export default function CreateSiteWizardModal({
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-5">
                   {LAYOUT_OPTIONS.map((layout) => {
                     const isSelectedLayout = selectedLayoutAlignment === layout.id;
                     return (
@@ -1007,23 +1016,24 @@ export default function CreateSiteWizardModal({
           </div>
 
           {/* ── FOOTER NAVIGATION CONTROLS ── */}
-          <div className="px-6 py-4 border-t border-[var(--line)] bg-[var(--surface-soft)]/60 flex items-center justify-between shrink-0">
+          <div className="px-4 sm:px-6 py-3 sm:py-4 border-t border-[var(--line)] bg-[var(--surface-soft)]/60 flex items-center justify-between gap-2 shrink-0">
             {currentStep > 1 ? (
               <button
                 type="button"
                 disabled={isSubmitting}
                 onClick={() => setCurrentStep((s) => (s - 1) as 1 | 2 | 3)}
-                className="px-5 py-2.5 rounded-xl border border-[var(--line)] bg-[var(--surface)] hover:bg-[var(--surface-soft)] text-xs font-bold text-[var(--ink)] flex items-center gap-2 cursor-pointer transition"
+                className="px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl border border-[var(--line)] bg-[var(--surface)] hover:bg-[var(--surface-soft)] text-xs font-bold text-[var(--ink)] flex items-center gap-1.5 sm:gap-2 cursor-pointer transition"
               >
-                <ArrowLeft className="w-4 h-4" />
-                <span>Sebelumnya</span>
+                <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                <span className="sm:hidden">Kembali</span>
+                <span className="hidden sm:inline">Sebelumnya</span>
               </button>
             ) : (
               <button
                 type="button"
                 onClick={onClose}
                 disabled={isSubmitting}
-                className="px-5 py-2.5 rounded-xl border border-[var(--line)] bg-[var(--surface)] hover:bg-[var(--surface-soft)] text-xs font-bold text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer transition"
+                className="px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl border border-[var(--line)] bg-[var(--surface)] hover:bg-[var(--surface-soft)] text-xs font-bold text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer transition"
               >
                 Batal
               </button>
@@ -1033,27 +1043,30 @@ export default function CreateSiteWizardModal({
               <button
                 type="button"
                 onClick={() => setCurrentStep((s) => (s + 1) as 1 | 2 | 3)}
-                className="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-2 shadow-md transition cursor-pointer active:scale-95"
+                className="px-4 sm:px-6 py-2 sm:py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 sm:gap-2 shadow-md transition cursor-pointer active:scale-95"
               >
-                <span>{currentStep === 1 ? "Lanjut ke Layout" : "Lanjut ke Warna"}</span>
-                <ArrowRight className="w-4 h-4" />
+                <span className="sm:hidden">{currentStep === 1 ? "Lanjut" : "Lanjut"}</span>
+                <span className="hidden sm:inline">{currentStep === 1 ? "Lanjut ke Layout" : "Lanjut ke Warna"}</span>
+                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </button>
             ) : (
               <button
                 type="button"
                 disabled={isSubmitting}
                 onClick={handleFinalSubmit}
-                className="px-7 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-2 shadow-lg transition cursor-pointer disabled:opacity-50 active:scale-95"
+                className="px-4 sm:px-7 py-2 sm:py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 sm:gap-2 shadow-lg transition cursor-pointer disabled:opacity-50 active:scale-95"
               >
                 {isSubmitting ? (
                   <>
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>Menyiapkan Editor...</span>
+                    <Loader2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 animate-spin" />
+                    <span className="sm:hidden">Menyiapkan...</span>
+                    <span className="hidden sm:inline">Menyiapkan Editor...</span>
                   </>
                 ) : (
                   <>
-                    <Sparkles className="w-4 h-4" />
-                    <span>Buat & Buka Editor Situs →</span>
+                    <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                    <span className="sm:hidden">Buat Situs →</span>
+                    <span className="hidden sm:inline">Buat & Buka Editor Situs →</span>
                   </>
                 )}
               </button>
@@ -1064,33 +1077,33 @@ export default function CreateSiteWizardModal({
 
       {/* ── FULLSCREEN LIGHTBOX PREVIEW MODAL ── */}
       {previewVersion && (
-        <div className="fixed inset-0 z-[250] bg-black/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 animate-in fade-in duration-150">
-          <div className="bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] rounded-3xl w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col shadow-2xl animate-in zoom-in-95 duration-150">
+        <div className="fixed inset-0 z-[250] bg-black/80 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4 md:p-6 animate-in fade-in duration-150">
+          <div className="bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] rounded-t-3xl sm:rounded-3xl w-full max-w-4xl max-h-[95dvh] sm:max-h-[90vh] overflow-hidden flex flex-col shadow-2xl animate-in slide-in-from-bottom-4 sm:zoom-in-95 duration-150">
             {/* Header */}
-            <div className="px-6 py-4 border-b border-[var(--line)] flex items-center justify-between shrink-0 bg-[var(--surface-soft)]">
+            <div className="px-4 sm:px-6 py-3 sm:py-4 border-b border-[var(--line)] flex items-center justify-between shrink-0 bg-[var(--surface-soft)]">
               <div>
                 <span className="text-[10px] font-extrabold tracking-widest text-emerald-600 uppercase block">
                   {previewVersion.badge}
                 </span>
-                <h3 className="text-lg font-black text-[var(--ink)]">{previewVersion.name}</h3>
+                <h3 className="text-base sm:text-lg font-black text-[var(--ink)]">{previewVersion.name}</h3>
               </div>
 
               <button
                 type="button"
                 onClick={() => setPreviewVersion(null)}
-                className="p-2 rounded-xl border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] hover:bg-[var(--surface-soft)] transition cursor-pointer"
+                className="p-1.5 sm:p-2 rounded-xl border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] hover:bg-[var(--surface-soft)] transition cursor-pointer"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4 sm:w-5 sm:h-5" />
               </button>
             </div>
 
             {/* Body */}
-            <div className="p-6 overflow-y-auto space-y-5 flex-1">
+            <div className="p-4 sm:p-6 overflow-y-auto space-y-4 sm:space-y-5 flex-1">
               <div className="relative w-full rounded-2xl overflow-hidden border border-[var(--line)] bg-slate-950 shadow-inner">
                 <img
                   src={previewVersion.previewImage}
                   alt={previewVersion.name}
-                  className="w-full h-auto object-contain max-h-[55vh] mx-auto"
+                  className="w-full h-auto object-contain max-h-[45vh] sm:max-h-[55vh] mx-auto"
                 />
               </div>
 
@@ -1122,11 +1135,11 @@ export default function CreateSiteWizardModal({
             </div>
 
             {/* Footer */}
-            <div className="px-6 py-4 border-t border-[var(--line)] bg-[var(--surface-soft)] flex items-center justify-end gap-3 shrink-0">
+            <div className="px-4 sm:px-6 py-3 sm:py-4 border-t border-[var(--line)] bg-[var(--surface-soft)] flex items-center justify-end gap-2 sm:gap-3 shrink-0">
               <button
                 type="button"
                 onClick={() => setPreviewVersion(null)}
-                className="px-5 py-2.5 rounded-xl border border-[var(--line)] bg-[var(--surface)] text-xs font-bold text-[var(--ink)] hover:bg-[var(--surface-soft)] transition cursor-pointer"
+                className="px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl border border-[var(--line)] bg-[var(--surface)] text-xs font-bold text-[var(--ink)] hover:bg-[var(--surface-soft)] transition cursor-pointer"
               >
                 Tutup Preview
               </button>
@@ -1136,9 +1149,9 @@ export default function CreateSiteWizardModal({
                   setSelectedVersionId(previewVersion.versionId);
                   setPreviewVersion(null);
                 }}
-                className="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-md transition flex items-center gap-1.5 cursor-pointer"
+                className="px-5 sm:px-6 py-2 sm:py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-md transition flex items-center gap-1.5 cursor-pointer"
               >
-                <Check className="w-4 h-4" />
+                <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 <span>Pilih Template Ini</span>
               </button>
             </div>
