@@ -17,6 +17,7 @@ const nextConfig: NextConfig = {
     "prisma",
     "bcryptjs",
     "nodemailer",
+    "cloudinary",
     "minio",
     "midtrans-client",
     "sharp",
