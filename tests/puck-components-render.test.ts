@@ -1,11 +1,28 @@
 ﻿import { describe, it, expect } from "vitest";
 import React from "react";
 import { renderToString } from "react-dom/server";
-import { config } from "@/lib/puckeditor/config";
+import { config, getConfig } from "@/lib/puckeditor/config";
 import { TEMPLATES } from "@/lib/domain/templates";
 import { buildInitialPuckData } from "@/lib/domain/content-packs";
 
 describe("Puck Editor & Components Comprehensive Audit", () => {
+  it("only exposes components belonging to the selected template", () => {
+    const petcareConfig = getConfig("petcare");
+    const vetcareConfig = getConfig("vetcare");
+    const klinikGigiConfig = getConfig("classic");
+
+    expect(petcareConfig.components.Vetcare_Navbar).toBeUndefined();
+    expect(petcareConfig.components.KlinikGigiHero).toBeUndefined();
+    expect(vetcareConfig.components.KlinikHewan_HeaderNav).toBeUndefined();
+    expect(vetcareConfig.components.KlinikGigiHero).toBeUndefined();
+    expect(klinikGigiConfig.components.KlinikHewan_HeaderNav).toBeUndefined();
+    expect(klinikGigiConfig.components.Vetcare_Navbar).toBeUndefined();
+
+    expect(petcareConfig.categories["kh-layout"]).toBeDefined();
+    expect(vetcareConfig.categories["vc-layout"]).toBeDefined();
+    expect(klinikGigiConfig.categories["kg-layout"]).toBeDefined();
+  });
+
   it("Every template generates valid initial draftData and all section types exist in config", () => {
     for (const tpl of TEMPLATES) {
       const data = buildInitialPuckData({
@@ -19,8 +36,10 @@ describe("Puck Editor & Components Comprehensive Audit", () => {
       expect(Array.isArray(data.content)).toBe(true);
       expect(data.content.length).toBeGreaterThan(0);
 
+      const templateConfig = getConfig(tpl.layoutId || tpl.id);
+
       for (const item of data.content) {
-        const comp = config.components[item.type];
+        const comp = templateConfig.components[item.type] || config.components[item.type];
         if (!comp) {
           throw new Error(
             `Template "${tpl.id}" (${tpl.name}) uses section "${item.type}" which is NOT defined in config.components!`

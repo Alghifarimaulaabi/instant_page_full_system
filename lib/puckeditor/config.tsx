@@ -96,6 +96,20 @@ const TEMPLATE_MAP: Record<string, TemplateBundle> = {
     categories: klinikHewanCategories,
     aliases: petcareAliases,
   },
+  anabul: {
+    components: {
+      ...klinikHewanComponents,
+      CTASection: sharedComponents.CTASection,
+    },
+    categories: {
+      ...klinikHewanCategories,
+      "kh-cta": {
+        title: "🐾 Klinik Hewan — CTA",
+        components: ["CTASection"],
+      },
+    },
+    aliases: petcareAliases,
+  },
   vetcare: {
     components: vetcareComponents,
     categories: vetcareCategories,
@@ -137,21 +151,10 @@ export function getConfig(layoutId?: string | null): Config {
     return baseConfig;
   }
 
-  // Definisikan kategori dasar yang selalu muncul
-  const layoutCategory = sharedCategories?.layout;
-  const atomicCategory = sharedCategories?.atomic;
-
-  const configCategories: Config["categories"] = {
-    ...(layoutCategory ? { layout: layoutCategory } : {}),
-    ...(atomicCategory ? { atomic: atomicCategory } : {}),
-    ...bundle.categories,
-  };
-
   return {
     root: baseRoot,
-    categories: configCategories,
+    categories: bundle.categories,
     components: {
-      ...sharedComponents,
       ...bundle.components,
       ...(bundle.aliases ?? {}),
     },
