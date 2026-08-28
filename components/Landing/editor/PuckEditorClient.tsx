@@ -1,9 +1,9 @@
 "use client";
 
-import React from "react";
+import React, { useMemo } from "react";
 import { Puck } from "@puckeditor/core";
 import "@puckeditor/core/dist/index.css";
-import { config } from "@/lib/puckeditor/config";
+import { getConfig } from "@/lib/puckeditor/config";
 import { EditorContextProvider } from "@/lib/puckeditor/EditorContext";
 import GlobalLeadModal from "@/components/public/GlobalLeadModal";
 import PublishModal from "./PublishModal";
@@ -41,6 +41,8 @@ export default function PuckEditorClient({
   socialInstagram: initialSocialInstagram,
   onSaveCompleted,
 }: PuckEditorClientProps) {
+  const puckConfig = useMemo(() => getConfig(layoutId), [layoutId]);
+
   // 1. Enforce light theme and inject template stylesheets
   useEditorTheme();
 
@@ -176,7 +178,7 @@ export default function PuckEditorClient({
             }
           `}</style>
           <Puck
-            config={config}
+            config={puckConfig}
             data={data}
             onChange={handlePuckChange}
             overrides={{

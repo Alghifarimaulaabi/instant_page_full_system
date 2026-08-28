@@ -78,35 +78,75 @@ const vetcareAliases: Config["components"] = {
   Vetcare_AboutUs: vetcareComponents["Vetcare_AboutSection"],
 };
 
-export const config: Config = {
-  root: {
-    fields: {
-      title: { type: "text", label: "Page Title" },
-    },
-    defaultProps: {
-      title: "Instant Page",
-    },
+// =============================================================================
+// Template → Components/Categories mapping
+// =============================================================================
+// Peta layoutId (disimpan di Site.layoutId) ke komponen template spesifik.
+// Hanya komponen dari template aktif yang akan muncul di panel Blocks editor.
+// =============================================================================
+type TemplateBundle = {
+  components: Config["components"];
+  categories: Config["categories"];
+  aliases?: Config["components"];
+};
+
+const TEMPLATE_MAP: Record<string, TemplateBundle> = {
+  petcare: {
+    components: klinikHewanComponents,
+    categories: klinikHewanCategories,
+    aliases: petcareAliases,
   },
-  categories: {
-    // Section generik (tidak spesifik template)
-    ...sharedCategories,
-    // Template per kategori bisnis
-    ...klinikHewanCategories,
-    ...klinikGigiCategories,
-    ...vetcareCategories,
+  vetcare: {
+    components: vetcareComponents,
+    categories: vetcareCategories,
+    aliases: vetcareAliases,
   },
-  components: {
-    // Semua section generik
-    ...sharedComponents,
-    // Semua komponen template (sudah di-prefix masing-masing)
-    ...klinikHewanComponents,
-    ...klinikGigiComponents,
-    ...vetcareComponents,
-    // Alias backward compat untuk site lama
-    ...petcareAliases,
-    ...vetcareAliases,
+  classic: {
+    components: klinikGigiComponents,
+    categories: klinikGigiCategories,
   },
 };
 
+const baseRoot: Config["root"] = {
+  fields: {
+    title: { type: "text", label: "Page Title" },
+  },
+  defaultProps: {
+    title: "Instant Page",
+  },
+};
+
+const baseConfig: Config = {
+  root: baseRoot,
+  categories: {
+    ...sharedCategories,
+  },
+  components: {
+    ...sharedComponents,
+  },
+};
+
+export const config: Config = baseConfig;
+
 export default config;
 
+export function getConfig(layoutId?: string | null): Config {
+  const bundle = layoutId ? TEMPLATE_MAP[layoutId] : undefined;
+
+  if (!bundle) {
+    return baseConfig;
+  }
+
+  return {
+    root: baseRoot,
+    categories: {
+      ...sharedCategories,
+      ...bundle.categories,
+    },
+    components: {
+      ...sharedComponents,
+      ...bundle.components,
+      ...(bundle.aliases ?? {}),
+    },
+  };
+}

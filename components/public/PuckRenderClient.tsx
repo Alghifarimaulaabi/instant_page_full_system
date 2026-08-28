@@ -1,10 +1,10 @@
 "use client";
 
-import React from "react";
+import React, { useMemo } from "react";
 
 import { Render } from "@puckeditor/core";
 import type { Data } from "@puckeditor/core";
-import { config } from "@/lib/puckeditor/config";
+import { getConfig } from "@/lib/puckeditor/config";
 import "@puckeditor/core/dist/index.css";
 interface PuckRenderClientProps {
   data: Data;
@@ -13,6 +13,8 @@ interface PuckRenderClientProps {
 }
 
 export default function PuckRenderClient({ data, layoutId, themeOverrides }: PuckRenderClientProps) {
+  const config = useMemo(() => getConfig(layoutId), [layoutId]);
+
   if (!data || !data.content) {
     return (
       <div className="min-h-screen flex items-center justify-center p-4 bg-gray-50 text-gray-500 text-sm">
