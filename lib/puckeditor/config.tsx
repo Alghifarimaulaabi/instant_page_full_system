@@ -137,12 +137,19 @@ export function getConfig(layoutId?: string | null): Config {
     return baseConfig;
   }
 
+  // Definisikan kategori dasar yang selalu muncul
+  const layoutCategory = sharedCategories?.layout;
+  const atomicCategory = sharedCategories?.atomic;
+
+  const configCategories: Config["categories"] = {
+    ...(layoutCategory ? { layout: layoutCategory } : {}),
+    ...(atomicCategory ? { atomic: atomicCategory } : {}),
+    ...bundle.categories,
+  };
+
   return {
     root: baseRoot,
-    categories: {
-      ...sharedCategories,
-      ...bundle.categories,
-    },
+    categories: configCategories,
     components: {
       ...sharedComponents,
       ...bundle.components,
