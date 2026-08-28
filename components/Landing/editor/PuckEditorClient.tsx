@@ -9,6 +9,7 @@ import GlobalLeadModal from "@/components/public/GlobalLeadModal";
 import PublishModal from "./PublishModal";
 import UnpublishModal from "./UnpublishModal";
 import SiteSettingsModal from "./SiteSettingsModal";
+import { ColorPickerField } from "./ColorPickerField";
 import { ImageUploadField } from "./ImageUploadField";
 import { PuckIframeWrapper } from "./PuckIframeWrapper";
 import { MobilePuckInitializer } from "./MobilePuckInitializer";
@@ -61,8 +62,25 @@ export default function PuckEditorClient({
     initialTitle,
     initialData,
     initialStatus,
+    initialThemeOverrides: themeOverrides,
+    layoutId: layoutId || undefined,
     onSaveCompleted,
   });
+
+  // Dynamic theme overrides derived from live data.root.props
+  const currentThemeOverrides = useMemo(() => {
+    const rootProps = data?.root?.props as any;
+    return {
+      ...(themeOverrides || {}),
+      primary: rootProps?.primaryColor || themeOverrides?.primary,
+      secondary: rootProps?.secondaryColor || themeOverrides?.secondary,
+      background:
+        rootProps?.bgColor ||
+        rootProps?.backgroundColor ||
+        themeOverrides?.background,
+      text: rootProps?.textColor || rootProps?.text || themeOverrides?.text,
+    };
+  }, [data?.root?.props, themeOverrides]);
 
   // 3. SEO state and modal management
   const {
@@ -187,21 +205,43 @@ export default function PuckEditorClient({
                 <PuckIframeWrapper
                   document={document}
                   layoutId={layoutId || undefined}
-                  themeOverrides={themeOverrides}
+                  themeOverrides={currentThemeOverrides}
                 >
                   {children}
                 </PuckIframeWrapper>
               ),
               fieldTypes: {
-                custom: ({ field, value, onChange, id, readOnly }: any) => (
-                  <ImageUploadField
-                    value={value ?? ""}
-                    onChange={onChange}
-                    label={(field as any).label}
-                    id={id}
-                    readOnly={readOnly}
-                  />
-                ),
+                custom: ({ field, value, onChange, id, readOnly, name }: any) => {
+                  if (
+                    (field as any).customType === "color" ||
+                    name === "primaryColor" ||
+                    name === "secondaryColor" ||
+                    name === "bgColor" ||
+                    name === "textColor"
+                  ) {
+                    return (
+                      <ColorPickerField
+                        value={value}
+                        onChange={onChange}
+                        label={(field as any).label}
+                        description={(field as any).description}
+                        defaultValue={(field as any).defaultValue}
+                        category={(field as any).category}
+                        id={id}
+                        readOnly={readOnly}
+                      />
+                    );
+                  }
+                  return (
+                    <ImageUploadField
+                      value={value ?? ""}
+                      onChange={onChange}
+                      label={(field as any).label}
+                      id={id}
+                      readOnly={readOnly}
+                    />
+                  );
+                },
               } as any,
             }}
           />

@@ -1,4 +1,4 @@
-﻿import { describe, it, expect } from "vitest";
+import { describe, it, expect } from "vitest";
 import React from "react";
 import { renderToString } from "react-dom/server";
 import { config, getConfig } from "@/lib/puckeditor/config";
@@ -18,9 +18,9 @@ describe("Puck Editor & Components Comprehensive Audit", () => {
     expect(klinikGigiConfig.components.KlinikHewan_HeaderNav).toBeUndefined();
     expect(klinikGigiConfig.components.Vetcare_Navbar).toBeUndefined();
 
-    expect(petcareConfig.categories["kh-layout"]).toBeDefined();
-    expect(vetcareConfig.categories["vc-layout"]).toBeDefined();
-    expect(klinikGigiConfig.categories["kg-layout"]).toBeDefined();
+    expect(petcareConfig.categories?.["kh-layout"]).toBeDefined();
+    expect(vetcareConfig.categories?.["vc-layout"]).toBeDefined();
+    expect(klinikGigiConfig.categories?.["kg-layout"]).toBeDefined();
   });
 
   it("Every template generates valid initial draftData and all section types exist in config", () => {

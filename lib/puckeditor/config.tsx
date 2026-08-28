@@ -121,14 +121,85 @@ const TEMPLATE_MAP: Record<string, TemplateBundle> = {
   },
 };
 
-const baseRoot: Config["root"] = {
-  fields: {
-    title: { type: "text", label: "Page Title" },
-  },
-  defaultProps: {
-    title: "Instant Page",
-  },
-};
+import { colorField } from "./fields";
+
+export interface LayoutColors {
+  primary: string;
+  secondary: string;
+  background: string;
+  text: string;
+}
+
+export function getDefaultColors(layoutId?: string | null): LayoutColors {
+  switch (layoutId) {
+    case "classic":
+      return {
+        primary: "#DF9B2D",
+        secondary: "#F9EED9",
+        background: "#FAF7F2",
+        text: "#3D2A24",
+      };
+    case "vetcare":
+      return {
+        primary: "#E5983B",
+        secondary: "#F7AE52",
+        background: "#F5F5F5",
+        text: "#111111",
+      };
+    case "petcare":
+    case "anabul":
+    default:
+      return {
+        primary: "#8BA88E",
+        secondary: "#CD8560",
+        background: "#FAF8F5",
+        text: "#2C2C2C",
+      };
+  }
+}
+
+export function getRootConfig(layoutId?: string | null): Config["root"] {
+  const defaults = getDefaultColors(layoutId);
+
+  return {
+    fields: {
+      title: { type: "text", label: "Page Title" },
+      primaryColor: colorField({
+        label: "🎨 Warna Utama (Primary)",
+        description: "Warna tombol utama, ikon brand, dan elemen penekanan",
+        defaultValue: defaults.primary,
+        category: "primary",
+      }),
+      secondaryColor: colorField({
+        label: "✨ Warna Sekunder (Secondary)",
+        description: "Warna aksen, badge, elemen pendukung, dan tombol sekunder",
+        defaultValue: defaults.secondary,
+        category: "secondary",
+      }),
+      bgColor: colorField({
+        label: "🏞️ Warna Background (BG)",
+        description: "Warna latar belakang utama seluruh halaman landing page",
+        defaultValue: defaults.background,
+        category: "background",
+      }),
+      textColor: colorField({
+        label: "🔤 Warna Font / Teks",
+        description: "Warna font utama untuk judul heading dan paragraf teks",
+        defaultValue: defaults.text,
+        category: "text",
+      }),
+    },
+    defaultProps: {
+      title: "Instant Page",
+      primaryColor: defaults.primary,
+      secondaryColor: defaults.secondary,
+      bgColor: defaults.background,
+      textColor: defaults.text,
+    },
+  };
+}
+
+const baseRoot = getRootConfig();
 
 const baseConfig: Config = {
   root: baseRoot,
@@ -146,13 +217,17 @@ export default config;
 
 export function getConfig(layoutId?: string | null): Config {
   const bundle = layoutId ? TEMPLATE_MAP[layoutId] : undefined;
+  const rootConfig = getRootConfig(layoutId);
 
   if (!bundle) {
-    return baseConfig;
+    return {
+      ...baseConfig,
+      root: rootConfig,
+    };
   }
 
   return {
-    root: baseRoot,
+    root: rootConfig,
     categories: bundle.categories,
     components: {
       ...bundle.components,
@@ -160,3 +235,4 @@ export function getConfig(layoutId?: string | null): Config {
     },
   };
 }
+

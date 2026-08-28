@@ -14,3 +14,28 @@ export function imageField(label: string): CustomField<string> {
     render: () => null as any, // actual render injected via overrides.fieldTypes
   };
 }
+
+export interface ColorFieldOptions {
+  label: string;
+  description?: string;
+  defaultValue?: string;
+  category?: "primary" | "secondary" | "background" | "text" | string;
+}
+
+/**
+ * Returns a Puck `CustomField` config for color props.
+ * Delegates rendering to `ColorPickerField` registered in `overrides.fieldTypes`
+ * inside PuckEditorClient, with full support for visual swatch, native picker,
+ * hex input, curated category presets, and reset to default.
+ */
+export function colorField(options: ColorFieldOptions): CustomField<string> {
+  return {
+    type: "custom",
+    label: options.label,
+    customType: "color",
+    description: options.description,
+    defaultValue: options.defaultValue,
+    category: options.category,
+    render: () => null as any, // actual render injected via overrides.fieldTypes
+  } as any;
+}

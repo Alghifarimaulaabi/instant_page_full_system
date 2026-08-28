@@ -15,6 +15,27 @@ interface PuckRenderClientProps {
 export default function PuckRenderClient({ data, layoutId, themeOverrides }: PuckRenderClientProps) {
   const config = useMemo(() => getConfig(layoutId), [layoutId]);
 
+  const rootProps = data?.root?.props as any;
+  const primary =
+    themeOverrides?.primary ||
+    themeOverrides?.primaryColor ||
+    rootProps?.primaryColor;
+  const secondary =
+    themeOverrides?.secondary ||
+    themeOverrides?.secondaryColor ||
+    rootProps?.secondaryColor;
+  const background =
+    themeOverrides?.background ||
+    themeOverrides?.bgColor ||
+    themeOverrides?.backgroundColor ||
+    rootProps?.bgColor ||
+    rootProps?.backgroundColor;
+  const textColor =
+    themeOverrides?.text ||
+    themeOverrides?.textColor ||
+    rootProps?.textColor ||
+    rootProps?.text;
+
   if (!data || !data.content) {
     return (
       <div className="min-h-screen flex items-center justify-center p-4 bg-gray-50 text-gray-500 text-sm">
@@ -95,32 +116,55 @@ export default function PuckRenderClient({ data, layoutId, themeOverrides }: Puc
           background-color: var(--white-clean) !important;
           color: var(--text-dark) !important;
         }
-        ${themeOverrides?.primary ? `
-          :root, .puck-site-render, .public-page {
-            --color-sage: ${themeOverrides.primary} !important;
-            --primary-gold: ${themeOverrides.primary} !important;
-            --primary-orange: ${themeOverrides.primary} !important;
-            --ip-primary: ${themeOverrides.primary} !important;
+        ${primary ? `
+          :root, .puck-site-render, .public-page, .petcare-theme, .classic-theme, .vetcare-theme, .anabul-theme {
+            --color-sage: ${primary} !important;
+            --primary-gold: ${primary} !important;
+            --primary-orange: ${primary} !important;
+            --ip-primary: ${primary} !important;
+            --color-primary: ${primary} !important;
           }
-          .btn-primary, .btn-hero-cta, .btn-book-consult, .btn-contact-us {
-            background-color: ${themeOverrides.primary} !important;
-            border-color: ${themeOverrides.primary} !important;
-          }
-        ` : ""}
-        ${themeOverrides?.secondary ? `
-          :root, .puck-site-render, .public-page {
-            --color-terracotta: ${themeOverrides.secondary} !important;
-            --primary-gold-light: ${themeOverrides.secondary} !important;
-            --primary-orange-light: ${themeOverrides.secondary} !important;
-            --color-sage-light: ${themeOverrides.secondary} !important;
+          .btn-primary, .btn-hero-cta, .btn-book-consult, .btn-contact-us, .btn-hero-primary, .btn-view-all {
+            background-color: ${primary} !important;
+            border-color: ${primary} !important;
           }
         ` : ""}
-        ${themeOverrides?.background ? `
-          :root, .puck-site-render, .public-page, body {
-            --color-bg: ${themeOverrides.background} !important;
-            --bg-cream: ${themeOverrides.background} !important;
-            --gray-bg: ${themeOverrides.background} !important;
-            background-color: ${themeOverrides.background} !important;
+        ${secondary ? `
+          :root, .puck-site-render, .public-page, .petcare-theme, .classic-theme, .vetcare-theme, .anabul-theme {
+            --color-terracotta: ${secondary} !important;
+            --primary-gold-light: ${secondary} !important;
+            --primary-orange-light: ${secondary} !important;
+            --color-sage-light: ${secondary} !important;
+            --ip-secondary: ${secondary} !important;
+            --color-secondary: ${secondary} !important;
+          }
+          .btn-secondary, .btn-hero-secondary {
+            background-color: ${secondary} !important;
+            border-color: ${secondary} !important;
+          }
+        ` : ""}
+        ${background ? `
+          :root, .puck-site-render, .public-page, .petcare-theme, .classic-theme, .vetcare-theme, .anabul-theme, body {
+            --color-bg: ${background} !important;
+            --bg-cream: ${background} !important;
+            --gray-bg: ${background} !important;
+            --ip-background: ${background} !important;
+            --color-background: ${background} !important;
+            background-color: ${background} !important;
+          }
+        ` : ""}
+        ${textColor ? `
+          :root, .puck-site-render, .public-page, .petcare-theme, .classic-theme, .vetcare-theme, .anabul-theme {
+            --color-dark: ${textColor} !important;
+            --text-dark: ${textColor} !important;
+            --deep-espresso: ${textColor} !important;
+            --dark-brown: ${textColor} !important;
+            --ip-foreground: ${textColor} !important;
+            --color-text: ${textColor} !important;
+          }
+          .puck-site-render h1, .puck-site-render h2, .puck-site-render h3, .puck-site-render h4,
+          .public-page h1, .public-page h2, .public-page h3, .public-page h4 {
+            color: ${textColor} !important;
           }
         ` : ""}
       `}</style>

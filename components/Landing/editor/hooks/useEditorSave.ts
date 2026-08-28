@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useRef, useEffect } from "react";
 import type { Data } from "@puckeditor/core";
+import { getDefaultColors } from "@/lib/puckeditor/config";
 import type { SaveStatus } from "../types";
 
 interface UseEditorSaveParams {
@@ -9,6 +10,8 @@ interface UseEditorSaveParams {
   initialTitle: string;
   initialData: Data;
   initialStatus: string;
+  initialThemeOverrides?: any;
+  layoutId?: string;
   onSaveCompleted?: (updatedSite: any) => void;
 }
 
@@ -17,14 +20,50 @@ export function useEditorSave({
   initialTitle,
   initialData,
   initialStatus,
+  initialThemeOverrides,
+  layoutId,
   onSaveCompleted,
 }: UseEditorSaveParams) {
   const [title, setTitle] = useState(initialTitle);
-  const [data, setData] = useState<Data>(
-    initialData && (initialData as any).content
-      ? initialData
-      : { content: [], root: { props: { title: initialTitle } } }
-  );
+  const [data, setData] = useState<Data>(() => {
+    const raw =
+      initialData && (initialData as any).content
+        ? initialData
+        : { content: [], root: { props: { title: initialTitle } } };
+
+    const defaults = getDefaultColors(layoutId);
+    const existingProps: any = (raw.root?.props as any) || {};
+
+    return {
+      ...raw,
+      root: {
+        ...raw.root,
+        props: {
+          title: existingProps.title || initialTitle || "Instant Page",
+          primaryColor:
+            existingProps.primaryColor ||
+            initialThemeOverrides?.primary ||
+            defaults.primary,
+          secondaryColor:
+            existingProps.secondaryColor ||
+            initialThemeOverrides?.secondary ||
+            defaults.secondary,
+          bgColor:
+            existingProps.bgColor ||
+            existingProps.backgroundColor ||
+            initialThemeOverrides?.background ||
+            defaults.background,
+          textColor:
+            existingProps.textColor ||
+            existingProps.text ||
+            initialThemeOverrides?.text ||
+            defaults.text,
+          ...existingProps,
+        },
+      },
+    };
+  });
+
   const [status, setStatus] = useState(initialStatus || "draft");
   const [saveStatus, setSaveStatus] = useState<SaveStatus>("idle");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -37,6 +76,18 @@ export function useEditorSave({
       setSaveStatus("saving");
       setErrorMessage(null);
 
+      const rootProps = currentData.root?.props as any;
+      const themeOverridesToSave = {
+        ...(initialThemeOverrides || {}),
+        primary: rootProps?.primaryColor || initialThemeOverrides?.primary,
+        secondary: rootProps?.secondaryColor || initialThemeOverrides?.secondary,
+        background:
+          rootProps?.bgColor ||
+          rootProps?.backgroundColor ||
+          initialThemeOverrides?.background,
+        text: rootProps?.textColor || rootProps?.text || initialThemeOverrides?.text,
+      };
+
       try {
         const res = await fetch(`/api/sites/${siteId}`, {
           method: "PUT",
@@ -44,6 +95,7 @@ export function useEditorSave({
           body: JSON.stringify({
             title: currentTitle,
             draftData: currentData,
+            themeOverrides: themeOverridesToSave,
             ...extraData,
           }),
         });
@@ -72,7 +124,7 @@ export function useEditorSave({
         return false;
       }
     },
-    [siteId, onSaveCompleted]
+    [siteId, initialThemeOverrides, onSaveCompleted]
   );
 
   const handlePuckChange = (newData: Data) => {
