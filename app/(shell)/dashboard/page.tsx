@@ -186,6 +186,7 @@ function DashboardPageInner() {
           onExportJSON={settings.handleExportJSON}
           onExportCSV={settings.handleExportLeadsCSV}
           onDeleteAccount={settings.handleDeleteAccount}
+          showToast={showToast}
         />
       )}
 
@@ -218,6 +219,10 @@ function DashboardPageInner() {
         siteToDuplicate={siteActions.siteToDuplicate}
         onCloseDuplicate={() => siteActions.setSiteToDuplicate(null)}
         onConfirmDuplicate={siteActions.handleDuplicateSite}
+        // Archive
+        siteToArchive={siteActions.siteToArchive}
+        onCloseArchive={() => siteActions.setSiteToArchive(null)}
+        onConfirmArchive={siteActions.handleArchiveSite}
         // Publish
         siteToPublish={siteActions.siteToPublish}
         onClosePublish={() => siteActions.setSiteToPublish(null)}

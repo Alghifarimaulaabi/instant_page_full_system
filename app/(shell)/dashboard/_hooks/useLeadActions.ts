@@ -20,22 +20,27 @@ export function useLeadActions({ setLeads, showToast }: UseLeadActionsProps) {
           prev.map((l) => (l.id === id ? { ...l, status: newStatus } : l))
         );
         showToast("Status prospek berhasil diperbarui!");
+      } else {
+        showToast("Gagal memperbarui status prospek");
       }
     } catch (err) {
       console.error(err);
+      showToast("Terjadi kesalahan jaringan");
     }
   };
 
   const deleteLead = async (id: string) => {
-    if (!confirm("Yakin ingin menghapus prospek ini secara permanen?")) return;
     try {
       const res = await fetch(`/api/leads/${id}`, { method: "DELETE" });
       if (res.ok) {
         setLeads((prev) => prev.filter((l) => l.id !== id));
         showToast("Prospek berhasil dihapus");
+      } else {
+        showToast("Gagal menghapus prospek");
       }
     } catch (err) {
       console.error(err);
+      showToast("Terjadi kesalahan jaringan");
     }
   };
 

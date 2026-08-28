@@ -1,10 +1,10 @@
 "use client";
 
-import React from "react";
-import { Search, RefreshCw, MessageSquare, Trash2, Download } from "lucide-react";
+import React, { useState } from "react";
+import { Search, RefreshCw, MessageSquare, Trash2, Download, AlertTriangle } from "lucide-react";
 import { useTranslations, useLocale } from "next-intl";
-import Badge, { BadgeVariant } from "@/components/ui/Badge";
 import EmptyState from "@/components/ui/EmptyState";
+import Modal from "@/components/ui/Modal";
 import { Lead, ActivePlan } from "../_types";
 
 interface LeadsSectionProps {
@@ -28,10 +28,10 @@ export default function LeadsSection({
   onRefresh,
   onDeleteLead,
   onUpdateLeadStatus,
-  activePlan,
 }: LeadsSectionProps) {
   const t = useTranslations("Dashboard.leads");
   const locale = useLocale();
+  const [leadToDelete, setLeadToDelete] = useState<Lead | null>(null);
 
   const exportCSV = () => {
     const headers = ["ID", t("colName"), t("colPhone"), t("colMessage"), t("colStatus"), t("colDate")];
@@ -58,7 +58,7 @@ export default function LeadsSection({
     <section className="space-y-6 animate-in fade-in duration-200">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--line)] pb-4">
         <div>
-          <h1 className="text-2xl font-black text-[var(--ink)]">{t("title")}</h1>
+          <h1 className="text-2xl font-black text-[var(--ink)] tracking-tight">{t("title")}</h1>
           <p className="text-xs text-[var(--muted)] mt-0.5">
             {t("subtitle")}
           </p>
@@ -66,7 +66,7 @@ export default function LeadsSection({
         <button
           onClick={exportCSV}
           disabled={leads.length === 0}
-          className="inline-flex items-center justify-center rounded-xl text-xs font-bold border border-[var(--line)] bg-[var(--surface-soft)] text-[var(--ink)] px-4 py-2 hover:bg-[var(--line)] transition disabled:opacity-50 cursor-pointer shadow-xs"
+          className="inline-flex items-center justify-center rounded-xl text-xs font-bold border border-[var(--line)] bg-[var(--surface-soft)] text-[var(--ink)] px-4 py-2 hover:bg-[var(--line)] transition disabled:opacity-50 cursor-pointer shadow-2xs"
         >
           <Download className="w-3.5 h-3.5 mr-1.5" />
           {t("exportCsv")}
@@ -74,8 +74,8 @@ export default function LeadsSection({
       </div>
 
       {/* Filter Bar */}
-      <div className="p-3 border border-[var(--line)] rounded-2xl bg-[var(--surface)] flex flex-col md:flex-row items-center justify-between gap-3">
-        <div className="flex items-center gap-1.5 overflow-x-auto w-full md:w-auto">
+      <div className="p-3 border border-[var(--line)] rounded-2xl bg-[var(--surface)] flex flex-col md:flex-row items-center justify-between gap-3 shadow-2xs">
+        <div className="flex items-center gap-1.5 overflow-x-auto w-full md:w-auto pb-1 md:pb-0">
           {[
             { id: "all", label: t("filterAll") },
             { id: "new", label: t("filterNew") },
@@ -85,9 +85,9 @@ export default function LeadsSection({
             <button
               key={tab.id}
               onClick={() => onStatusFilterChange(tab.id)}
-              className={`px-3 py-1.5 text-xs font-bold rounded-xl transition cursor-pointer whitespace-nowrap ${
+              className={`px-3.5 py-1.5 text-xs font-bold rounded-xl transition cursor-pointer whitespace-nowrap ${
                 leadStatusFilter === tab.id
-                  ? "bg-emerald-600 text-white border border-emerald-600 shadow-xs"
+                  ? "bg-emerald-600 text-white shadow-xs"
                   : "text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-soft)]"
               }`}
             >
@@ -97,20 +97,21 @@ export default function LeadsSection({
         </div>
 
         <div className="flex items-center gap-2 w-full md:w-auto">
-          <div className="relative flex-1 md:w-60">
+          <div className="relative flex-1 md:w-64">
             <Search className="w-3.5 h-3.5 text-[var(--muted)] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               placeholder={t("searchPlaceholder")}
               value={leadSearch}
               onChange={(e) => onSearchChange(e.target.value)}
-              className="w-full pl-8 pr-3 py-1.5 text-xs border border-[var(--line)] bg-[var(--surface-soft)] text-[var(--ink)] rounded-xl outline-hidden"
+              className="w-full pl-8 pr-3 py-1.5 text-xs border border-[var(--line)] bg-[var(--surface-soft)] text-[var(--ink)] rounded-xl outline-hidden focus:border-emerald-500 transition"
             />
           </div>
           <button
             onClick={onRefresh}
-            className="p-2 border border-[var(--line)] rounded-xl bg-[var(--surface-soft)] text-[var(--ink)] hover:bg-[var(--line)]"
-            title="Refresh"
+            className="p-2 border border-[var(--line)] rounded-xl bg-[var(--surface-soft)] text-[var(--ink)] hover:bg-[var(--line)] transition cursor-pointer"
+            title="Refresh data"
+            aria-label="Refresh data prospek"
           >
             <RefreshCw className="w-3.5 h-3.5" />
           </button>
@@ -124,7 +125,7 @@ export default function LeadsSection({
           description={t("emptyDesc")}
         />
       ) : (
-        <div className="border border-[var(--line)] rounded-2xl bg-[var(--surface)] overflow-hidden shadow-xs">
+        <div className="border border-[var(--line)] rounded-2xl bg-[var(--surface)] overflow-hidden shadow-2xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs text-[var(--ink)]">
               <thead className="bg-[var(--surface-soft)] border-b border-[var(--line)] text-[10px] uppercase tracking-wider text-[var(--muted)] font-extrabold">
@@ -139,19 +140,19 @@ export default function LeadsSection({
               </thead>
               <tbody className="divide-y divide-[var(--line)]">
                 {leads.map((lead) => (
-                  <tr key={lead.id} className="hover:bg-[var(--surface-soft)]/50 transition">
+                  <tr key={lead.id} className="hover:bg-[var(--surface-soft)]/40 transition">
                     <td className="p-3.5 font-bold">{lead.name || t("anonymous")}</td>
                     <td className="p-3.5 font-mono text-emerald-600 dark:text-emerald-400 font-semibold">
                       {lead.phone || "-"}
                     </td>
-                    <td className="p-3.5 max-w-xs truncate text-[var(--muted)]">
+                    <td className="p-3.5 max-w-xs truncate text-[var(--muted)]" title={lead.message || ""}>
                       {lead.message || "-"}
                     </td>
                     <td className="p-3.5">
                       <select
                         value={lead.status}
                         onChange={(e) => onUpdateLeadStatus(lead.id, e.target.value)}
-                        className="text-xs font-bold px-2 py-1 rounded-xl border border-[var(--line)] bg-[var(--surface-soft)] text-[var(--ink)] cursor-pointer outline-hidden focus:border-emerald-500"
+                        className="text-xs font-bold px-2.5 py-1 rounded-xl border border-[var(--line)] bg-[var(--surface-soft)] text-[var(--ink)] cursor-pointer outline-hidden focus:border-emerald-500 transition"
                       >
                         <option value="new">{t("statusNew")}</option>
                         <option value="contacted">{t("statusContacted")}</option>
@@ -172,15 +173,17 @@ export default function LeadsSection({
                               onUpdateLeadStatus(lead.id, "contacted");
                             }
                           }}
-                          className="px-2.5 py-1 bg-emerald-600 text-white font-bold rounded-lg hover:bg-emerald-700 text-[11px] inline-flex items-center gap-1"
+                          className="px-2.5 py-1 bg-emerald-600 text-white font-bold rounded-lg hover:bg-emerald-700 text-[11px] inline-flex items-center gap-1 transition"
                         >
                           <MessageSquare className="w-3 h-3" /> {t("whatsapp")}
                         </a>
                       )}
                       <button
-                        onClick={() => onDeleteLead(lead.id)}
-                        className="p-1 rounded-lg text-rose-600 hover:bg-rose-500/10 transition"
-                        title={t("colActions")}
+                        type="button"
+                        onClick={() => setLeadToDelete(lead)}
+                        className="p-1 rounded-lg text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 transition cursor-pointer"
+                        title="Hapus prospek"
+                        aria-label={`Hapus prospek dari ${lead.name || "Anonim"}`}
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -191,6 +194,45 @@ export default function LeadsSection({
             </table>
           </div>
         </div>
+      )}
+
+      {/* Delete Lead Confirmation Modal */}
+      {leadToDelete && (
+        <Modal
+          isOpen={!!leadToDelete}
+          onClose={() => setLeadToDelete(null)}
+          title="Hapus Prospek / Lead?"
+          description={`Apakah Anda yakin ingin menghapus data prospek dari "${leadToDelete.name || leadToDelete.phone || "Anonim"}"?`}
+        >
+          <div className="space-y-4 text-xs">
+            <div className="p-3 bg-rose-500/10 border border-rose-500/20 rounded-xl text-rose-600 dark:text-rose-400 font-semibold flex items-center gap-2">
+              <AlertTriangle className="w-4 h-4 shrink-0" />
+              <span>Data kontak dan pesan prospek ini akan dihapus secara permanen dari database.</span>
+            </div>
+            <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[var(--line)] w-full">
+              <button
+                type="button"
+                onClick={() => setLeadToDelete(null)}
+                className="px-4 py-2 border border-[var(--line)] text-[var(--muted)] hover:text-[var(--ink)] bg-[var(--surface)] hover:bg-[var(--surface-soft)] rounded-xl font-semibold transition cursor-pointer"
+              >
+                {t("cancel", { fallback: "Batal" })}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  if (leadToDelete) {
+                    onDeleteLead(leadToDelete.id);
+                    setLeadToDelete(null);
+                  }
+                }}
+                className="px-5 py-2 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl flex items-center justify-center gap-1.5 transition cursor-pointer"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+                <span>Hapus Permanen</span>
+              </button>
+            </div>
+          </div>
+        </Modal>
       )}
     </section>
   );

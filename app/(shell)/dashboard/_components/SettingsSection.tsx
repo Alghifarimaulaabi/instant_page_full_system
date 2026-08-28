@@ -48,6 +48,7 @@ interface SettingsSectionProps {
   onExportJSON: () => void;
   onExportCSV: () => void;
   onDeleteAccount: (password: string) => Promise<boolean>;
+  showToast?: (msg: string) => void;
 }
 
 export default function SettingsSection({
@@ -73,6 +74,7 @@ export default function SettingsSection({
   onExportJSON,
   onExportCSV,
   onDeleteAccount,
+  showToast,
 }: SettingsSectionProps) {
   const t = useTranslations("Dashboard.settings");
   const [activeTab, setActiveTab] = useState<"profile_security" | "notifications" | "privacy">("profile_security");
@@ -313,7 +315,7 @@ export default function SettingsSection({
 
               <button
                 type="button"
-                onClick={() => alert("Fitur unggah foto profil akan tersedia di pembaruan berikutnya.")}
+                onClick={() => showToast ? showToast("Fitur unggah foto profil akan tersedia di pembaruan berikutnya.") : undefined}
                 className="w-full py-2.5 px-4 border border-[var(--line)] bg-[var(--surface-soft)] text-[var(--ink)] hover:bg-[var(--surface)] font-bold text-xs rounded-xl transition cursor-pointer shadow-xs"
               >
                 Ubah Foto Profil

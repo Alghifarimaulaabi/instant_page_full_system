@@ -78,11 +78,11 @@ export function useSiteActions({ fetchSites, showToast }: UseSiteActionsProps) {
         fetchSites();
         showToast("Landing page telah dihapus");
       } else {
-        alert(data.error?.message || "Gagal menghapus situs");
+        showToast(data.error?.message || "Gagal menghapus situs");
       }
     } catch (err) {
       console.error(err);
-      alert("Terjadi kesalahan jaringan saat menghapus situs");
+      showToast("Terjadi kesalahan jaringan saat menghapus situs");
     } finally {
       setActionLoading(false);
     }
@@ -101,11 +101,11 @@ export function useSiteActions({ fetchSites, showToast }: UseSiteActionsProps) {
         fetchSites();
         showToast("Landing page berhasil diduplikat!");
       } else {
-        alert(data.error?.message || "Gagal menduplikat situs");
+        showToast(data.error?.message || "Gagal menduplikat situs");
       }
     } catch (err) {
       console.error(err);
-      alert("Terjadi kesalahan koneksi");
+      showToast("Terjadi kesalahan koneksi saat menduplikat situs");
     } finally {
       setActionLoading(false);
     }
@@ -124,11 +124,11 @@ export function useSiteActions({ fetchSites, showToast }: UseSiteActionsProps) {
         fetchSites();
         showToast("Landing page berhasil diarsipkan!");
       } else {
-        alert(data.error?.message || "Gagal mengarsipkan situs");
+        showToast(data.error?.message || "Gagal mengarsipkan situs");
       }
     } catch (err) {
       console.error(err);
-      alert("Terjadi kesalahan jaringan");
+      showToast("Terjadi kesalahan jaringan saat mengarsipkan situs");
     } finally {
       setActionLoading(false);
     }

@@ -137,12 +137,15 @@ export function useSettings({ showToast }: UseSettingsProps) {
         mutate();
         showToast(msg);
       } else {
-        setSettingsStatus(`Gagal: ${data.error?.message || "Gagal memperbarui kata sandi"}`);
+        const errMsg = data.error?.message || "Gagal memperbarui kata sandi";
+        setSettingsStatus(`Gagal: ${errMsg}`);
         setSettingsError(true);
+        showToast(errMsg);
       }
     } catch {
       setSettingsStatus("Gagal: Terjadi kesalahan koneksi");
       setSettingsError(true);
+      showToast("Terjadi kesalahan koneksi");
     } finally {
       setSettingsLoading(false);
     }
@@ -169,6 +172,7 @@ export function useSettings({ showToast }: UseSettingsProps) {
       }
     } catch (err) {
       console.error(err);
+      showToast("Gagal memperbarui pengaturan notifikasi");
     } finally {
       setNotifToggleLoading(false);
     }
@@ -188,11 +192,11 @@ export function useSettings({ showToast }: UseSettingsProps) {
         document.body.removeChild(a);
         showToast("Data pribadi (JSON) berhasil diekspor!");
       } else {
-        alert("Gagal mengekspor data.");
+        showToast("Gagal mengekspor data");
       }
     } catch (err) {
       console.error(err);
-      alert("Terjadi kesalahan koneksi saat mengekspor data.");
+      showToast("Terjadi kesalahan koneksi saat mengekspor data");
     }
   };
 
@@ -223,12 +227,12 @@ export function useSettings({ showToast }: UseSettingsProps) {
         }
         return true;
       } else {
-        alert(`Gagal menghapus akun: ${data.error?.message || "Kata sandi salah atau terjadi kesalahan."}`);
+        showToast(`Gagal menghapus akun: ${data.error?.message || "Kata sandi salah."}`);
         return false;
       }
     } catch (err) {
       console.error(err);
-      alert("Terjadi kesalahan koneksi saat menghapus akun.");
+      showToast("Terjadi kesalahan koneksi saat menghapus akun");
       return false;
     }
   };

@@ -12,7 +12,6 @@ import {
   ExternalLink,
   Eye,
   Lock,
-  TrendingUp,
   BarChart2,
 } from "lucide-react";
 import { useTranslations, useLocale } from "next-intl";
@@ -50,7 +49,7 @@ export default function OverviewSection({
       {/* Welcome Banner */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[var(--line)] pb-6">
         <div>
-          <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-900 dark:text-emerald-300 font-extrabold block mb-1">
+          <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-900 dark:text-emerald-300 block mb-1">
             {t("eyebrow")}
           </span>
           <h1 className="text-2xl md:text-3xl font-black tracking-tight text-[var(--ink)]">
@@ -71,51 +70,51 @@ export default function OverviewSection({
 
       {/* Metric Cards Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-5 border border-[var(--line)] rounded-2xl bg-[var(--surface)] shadow-xs space-y-2 flex flex-col justify-between">
+        <div className="p-5 border border-[var(--line)] rounded-2xl bg-[var(--surface)] shadow-2xs space-y-2 flex flex-col justify-between">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-[var(--muted)]">{t("totalPages")}</span>
-            <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-600">
+            <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
               <Globe className="w-4 h-4" />
             </div>
           </div>
           <div>
             <strong className="text-2xl font-black text-[var(--ink)] block">{sites.length}</strong>
-            <span className="text-[11px] text-[var(--muted)]">{t("totalPagesSub", { max: activePlan.maxSites })}</span>
+            <span className="text-[11px] text-[var(--muted)] font-medium">{t("totalPagesSub", { max: activePlan.maxSites })}</span>
           </div>
         </div>
 
-        <div className="p-5 border border-[var(--line)] rounded-2xl bg-[var(--surface)] shadow-xs space-y-2 flex flex-col justify-between">
+        <div className="p-5 border border-[var(--line)] rounded-2xl bg-[var(--surface)] shadow-2xs space-y-2 flex flex-col justify-between">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-[var(--muted)]">{t("publishedPages")}</span>
-            <div className="p-2 rounded-xl bg-sky-500/10 text-sky-600">
+            <div className="p-2 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400">
               <Rocket className="w-4 h-4" />
             </div>
           </div>
           <div>
             <strong className="text-2xl font-black text-[var(--ink)] block">{publishedCount}</strong>
-            <span className="text-[11px] text-emerald-900 dark:text-emerald-300 font-extrabold font-semibold">
+            <span className="text-[11px] text-emerald-700 dark:text-emerald-400 font-bold">
               {publishedCount > 0 ? t("sitesLive") : t("noLiveSites")}
             </span>
           </div>
         </div>
 
-        <div className="p-5 border border-[var(--line)] rounded-2xl bg-[var(--surface)] shadow-xs space-y-2 flex flex-col justify-between">
+        <div className="p-5 border border-[var(--line)] rounded-2xl bg-[var(--surface)] shadow-2xs space-y-2 flex flex-col justify-between">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-[var(--muted)]">{t("totalLeads")}</span>
-            <div className="p-2 rounded-xl bg-purple-500/10 text-purple-600">
+            <div className="p-2 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400">
               <Users className="w-4 h-4" />
             </div>
           </div>
           <div>
             <strong className="text-2xl font-black text-[var(--ink)] block">{leads.length}</strong>
-            <span className="text-[11px] text-[var(--muted)]">{t("totalLeadsSub")}</span>
+            <span className="text-[11px] text-[var(--muted)] font-medium">{t("totalLeadsSub")}</span>
           </div>
         </div>
 
-        <div className="p-5 border border-[var(--line)] rounded-2xl bg-[var(--surface)] shadow-xs space-y-2 flex flex-col justify-between">
+        <div className="p-5 border border-[var(--line)] rounded-2xl bg-[var(--surface)] shadow-2xs space-y-2 flex flex-col justify-between">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-[var(--muted)]">{t("activePlan")}</span>
-            <div className="p-2 rounded-xl bg-amber-500/10 text-amber-600">
+            <div className="p-2 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
               <CreditCard className="w-4 h-4" />
             </div>
           </div>
@@ -123,7 +122,7 @@ export default function OverviewSection({
             <strong className="text-2xl font-black text-[var(--ink)] block">{activePlan.name}</strong>
             <button
               onClick={() => onViewChange("billing")}
-              className="text-[11px] font-bold text-emerald-600 hover:underline inline-flex items-center gap-1 cursor-pointer mt-0.5"
+              className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 hover:underline inline-flex items-center gap-1 cursor-pointer mt-0.5"
             >
               {t("manageQuota")}
             </button>
@@ -137,7 +136,7 @@ export default function OverviewSection({
       {/* Main Overview Panels */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Quick Sites Panel */}
-        <div className="lg:col-span-2 p-6 border border-[var(--line)] rounded-2xl bg-[var(--surface)] space-y-4">
+        <div className="lg:col-span-2 p-6 border border-[var(--line)] rounded-2xl bg-[var(--surface)] space-y-4 shadow-2xs">
           <div className="flex items-center justify-between border-b border-[var(--line)] pb-3">
             <h3 className="text-base font-extrabold text-[var(--ink)] flex items-center gap-2">
               <Globe className="w-4 h-4 text-emerald-500" />
@@ -145,7 +144,7 @@ export default function OverviewSection({
             </h3>
             <button
               onClick={() => onViewChange("pages")}
-              className="text-xs font-bold text-emerald-600 hover:underline"
+              className="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer"
             >
               {t("viewAllPages")} ({sites.length})
             </button>
@@ -160,7 +159,7 @@ export default function OverviewSection({
               action={
                 <button
                   onClick={onCreateClick}
-                  className="px-4 py-2 bg-emerald-600 text-white text-xs font-bold rounded-xl hover:bg-emerald-700 transition"
+                  className="px-4 py-2 bg-emerald-600 text-white text-xs font-bold rounded-xl hover:bg-emerald-700 transition cursor-pointer"
                 >
                   {t("createButton")}
                 </button>
@@ -198,7 +197,7 @@ export default function OverviewSection({
                         {(site.analytics?.todayViews ?? 0) > 0 && (
                           <>
                             <span className="hidden sm:inline text-[var(--line)]">•</span>
-                            <span className="text-emerald-900 dark:text-emerald-300 font-extrabold font-bold shrink-0">
+                            <span className="text-emerald-700 dark:text-emerald-300 font-bold shrink-0">
                               +{site.analytics?.todayViews}
                             </span>
                           </>
@@ -206,7 +205,7 @@ export default function OverviewSection({
                         <span className="hidden sm:inline text-[var(--line)]">•</span>
                         <Link
                           href={`/dashboard/sites/${site.id}/insights`}
-                          className="text-emerald-900 dark:text-emerald-300 font-extrabold hover:underline font-bold inline-flex items-center gap-0.5"
+                          className="text-emerald-700 dark:text-emerald-400 hover:underline font-bold inline-flex items-center gap-0.5"
                           title="Lihat Detail Insight Performa"
                         >
                           <BarChart2 className="w-3 h-3" />
@@ -229,11 +228,12 @@ export default function OverviewSection({
                     </Link>
                     {site.status === "published" && (
                       <a
-                        href={`/${site.slug}`}
+                        href={`https://instan.page/${site.slug}`}
                         target="_blank"
                         rel="noreferrer"
                         className="p-1.5 rounded-lg border border-[var(--line)] text-[var(--ink)] hover:text-emerald-500 bg-[var(--surface-soft)] hover:bg-[var(--surface)] transition flex items-center justify-center"
                         title={t("visit")}
+                        aria-label={`Kunjungi situs ${site.title}`}
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
                       </a>
@@ -246,7 +246,7 @@ export default function OverviewSection({
         </div>
 
         {/* Quick Leads Panel */}
-        <div className="p-6 border border-[var(--line)] rounded-2xl bg-[var(--surface)] space-y-4">
+        <div className="p-6 border border-[var(--line)] rounded-2xl bg-[var(--surface)] space-y-4 shadow-2xs">
           <div className="flex items-center justify-between border-b border-[var(--line)] pb-3">
             <h3 className="text-base font-extrabold text-[var(--ink)] flex items-center gap-2">
               <Users className="w-4 h-4 text-purple-500" />
@@ -254,7 +254,7 @@ export default function OverviewSection({
             </h3>
             <button
               onClick={() => onViewChange("leads")}
-              className="text-xs font-bold text-emerald-600 hover:underline"
+              className="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer"
             >
               {t("viewAllLeads")}
             </button>

@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { AlertCircle, AlertTriangle, Copy, Loader2, Plus, Trash2 } from "lucide-react";
+import { AlertTriangle, Copy, Archive, Loader2, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Modal from "@/components/ui/Modal";
 import PublishModal from "@/components/Landing/editor/PublishModal";
@@ -35,6 +35,11 @@ interface SiteModalsProps {
   onCloseDuplicate: () => void;
   onConfirmDuplicate: () => void;
 
+  // Archive modal
+  siteToArchive?: Site | null;
+  onCloseArchive?: () => void;
+  onConfirmArchive?: () => void;
+
   // Publish modal
   siteToPublish: Site | null;
   onClosePublish: () => void;
@@ -56,6 +61,7 @@ export default function SiteModals({
   onNewTitleChange, onNewBusinessTypeChange, onNewLayoutChange, creating, createError, onCreateSubmit,
   siteToDelete, onCloseDelete, onConfirmDelete, actionLoading,
   siteToDuplicate, onCloseDuplicate, onConfirmDuplicate,
+  siteToArchive, onCloseArchive, onConfirmArchive,
   siteToPublish, onClosePublish, onPublished,
   siteToUnpublish, onCloseUnpublish, onUnpublished,
   siteToSettings, onCloseSettings, onSettingsSaved,
@@ -81,15 +87,15 @@ export default function SiteModals({
         description={t("deleteDesc", { title: siteToDelete?.title ?? "" })}
       >
         <div className="space-y-4 text-xs">
-          <div className="p-3.5 bg-rose-500/10 border border-rose-500/20 rounded-xl text-rose-600 font-semibold flex items-center gap-2">
+          <div className="p-3.5 bg-rose-500/10 border border-rose-500/20 rounded-xl text-rose-600 dark:text-rose-400 font-semibold flex items-center gap-2">
             <AlertTriangle className="w-4 h-4 shrink-0" />
-            <span>Tindakan ini tidak dapat dibatalkan. Semua data &amp; prospek situs ini akan dihapus.</span>
+            <span>Tindakan ini permanen. Seluruh konten, media, dan riwayat leads situs ini akan dihapus.</span>
           </div>
           <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[var(--line)] w-full">
             <button
               type="button"
               onClick={onCloseDelete}
-              className="px-4 py-2 border border-[var(--line)] text-[var(--muted)] hover:text-[var(--ink)] bg-[var(--surface)] hover:bg-[var(--surface-soft)] rounded-xl font-semibold shrink-0 transition"
+              className="px-4 py-2 border border-[var(--line)] text-[var(--muted)] hover:text-[var(--ink)] bg-[var(--surface)] hover:bg-[var(--surface-soft)] rounded-xl font-semibold shrink-0 transition cursor-pointer"
             >
               {t("cancel")}
             </button>
@@ -97,11 +103,10 @@ export default function SiteModals({
               type="button"
               onClick={onConfirmDelete}
               disabled={actionLoading}
-              className="px-5 py-2 rounded-xl flex items-center justify-center gap-1.5 cursor-pointer shrink-0 transition"
-              style={{ backgroundColor: "#e11d48", color: "#ffffff" }}
+              className="px-5 py-2 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl flex items-center justify-center gap-1.5 cursor-pointer shrink-0 transition disabled:opacity-50"
             >
-              {actionLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" style={{ color: "#ffffff" }} /> : <Trash2 className="w-3.5 h-3.5" style={{ color: "#ffffff" }} />}
-              <span className="font-bold" style={{ color: "#ffffff" }}>{actionLoading ? t("deleting") : t("deleteConfirm")}</span>
+              {actionLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Trash2 className="w-3.5 h-3.5" />}
+              <span>{actionLoading ? t("deleting") : t("deleteConfirm")}</span>
             </button>
           </div>
         </div>
@@ -115,14 +120,14 @@ export default function SiteModals({
         description={t("duplicateDesc", { title: siteToDuplicate?.title ?? "" })}
       >
         <div className="space-y-4 text-xs">
-          <p className="text-[var(--muted)]">
-            Salinan baru akan dibuat sebagai draft dengan layout dan pengaturan yang sama.
+          <p className="text-[var(--muted)] leading-relaxed">
+            Salinan baru akan dibuat sebagai draft dengan seluruh susunan blok, copywriting, dan tema yang sama.
           </p>
           <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[var(--line)] w-full">
             <button
               type="button"
               onClick={onCloseDuplicate}
-              className="px-4 py-2 border border-[var(--line)] text-[var(--muted)] hover:text-[var(--ink)] bg-[var(--surface)] hover:bg-[var(--surface-soft)] rounded-xl font-semibold shrink-0 transition"
+              className="px-4 py-2 border border-[var(--line)] text-[var(--muted)] hover:text-[var(--ink)] bg-[var(--surface)] hover:bg-[var(--surface-soft)] rounded-xl font-semibold shrink-0 transition cursor-pointer"
             >
               {t("cancel")}
             </button>
@@ -130,7 +135,7 @@ export default function SiteModals({
               type="button"
               onClick={onConfirmDuplicate}
               disabled={actionLoading}
-              className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl flex items-center justify-center gap-1.5 cursor-pointer shrink-0 transition"
+              className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl flex items-center justify-center gap-1.5 cursor-pointer shrink-0 transition disabled:opacity-50"
             >
               {actionLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{t("duplicateConfirm")}</span>
@@ -138,6 +143,40 @@ export default function SiteModals({
           </div>
         </div>
       </Modal>
+
+      {/* MODAL: ARCHIVE SITE */}
+      {siteToArchive && (
+        <Modal
+          isOpen={!!siteToArchive}
+          onClose={onCloseArchive || (() => {})}
+          title="Arsipkan Landing Page?"
+          description={`Apakah Anda yakin ingin mengarsipkan situs "${siteToArchive.title}"?`}
+        >
+          <div className="space-y-4 text-xs">
+            <p className="text-[var(--muted)] leading-relaxed">
+              Situs yang diarsipkan tidak akan tampil di publik dan statusnya menjadi nonaktif. Anda dapat mengaktifkannya kembali kapan saja.
+            </p>
+            <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[var(--line)] w-full">
+              <button
+                type="button"
+                onClick={onCloseArchive}
+                className="px-4 py-2 border border-[var(--line)] text-[var(--muted)] hover:text-[var(--ink)] bg-[var(--surface)] hover:bg-[var(--surface-soft)] rounded-xl font-semibold shrink-0 transition cursor-pointer"
+              >
+                {t("cancel")}
+              </button>
+              <button
+                type="button"
+                onClick={onConfirmArchive}
+                disabled={actionLoading}
+                className="px-5 py-2 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-xl flex items-center justify-center gap-1.5 cursor-pointer shrink-0 transition disabled:opacity-50"
+              >
+                {actionLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Archive className="w-3.5 h-3.5" />}
+                <span>Arsipkan Sekarang</span>
+              </button>
+            </div>
+          </div>
+        </Modal>
+      )}
 
       {/* PUBLISH MODAL */}
       {siteToPublish && (
