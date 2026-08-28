@@ -224,9 +224,17 @@ export function InlineImage({
     (e: React.MouseEvent) => {
       if (!isEditing) return;
       e.stopPropagation();
+      if (targetId && puck?.dispatch) {
+        puck.dispatch({
+          type: "setUi",
+          ui: {
+            itemSelector: { id: targetId },
+          },
+        });
+      }
       fileInputRef.current?.click();
     },
-    [isEditing]
+    [isEditing, targetId, puck]
   );
 
   const handleFileChange = useCallback(

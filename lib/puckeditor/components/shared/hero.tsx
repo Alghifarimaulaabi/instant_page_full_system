@@ -10,17 +10,17 @@ export const heroSections: Config["components"] = {
       fields: {
         imagePosition: {
           type: "select",
-          label: "ðŸ“· Posisi Gambar Cat",
+          label: "🖼️ Tata Letak & Posisi Gambar",
           options: [
-            { label: "Tengah (Default)", value: "center" },
-            { label: "Kiri (Left)", value: "left" },
-            { label: "Kanan (Right)", value: "right" },
+            { label: "Gambar di Tengah (Default)", value: "center" },
+            { label: "Gambar di Kanan (Teks Kiri)", value: "right" },
+            { label: "Gambar di Kiri (Teks Kanan)", value: "left" },
             { label: "Sembunyikan Gambar", value: "hidden" },
           ],
         },
         textAlign: {
           type: "select",
-          label: "âœï¸ Rata Teks (Text Align)",
+          label: "✏️ Rata Teks (Text Align)",
           options: [
             { label: "Rata Kanan (Default)", value: "right" },
             { label: "Rata Kiri", value: "left" },
@@ -29,7 +29,7 @@ export const heroSections: Config["components"] = {
         },
         showAchievementsCard: {
           type: "select",
-          label: "ðŸ† Tampilkan Achievements Card",
+          label: "🏆 Tampilkan Achievements Card",
           options: [
             { label: "Tampilkan", value: "show" },
             { label: "Sembunyikan", value: "hide" },
@@ -285,15 +285,16 @@ export const heroSections: Config["components"] = {
       fields: {
         imagePosition: {
           type: "select",
-          label: "ðŸ“· Posisi Gambar",
+          label: "🖼️ Tata Letak & Posisi Gambar",
           options: [
-            { label: "Kanan (Right)", value: "right" },
-            { label: "Kiri (Left)", value: "left" },
+            { label: "Gambar di Kanan (Teks Kiri)", value: "right" },
+            { label: "Gambar di Tengah (Teks Tengah)", value: "center" },
+            { label: "Gambar di Kiri (Teks Kanan)", value: "left" },
           ],
         },
         textAlign: {
           type: "select",
-          label: "âœï¸ Rata Teks",
+          label: "✏️ Rata Teks",
           options: [
             { label: "Rata Kiri", value: "left" },
             { label: "Rata Tengah", value: "center" },
@@ -318,43 +319,78 @@ export const heroSections: Config["components"] = {
         btnText: "Book Consult Now",
         imgSrc: "/assets/dog-crown.png",
       },
-      render: ({ imagePosition, textAlign, tagline, title, description, feature1, feature2, btnText, imgSrc, puck, id }: any) => {
+      render: ({ imagePosition = "right", textAlign, tagline, title, description, feature1, feature2, btnText, imgSrc, puck, id }: any) => {
         const componentId = id || puck?.id;
-        const textOrder = imagePosition === "left" ? 2 : 1;
-        const imgOrder = imagePosition === "left" ? 1 : 2;
+        const isCenter = imagePosition === "center";
+        const isLeft = imagePosition === "left";
+
+        const textOrder = isLeft ? 2 : 1;
+        const imgOrder = isLeft ? 1 : 2;
 
         return (
           <section className="section" style={{ background: "#ffffff", padding: "80px 0" }}>
             <div className="container">
-              <div className="why-grid">
-                <div className="why-right" style={{ order: textOrder, textAlign: textAlign }}>
-                  <span className="section-subtitle">
-                    <InlineText id={componentId} propName="tagline" value={tagline} tag="span" />
-                  </span>
-                  <h2 className="section-title" style={{ fontSize: "3rem" }}>
-                    <InlineText id={componentId} propName="title" value={title} tag="span" />
-                  </h2>
-                  <p className="passion-description">
-                    <InlineText id={componentId} propName="description" value={description} tag="span" multiline />
-                  </p>
-                  <div style={{ margin: "20px 0", display: "flex", flexDirection: "column", gap: 12, alignItems: textAlign === "center" ? "center" : "flex-start" }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: 10, fontWeight: 700, color: "var(--dark-brown)" }}>
-                      <i className="fa-solid fa-circle-check" style={{ color: "var(--primary-gold)" }} />
-                      <InlineText id={componentId} propName="feature1" value={feature1} tag="span" />
+              {isCenter ? (
+                <div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", maxWidth: "800px", margin: "0 auto", gap: "32px" }}>
+                  <div>
+                    <span className="section-subtitle">
+                      <InlineText id={componentId} propName="tagline" value={tagline} tag="span" />
+                    </span>
+                    <h2 className="section-title" style={{ fontSize: "3rem", marginTop: "12px" }}>
+                      <InlineText id={componentId} propName="title" value={title} tag="span" />
+                    </h2>
+                    <p className="passion-description" style={{ margin: "16px auto", maxWidth: "680px" }}>
+                      <InlineText id={componentId} propName="description" value={description} tag="span" multiline />
+                    </p>
+                    <div style={{ margin: "20px 0", display: "flex", justifyContent: "center", gap: 24, flexWrap: "wrap" }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: 10, fontWeight: 700, color: "var(--dark-brown)" }}>
+                        <i className="fa-solid fa-circle-check" style={{ color: "var(--primary-gold)" }} />
+                        <InlineText id={componentId} propName="feature1" value={feature1} tag="span" />
+                      </div>
+                      <div style={{ display: "flex", alignItems: "center", gap: 10, fontWeight: 700, color: "var(--dark-brown)" }}>
+                        <i className="fa-solid fa-circle-check" style={{ color: "var(--primary-gold)" }} />
+                        <InlineText id={componentId} propName="feature2" value={feature2} tag="span" />
+                      </div>
                     </div>
-                    <div style={{ display: "flex", alignItems: "center", gap: 10, fontWeight: 700, color: "var(--dark-brown)" }}>
-                      <i className="fa-solid fa-circle-check" style={{ color: "var(--primary-gold)" }} />
-                      <InlineText id={componentId} propName="feature2" value={feature2} tag="span" />
-                    </div>
+                    <button className="btn btn-primary open-booking-modal" style={{ marginTop: 10 }}>
+                      <InlineText id={componentId} propName="btnText" value={btnText} tag="span" />
+                    </button>
                   </div>
-                  <button className="btn btn-primary open-booking-modal" style={{ marginTop: 10 }}>
-                    <InlineText id={componentId} propName="btnText" value={btnText} tag="span" />
-                  </button>
+                  <div style={{ width: "100%", maxWidth: "560px" }}>
+                    <InlineImage id={componentId} propName="imgSrc" src={imgSrc} alt="Pet Showcase" style={{ borderRadius: "32px", boxShadow: "var(--shadow-lg)", width: "100%" }} />
+                  </div>
                 </div>
-                <div className="why-left" style={{ order: imgOrder }}>
-                  <InlineImage id={componentId} propName="imgSrc" src={imgSrc} alt="Pet Showcase" style={{ borderRadius: "32px", boxShadow: "var(--shadow-lg)" }} />
+              ) : (
+                <div className="why-grid">
+                  <div className="why-right" style={{ order: textOrder, textAlign: textAlign }}>
+                    <span className="section-subtitle">
+                      <InlineText id={componentId} propName="tagline" value={tagline} tag="span" />
+                    </span>
+                    <h2 className="section-title" style={{ fontSize: "3rem" }}>
+                      <InlineText id={componentId} propName="title" value={title} tag="span" />
+                    </h2>
+                    <p className="passion-description">
+                      <InlineText id={componentId} propName="description" value={description} tag="span" multiline />
+                    </p>
+                    <div style={{ margin: "20px 0", display: "flex", flexDirection: "column", gap: 12, alignItems: textAlign === "center" ? "center" : "flex-start" }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: 10, fontWeight: 700, color: "var(--dark-brown)" }}>
+                        <i className="fa-solid fa-circle-check" style={{ color: "var(--primary-gold)" }} />
+                        <InlineText id={componentId} propName="feature1" value={feature1} tag="span" />
+                      </div>
+                      <div style={{ display: "flex", alignItems: "center", gap: 10, fontWeight: 700, color: "var(--dark-brown)" }}>
+                        <i className="fa-solid fa-circle-check" style={{ color: "var(--primary-gold)" }} />
+                        <InlineText id={componentId} propName="feature2" value={feature2} tag="span" />
+                      </div>
+                    </div>
+                    <button className="btn btn-primary open-booking-modal" style={{ marginTop: 10 }}>
+                      <InlineText id={componentId} propName="btnText" value={btnText} tag="span" />
+                    </button>
+                  </div>
+                  <div className="why-left" style={{ order: imgOrder }}>
+                    <InlineImage id={componentId} propName="imgSrc" src={imgSrc} alt="Pet Showcase" style={{ borderRadius: "32px", boxShadow: "var(--shadow-lg)" }} />
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
           </section>
         );

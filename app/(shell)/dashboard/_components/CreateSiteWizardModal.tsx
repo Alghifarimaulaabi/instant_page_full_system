@@ -247,8 +247,8 @@ export interface LayoutAlignmentOption {
 
 export const LAYOUT_OPTIONS: LayoutAlignmentOption[] = [
   {
-    id: "left",
-    name: "Layout Kiri (Left-Aligned)",
+    id: "right",
+    name: "Gambar di Kanan (Image Right)",
     badge: "Paling Populer",
     description:
       "Teks headline, deskripsi, dan tombol aksi di sebelah kiri; gambar mockup/visual di sebelah kanan. Alur baca natural.",
@@ -256,18 +256,18 @@ export const LAYOUT_OPTIONS: LayoutAlignmentOption[] = [
   },
   {
     id: "center",
-    name: "Layout Tengah (Centered)",
+    name: "Gambar di Tengah (Image Center)",
     badge: "Simetris & Fokus",
     description:
-      "Headline, subjudul, dan tombol CTA terpusat di tengah dengan visual simetris. Sangat kuat untuk pesan utama.",
+      "Headline, subjudul, foto visual, dan tombol CTA terpusat di tengah dengan visual simetris. Sangat kuat untuk fokus pesan utama.",
     icon: <AlignCenter className="w-5 h-5 text-emerald-600" />,
   },
   {
-    id: "right",
-    name: "Layout Kanan (Right-Aligned)",
+    id: "left",
+    name: "Gambar di Kiri (Image Left)",
     badge: "Visual First",
     description:
-      "Menonjolkan foto/visual di sebelah kiri terlebih dahulu sebelum mengajak pengunjung mengisi formulir/CTA di kanan.",
+      "Menonjolkan foto/visual di sebelah kiri terlebih dahulu sebelum mengajak pengunjung membaca penawaran di sebelah kanan.",
     icon: <AlignRight className="w-5 h-5 text-emerald-600" />,
   },
 ];

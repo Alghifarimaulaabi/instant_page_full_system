@@ -15,6 +15,7 @@ type HeroSlide = {
 };
 
 export type HeroSliderProps = {
+  imagePosition?: "left" | "center" | "right";
   backgroundImageUrl: string;
   sideDescription: string;
   ctaLabel: string;
@@ -27,6 +28,15 @@ export const heroComponents: Config["components"] = {
   HeroSlider: {
     label: "Hero (Full-Bleed Slider)",
     fields: {
+      imagePosition: {
+        type: "select",
+        label: "🖼️ Tata Letak & Posisi Konten",
+        options: [
+          { label: "Konten di Kiri (Standar)", value: "left" },
+          { label: "Konten di Tengah (Simetris)", value: "center" },
+          { label: "Konten di Kanan", value: "right" },
+        ],
+      },
       backgroundImageUrl: imageField("Hero Background Image"),
       sideDescription: { type: "textarea", label: "Right Side Description Text" },
       ctaLabel: { type: "text", label: "CTA Button Label" },
@@ -61,6 +71,7 @@ export const heroComponents: Config["components"] = {
       },
     },
     defaultProps: {
+      imagePosition: "left",
       backgroundImageUrl: "/assets/hero_cat.jpg",
       sideDescription:
         "We make consult a fun, loving, and stress-free experience both human & animal",
@@ -85,6 +96,7 @@ export const heroComponents: Config["components"] = {
       ],
     },
     render: ({
+      imagePosition = "left",
       backgroundImageUrl = "/assets/hero_cat.jpg",
       sideDescription = "",
       ctaLabel = "Book Consult Now",
@@ -105,15 +117,34 @@ export const heroComponents: Config["components"] = {
       };
       const uniqueModalId = `vc-hero-video-modal-${id || 'default'}`;
 
+      const isCenter = imagePosition === "center";
+      const isRight = imagePosition === "right";
+
+      const contentContainerStyle: React.CSSProperties = isCenter
+        ? {
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            textAlign: "center",
+            justifyContent: "center",
+          }
+        : isRight
+        ? {
+            display: "flex",
+            flexDirection: "row-reverse",
+            justifyContent: "space-between",
+          }
+        : {};
+
       return (
         <header className="hero-section" id="home">
           <div className="hero-bg" style={{ backgroundImage: `url('${backgroundImageUrl}')` }} />
           <div className="hero-overlay" />
 
-          <div className="hero-content container">
-            <div className="hero-left">
+          <div className="hero-content container" style={contentContainerStyle}>
+            <div className="hero-left" style={isCenter ? { maxWidth: "800px", alignItems: "center", textAlign: "center" } : undefined}>
               {/* Slide dots */}
-              <div className="hero-dots">
+              <div className="hero-dots" style={isCenter ? { justifyContent: "center" } : undefined}>
                 {slides.map((_: any, i: number) => (
                   <span key={i} className={`dot${i === 0 ? " active" : ""}`} title={`Slide ${i + 1}`} />
                 ))}
@@ -121,11 +152,11 @@ export const heroComponents: Config["components"] = {
 
               <div className="hero-slides-wrapper" style={{ height: "auto", minHeight: "auto", overflow: "visible" }}>
                 <div className="hero-slide-item active" style={{ position: "relative", transform: "none", visibility: "visible", pointerEvents: "auto" }}>
-                  {current?.title && <h1 className="hero-title">{current.title}</h1>}
+                  {current?.title && <h1 className="hero-title" style={isCenter ? { textAlign: "center" } : undefined}>{current.title}</h1>}
 
                   {/* Video glass card */}
                   {current?.videoThumbUrl && (
-                    <div className="video-glass-card">
+                    <div className="video-glass-card" style={isCenter ? { margin: "0 auto" } : undefined}>
                       <div className="video-thumb">
                         <InlineImage
                           id={componentId}
@@ -161,7 +192,7 @@ export const heroComponents: Config["components"] = {
                 </div>
               </div>
 
-              <div className="hero-cta-group">
+              <div className="hero-cta-group" style={isCenter ? { justifyContent: "center" } : undefined}>
                 <a className="btn-book-consult open-booking-modal" href={ctaHref}>
                   <InlineText id={componentId} propName="ctaLabel" value={ctaLabel} tag="span" />
                   <span className="arrow-circle">
@@ -174,13 +205,13 @@ export const heroComponents: Config["components"] = {
               </div>
             </div>
 
-            <div className="hero-right">
+            <div className="hero-right" style={isCenter ? { textAlign: "center", maxWidth: "600px", marginTop: "24px" } : undefined}>
               <InlineText id={componentId} propName="sideDescription" value={sideDescription} tag="p" className="hero-side-desc" multiline />
             </div>
           </div>
 
           {/* Bottom highlight bar */}
-          <div className="hero-bottom-bar container">
+          <div className="hero-bottom-bar container" style={isCenter ? { justifyContent: "center" } : undefined}>
             <div className="hero-tags-pill">
               {tagPills.map((pill: any, i: number) => (
                 <span key={i} className="tag-pill-item">

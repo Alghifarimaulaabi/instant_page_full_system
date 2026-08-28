@@ -75,14 +75,17 @@ export function buildInitialPuckData(params: {
           item.type === "KlinikGigiHero" ||
           item.type === "KlinikHewan_HeroSplit" ||
           item.type === "HeroSection" ||
-          item.type === "HeroSplit"
+          item.type === "HeroSplit" ||
+          item.type === "HeroSlider" ||
+          item.type === "Vetcare_HeroSection"
         ) {
           return {
             ...item,
             props: {
               ...item.props,
-              textAlign: alignment,
-              imagePosition: alignment === "left" ? "right" : alignment === "right" ? "left" : "center",
+              imagePosition: alignment,
+              layoutAlignment: alignment,
+              textAlign: alignment === "center" ? "center" : "left",
             },
           };
         }

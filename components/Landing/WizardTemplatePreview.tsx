@@ -159,10 +159,10 @@ export default function WizardTemplatePreview({
               : "grid-cols-1 md:grid-cols-2"
           }`}
         >
-          {/* Text Column (Left in Left layout, Right in Right layout, Centered in Center) */}
+          {/* Text Column (Left in Right-layout, Right in Left-layout, Centered in Center) */}
           <div
             className={`space-y-3 ${
-              layoutAlignment === "right" ? "md:order-2" : "md:order-1"
+              layoutAlignment === "left" ? "md:order-2" : "md:order-1"
             }`}
           >
             {/* Badge pill */}
@@ -288,7 +288,7 @@ export default function WizardTemplatePreview({
           {/* Visual Showcase Mockup Column */}
           <div
             className={`relative ${
-              layoutAlignment === "right" ? "md:order-1" : "md:order-2"
+              layoutAlignment === "left" ? "md:order-1" : "md:order-2"
             } ${layoutAlignment === "center" ? "max-w-md mx-auto w-full" : ""}`}
           >
             {/* Visual Card Wrapper */}
