@@ -70,6 +70,9 @@ export default function PuckRenderClient({ data, layoutId, themeOverrides }: Puc
         rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
       />
+      {layoutId === "smilecare" && (
+        <link rel="stylesheet" href="/themes/smilecare-theme.css" />
+      )}
       <style>{`
         /* Protect theme styles from globals.css overrides on published pages — only for VetCare */
         .public-page.vetcare-theme .navbar {
@@ -117,53 +120,71 @@ export default function PuckRenderClient({ data, layoutId, themeOverrides }: Puc
           color: var(--text-dark) !important;
         }
         ${primary ? `
-          :root, .puck-site-render, .public-page, .petcare-theme, .classic-theme, .vetcare-theme, .anabul-theme {
+          :root, .puck-site-render, .public-page, .petcare-theme, .classic-theme, .vetcare-theme, .anabul-theme, .smilecare-theme {
             --color-sage: ${primary} !important;
             --primary-gold: ${primary} !important;
             --primary-orange: ${primary} !important;
             --ip-primary: ${primary} !important;
             --color-primary: ${primary} !important;
+            --sc-primary: ${primary} !important;
+            --sc-primary-hover: ${primary} !important;
+            --sc-primary-light: ${primary}18 !important;
+            --sc-primary-tint: ${primary}14 !important;
           }
-          .btn-primary, .btn-hero-cta, .btn-book-consult, .btn-contact-us, .btn-hero-primary, .btn-view-all {
+          .btn-primary, .btn-hero-cta, .btn-book-consult, .btn-contact-us, .btn-hero-primary, .btn-view-all, .sc-btn-primary {
             background-color: ${primary} !important;
             border-color: ${primary} !important;
           }
+          .sc-badge {
+            color: ${primary} !important;
+            background-color: ${primary}18 !important;
+          }
+          .sc-cta-box {
+            background-color: ${primary} !important;
+          }
         ` : ""}
         ${secondary ? `
-          :root, .puck-site-render, .public-page, .petcare-theme, .classic-theme, .vetcare-theme, .anabul-theme {
+          :root, .puck-site-render, .public-page, .petcare-theme, .classic-theme, .vetcare-theme, .anabul-theme, .smilecare-theme {
             --color-terracotta: ${secondary} !important;
             --primary-gold-light: ${secondary} !important;
             --primary-orange-light: ${secondary} !important;
             --color-sage-light: ${secondary} !important;
             --ip-secondary: ${secondary} !important;
             --color-secondary: ${secondary} !important;
+            --sc-secondary: ${secondary} !important;
+            --sc-secondary-light: ${secondary}26 !important;
           }
-          .btn-secondary, .btn-hero-secondary {
-            background-color: ${secondary} !important;
+          .btn-secondary, .btn-hero-secondary, .sc-btn-secondary {
             border-color: ${secondary} !important;
           }
         ` : ""}
         ${background ? `
-          :root, .puck-site-render, .public-page, .petcare-theme, .classic-theme, .vetcare-theme, .anabul-theme, body {
+          :root, .puck-site-render, .public-page, .petcare-theme, .classic-theme, .vetcare-theme, .anabul-theme, .smilecare-theme, body {
             --color-bg: ${background} !important;
             --bg-cream: ${background} !important;
             --gray-bg: ${background} !important;
             --ip-background: ${background} !important;
             --color-background: ${background} !important;
+            --sc-bg: ${background} !important;
+            --sc-bg-alt: ${background} !important;
+            --sc-bg-low: ${background} !important;
             background-color: ${background} !important;
           }
         ` : ""}
         ${textColor ? `
-          :root, .puck-site-render, .public-page, .petcare-theme, .classic-theme, .vetcare-theme, .anabul-theme {
+          :root, .puck-site-render, .public-page, .petcare-theme, .classic-theme, .vetcare-theme, .anabul-theme, .smilecare-theme {
             --color-dark: ${textColor} !important;
             --text-dark: ${textColor} !important;
             --deep-espresso: ${textColor} !important;
             --dark-brown: ${textColor} !important;
             --ip-foreground: ${textColor} !important;
             --color-text: ${textColor} !important;
+            --sc-text: ${textColor} !important;
+            --sc-text-variant: ${textColor} !important;
           }
           .puck-site-render h1, .puck-site-render h2, .puck-site-render h3, .puck-site-render h4,
-          .public-page h1, .public-page h2, .public-page h3, .public-page h4 {
+          .public-page h1, .public-page h2, .public-page h3, .public-page h4,
+          .sc-section-title {
             color: ${textColor} !important;
           }
         ` : ""}

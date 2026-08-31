@@ -71,20 +71,45 @@ export const whyUsComponents: Config["components"] = {
       return (
         <section
           id="about"
-          className="py-16 md:py-24 bg-[#eff4ff]"
-          style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+          className="py-16 md:py-24"
+          style={{
+            fontFamily: "'Plus Jakarta Sans', sans-serif",
+            backgroundColor: "var(--sc-bg-low, #eff4ff)",
+            paddingTop: "4rem",
+            paddingBottom: "5rem",
+          }}
         >
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             {/* Section Heading */}
-            <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16 space-y-3">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#00685f]/10 text-[#00685f] text-xs font-bold">
+            <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16 space-y-3" style={{ textAlign: "center", maxWidth: "42rem", margin: "0 auto 3.5rem auto" }}>
+              <div
+                className="sc-badge inline-flex items-center gap-1.5"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "0.375rem",
+                  backgroundColor: "var(--sc-primary-light, #e5eeff)",
+                  color: "var(--sc-primary, #00685f)",
+                  padding: "0.375rem 1rem",
+                  borderRadius: "9999px",
+                  fontSize: "0.75rem",
+                  fontWeight: 800,
+                  marginBottom: "0.75rem",
+                }}
+              >
                 <Sparkles className="w-3.5 h-3.5" />
                 <InlineText id={componentId} propName="badge" value={badge} tag="span" />
               </div>
-              <h2 className="text-2xl sm:text-4xl font-black text-[#0b1c30] tracking-tight">
+              <h2
+                className="sc-section-title text-2xl sm:text-4xl font-black tracking-tight"
+                style={{ color: "var(--sc-text, #0b1c30)", fontWeight: 900, margin: "0 0 0.75rem 0" }}
+              >
                 <InlineText id={componentId} propName="heading" value={heading} tag="span" />
               </h2>
-              <p className="text-sm sm:text-base text-[#3d4947] leading-relaxed">
+              <p
+                className="sc-section-subtitle text-sm sm:text-base leading-relaxed"
+                style={{ color: "var(--sc-text-variant, #3d4947)", margin: 0 }}
+              >
                 <InlineText
                   id={componentId}
                   propName="subheading"
@@ -96,17 +121,48 @@ export const whyUsComponents: Config["components"] = {
             </div>
 
             {/* Bento Grid Layout */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="sc-bento-grid grid grid-cols-1 md:grid-cols-3 gap-6">
               {/* Large Feature Card 1 */}
-              <div className="md:col-span-2 bg-white rounded-3xl p-8 shadow-sm hover:shadow-md transition-all border border-[#00685f]/10 flex flex-col justify-between relative overflow-hidden group">
+              <div
+                className="sc-bento-card sc-bento-card-large md:col-span-2 rounded-3xl p-8 shadow-sm flex flex-col justify-between relative overflow-hidden group"
+                style={{
+                  backgroundColor: "var(--sc-card-bg, #ffffff)",
+                  borderRadius: "1.5rem",
+                  padding: "2rem",
+                  border: "1px solid var(--sc-border, rgba(0,104,95,0.12))",
+                  position: "relative",
+                  overflow: "hidden",
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "space-between",
+                }}
+              >
                 <div className="relative z-10 space-y-4">
-                  <div className="w-14 h-14 rounded-2xl bg-[#e5eeff] text-[#00685f] flex items-center justify-center shadow-xs">
+                  <div
+                    className="w-14 h-14 rounded-2xl flex items-center justify-center shadow-xs"
+                    style={{
+                      width: "3.5rem",
+                      height: "3.5rem",
+                      borderRadius: "1rem",
+                      backgroundColor: "var(--sc-primary-light, #e5eeff)",
+                      color: "var(--sc-primary, #00685f)",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
                     <Award className="w-7 h-7" />
                   </div>
-                  <h3 className="text-xl sm:text-2xl font-black text-[#0b1c30]">
+                  <h3
+                    className="text-xl sm:text-2xl font-black"
+                    style={{ color: "var(--sc-text, #0b1c30)", fontWeight: 900 }}
+                  >
                     <InlineText id={componentId} propName="card1Title" value={card1Title} tag="span" />
                   </h3>
-                  <p className="text-sm text-[#3d4947] max-w-md leading-relaxed">
+                  <p
+                    className="text-sm max-w-md leading-relaxed"
+                    style={{ color: "var(--sc-text-variant, #3d4947)" }}
+                  >
                     <InlineText
                       id={componentId}
                       propName="card1Desc"
@@ -116,20 +172,52 @@ export const whyUsComponents: Config["components"] = {
                     />
                   </p>
                 </div>
-                <div className="absolute right-4 bottom-4 opacity-5 group-hover:opacity-10 transition-opacity">
-                  <Award className="w-48 h-48 text-[#00685f]" />
+                <div
+                  className="absolute right-4 bottom-4 opacity-5 group-hover:opacity-10 transition-opacity pointer-events-none"
+                  style={{ position: "absolute", right: "1rem", bottom: "1rem", opacity: 0.06 }}
+                >
+                  <Award className="w-48 h-48" style={{ width: "12rem", height: "12rem", color: "var(--sc-primary, #00685f)" }} />
                 </div>
               </div>
 
               {/* Small Feature Card 2 */}
-              <div className="bg-white rounded-3xl p-8 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all border border-[#00685f]/10 flex flex-col justify-center items-start text-left space-y-4">
-                <div className="w-14 h-14 rounded-2xl bg-[#e5eeff] text-[#00685f] flex items-center justify-center shadow-xs">
+              <div
+                className="sc-bento-card rounded-3xl p-8 shadow-sm flex flex-col justify-center items-start text-left space-y-4"
+                style={{
+                  backgroundColor: "var(--sc-card-bg, #ffffff)",
+                  borderRadius: "1.5rem",
+                  padding: "2rem",
+                  border: "1px solid var(--sc-border, rgba(0,104,95,0.12))",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "1rem",
+                }}
+              >
+                <div
+                  className="w-14 h-14 rounded-2xl flex items-center justify-center shadow-xs"
+                  style={{
+                    width: "3.5rem",
+                    height: "3.5rem",
+                    borderRadius: "1rem",
+                    backgroundColor: "var(--sc-primary-light, #e5eeff)",
+                    color: "var(--sc-primary, #00685f)",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
                   <Cpu className="w-7 h-7" />
                 </div>
-                <h3 className="text-lg font-black text-[#0b1c30]">
+                <h3
+                  className="text-lg font-black"
+                  style={{ color: "var(--sc-text, #0b1c30)", fontWeight: 900 }}
+                >
                   <InlineText id={componentId} propName="card2Title" value={card2Title} tag="span" />
                 </h3>
-                <p className="text-xs sm:text-sm text-[#3d4947] leading-relaxed">
+                <p
+                  className="text-xs sm:text-sm leading-relaxed"
+                  style={{ color: "var(--sc-text-variant, #3d4947)" }}
+                >
                   <InlineText
                     id={componentId}
                     propName="card2Desc"
@@ -141,14 +229,43 @@ export const whyUsComponents: Config["components"] = {
               </div>
 
               {/* Small Feature Card 3 */}
-              <div className="bg-white rounded-3xl p-8 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all border border-[#00685f]/10 flex flex-col justify-center items-start text-left space-y-4">
-                <div className="w-14 h-14 rounded-2xl bg-[#e5eeff] text-[#00685f] flex items-center justify-center shadow-xs">
+              <div
+                className="sc-bento-card rounded-3xl p-8 shadow-sm flex flex-col justify-center items-start text-left space-y-4"
+                style={{
+                  backgroundColor: "var(--sc-card-bg, #ffffff)",
+                  borderRadius: "1.5rem",
+                  padding: "2rem",
+                  border: "1px solid var(--sc-border, rgba(0,104,95,0.12))",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "1rem",
+                }}
+              >
+                <div
+                  className="w-14 h-14 rounded-2xl flex items-center justify-center shadow-xs"
+                  style={{
+                    width: "3.5rem",
+                    height: "3.5rem",
+                    borderRadius: "1rem",
+                    backgroundColor: "var(--sc-primary-light, #e5eeff)",
+                    color: "var(--sc-primary, #00685f)",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
                   <Smile className="w-7 h-7" />
                 </div>
-                <h3 className="text-lg font-black text-[#0b1c30]">
+                <h3
+                  className="text-lg font-black"
+                  style={{ color: "var(--sc-text, #0b1c30)", fontWeight: 900 }}
+                >
                   <InlineText id={componentId} propName="card3Title" value={card3Title} tag="span" />
                 </h3>
-                <p className="text-xs sm:text-sm text-[#3d4947] leading-relaxed">
+                <p
+                  className="text-xs sm:text-sm leading-relaxed"
+                  style={{ color: "var(--sc-text-variant, #3d4947)" }}
+                >
                   <InlineText
                     id={componentId}
                     propName="card3Desc"
@@ -160,15 +277,46 @@ export const whyUsComponents: Config["components"] = {
               </div>
 
               {/* Large Feature Card 4 */}
-              <div className="md:col-span-2 bg-white rounded-3xl p-8 shadow-sm hover:shadow-md transition-all border border-[#00685f]/10 flex flex-col justify-between relative overflow-hidden group">
+              <div
+                className="sc-bento-card sc-bento-card-large md:col-span-2 rounded-3xl p-8 shadow-sm flex flex-col justify-between relative overflow-hidden group"
+                style={{
+                  backgroundColor: "var(--sc-card-bg, #ffffff)",
+                  borderRadius: "1.5rem",
+                  padding: "2rem",
+                  border: "1px solid var(--sc-border, rgba(0,104,95,0.12))",
+                  position: "relative",
+                  overflow: "hidden",
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "space-between",
+                }}
+              >
                 <div className="relative z-10 space-y-4">
-                  <div className="w-14 h-14 rounded-2xl bg-[#e5eeff] text-[#00685f] flex items-center justify-center shadow-xs">
+                  <div
+                    className="w-14 h-14 rounded-2xl flex items-center justify-center shadow-xs"
+                    style={{
+                      width: "3.5rem",
+                      height: "3.5rem",
+                      borderRadius: "1rem",
+                      backgroundColor: "var(--sc-primary-light, #e5eeff)",
+                      color: "var(--sc-primary, #00685f)",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
                     <ShieldCheck className="w-7 h-7" />
                   </div>
-                  <h3 className="text-xl sm:text-2xl font-black text-[#0b1c30]">
+                  <h3
+                    className="text-xl sm:text-2xl font-black"
+                    style={{ color: "var(--sc-text, #0b1c30)", fontWeight: 900 }}
+                  >
                     <InlineText id={componentId} propName="card4Title" value={card4Title} tag="span" />
                   </h3>
-                  <p className="text-sm text-[#3d4947] max-w-md leading-relaxed">
+                  <p
+                    className="text-sm max-w-md leading-relaxed"
+                    style={{ color: "var(--sc-text-variant, #3d4947)" }}
+                  >
                     <InlineText
                       id={componentId}
                       propName="card4Desc"
@@ -178,8 +326,11 @@ export const whyUsComponents: Config["components"] = {
                     />
                   </p>
                 </div>
-                <div className="absolute right-4 bottom-4 opacity-5 group-hover:opacity-10 transition-opacity">
-                  <ShieldCheck className="w-48 h-48 text-[#00685f]" />
+                <div
+                  className="absolute right-4 bottom-4 opacity-5 group-hover:opacity-10 transition-opacity pointer-events-none"
+                  style={{ position: "absolute", right: "1rem", bottom: "1rem", opacity: 0.06 }}
+                >
+                  <ShieldCheck className="w-48 h-48" style={{ width: "12rem", height: "12rem", color: "var(--sc-primary, #00685f)" }} />
                 </div>
               </div>
             </div>

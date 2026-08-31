@@ -3,7 +3,7 @@
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
-import { Sparkles, ArrowRight, Activity, Smile, Heart, Shield, CheckCircle } from "lucide-react";
+import { Sparkles, ArrowRight, Activity } from "lucide-react";
 
 type ServiceItem = {
   title: string;
@@ -117,20 +117,45 @@ export const servicesComponents: Config["components"] = {
       return (
         <section
           id="services"
-          className="py-16 md:py-24 bg-[#f8f9ff]"
-          style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+          className="py-16 md:py-24"
+          style={{
+            fontFamily: "'Plus Jakarta Sans', sans-serif",
+            backgroundColor: "var(--sc-bg, #f8f9ff)",
+            paddingTop: "4rem",
+            paddingBottom: "5rem",
+          }}
         >
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             {/* Heading */}
-            <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16 space-y-3">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#00685f]/10 text-[#00685f] text-xs font-bold">
+            <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16 space-y-3" style={{ textAlign: "center", maxWidth: "42rem", margin: "0 auto 3.5rem auto" }}>
+              <div
+                className="sc-badge inline-flex items-center gap-1.5"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "0.375rem",
+                  backgroundColor: "var(--sc-primary-light, #e5eeff)",
+                  color: "var(--sc-primary, #00685f)",
+                  padding: "0.375rem 1rem",
+                  borderRadius: "9999px",
+                  fontSize: "0.75rem",
+                  fontWeight: 800,
+                  marginBottom: "0.75rem",
+                }}
+              >
                 <Sparkles className="w-3.5 h-3.5" />
                 <InlineText id={componentId} propName="badge" value={badge} tag="span" />
               </div>
-              <h2 className="text-2xl sm:text-4xl font-black text-[#0b1c30] tracking-tight">
+              <h2
+                className="sc-section-title text-2xl sm:text-4xl font-black tracking-tight"
+                style={{ color: "var(--sc-text, #0b1c30)", fontWeight: 900, margin: "0 0 0.75rem 0" }}
+              >
                 <InlineText id={componentId} propName="heading" value={heading} tag="span" />
               </h2>
-              <p className="text-sm sm:text-base text-[#3d4947] leading-relaxed">
+              <p
+                className="sc-section-subtitle text-sm sm:text-base leading-relaxed"
+                style={{ color: "var(--sc-text-variant, #3d4947)", margin: 0 }}
+              >
                 <InlineText
                   id={componentId}
                   propName="subheading"
@@ -142,39 +167,85 @@ export const servicesComponents: Config["components"] = {
             </div>
 
             {/* Services Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" style={{ display: "grid", gap: "1.5rem" }}>
               {services.map((item: ServiceItem, idx: number) => {
                 const isWide = item.isWide || idx === services.length - 1;
                 return (
                   <div
                     key={idx}
-                    className={`bg-white p-7 rounded-3xl shadow-sm hover:shadow-lg hover:-translate-y-1.5 transition-all duration-300 border border-[#00685f]/10 flex flex-col justify-between group ${
+                    className={`sc-service-card rounded-3xl p-7 shadow-sm transition-all duration-300 group ${
                       isWide && services.length % 3 !== 0 ? "md:col-span-2 lg:col-span-3 sm:flex-row sm:items-center sm:gap-8" : ""
                     }`}
+                    style={{
+                      backgroundColor: "var(--sc-card-bg, #ffffff)",
+                      borderRadius: "1.5rem",
+                      padding: "1.75rem",
+                      border: "1px solid var(--sc-border, rgba(0,104,95,0.12))",
+                      display: "flex",
+                      flexDirection: isWide && services.length % 3 !== 0 ? "row" : "column",
+                      justifyContent: "space-between",
+                      gap: "1rem",
+                    }}
                   >
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between">
-                        <div className="w-12 h-12 rounded-2xl bg-[#e5eeff] text-[#00685f] flex items-center justify-center group-hover:bg-[#00685f] group-hover:text-white transition-colors shadow-xs">
+                    <div className="space-y-3" style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
+                      <div className="flex items-center justify-between" style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                        <div
+                          className="w-12 h-12 rounded-2xl flex items-center justify-center shadow-xs"
+                          style={{
+                            width: "3rem",
+                            height: "3rem",
+                            borderRadius: "1rem",
+                            backgroundColor: "var(--sc-primary-light, #e5eeff)",
+                            color: "var(--sc-primary, #00685f)",
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                          }}
+                        >
                           <Activity className="w-6 h-6" />
                         </div>
                         {item.badge && (
-                          <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#e5eeff] text-[#00685f]">
+                          <span
+                            className="text-[10px] font-bold px-2.5 py-0.5 rounded-full"
+                            style={{
+                              backgroundColor: "var(--sc-primary-light, #e5eeff)",
+                              color: "var(--sc-primary, #00685f)",
+                              borderRadius: "9999px",
+                              padding: "0.125rem 0.625rem",
+                              fontSize: "0.625rem",
+                              fontWeight: 700,
+                            }}
+                          >
                             {item.badge}
                           </span>
                         )}
                       </div>
-                      <h3 className="text-lg sm:text-xl font-extrabold text-[#0b1c30] group-hover:text-[#00685f] transition-colors">
+                      <h3
+                        className="text-lg sm:text-xl font-extrabold"
+                        style={{ color: "var(--sc-text, #0b1c30)", fontWeight: 800, margin: 0 }}
+                      >
                         {item.title}
                       </h3>
-                      <p className="text-xs sm:text-sm text-[#576065] leading-relaxed">
+                      <p
+                        className="text-xs sm:text-sm leading-relaxed"
+                        style={{ color: "var(--sc-text-muted, #576065)", margin: 0 }}
+                      >
                         {item.description}
                       </p>
                     </div>
 
-                    <div className="pt-4 mt-2 border-t border-slate-100 sm:border-t-0 sm:mt-0 sm:pt-0">
+                    <div className="pt-4 mt-2 sm:mt-0 sm:pt-0" style={{ paddingTop: "0.5rem" }}>
                       <a
                         href={item.linkHref || "#appointment"}
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#00685f] hover:text-[#008378] group-hover:translate-x-1 transition-transform"
+                        className="inline-flex items-center gap-1.5 text-xs font-bold transition-transform"
+                        style={{
+                          color: "var(--sc-primary, #00685f)",
+                          fontWeight: 700,
+                          textDecoration: "none",
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: "0.375rem",
+                        }}
                       >
                         <span>{item.linkLabel || "Learn more"}</span>
                         <ArrowRight className="w-3.5 h-3.5" />

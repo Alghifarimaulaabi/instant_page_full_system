@@ -71,19 +71,34 @@ export const navbarComponents: Config["components"] = {
 
       return (
         <header
-          className={`sticky top-0 z-50 w-full transition-all duration-300 ${
-            scrolled
-              ? "bg-[#f8f9ff]/95 backdrop-blur-md shadow-md py-3 border-b border-[#00685f]/10"
-              : "bg-[#f8f9ff]/85 backdrop-blur-sm py-4"
-          }`}
-          style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+          className="sc-navbar sticky top-0 z-50 w-full transition-all duration-300"
+          style={{
+            fontFamily: "'Plus Jakarta Sans', sans-serif",
+            backgroundColor: scrolled ? "var(--sc-bg, #f8f9ff)" : "var(--sc-bg, #f8f9ff)",
+            borderBottom: "1px solid var(--sc-border, rgba(0,104,95,0.12))",
+            paddingTop: scrolled ? "0.75rem" : "1rem",
+            paddingBottom: scrolled ? "0.75rem" : "1rem",
+          }}
         >
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between" style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             {/* Brand Logo */}
-            <a href="#home" className="flex items-center gap-2 text-decoration-none group">
-              <div className="w-10 h-10 rounded-xl bg-[#00685f] text-white flex items-center justify-center shadow-md transition-transform group-hover:scale-105">
+            <a href="#home" className="flex items-center gap-2 text-decoration-none group" style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+              <div
+                className="w-10 h-10 rounded-xl flex items-center justify-center shadow-md transition-transform group-hover:scale-105"
+                style={{
+                  width: "2.5rem",
+                  height: "2.5rem",
+                  borderRadius: "0.75rem",
+                  backgroundColor: "var(--sc-primary, #00685f)",
+                  color: "#ffffff",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
                 <svg
                   className="w-6 h-6"
+                  style={{ width: "1.5rem", height: "1.5rem" }}
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -95,18 +110,30 @@ export const navbarComponents: Config["components"] = {
                   <path d="M9 8c.5 1 1.5 2 3 2s2.5-1 3-2" />
                 </svg>
               </div>
-              <span className="text-base sm:text-lg font-black tracking-tight text-[#00685f]">
+              <span
+                className="text-base sm:text-lg font-black tracking-tight"
+                style={{
+                  color: "var(--sc-primary, #00685f)",
+                  fontWeight: 900,
+                  fontSize: "1.125rem",
+                }}
+              >
                 <InlineText id={componentId} propName="logoText" value={logoText} tag="span" />
               </span>
             </a>
 
             {/* Desktop Navigation Links */}
-            <nav className="hidden md:flex items-center gap-6 text-sm font-semibold text-[#576065]">
+            <nav className="hidden md:flex items-center gap-6 text-sm font-semibold" style={{ gap: "1.5rem" }}>
               {navLinks.map((link: NavLinkItem, index: number) => (
                 <a
                   key={index}
                   href={link.href}
-                  className="hover:text-[#00685f] transition-colors py-1 hover:border-b-2 hover:border-[#00685f]"
+                  className="transition-colors py-1 hover:opacity-80"
+                  style={{
+                    color: "var(--sc-text-muted, #576065)",
+                    textDecoration: "none",
+                    fontWeight: 600,
+                  }}
                 >
                   {link.label}
                 </a>
@@ -117,7 +144,20 @@ export const navbarComponents: Config["components"] = {
             <div className="hidden md:flex items-center gap-3">
               <a
                 href={ctaHref || "#appointment"}
-                className="inline-flex items-center gap-2 bg-[#00685f] hover:bg-[#008378] active:scale-95 text-white px-5 py-2.5 rounded-full font-bold text-xs sm:text-sm shadow-md transition-all"
+                className="sc-btn-primary open-booking-modal"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "0.5rem",
+                  backgroundColor: "var(--sc-primary, #00685f)",
+                  color: "#ffffff",
+                  padding: "0.625rem 1.25rem",
+                  borderRadius: "9999px",
+                  fontWeight: 700,
+                  fontSize: "0.875rem",
+                  boxShadow: "0 4px 14px rgba(0, 104, 95, 0.2)",
+                  textDecoration: "none",
+                }}
               >
                 <Calendar className="w-4 h-4" />
                 <InlineText id={componentId} propName="ctaLabel" value={ctaLabel} tag="span" />
@@ -128,7 +168,14 @@ export const navbarComponents: Config["components"] = {
             <button
               type="button"
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="md:hidden p-2 rounded-xl text-[#00685f] hover:bg-[#e5eeff] transition cursor-pointer"
+              className="md:hidden p-2 rounded-xl cursor-pointer"
+              style={{
+                color: "var(--sc-primary, #00685f)",
+                backgroundColor: "var(--sc-primary-light, #e5eeff)",
+                border: "none",
+                borderRadius: "0.75rem",
+                padding: "0.5rem",
+              }}
               aria-label="Toggle mobile menu"
             >
               {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -137,24 +184,43 @@ export const navbarComponents: Config["components"] = {
 
           {/* Mobile Slide-down Menu */}
           {mobileOpen && (
-            <div className="md:hidden px-4 pt-3 pb-6 border-t border-[#00685f]/10 bg-[#f8f9ff] space-y-3 animate-in fade-in slide-in-from-top-2">
+            <div
+              className="md:hidden px-4 pt-3 pb-6 border-t space-y-3"
+              style={{
+                borderColor: "var(--sc-border, rgba(0,104,95,0.12))",
+                backgroundColor: "var(--sc-bg, #f8f9ff)",
+              }}
+            >
               <div className="flex flex-col space-y-2">
                 {navLinks.map((link: NavLinkItem, index: number) => (
                   <a
                     key={index}
                     href={link.href}
                     onClick={() => setMobileOpen(false)}
-                    className="px-3 py-2 rounded-lg text-sm font-bold text-[#0b1c30] hover:bg-[#e5eeff] transition"
+                    className="px-3 py-2 rounded-lg text-sm font-bold transition"
+                    style={{
+                      color: "var(--sc-text, #0b1c30)",
+                      textDecoration: "none",
+                    }}
                   >
                     {link.label}
                   </a>
                 ))}
               </div>
-              <div className="pt-2 border-t border-[#00685f]/10">
+              <div className="pt-2 border-t" style={{ borderColor: "var(--sc-border, rgba(0,104,95,0.12))" }}>
                 <a
                   href={ctaHref || "#appointment"}
                   onClick={() => setMobileOpen(false)}
-                  className="w-full inline-flex items-center justify-center gap-2 bg-[#00685f] text-white py-3 rounded-full font-bold text-sm shadow-md"
+                  className="w-full inline-flex items-center justify-center gap-2 text-white py-3 rounded-full font-bold text-sm shadow-md open-booking-modal"
+                  style={{
+                    backgroundColor: "var(--sc-primary, #00685f)",
+                    color: "#ffffff",
+                    textDecoration: "none",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    borderRadius: "9999px",
+                  }}
                 >
                   <Calendar className="w-4 h-4" />
                   <span>{ctaLabel}</span>

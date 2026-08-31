@@ -3,7 +3,7 @@
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
-import { MapPin, Clock, MessageSquare, Phone, Mail } from "lucide-react";
+import { MapPin, Clock, MessageSquare } from "lucide-react";
 
 type FooterLink = {
   label: string;
@@ -75,17 +75,45 @@ export const footerComponents: Config["components"] = {
 
       return (
         <footer
-          className="bg-[#dbe4ea]/70 text-[#0b1c30] pt-14 pb-8 border-t border-[#00685f]/15"
-          style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+          className="sc-footer pt-14 pb-8 border-t"
+          style={{
+            fontFamily: "'Plus Jakarta Sans', sans-serif",
+            backgroundColor: "var(--sc-footer-bg, #dbe4ea)",
+            color: "var(--sc-text, #0b1c30)",
+            borderColor: "var(--sc-border, rgba(0,104,95,0.15))",
+            paddingTop: "3.5rem",
+            paddingBottom: "2rem",
+          }}
         >
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-[#00685f]/15">
+            <div
+              className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b"
+              style={{
+                display: "grid",
+                gap: "2.5rem",
+                paddingBottom: "3rem",
+                borderColor: "var(--sc-border, rgba(0,104,95,0.15))",
+              }}
+            >
               {/* Column 1: Brand Info */}
-              <div className="md:col-span-1 space-y-4">
-                <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-lg bg-[#00685f] text-white flex items-center justify-center">
+              <div className="md:col-span-1 space-y-4" style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+                <div className="flex items-center gap-2" style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+                  <div
+                    className="w-8 h-8 rounded-lg flex items-center justify-center text-white"
+                    style={{
+                      width: "2rem",
+                      height: "2rem",
+                      borderRadius: "0.5rem",
+                      backgroundColor: "var(--sc-primary, #00685f)",
+                      color: "#ffffff",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
                     <svg
                       className="w-5 h-5"
+                      style={{ width: "1.25rem", height: "1.25rem" }}
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
@@ -94,11 +122,17 @@ export const footerComponents: Config["components"] = {
                       <path d="M12 2C8.5 2 6 4.5 6 8c0 3 1.5 6 2.5 9 .7 2.1 1.8 4 3.5 4s2.8-1.9 3.5-4c1-3 2.5-6 2.5-9 0-3.5-2.5-6-6-6z" />
                     </svg>
                   </div>
-                  <span className="font-black text-base text-[#00685f]">
+                  <span
+                    className="font-black text-base"
+                    style={{ color: "var(--sc-primary, #00685f)", fontWeight: 900 }}
+                  >
                     <InlineText id={componentId} propName="brandName" value={brandName} tag="span" />
                   </span>
                 </div>
-                <p className="text-xs text-[#576065] leading-relaxed">
+                <p
+                  className="text-xs leading-relaxed"
+                  style={{ color: "var(--sc-text-muted, #576065)", margin: 0, lineHeight: 1.6 }}
+                >
                   <InlineText
                     id={componentId}
                     propName="brandDescription"
@@ -110,15 +144,17 @@ export const footerComponents: Config["components"] = {
               </div>
 
               {/* Column 2: Visit Us */}
-              <div className="space-y-3">
-                <h4 className="font-extrabold text-sm text-[#0b1c30]">Kunjungi Klinik</h4>
-                <div className="space-y-2.5 text-xs text-[#576065]">
-                  <div className="flex items-start gap-2">
-                    <MapPin className="w-4 h-4 text-[#00685f] shrink-0 mt-0.5" />
+              <div className="space-y-3" style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
+                <h4 className="font-extrabold text-sm" style={{ color: "var(--sc-text, #0b1c30)", fontWeight: 800, margin: 0 }}>
+                  Kunjungi Klinik
+                </h4>
+                <div className="space-y-2.5 text-xs" style={{ display: "flex", flexDirection: "column", gap: "0.625rem", color: "var(--sc-text-muted, #576065)" }}>
+                  <div className="flex items-start gap-2" style={{ display: "flex", alignItems: "flex-start", gap: "0.5rem" }}>
+                    <MapPin className="w-4 h-4 shrink-0 mt-0.5" style={{ color: "var(--sc-primary, #00685f)" }} />
                     <InlineText id={componentId} propName="address" value={address} tag="span" />
                   </div>
-                  <div className="flex items-start gap-2">
-                    <Clock className="w-4 h-4 text-[#00685f] shrink-0 mt-0.5" />
+                  <div className="flex items-start gap-2" style={{ display: "flex", alignItems: "flex-start", gap: "0.5rem" }}>
+                    <Clock className="w-4 h-4 shrink-0 mt-0.5" style={{ color: "var(--sc-primary, #00685f)" }} />
                     <div className="whitespace-pre-line leading-relaxed">
                       <InlineText
                         id={componentId}
@@ -133,12 +169,14 @@ export const footerComponents: Config["components"] = {
               </div>
 
               {/* Column 3: Quick Links */}
-              <div className="space-y-3">
-                <h4 className="font-extrabold text-sm text-[#0b1c30]">Menu Cepat</h4>
-                <ul className="space-y-2 text-xs text-[#576065]">
+              <div className="space-y-3" style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
+                <h4 className="font-extrabold text-sm" style={{ color: "var(--sc-text, #0b1c30)", fontWeight: 800, margin: 0 }}>
+                  Menu Cepat
+                </h4>
+                <ul className="space-y-2 text-xs" style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "0.5rem", color: "var(--sc-text-muted, #576065)" }}>
                   {quickLinks.map((link: FooterLink, idx: number) => (
                     <li key={idx}>
-                      <a href={link.href} className="hover:text-[#00685f] transition-colors">
+                      <a href={link.href} className="hover:opacity-80 transition-colors" style={{ textDecoration: "none", color: "inherit" }}>
                         {link.label}
                       </a>
                     </li>
@@ -147,14 +185,27 @@ export const footerComponents: Config["components"] = {
               </div>
 
               {/* Column 4: Contact & Social */}
-              <div className="space-y-3">
-                <h4 className="font-extrabold text-sm text-[#0b1c30]">Hubungi Kami</h4>
-                <div className="space-y-2.5 text-xs text-[#576065]">
+              <div className="space-y-3" style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
+                <h4 className="font-extrabold text-sm" style={{ color: "var(--sc-text, #0b1c30)", fontWeight: 800, margin: 0 }}>
+                  Hubungi Kami
+                </h4>
+                <div className="space-y-2.5 text-xs">
                   <a
                     href={whatsappHref || "#"}
-                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#25D366]/15 text-[#128C7E] font-bold hover:bg-[#25D366]/25 transition"
+                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl font-bold transition"
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: "0.5rem",
+                      padding: "0.5rem 0.875rem",
+                      borderRadius: "0.75rem",
+                      backgroundColor: "rgba(37, 211, 102, 0.15)",
+                      color: "#128C7E",
+                      fontWeight: 700,
+                      textDecoration: "none",
+                    }}
                   >
-                    <MessageSquare className="w-4 h-4 text-[#25D366]" />
+                    <MessageSquare className="w-4 h-4" style={{ color: "#25D366" }} />
                     <InlineText
                       id={componentId}
                       propName="whatsappText"
@@ -167,7 +218,7 @@ export const footerComponents: Config["components"] = {
             </div>
 
             {/* Copyright Bottom Bar */}
-            <div className="pt-6 text-center text-xs text-[#576065] font-medium">
+            <div className="pt-6 text-center text-xs font-medium" style={{ paddingTop: "1.5rem", textAlign: "center", color: "var(--sc-text-muted, #576065)" }}>
               <InlineText
                 id={componentId}
                 propName="copyrightText"

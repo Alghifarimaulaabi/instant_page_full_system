@@ -3,7 +3,7 @@
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
-import { Star, Sparkles, Quote } from "lucide-react";
+import { Star, Sparkles } from "lucide-react";
 
 type TestimonialItem = {
   quote: string;
@@ -94,20 +94,45 @@ export const testimonialsComponents: Config["components"] = {
       return (
         <section
           id="testimonials"
-          className="py-16 md:py-24 bg-[#f8f9ff]"
-          style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+          className="py-16 md:py-24"
+          style={{
+            fontFamily: "'Plus Jakarta Sans', sans-serif",
+            backgroundColor: "var(--sc-bg, #f8f9ff)",
+            paddingTop: "4rem",
+            paddingBottom: "5rem",
+          }}
         >
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             {/* Heading */}
-            <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16 space-y-3">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#00685f]/10 text-[#00685f] text-xs font-bold">
+            <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16 space-y-3" style={{ textAlign: "center", maxWidth: "42rem", margin: "0 auto 3.5rem auto" }}>
+              <div
+                className="sc-badge inline-flex items-center gap-1.5"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "0.375rem",
+                  backgroundColor: "var(--sc-primary-light, #e5eeff)",
+                  color: "var(--sc-primary, #00685f)",
+                  padding: "0.375rem 1rem",
+                  borderRadius: "9999px",
+                  fontSize: "0.75rem",
+                  fontWeight: 800,
+                  marginBottom: "0.75rem",
+                }}
+              >
                 <Sparkles className="w-3.5 h-3.5" />
                 <InlineText id={componentId} propName="badge" value={badge} tag="span" />
               </div>
-              <h2 className="text-2xl sm:text-4xl font-black text-[#0b1c30] tracking-tight">
+              <h2
+                className="sc-section-title text-2xl sm:text-4xl font-black tracking-tight"
+                style={{ color: "var(--sc-text, #0b1c30)", fontWeight: 900, margin: "0 0 0.75rem 0" }}
+              >
                 <InlineText id={componentId} propName="heading" value={heading} tag="span" />
               </h2>
-              <p className="text-sm sm:text-base text-[#3d4947] leading-relaxed">
+              <p
+                className="sc-section-subtitle text-sm sm:text-base leading-relaxed"
+                style={{ color: "var(--sc-text-variant, #3d4947)", margin: 0 }}
+              >
                 <InlineText
                   id={componentId}
                   propName="subheading"
@@ -119,34 +144,72 @@ export const testimonialsComponents: Config["components"] = {
             </div>
 
             {/* Testimonials Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6" style={{ display: "grid", gap: "1.5rem" }}>
               {testimonials.map((item: TestimonialItem, idx: number) => (
                 <div
                   key={idx}
-                  className="bg-white p-8 rounded-3xl shadow-sm hover:shadow-lg transition-all duration-300 border border-[#00685f]/10 flex flex-col justify-between space-y-6"
+                  className="sc-testi-card rounded-3xl p-8 shadow-sm transition-all duration-300 flex flex-col justify-between space-y-6"
+                  style={{
+                    backgroundColor: "var(--sc-card-bg, #ffffff)",
+                    borderRadius: "1.5rem",
+                    padding: "2rem",
+                    border: "1px solid var(--sc-border, rgba(0,104,95,0.12))",
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "space-between",
+                    gap: "1.5rem",
+                  }}
                 >
                   <div className="space-y-4">
                     {/* 5-Star Rating */}
-                    <div className="flex items-center gap-1 text-amber-400">
+                    <div className="flex items-center gap-1" style={{ display: "flex", alignItems: "center", gap: "0.25rem", color: "#f59e0b" }}>
                       {[...Array(item.rating || 5)].map((_, sIdx) => (
-                        <Star key={sIdx} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                        <Star key={sIdx} className="w-4 h-4 fill-amber-400 text-amber-400" style={{ width: "1rem", height: "1rem" }} />
                       ))}
                     </div>
 
-                    <p className="text-sm text-[#3d4947] italic leading-relaxed">
+                    <p
+                      className="text-sm italic leading-relaxed"
+                      style={{ color: "var(--sc-text-variant, #3d4947)", margin: 0, lineHeight: 1.6 }}
+                    >
                       "{item.quote}"
                     </p>
                   </div>
 
-                  <div className="flex items-center gap-3.5 pt-4 border-t border-slate-100">
+                  <div
+                    className="flex items-center gap-3.5 pt-4 border-t"
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "0.875rem",
+                      paddingTop: "1rem",
+                      borderColor: "var(--sc-border, rgba(0,104,95,0.12))",
+                    }}
+                  >
                     <img
                       src={item.avatarUrl}
                       alt={item.name}
                       className="w-11 h-11 rounded-full object-cover ring-2 ring-[#00685f]/20"
+                      style={{
+                        width: "2.75rem",
+                        height: "2.75rem",
+                        borderRadius: "9999px",
+                        objectFit: "cover",
+                      }}
                     />
                     <div>
-                      <h4 className="text-sm font-black text-[#0b1c30]">{item.name}</h4>
-                      <p className="text-xs text-[#576065] font-medium">{item.role}</p>
+                      <h4
+                        className="text-sm font-black"
+                        style={{ color: "var(--sc-text, #0b1c30)", fontWeight: 900, margin: 0 }}
+                      >
+                        {item.name}
+                      </h4>
+                      <p
+                        className="text-xs font-medium"
+                        style={{ color: "var(--sc-text-muted, #576065)", margin: 0 }}
+                      >
+                        {item.role}
+                      </p>
                     </div>
                   </div>
                 </div>

@@ -13,11 +13,39 @@ export function useIframeInteractions({
   layoutId,
   themeOverrides,
 }: UseIframeInteractionsParams) {
-  // Preconnect and inject Google fonts & active theme stylesheets
+  // Preconnect and inject Google fonts & active theme stylesheets & sync parent Tailwind CSS
   useEffect(() => {
     if (!iframeDoc) return;
     const origin = typeof window !== "undefined" ? window.location.origin : "";
     const activeLayout = layoutId || "petcare";
+
+    // 1. Sync parent stylesheets (including Next.js Tailwind CSS) into iframeDoc
+    if (typeof window !== "undefined" && window.document) {
+      const parentHead = window.document.head;
+      if (parentHead) {
+        // Copy link rel="stylesheet"
+        parentHead.querySelectorAll('link[rel="stylesheet"]').forEach((link) => {
+          const href = link.getAttribute("href");
+          if (href && !iframeDoc.querySelector(`link[href="${href}"]`)) {
+            const clonedLink = iframeDoc.createElement("link");
+            clonedLink.rel = "stylesheet";
+            clonedLink.href = href;
+            iframeDoc.head.appendChild(clonedLink);
+          }
+        });
+
+        // Copy style tags (compiled Tailwind CSS in dev / production)
+        parentHead.querySelectorAll("style").forEach((styleEl, index) => {
+          const styleId = styleEl.id || `parent-head-style-${index}`;
+          if (!iframeDoc.getElementById(styleId) && styleEl.textContent) {
+            const clonedStyle = iframeDoc.createElement("style");
+            clonedStyle.id = styleId;
+            clonedStyle.textContent = styleEl.textContent;
+            iframeDoc.head.appendChild(clonedStyle);
+          }
+        });
+      }
+    }
 
     const preconnects = [
       "https://fonts.googleapis.com",
@@ -37,6 +65,7 @@ export function useIframeInteractions({
       "https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Fredoka:wght@300..700&family=Plus+Jakarta+Sans:wght@300..800&display=swap",
       "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css",
       `${origin}/themes/${activeLayout}-theme.css`,
+      `${origin}/themes/smilecare-theme.css`,
     ];
     cssFiles.forEach((href) => {
       if (!iframeDoc.querySelector(`link[href="${href}"]`)) {
@@ -67,59 +96,77 @@ export function useIframeInteractions({
     let css = "";
     if (primary) {
       css += `
-        :root, .puck-site-render, .public-page, .petcare-theme, .classic-theme, .vetcare-theme, .anabul-theme {
+        :root, .puck-site-render, .public-page, .petcare-theme, .classic-theme, .vetcare-theme, .anabul-theme, .smilecare-theme {
           --color-sage: ${primary} !important;
           --primary-gold: ${primary} !important;
           --primary-orange: ${primary} !important;
           --ip-primary: ${primary} !important;
           --color-primary: ${primary} !important;
+          --sc-primary: ${primary} !important;
+          --sc-primary-hover: ${primary} !important;
+          --sc-primary-light: ${primary}18 !important;
+          --sc-primary-tint: ${primary}14 !important;
         }
-        .btn-primary, .btn-hero-cta, .btn-book-consult, .btn-contact-us, .btn-hero-primary, .btn-view-all {
+        .btn-primary, .btn-hero-cta, .btn-book-consult, .btn-contact-us, .btn-hero-primary, .btn-view-all, .sc-btn-primary {
           background-color: ${primary} !important;
           border-color: ${primary} !important;
+        }
+        .sc-badge {
+          color: ${primary} !important;
+          background-color: ${primary}18 !important;
+        }
+        .sc-cta-box {
+          background-color: ${primary} !important;
         }
       `;
     }
     if (secondary) {
       css += `
-        :root, .puck-site-render, .public-page, .petcare-theme, .classic-theme, .vetcare-theme, .anabul-theme {
+        :root, .puck-site-render, .public-page, .petcare-theme, .classic-theme, .vetcare-theme, .anabul-theme, .smilecare-theme {
           --color-terracotta: ${secondary} !important;
           --primary-gold-light: ${secondary} !important;
           --primary-orange-light: ${secondary} !important;
           --color-sage-light: ${secondary} !important;
           --ip-secondary: ${secondary} !important;
           --color-secondary: ${secondary} !important;
+          --sc-secondary: ${secondary} !important;
+          --sc-secondary-light: ${secondary}26 !important;
         }
-        .btn-secondary, .btn-hero-secondary {
-          background-color: ${secondary} !important;
+        .btn-secondary, .btn-hero-secondary, .sc-btn-secondary {
           border-color: ${secondary} !important;
         }
       `;
     }
     if (background) {
       css += `
-        :root, .puck-site-render, .public-page, .petcare-theme, .classic-theme, .vetcare-theme, .anabul-theme, body {
+        :root, .puck-site-render, .public-page, .petcare-theme, .classic-theme, .vetcare-theme, .anabul-theme, .smilecare-theme, body {
           --color-bg: ${background} !important;
           --bg-cream: ${background} !important;
           --gray-bg: ${background} !important;
           --ip-background: ${background} !important;
           --color-background: ${background} !important;
+          --sc-bg: ${background} !important;
+          --sc-bg-alt: ${background} !important;
+          --sc-bg-low: ${background} !important;
           background-color: ${background} !important;
         }
       `;
     }
     if (textColor) {
       css += `
-        :root, .puck-site-render, .public-page, .petcare-theme, .classic-theme, .vetcare-theme, .anabul-theme {
+        :root, .puck-site-render, .public-page, .petcare-theme, .classic-theme, .vetcare-theme, .anabul-theme, .smilecare-theme {
           --color-dark: ${textColor} !important;
           --text-dark: ${textColor} !important;
           --deep-espresso: ${textColor} !important;
           --dark-brown: ${textColor} !important;
           --ip-foreground: ${textColor} !important;
           --color-text: ${textColor} !important;
+          --sc-text: ${textColor} !important;
+          --sc-text-variant: ${textColor} !important;
         }
         .puck-site-render h1, .puck-site-render h2, .puck-site-render h3, .puck-site-render h4,
-        .public-page h1, .public-page h2, .public-page h3, .public-page h4 {
+        .public-page h1, .public-page h2, .public-page h3, .public-page h4,
+        .sc-section-title {
           color: ${textColor} !important;
         }
       `;

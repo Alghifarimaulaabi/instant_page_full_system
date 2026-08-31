@@ -41,25 +41,74 @@ export const ctaBannerComponents: Config["components"] = {
       return (
         <section
           id="cta"
-          className="py-12 sm:py-16 bg-[#f8f9ff]"
-          style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+          className="py-12 sm:py-16"
+          style={{
+            fontFamily: "'Plus Jakarta Sans', sans-serif",
+            backgroundColor: "var(--sc-bg, #f8f9ff)",
+            paddingTop: "3rem",
+            paddingBottom: "4rem",
+          }}
         >
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
-            <div className="bg-[#00685f] rounded-3xl p-8 sm:p-14 text-center text-white shadow-xl relative overflow-hidden">
+            <div
+              className="sc-cta-box rounded-3xl p-8 sm:p-14 text-center text-white shadow-xl relative overflow-hidden"
+              style={{
+                backgroundColor: "var(--sc-primary, #00685f)",
+                color: "#ffffff",
+                borderRadius: "1.5rem",
+                padding: "3.5rem 1.5rem",
+                textAlign: "center",
+                position: "relative",
+                overflow: "hidden",
+                boxShadow: "0 20px 40px rgba(0, 104, 95, 0.2)",
+              }}
+            >
               {/* Decorative radial gradient */}
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.15),transparent_70%)] pointer-events-none" />
+              <div
+                className="absolute inset-0 pointer-events-none"
+                style={{
+                  background: "radial-gradient(circle at center, rgba(255,255,255,0.2) 0%, transparent 70%)",
+                }}
+              />
 
-              <div className="relative z-10 max-w-2xl mx-auto space-y-6">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-white text-xs font-bold backdrop-blur-xs">
+              <div
+                className="relative z-10 max-w-2xl mx-auto space-y-6"
+                style={{
+                  maxWidth: "42rem",
+                  margin: "0 auto",
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  gap: "1.25rem",
+                }}
+              >
+                <div
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold"
+                  style={{
+                    backgroundColor: "rgba(255, 255, 255, 0.2)",
+                    color: "#ffffff",
+                    padding: "0.25rem 0.875rem",
+                    borderRadius: "9999px",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "0.375rem",
+                  }}
+                >
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>Special Booking Offer</span>
                 </div>
 
-                <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
+                <h2
+                  className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight"
+                  style={{ color: "#ffffff", fontWeight: 900, lineHeight: 1.2, margin: 0 }}
+                >
                   <InlineText id={componentId} propName="heading" value={heading} tag="span" />
                 </h2>
 
-                <p className="text-sm sm:text-base text-white/90 leading-relaxed max-w-xl mx-auto">
+                <p
+                  className="text-sm sm:text-base leading-relaxed max-w-xl mx-auto"
+                  style={{ color: "rgba(255, 255, 255, 0.95)", margin: 0, lineHeight: 1.6 }}
+                >
                   <InlineText
                     id={componentId}
                     propName="description"
@@ -72,7 +121,20 @@ export const ctaBannerComponents: Config["components"] = {
                 <div className="pt-2">
                   <a
                     href={ctaHref || "#appointment"}
-                    className="inline-flex items-center gap-2.5 bg-white text-[#00685f] hover:bg-[#e5eeff] active:scale-95 px-8 py-4 rounded-full font-black text-sm sm:text-base shadow-lg transition-all"
+                    className="sc-btn-primary open-booking-modal"
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: "0.625rem",
+                      backgroundColor: "#ffffff",
+                      color: "var(--sc-primary, #00685f)",
+                      padding: "1rem 2.25rem",
+                      borderRadius: "9999px",
+                      fontWeight: 900,
+                      fontSize: "1rem",
+                      boxShadow: "0 10px 25px rgba(0, 0, 0, 0.15)",
+                      textDecoration: "none",
+                    }}
                   >
                     <Calendar className="w-5 h-5" />
                     <InlineText id={componentId} propName="ctaLabel" value={ctaLabel} tag="span" />
