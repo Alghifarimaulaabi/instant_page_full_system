@@ -61,6 +61,18 @@
   box-sizing: border-box;
 }
 
+/* Details / Summary Reset for FAQ */
+.smilecare-theme details > summary,
+.puck-site-render details > summary,
+.public-page details > summary {
+  list-style: none;
+}
+.smilecare-theme details > summary::-webkit-details-marker,
+.puck-site-render details > summary::-webkit-details-marker,
+.public-page details > summary::-webkit-details-marker {
+  display: none;
+}
+
 /* Container & Layout */
 .sc-container {
   width: 100%;
@@ -125,6 +137,32 @@
   background-color: var(--sc-primary-light);
   border-color: var(--sc-primary);
   transform: translateY(-2px);
+}
+
+/* White CTA Button */
+.sc-cta-btn-white {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: #ffffff !important;
+  color: var(--sc-primary, #00685f) !important;
+  font-weight: 800;
+  font-size: 0.875rem;
+  padding: 0.8125rem 1.75rem;
+  border-radius: var(--sc-radius-full);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  transition: var(--sc-transition);
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.sc-cta-btn-white:hover {
+  background-color: #f8fafc !important;
+  color: var(--sc-primary-hover, #00524b) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
 }
 
 /* Badge Tags & Micro-pills */

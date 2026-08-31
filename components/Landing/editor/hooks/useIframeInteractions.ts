@@ -209,6 +209,15 @@ export function useIframeInteractions({
         padding: 0;
       }
 
+      /* Details / summary marker reset */
+      details > summary {
+        list-style: none !important;
+        outline: none !important;
+      }
+      details > summary::-webkit-details-marker {
+        display: none !important;
+      }
+
       /* Editor: keep desktop grid layout — ignore viewport breakpoints */
       .hero-grid { --grid-cols: unset !important; }
       .about-grid-container { --about-grid-cols: unset !important; }
