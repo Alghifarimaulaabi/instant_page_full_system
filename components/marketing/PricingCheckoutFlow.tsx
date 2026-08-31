@@ -37,6 +37,8 @@ export default function PricingCheckoutFlow({
     setModalStep,
     pendingDraft,
     createdSite,
+    countdown,
+    isPreparingSite,
     regName,
     setRegName,
     regEmail,
@@ -202,7 +204,10 @@ export default function PricingCheckoutFlow({
         <PaymentSuccessModal
           createdSite={createdSite}
           pendingDraft={pendingDraft}
+          countdown={countdown}
+          isPreparing={isPreparingSite}
           onOpenEditor={handleOpenEditor}
+          onClose={handleCloseModal}
         />
       )}
     </div>

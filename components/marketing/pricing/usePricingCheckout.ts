@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { useSession, signIn } from "next-auth/react";
 import {
@@ -26,6 +26,12 @@ export function usePricingCheckout({
 
   const [pendingDraft, setPendingDraft] = useState<PendingWizardDraft | null>(null);
   const [createdSite, setCreatedSite] = useState<CreatedSiteData | null>(null);
+  const [targetSiteId, setTargetSiteId] = useState<string | null>(null);
+  const targetSiteIdRef = useRef<string | null>(null);
+
+  const [countdown, setCountdown] = useState<number>(4);
+  const [isPreparingSite, setIsPreparingSite] = useState<boolean>(false);
+  const timerRef = useRef<NodeJS.Timeout | null>(null);
 
   // Form Fields
   const [regName, setRegName] = useState("");
@@ -37,6 +43,182 @@ export function usePricingCheckout({
   const [formLoading, setFormLoading] = useState(false);
   const [paymentLoading, setPaymentLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  // Cleanup timers on unmount
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) {
+        clearInterval(timerRef.current);
+      }
+    };
+  }, []);
+
+  // Format currency helper
+  const formatPrice = (plan: PricingPlan) => {
+    if (currency === "idr") {
+      return new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        maximumFractionDigits: 0,
+      }).format(plan.priceIdr);
+    }
+    return `$${plan.priceUsd}`;
+  };
+
+  // Open Editor Handler (Immediate user click)
+  const handleOpenEditor = useCallback(() => {
+    if (timerRef.current) {
+      clearInterval(timerRef.current);
+      timerRef.current = null;
+    }
+    if (typeof window !== "undefined") {
+      localStorage.removeItem("instanpage-pending-wizard-draft");
+    }
+    const destinationId = targetSiteIdRef.current || targetSiteId || createdSite?.id;
+    if (destinationId) {
+      router.push(`/editor/${destinationId}`);
+    } else {
+      router.push("/dashboard");
+    }
+  }, [router, targetSiteId, createdSite]);
+
+  // Payment Success Handler - Show success alert & auto redirect countdown
+  const handlePaymentSuccess = useCallback(
+    async (orderId: string, callbackResult?: any) => {
+      try {
+        setPaymentLoading(false);
+        setModalStep("SUCCESS_EDIT");
+        setIsPreparingSite(true);
+        setCountdown(4);
+
+        if (orderId && orderId !== "latest") {
+          try {
+            await fetch("/api/billing/sync-status", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ orderId, callbackResult }),
+            });
+          } catch (e) {
+            console.warn("Gagal sync status pembayaran:", e);
+          }
+        }
+
+        let resolvedSiteData: CreatedSiteData | null = null;
+        const savedDraftStr =
+          typeof window !== "undefined"
+            ? localStorage.getItem("instanpage-pending-wizard-draft")
+            : null;
+
+        if (savedDraftStr) {
+          try {
+            const draftPayload = JSON.parse(savedDraftStr);
+            const siteRes = await fetch("/api/sites", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(draftPayload),
+            });
+            const siteJson = await siteRes.json();
+            if (siteRes.ok && siteJson.success && siteJson.data?.id) {
+              resolvedSiteData = siteJson.data;
+              if (typeof window !== "undefined") {
+                localStorage.removeItem("instanpage-pending-wizard-draft");
+              }
+            }
+          } catch (e) {
+            console.error("Gagal auto-create site dari draft:", e);
+          }
+        }
+
+        // If no draft produced a site, fetch user's most recent site
+        if (!resolvedSiteData) {
+          try {
+            const sitesRes = await fetch("/api/sites");
+            const sitesJson = await sitesRes.json();
+            if (
+              sitesRes.ok &&
+              sitesJson.success &&
+              Array.isArray(sitesJson.data) &&
+              sitesJson.data.length > 0
+            ) {
+              resolvedSiteData = sitesJson.data[0];
+            }
+          } catch (e) {
+            console.error("Gagal mengambil situs pengguna:", e);
+          }
+        }
+
+        // If user still has no site, automatically create a new landing page site
+        if (!resolvedSiteData) {
+          try {
+            const defaultPayload = {
+              title: "Landing Page Saya",
+              businessTypeId: "klinik-hewan",
+              layoutId: "petcare",
+              themeId: "warm-terracotta",
+              themeOverrides: {
+                primary: "#CD8560",
+                secondary: "#2C1A0E",
+                background: "#FAF8F5",
+                layoutAlignment: "left",
+                templateVersion: "v1",
+              },
+            };
+            const createRes = await fetch("/api/sites", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(defaultPayload),
+            });
+            const createJson = await createRes.json();
+            if (createRes.ok && createJson.success && createJson.data?.id) {
+              resolvedSiteData = createJson.data;
+            }
+          } catch (e) {
+            console.error("Gagal auto-create default site:", e);
+          }
+        }
+
+        if (resolvedSiteData) {
+          setCreatedSite(resolvedSiteData);
+          setTargetSiteId(resolvedSiteData.id);
+          targetSiteIdRef.current = resolvedSiteData.id;
+        }
+
+        setIsPreparingSite(false);
+
+        // Start countdown timer
+        let currentCount = 4;
+        setCountdown(currentCount);
+
+        if (timerRef.current) {
+          clearInterval(timerRef.current);
+        }
+
+        timerRef.current = setInterval(() => {
+          currentCount -= 1;
+          setCountdown(currentCount);
+
+          if (currentCount <= 0) {
+            if (timerRef.current) {
+              clearInterval(timerRef.current);
+              timerRef.current = null;
+            }
+            const destinationId = targetSiteIdRef.current || resolvedSiteData?.id;
+            if (destinationId) {
+              router.push(`/editor/${destinationId}`);
+            } else {
+              router.push("/dashboard");
+            }
+          }
+        }, 1000);
+      } catch (err: any) {
+        console.error("Error on payment success processing:", err);
+        setIsPreparingSite(false);
+        setPaymentLoading(false);
+        router.push("/dashboard");
+      }
+    },
+    [router]
+  );
 
   // Read pending wizard draft from localStorage & check redirect from Midtrans
   useEffect(() => {
@@ -58,13 +240,21 @@ export function usePricingCheckout({
 
       if (
         (orderId || status === "success" || statusCode === "200") &&
-        (status === "success" || status === "finish" || status === "settlement" || statusCode === "200" || !status)
+        (status === "success" ||
+          status === "finish" ||
+          status === "settlement" ||
+          statusCode === "200" ||
+          !status)
       ) {
-        handlePaymentSuccess(orderId || "latest", { order_id: orderId, transaction_status: status, status_code: statusCode });
+        handlePaymentSuccess(orderId || "latest", {
+          order_id: orderId,
+          transaction_status: status,
+          status_code: statusCode,
+        });
         window.history.replaceState({}, "", window.location.pathname);
       }
     }
-  }, []);
+  }, [handlePaymentSuccess]);
 
   // Midtrans Snap Script Loader
   const loadSnapScript = async (): Promise<boolean> => {
@@ -97,18 +287,6 @@ export function usePricingCheckout({
       console.error("Gagal memuat script Midtrans Snap:", err);
       return false;
     }
-  };
-
-  // Format currency helper
-  const formatPrice = (plan: PricingPlan) => {
-    if (currency === "idr") {
-      return new Intl.NumberFormat("id-ID", {
-        style: "currency",
-        currency: "IDR",
-        maximumFractionDigits: 0,
-      }).format(plan.priceIdr);
-    }
-    return `$${plan.priceUsd}`;
   };
 
   // Select Plan Handler
@@ -198,98 +376,6 @@ export function usePricingCheckout({
     }
   };
 
-  // Payment Success Handler - Direct redirect to editor client
-  const handlePaymentSuccess = async (orderId: string, callbackResult: any) => {
-    try {
-      setPaymentLoading(true);
-      if (orderId && orderId !== "latest") {
-        await fetch("/api/billing/sync-status", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ orderId, callbackResult }),
-        });
-      }
-
-      let targetSiteId: string | null = null;
-      const savedDraftStr = typeof window !== "undefined" ? localStorage.getItem("instanpage-pending-wizard-draft") : null;
-
-      if (savedDraftStr) {
-        try {
-          const draftPayload = JSON.parse(savedDraftStr);
-          const siteRes = await fetch("/api/sites", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(draftPayload),
-          });
-          const siteJson = await siteRes.json();
-          if (siteRes.ok && siteJson.success && siteJson.data?.id) {
-            targetSiteId = siteJson.data.id;
-            if (typeof window !== "undefined") {
-              localStorage.removeItem("instanpage-pending-wizard-draft");
-            }
-          }
-        } catch (e) {
-          console.error("Gagal auto-create site dari draft:", e);
-        }
-      }
-
-      // If site creation from draft didn't produce an ID, fetch user's most recent site
-      if (!targetSiteId) {
-        try {
-          const sitesRes = await fetch("/api/sites");
-          const sitesJson = await sitesRes.json();
-          if (sitesRes.ok && sitesJson.success && Array.isArray(sitesJson.data) && sitesJson.data.length > 0) {
-            targetSiteId = sitesJson.data[0].id;
-          }
-        } catch (e) {
-          console.error("Gagal mengambil situs pengguna:", e);
-        }
-      }
-
-      // If user still has no site, automatically create a new landing page site from default template
-      if (!targetSiteId) {
-        try {
-          const defaultPayload = {
-            title: "Landing Page Saya",
-            businessTypeId: "klinik-hewan",
-            layoutId: "petcare",
-            themeId: "warm-terracotta",
-            themeOverrides: {
-              primary: "#CD8560",
-              secondary: "#2C1A0E",
-              background: "#FAF8F5",
-              layoutAlignment: "left",
-              templateVersion: "v1",
-            },
-          };
-          const createRes = await fetch("/api/sites", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(defaultPayload),
-          });
-          const createJson = await createRes.json();
-          if (createRes.ok && createJson.success && createJson.data?.id) {
-            targetSiteId = createJson.data.id;
-          }
-        } catch (e) {
-          console.error("Gagal auto-create default site:", e);
-        }
-      }
-
-      if (targetSiteId) {
-        window.location.href = `/editor/${targetSiteId}`;
-        return;
-      }
-
-      setPaymentLoading(false);
-      window.location.href = "/dashboard";
-    } catch (err: any) {
-      console.error("Error on payment success processing:", err);
-      setPaymentLoading(false);
-      window.location.href = "/dashboard";
-    }
-  };
-
   // Proceed to Payment (Midtrans Snap)
   const handleProceedToPayment = async () => {
     if (!selectedPlan) return;
@@ -327,7 +413,9 @@ export function usePricingCheckout({
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ orderId, callbackResult: payResult }),
             });
-            setErrorMessage("Pembayaran pending. Silakan selesaikan pembayaran Anda di dashboard billing.");
+            setErrorMessage(
+              "Pembayaran pending. Silakan selesaikan pembayaran Anda di dashboard billing."
+            );
             setPaymentLoading(false);
           },
           onError: async (payResult: any) => {
@@ -352,21 +440,13 @@ export function usePricingCheckout({
     }
   };
 
-  // Open Editor Handler
-  const handleOpenEditor = () => {
-    if (typeof window !== "undefined") {
-      localStorage.removeItem("instanpage-pending-wizard-draft");
-    }
-    if (createdSite?.id) {
-      router.push(`/editor/${createdSite.id}`);
-    } else {
-      router.push("/dashboard");
-    }
-  };
-
   // Close Modal Handler
   const handleCloseModal = () => {
-    if (paymentLoading) return;
+    if (paymentLoading || isPreparingSite) return;
+    if (timerRef.current) {
+      clearInterval(timerRef.current);
+      timerRef.current = null;
+    }
     setModalStep(null);
     setErrorMessage(null);
   };
@@ -380,6 +460,9 @@ export function usePricingCheckout({
     setModalStep,
     pendingDraft,
     createdSite,
+    targetSiteId,
+    countdown,
+    isPreparingSite,
     regName,
     setRegName,
     regEmail,
