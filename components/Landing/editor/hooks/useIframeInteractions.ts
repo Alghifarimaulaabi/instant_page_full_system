@@ -196,6 +196,67 @@ export function useIframeInteractions({
       .hero-description { text-align: unset !important; }
       .hero-cta-group { justify-content: unset !important; }
       .nav-links { display: flex !important; position: static !important; flex-direction: row !important; }
+
+      /* SmileCare Layout Editor Canvas desktop preservation */
+      .puck-site-render .sc-hero-grid,
+      .public-page .sc-hero-grid {
+        display: grid !important;
+        grid-template-columns: 1.2fr 0.8fr !important;
+        gap: 2.5rem !important;
+        align-items: center !important;
+      }
+      .puck-site-render .sc-bento-grid,
+      .public-page .sc-bento-grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 1.25rem !important;
+      }
+      .puck-site-render .sc-bento-card-large,
+      .public-page .sc-bento-card-large {
+        grid-column: span 2 !important;
+      }
+      .puck-site-render .sc-services-grid,
+      .public-page .sc-services-grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 1.25rem !important;
+      }
+      .puck-site-render .sc-doctors-grid,
+      .public-page .sc-doctors-grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 1.5rem !important;
+      }
+      .puck-site-render .sc-gallery-grid,
+      .public-page .sc-gallery-grid {
+        display: grid !important;
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 1rem !important;
+      }
+      .puck-site-render .sc-testi-grid,
+      .public-page .sc-testi-grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 1.25rem !important;
+      }
+      .puck-site-render .sc-footer-grid,
+      .public-page .sc-footer-grid {
+        display: grid !important;
+        grid-template-columns: 1.3fr 1fr 0.9fr 1.1fr !important;
+        gap: 2rem !important;
+      }
+      .puck-site-render .sc-navbar nav,
+      .public-page .sc-navbar nav {
+        display: flex !important;
+      }
+      .puck-site-render .sc-navbar .open-booking-modal,
+      .public-page .sc-navbar .open-booking-modal {
+        display: inline-flex !important;
+      }
+      .puck-site-render .sc-navbar button,
+      .public-page .sc-navbar button {
+        display: none !important;
+      }
     `;
     iframeDoc.head.appendChild(style);
   }, [iframeDoc]);

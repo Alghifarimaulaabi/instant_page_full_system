@@ -109,9 +109,9 @@ export const heroComponents: Config["components"] = {
           }}
         >
           <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div className="sc-hero-grid">
               {/* Left Column: Text & Value Proposition */}
-              <div className="lg:col-span-7 space-y-6 text-left flex flex-col justify-center">
+              <div className="space-y-6 text-left flex flex-col justify-center">
                 {/* Live Clinic Badge */}
                 <div className="flex flex-wrap items-center gap-2">
                   <div className="sc-badge">
@@ -258,7 +258,7 @@ export const heroComponents: Config["components"] = {
               </div>
 
               {/* Right Column: Imagery & Live On-Duty Badge */}
-              <div className="lg:col-span-5 relative">
+              <div className="relative">
                 <div
                   className="relative rounded-2xl overflow-hidden shadow-card border-4 border-white bg-slate-100 aspect-4/3 sm:aspect-5/4 max-h-[460px]"
                 >

@@ -131,7 +131,7 @@ export const doctorsComponents: Config["components"] = {
             </div>
 
             {/* Doctors Cards Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="sc-doctors-grid">
               {doctors.map((doc: DoctorItem, idx: number) => (
                 <div
                   key={idx}

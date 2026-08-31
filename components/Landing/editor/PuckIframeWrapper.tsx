@@ -27,8 +27,13 @@ export function PuckIframeWrapper({
     themeOverrides,
   });
 
+  const activeThemeClass = layoutId ? `${layoutId}-theme` : "smilecare-theme";
+
   return (
-    <div className="puck-site-render public-page" style={{ minHeight: "100vh", overflow: "visible" }}>
+    <div
+      className={`puck-site-render public-page min-h-screen bg-white ${activeThemeClass}`}
+      style={{ minHeight: "100vh", overflow: "visible" }}
+    >
       {children}
     </div>
   );

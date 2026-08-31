@@ -182,7 +182,7 @@ export const servicesComponents: Config["components"] = {
             </div>
 
             {/* Services Grid with Practical Price Transparency */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div className="sc-services-grid">
               {services.map((item: ServiceItem, idx: number) => {
                 const isWide = item.isWide || idx === services.length - 1;
                 return (

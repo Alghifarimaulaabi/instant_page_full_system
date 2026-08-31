@@ -163,7 +163,7 @@ export const navbarComponents: Config["components"] = {
               </a>
 
               {/* Desktop Navigation Links */}
-              <nav className="hidden md:flex items-center gap-6 text-sm font-semibold">
+              <nav className="flex items-center gap-6 text-sm font-semibold">
                 {navLinks.map((link: NavLinkItem, index: number) => (
                   <a
                     key={index}
@@ -181,7 +181,7 @@ export const navbarComponents: Config["components"] = {
               </nav>
 
               {/* Desktop CTA Button */}
-              <div className="hidden md:flex items-center gap-3">
+              <div className="flex items-center gap-3">
                 <a
                   href={ctaHref || "#appointment"}
                   className="sc-btn-primary open-booking-modal"
@@ -191,11 +191,11 @@ export const navbarComponents: Config["components"] = {
                 </a>
               </div>
 
-              {/* Mobile Hamburger Toggle */}
+              {/* Mobile Hamburger Toggle — hidden in editor canvas */}
               <button
                 type="button"
                 onClick={() => setMobileOpen(!mobileOpen)}
-                className="md:hidden p-2 rounded-lg cursor-pointer"
+                className="hidden p-2 rounded-lg cursor-pointer"
                 style={{
                   color: "var(--sc-primary, #00685f)",
                   backgroundColor: "var(--sc-primary-light, #e6f6f4)",

@@ -95,7 +95,7 @@ export const footerComponents: Config["components"] = {
           }}
         >
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-slate-800">
+            <div className="sc-footer-grid pb-10 border-b border-slate-800">
               {/* Column 1: Brand Profile */}
               <div className="md:col-span-1 space-y-3.5">
                 <div className="flex items-center gap-2">

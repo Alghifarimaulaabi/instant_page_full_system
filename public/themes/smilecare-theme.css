@@ -189,19 +189,33 @@
   overflow: hidden;
 }
 
+.sc-hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+@media (max-width: 900px) {
+  .sc-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
 .sc-stat-card {
   border-left: 2px solid var(--sc-border-strong);
   padding-left: 1.25rem;
 }
 
-/* Bento Grid */
+/* Bento Grid (Why Us) */
 .sc-bento-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.25rem;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 800px) {
   .sc-bento-grid {
     grid-template-columns: 1fr;
   }
@@ -226,13 +240,31 @@
   grid-column: span 2;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 800px) {
   .sc-bento-card-large {
     grid-column: span 1;
   }
 }
 
 /* Services Grid */
+.sc-services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+@media (max-width: 900px) {
+  .sc-services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .sc-services-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .sc-service-card {
   background-color: var(--sc-card-bg);
   border-radius: var(--sc-radius-lg);
@@ -252,6 +284,24 @@
 }
 
 /* Doctors Grid */
+.sc-doctors-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+@media (max-width: 900px) {
+  .sc-doctors-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .sc-doctors-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .sc-doctor-card {
   background-color: var(--sc-card-bg);
   border-radius: var(--sc-radius-lg);
@@ -267,7 +317,38 @@
   border-color: var(--sc-border-brand);
 }
 
-/* Testimonials */
+/* Gallery Grid */
+.sc-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+@media (max-width: 900px) {
+  .sc-gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .sc-gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Testimonials Grid */
+.sc-testi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+@media (max-width: 900px) {
+  .sc-testi-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .sc-testi-card {
   background-color: var(--sc-card-bg);
   border-radius: var(--sc-radius-lg);
@@ -301,11 +382,29 @@
   color: #ffffff;
 }
 
-/* Footer */
+/* Footer Grid */
 .sc-footer {
   background-color: var(--sc-footer-bg);
   color: #94a3b8;
   border-top: 1px solid #1e293b;
+}
+
+.sc-footer-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 0.9fr 1.1fr;
+  gap: 2rem;
+}
+
+@media (max-width: 900px) {
+  .sc-footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .sc-footer-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .sc-footer h4,

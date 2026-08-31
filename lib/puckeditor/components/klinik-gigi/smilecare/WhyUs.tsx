@@ -123,9 +123,9 @@ export const whyUsComponents: Config["components"] = {
             </div>
 
             {/* Bento Grid Layout without AI Watermark Clutter */}
-            <div className="sc-bento-grid grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div className="sc-bento-grid">
               {/* Card 1: Large Tech Card */}
-              <div className="sc-bento-card sc-bento-card-large md:col-span-2 flex flex-col justify-between">
+              <div className="sc-bento-card sc-bento-card-large flex flex-col justify-between">
                 <div className="space-y-3.5">
                   <div className="flex items-center justify-between">
                     <div
@@ -239,7 +239,7 @@ export const whyUsComponents: Config["components"] = {
               </div>
 
               {/* Card 4: Large Transparency & Billing Card */}
-              <div className="sc-bento-card sc-bento-card-large md:col-span-2 flex flex-col justify-between">
+              <div className="sc-bento-card sc-bento-card-large flex flex-col justify-between">
                 <div className="space-y-3.5">
                   <div className="flex items-center justify-between">
                     <div

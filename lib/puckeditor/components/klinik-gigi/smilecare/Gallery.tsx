@@ -120,7 +120,7 @@ export const galleryComponents: Config["components"] = {
             </div>
 
             {/* Gallery Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="sc-gallery-grid">
               {images.map((item: GalleryItem, idx: number) => (
                 <div
                   key={idx}

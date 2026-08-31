@@ -124,7 +124,7 @@ export const BUSINESS_TYPE_OPTIONS = [
         badge: "Ceria & Ramah",
         description:
           "Desain hangat dan playful sangat cocok untuk petshop, salon grooming, dan praktik dokter hewan harian.",
-        previewImage: "/assets/petcare_preview.jpg",
+        previewImage: "/assets/template_v1_preview.png",
         tags: ["Booking Grooming", "Konsultasi Online", "Ulasan Pemilik", "Dokter Slider"],
         features: [
           "Form janji temu jadwal dokter hewan & grooming WA",
@@ -140,7 +140,7 @@ export const BUSINESS_TYPE_OPTIONS = [
         badge: "Medis & Elegan",
         description:
           "Desain profesional dan kredibel khusus untuk klinik spesialis dokter hewan & rumah sakit hewan terpadu.",
-        previewImage: "/assets/vetcare_preview.jpg",
+        previewImage: "/assets/template_v3_preview.png",
         tags: ["Dokter Spesialis", "Fasilitas Medis", "Video Showcase", "Galeri Klinik"],
         features: [
           "Video showcase & profil tim dokter spesialis",
@@ -156,7 +156,7 @@ export const BUSINESS_TYPE_OPTIONS = [
         badge: "Layanan 24 Jam",
         description:
           "Desain komprehensif fokus pada unit darurat 24 jam, rawat inap, paket vaksinasi & operasi, serta reservasi WhatsApp cepat.",
-        previewImage: "/assets/banner_golden.jpg",
+        previewImage: "/assets/template_v2_preview.png",
         tags: ["Darurat 24 Jam", "Paket Rawat Inap", "Showcase Medis", "Booking Cepat"],
         features: [
           "Banner Hotline darurat 24 jam respons instan",

@@ -3,17 +3,7 @@
 import React from "react";
 import {
   Sparkles,
-  Phone,
-  Calendar,
-  Shield,
-  Heart,
-  Clock,
   CheckCircle2,
-  Play,
-  Award,
-  Stethoscope,
-  ChevronRight,
-  Star,
 } from "lucide-react";
 
 interface WizardTemplatePreviewProps {
@@ -318,10 +308,10 @@ export default function WizardTemplatePreview({
                     : isKlinikGigi
                     ? "/assets/themes_thumbs/tema-klinik-gigi-thumbs.jpg"
                     : isVetcareV2
-                    ? "/assets/hero_cat.jpg"
+                    ? "/assets/template_v3_preview.png"
                     : isAnabulV3
-                    ? "/assets/banner_golden.jpg"
-                    : "/assets/home_cat.png"
+                    ? "/assets/template_v2_preview.png"
+                    : "/assets/template_v1_preview.png"
                 }
                 alt="Template Visual"
                 className="w-full h-full object-cover object-top"
@@ -330,6 +320,7 @@ export default function WizardTemplatePreview({
                     "/assets/themes_thumbs/tema-klinik-gigi-thumbs.jpg";
                 }}
               />
+<<<<<<< HEAD
 
               {/* Inset Badge or Video Overlay */}
               {isSmilecareV2 && (
@@ -369,6 +360,8 @@ export default function WizardTemplatePreview({
                   <span>4.9 / 5 (1,200+ Ulasan)</span>
                 </div>
               )}
+=======
+>>>>>>> 4d2750c707caae78c663f95b411492ad08f11277
             </div>
           </div>
         </div>

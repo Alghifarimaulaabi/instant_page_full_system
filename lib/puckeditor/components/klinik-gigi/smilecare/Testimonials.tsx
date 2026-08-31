@@ -129,7 +129,7 @@ export const testimonialsComponents: Config["components"] = {
             </div>
 
             {/* Testimonials Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div className="sc-testi-grid">
               {testimonials.map((item: TestimonialItem, idx: number) => (
                 <div
                   key={idx}
