@@ -3,12 +3,14 @@
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
-import { Sparkles, Award } from "lucide-react";
+import { imageField } from "@/lib/puckeditor/fields";
+import { Award, Calendar, GraduationCap, Clock, Stethoscope } from "lucide-react";
 
 type DoctorItem = {
   name: string;
   role: string;
-  experience: string;
+  alumni: string;
+  schedule: string;
   imageUrl: string;
   badge?: string;
 };
@@ -22,58 +24,63 @@ export type SmilecareDoctorsProps = {
 
 export const doctorsComponents: Config["components"] = {
   Smilecare_Doctors: {
-    label: "🦷 Dokter Spesialis (SmileCare)",
+    label: "🦷 Tim Dokter Spesialis (SmileCare)",
     fields: {
       badge: { type: "text", label: "Badge Tag" },
       heading: { type: "text", label: "Judul Utama" },
       subheading: { type: "textarea", label: "Deskripsi Subheading" },
       doctors: {
         type: "array",
-        label: "Daftar Dokter",
+        label: "Daftar Dokter Spesialis",
         arrayFields: {
-          name: { type: "text", label: "Nama Dokter" },
-          role: { type: "text", label: "Spesialisasi / Gelar" },
-          experience: { type: "text", label: "Pengalaman (contoh: 12+ Tahun)" },
-          imageUrl: { type: "text", label: "URL Foto Dokter" },
-          badge: { type: "text", label: "Tag / Sertifikasi (Opsional)" },
+          name: { type: "text", label: "Nama & Gelar Lengkap Dokter" },
+          role: { type: "text", label: "Spesialisasi Utama" },
+          alumni: { type: "text", label: "Almamater / Pengalaman (contoh: Alumni FKG UI • 12+ Thn)" },
+          schedule: { type: "text", label: "Jadwal Praktik (contoh: Sen, Rab, Jum (14:00 - 20:00))" },
+          imageUrl: imageField("Foto Portret Dokter"),
+          badge: { type: "text", label: "Tag / Kredensial Khusus (Opsional)" },
         },
         getItemSummary: (item: DoctorItem) => item.name || "Dokter Gigi",
         defaultItemProps: {
           name: "drg. Nama Dokter, Sp.Ort",
-          role: "Dokter Gigi Spesialis",
-          experience: "10+ Tahun Pengalaman",
+          role: "Dokter Gigi Spesialis Ortodonti",
+          alumni: "Alumni FKG UI • 10+ Tahun Pengalaman",
+          schedule: "Senin - Kamis (13:00 - 19:00 WIB)",
           imageUrl: "https://placehold.co/400x500/00685f/ffffff?text=Dokter+Gigi",
         },
       },
     },
     defaultProps: {
-      badge: "Medical Team",
-      heading: "Meet Our Experts",
-      subheading: "Highly qualified specialists dedicated to crafting your healthiest, brightest smile.",
+      badge: "Tim Medis & Spesialis",
+      heading: "Temui Dokter Spesialis Kami",
+      subheading: "Dokter gigi spesialis berpengalaman yang tersertifikasi dan berdedikasi memberikan perawatan terbaik.",
       doctors: [
         {
-          name: "Dr. Sarah Johnson, DDS",
-          role: "Lead Orthodontist (Spesialis Behel)",
-          experience: "12+ Years Experience",
+          name: "drg. Amanda Putri, Sp.Ort",
+          role: "Spesialis Ortodonti & Certified Invisalign Provider",
+          alumni: "Alumni Spesialis FKG UI • 12+ Thn Pengalaman",
+          schedule: "Senin, Rabu, Jumat (14:00 - 20:00 WIB)",
           imageUrl:
             "https://lh3.googleusercontent.com/aida-public/AB6AXuAn3NKZy1IF45wikkBtHy1STdwZtVrbHr42j_Ys5hhF10z0lcpF7w_cjtXDFMjqFpv8XxSEh1WZHFwv138W2eLbqDQA10EVMH-PJYy-vb1X8NOrfBI4r_PK6CRCtqOBaYoaTVZRJVww0jvm_Wl1IqkX45oujY0tgCQ8PvJ9bPw1UVrMf7u1A4raWID24pU7cE9tLTlj3BAEvXJ-2E9_V4pqIFMs9uibF1nOxKDErcoXXjExZcKtZP79",
-          badge: "Lead Specialist",
+          badge: "Lead Orthodontist",
         },
         {
-          name: "Dr. Michael Chen, DMD",
-          role: "Cosmetic & Veneer Dentist",
-          experience: "10+ Years Experience",
+          name: "drg. Budi Wicaksono, Sp.KG",
+          role: "Spesialis Konservasi Gigi & Estetik Restorasi",
+          alumni: "Alumni Spesialis FKG Unair • 10+ Thn Pengalaman",
+          schedule: "Selasa, Kamis, Sabtu (10:00 - 18:00 WIB)",
           imageUrl:
             "https://lh3.googleusercontent.com/aida-public/AB6AXuC-MCR6IE2ZyhKfPYxxeHKyQ2DEAsTx5ugKhQQObcH4c7GXoFtMNGy9754W-0SuUNgPr88E0E_g5hwqeARN-VCDlXoFHTACiVesfAWUZ26HvKLEHe0yRN6ExIocf8DOE2_9vD1Ty3O2Xrroc9vPnVCtjlWMx4oAUzW5Ux7HPAzRSuCztTf1dmUWw-LZYy2r-rjeDEXe04CDY5R6_asjltVw2RgUQol04QFdzOqaPu-8hqlg9za7ITtP",
-          badge: "Aesthetic Pro",
+          badge: "Endodontic & Veneer Pro",
         },
         {
-          name: "Dr. Emily Davis, DDS",
-          role: "Pediatric Dentist (Gigi Anak)",
-          experience: "8+ Years Experience",
+          name: "drg. Felicia Gunawan, Sp.KGA",
+          role: "Spesialis Kedokteran Gigi Anak",
+          alumni: "Alumni Spesialis FKG UGM • 8+ Thn Pengalaman",
+          schedule: "Rabu, Sabtu, Minggu (09:00 - 15:00 WIB)",
           imageUrl:
             "https://lh3.googleusercontent.com/aida-public/AB6AXuB6A2y33fO_36xXlLeoQqKoVmjC9KGJMc4S0Sv6ZgPaQ8wolD_alA9G3Z_gb9swtaN72iATGT0FnajQ2PUyy_4byIfI6vebfv4LERInYKeWFj6WcEF-lp5YTHQ1yGY2V8MDGgBv8jfr3JE0lIu4_BbJ5-lG6Gbgcgq7LtA6sxek66_PUAG4QQS6eEiF-hjng4tnVuQJu2nEVYTOe-D2YsMPWX8Pn24bX6BN2FLl7BsODH58nbDTZT8y",
-          badge: "Child Friendly",
+          badge: "Pediatric Expert",
         },
       ],
     },
@@ -90,44 +97,28 @@ export const doctorsComponents: Config["components"] = {
       return (
         <section
           id="doctors"
-          className="py-16 md:py-24"
+          className="py-14 md:py-20"
           style={{
             fontFamily: "'Plus Jakarta Sans', sans-serif",
-            backgroundColor: "var(--sc-bg-low, #eff4ff)",
-            paddingTop: "4rem",
-            paddingBottom: "5rem",
+            backgroundColor: "var(--sc-bg-low, #f1f5f9)",
+            borderBottom: "1px solid var(--sc-border, #e2e8f0)",
           }}
         >
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
-            {/* Heading */}
-            <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16 space-y-3" style={{ textAlign: "center", maxWidth: "42rem", margin: "0 auto 3.5rem auto" }}>
-              <div
-                className="sc-badge inline-flex items-center gap-1.5"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "0.375rem",
-                  backgroundColor: "var(--sc-primary-light, #e5eeff)",
-                  color: "var(--sc-primary, #00685f)",
-                  padding: "0.375rem 1rem",
-                  borderRadius: "9999px",
-                  fontSize: "0.75rem",
-                  fontWeight: 800,
-                  marginBottom: "0.75rem",
-                }}
-              >
-                <Sparkles className="w-3.5 h-3.5" />
+            {/* Header */}
+            <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14 space-y-2.5">
+              <div className="sc-badge">
+                <Stethoscope className="w-3.5 h-3.5 text-[#00685f]" />
                 <InlineText id={componentId} propName="badge" value={badge} tag="span" />
               </div>
               <h2
-                className="sc-section-title text-2xl sm:text-4xl font-black tracking-tight"
-                style={{ color: "var(--sc-text, #0b1c30)", fontWeight: 900, margin: "0 0 0.75rem 0" }}
+                className="sc-section-title text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight"
+                style={{ color: "var(--sc-text, #0f172a)" }}
               >
                 <InlineText id={componentId} propName="heading" value={heading} tag="span" />
               </h2>
               <p
-                className="sc-section-subtitle text-sm sm:text-base leading-relaxed"
-                style={{ color: "var(--sc-text-variant, #3d4947)", margin: 0 }}
+                className="sc-section-subtitle text-sm sm:text-base leading-relaxed text-slate-600"
               >
                 <InlineText
                   id={componentId}
@@ -140,74 +131,64 @@ export const doctorsComponents: Config["components"] = {
             </div>
 
             {/* Doctors Cards Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8" style={{ display: "grid", gap: "2rem" }}>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {doctors.map((doc: DoctorItem, idx: number) => (
                 <div
                   key={idx}
-                  className="sc-doctor-card rounded-3xl overflow-hidden shadow-sm transition-all duration-300 group flex flex-col justify-between"
-                  style={{
-                    backgroundColor: "var(--sc-card-bg, #ffffff)",
-                    borderRadius: "1.5rem",
-                    border: "1px solid var(--sc-border, rgba(0,104,95,0.12))",
-                    overflow: "hidden",
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "space-between",
-                  }}
+                  className="sc-doctor-card flex flex-col justify-between"
                 >
-                  <div className="aspect-4/3 sm:aspect-1/1 overflow-hidden relative bg-slate-100" style={{ height: "240px", overflow: "hidden", position: "relative" }}>
+                  <div className="aspect-4/3 sm:aspect-1/1 overflow-hidden relative bg-slate-100" style={{ height: "250px" }}>
                     <img
                       src={doc.imageUrl}
                       alt={doc.name}
-                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                      style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
                     />
                     {doc.badge && (
-                      <span
-                        className="absolute top-3 right-3 text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full text-white"
-                        style={{
-                          position: "absolute",
-                          top: "0.75rem",
-                          right: "0.75rem",
-                          backgroundColor: "rgba(0,0,0,0.7)",
-                          borderRadius: "9999px",
-                          padding: "0.25rem 0.75rem",
-                          fontSize: "0.625rem",
-                          fontWeight: 800,
-                        }}
-                      >
+                      <span className="absolute top-3 right-3 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-slate-900/85 text-white shadow-xs">
                         {doc.badge}
                       </span>
                     )}
                   </div>
 
-                  <div className="p-6 text-center space-y-2" style={{ padding: "1.5rem", textAlign: "center" }}>
-                    <h3
-                      className="text-lg sm:text-xl font-black"
-                      style={{ color: "var(--sc-text, #0b1c30)", fontWeight: 900, margin: "0 0 0.25rem 0" }}
-                    >
-                      {doc.name}
-                    </h3>
-                    <p
-                      className="text-xs sm:text-sm font-bold"
-                      style={{ color: "var(--sc-primary, #00685f)", fontWeight: 700, margin: "0 0 0.5rem 0" }}
-                    >
-                      {doc.role}
-                    </p>
-                    <p
-                      className="text-xs font-medium flex items-center justify-center gap-1"
-                      style={{
-                        color: "var(--sc-text-muted, #576065)",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        gap: "0.25rem",
-                        margin: 0,
-                      }}
-                    >
-                      <Award className="w-3.5 h-3.5" style={{ color: "var(--sc-primary, #00685f)" }} />
-                      <span>{doc.experience}</span>
-                    </p>
+                  <div className="p-5 text-left space-y-3">
+                    <div>
+                      <h3
+                        className="text-base sm:text-lg font-bold text-slate-900"
+                        style={{ margin: 0 }}
+                      >
+                        {doc.name}
+                      </h3>
+                      <p
+                        className="text-xs font-semibold text-[#00685f] mt-0.5"
+                        style={{ margin: 0 }}
+                      >
+                        {doc.role}
+                      </p>
+                    </div>
+
+                    <div className="space-y-1.5 text-[11px] text-slate-600 border-t border-slate-100 pt-3">
+                      <div className="flex items-center gap-1.5">
+                        <GraduationCap className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                        <span>{doc.alumni}</span>
+                      </div>
+                      <div className="flex items-center gap-1.5 text-emerald-700 font-medium">
+                        <Clock className="w-3.5 h-3.5 shrink-0" />
+                        <span>{doc.schedule}</span>
+                      </div>
+                    </div>
+
+                    <div className="pt-2">
+                      <a
+                        href="#appointment"
+                        className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg text-xs font-bold text-[#00685f] bg-[#e6f6f4] hover:bg-[#d5f0ec] transition"
+                        style={{ textDecoration: "none" }}
+                      >
+                        <Calendar className="w-3.5 h-3.5" />
+                        <span>Pilih Jadwal Dokter Ini</span>
+                      </a>
+                    </div>
                   </div>
                 </div>
               ))}

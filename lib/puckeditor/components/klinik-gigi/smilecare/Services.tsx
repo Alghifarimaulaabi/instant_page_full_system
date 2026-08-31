@@ -3,10 +3,13 @@
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
-import { Sparkles, ArrowRight, Activity } from "lucide-react";
+import { ArrowRight, Clock, Tag, Sparkles, Activity, Check } from "lucide-react";
 
 type ServiceItem = {
   title: string;
+  category: string;
+  price: string;
+  duration: string;
   description: string;
   linkLabel: string;
   linkHref: string;
@@ -23,83 +26,111 @@ export type SmilecareServicesProps = {
 
 export const servicesComponents: Config["components"] = {
   Smilecare_Services: {
-    label: "🦷 Layanan Gigi (SmileCare)",
+    label: "🦷 Katalog Layanan & Biaya (SmileCare)",
     fields: {
       badge: { type: "text", label: "Badge Tag" },
       heading: { type: "text", label: "Judul Utama" },
       subheading: { type: "textarea", label: "Deskripsi Subheading" },
       services: {
         type: "array",
-        label: "Daftar Layanan",
+        label: "Daftar Layanan Gigi",
         arrayFields: {
           title: { type: "text", label: "Nama Layanan" },
-          description: { type: "textarea", label: "Deskripsi Singkat" },
-          linkLabel: { type: "text", label: "Label Link" },
+          category: { type: "text", label: "Kategori / Spesialisasi" },
+          price: { type: "text", label: "Estimasi Biaya (contoh: Mulai Rp 350.000)" },
+          duration: { type: "text", label: "Durasi Tindakan (contoh: 45 Menit)" },
+          description: { type: "textarea", label: "Deskripsi Lengkap" },
+          linkLabel: { type: "text", label: "Label Tombol Booking" },
           linkHref: { type: "text", label: "Link Tujuan" },
-          badge: { type: "text", label: "Badge / Tag Tambahan (Opsional)" },
+          badge: { type: "text", label: "Tag Khusus (Opsional, misal: Populer / Promo)" },
         },
         getItemSummary: (item: ServiceItem) => item.title || "Layanan Gigi",
         defaultItemProps: {
           title: "Layanan Baru",
+          category: "Umum",
+          price: "Mulai Rp 350.000",
+          duration: "45 Menit",
           description: "Perawatan gigi dengan dokter spesialis berpengalaman.",
-          linkLabel: "Learn more →",
+          linkLabel: "Konsultasi Jadwal →",
           linkHref: "#appointment",
         },
       },
     },
     defaultProps: {
-      badge: "Our Treatments",
-      heading: "Our Premium Services",
-      subheading: "Comprehensive dental care tailored to your specific needs and comfort.",
+      badge: "Layanan Medis & Estetik",
+      heading: "Perawatan Gigi Komprehensif",
+      subheading:
+        "Dari perawatan preventif rutin hingga rekonstruksi estetik tingkat lanjut, ditangani langsung oleh dokter spesialis.",
       services: [
         {
-          title: "Scaling & Cleaning",
-          description: "Professional removal of plaque and tartar for healthier gums and fresher breath.",
-          linkLabel: "Learn more →",
+          title: "Scaling & Swiss AirFlow Polish",
+          category: "Preventif & Higienis",
+          price: "Mulai Rp 350.000",
+          duration: "45 Menit",
+          description: "Pembersihan karang gigi ultrasonik + pembersihan noda stain kopi/teh dengan serbuk halus AirFlow tanpa rasa ngilu.",
+          linkLabel: "Reservasi Scaling →",
           linkHref: "#appointment",
-          badge: "Rutin",
+          badge: "Paling Populer",
         },
         {
-          title: "Dental Filling",
-          description: "Tooth-colored composite fillings to restore decayed teeth invisibly and strongly.",
-          linkLabel: "Learn more →",
+          title: "Tambal Gigi Estetik Nano-Composite",
+          category: "Restorasi",
+          price: "Mulai Rp 450.000 / gigi",
+          duration: "30-45 Menit",
+          description: "Penambalan gigi berlubang menggunakan resin komposit nano-hybrid sewarna gigi asli, kuat, rapat, dan tahan lama.",
+          linkLabel: "Reservasi Tambal →",
           linkHref: "#appointment",
-          badge: "Restorasi",
+          badge: "Bebas Ngilu",
         },
         {
-          title: "Teeth Whitening",
-          description: "Advanced laser & bleaching techniques for an instantly brighter white smile.",
-          linkLabel: "Learn more →",
+          title: "Laser Teeth Whitening (Bleaching)",
+          category: "Estetik Senyum",
+          price: "Mulai Rp 1.850.000",
+          duration: "60 Menit",
+          description: "Pemutihan gigi in-office dengan teknologi laser dental dingin, meningkatkan kecerahan gigi 4–8 tingkat dalam 1 kali sesi.",
+          linkLabel: "Konsultasi Whitening →",
           linkHref: "#appointment",
-          badge: "Estetik",
+          badge: "Hasil Instan",
         },
         {
-          title: "Veneers Porcelain",
-          description: "Custom-made shells to cover imperfections and create a symmetrical smile.",
-          linkLabel: "Learn more →",
+          title: "Invisalign & Behel Gigi (Ortodonti)",
+          category: "Spesialis Ortodonti",
+          price: "Cicilan 0% Mulai Rp 1.2jt/bln",
+          duration: "Sesuai Kasus",
+          description: "Perataan susunan gigi berjejal menggunakan aligner transparan Invisalign atau bracket sapphire/self-ligating Damon.",
+          linkLabel: "Simulasi 3D Gratis →",
           linkHref: "#appointment",
-          badge: "Premium",
+          badge: "Dokter Sp.Ort",
         },
         {
-          title: "Braces & Aligners",
-          description: "Traditional braces and modern clear aligners for perfect orthodontic alignment.",
-          linkLabel: "Learn more →",
+          title: "Porcelain Veneer E-Max",
+          category: "Aesthetic Makeover",
+          price: "Konsultasi & Cetak 3D",
+          duration: "2 Kunjungan",
+          description: "Lapisan porselen tipis presisi tinggi untuk menyempurnakan bentuk, ukuran, warna, serta menutup celah gigi depan secara permanen.",
+          linkLabel: "Desain Senyum 3D →",
           linkHref: "#appointment",
-          badge: "Ortodonti",
+          badge: "Garansi Material",
         },
         {
-          title: "Dental Checkup & X-Ray",
-          description: "Comprehensive oral examinations, panoramic digital X-rays, and consultation.",
-          linkLabel: "Learn more →",
+          title: "Perawatan Saluran Akar (Root Canal)",
+          category: "Konservasi Gigi (Sp.KG)",
+          price: "Mulai Rp 850.000 / saluran",
+          duration: "60 Menit",
+          description: "Penyelamatan gigi mati atau berlubang dalam agar tidak perlu dicabut, dilakukan dengan anestesi modern minim rasa sakit.",
+          linkLabel: "Konsultasi Sp.KG →",
           linkHref: "#appointment",
-          badge: "Diagnostik",
+          badge: "Selamatkan Gigi",
         },
         {
-          title: "Children's Dentistry",
-          description: "Gentle, fun, and educational dental care for your little ones to build healthy habits early.",
-          linkLabel: "Learn more →",
+          title: "Klinik Gigi Anak (Pediatric Dentistry)",
+          category: "Gigi Anak (Sp.KGA)",
+          price: "Mulai Rp 300.000",
+          duration: "30-45 Menit",
+          description: "Pemeriksaan gigi susu, tambal anak, fluoride application, dan edukasi sikat gigi dengan pendekatan 'Tell-Show-Do' di ruang tematik ceria.",
+          linkLabel: "Jadwal Dokter Anak →",
           linkHref: "#appointment",
-          badge: "Pediatrik",
+          badge: "Ramah Anak & Bebas Takut",
           isWide: true,
         },
       ],
@@ -117,44 +148,28 @@ export const servicesComponents: Config["components"] = {
       return (
         <section
           id="services"
-          className="py-16 md:py-24"
+          className="py-14 md:py-20"
           style={{
             fontFamily: "'Plus Jakarta Sans', sans-serif",
-            backgroundColor: "var(--sc-bg, #f8f9ff)",
-            paddingTop: "4rem",
-            paddingBottom: "5rem",
+            backgroundColor: "#ffffff",
+            borderBottom: "1px solid var(--sc-border, #e2e8f0)",
           }}
         >
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
-            {/* Heading */}
-            <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16 space-y-3" style={{ textAlign: "center", maxWidth: "42rem", margin: "0 auto 3.5rem auto" }}>
-              <div
-                className="sc-badge inline-flex items-center gap-1.5"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "0.375rem",
-                  backgroundColor: "var(--sc-primary-light, #e5eeff)",
-                  color: "var(--sc-primary, #00685f)",
-                  padding: "0.375rem 1rem",
-                  borderRadius: "9999px",
-                  fontSize: "0.75rem",
-                  fontWeight: 800,
-                  marginBottom: "0.75rem",
-                }}
-              >
-                <Sparkles className="w-3.5 h-3.5" />
+            {/* Section Header */}
+            <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14 space-y-2.5">
+              <div className="sc-badge">
+                <Sparkles className="w-3.5 h-3.5 text-[#00685f]" />
                 <InlineText id={componentId} propName="badge" value={badge} tag="span" />
               </div>
               <h2
-                className="sc-section-title text-2xl sm:text-4xl font-black tracking-tight"
-                style={{ color: "var(--sc-text, #0b1c30)", fontWeight: 900, margin: "0 0 0.75rem 0" }}
+                className="sc-section-title text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight"
+                style={{ color: "var(--sc-text, #0f172a)" }}
               >
                 <InlineText id={componentId} propName="heading" value={heading} tag="span" />
               </h2>
               <p
-                className="sc-section-subtitle text-sm sm:text-base leading-relaxed"
-                style={{ color: "var(--sc-text-variant, #3d4947)", margin: 0 }}
+                className="sc-section-subtitle text-sm sm:text-base leading-relaxed text-slate-600"
               >
                 <InlineText
                   id={componentId}
@@ -166,89 +181,69 @@ export const servicesComponents: Config["components"] = {
               </p>
             </div>
 
-            {/* Services Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" style={{ display: "grid", gap: "1.5rem" }}>
+            {/* Services Grid with Practical Price Transparency */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {services.map((item: ServiceItem, idx: number) => {
                 const isWide = item.isWide || idx === services.length - 1;
                 return (
                   <div
                     key={idx}
-                    className={`sc-service-card rounded-3xl p-7 shadow-sm transition-all duration-300 group ${
+                    className={`sc-service-card group ${
                       isWide && services.length % 3 !== 0 ? "md:col-span-2 lg:col-span-3 sm:flex-row sm:items-center sm:gap-8" : ""
                     }`}
-                    style={{
-                      backgroundColor: "var(--sc-card-bg, #ffffff)",
-                      borderRadius: "1.5rem",
-                      padding: "1.75rem",
-                      border: "1px solid var(--sc-border, rgba(0,104,95,0.12))",
-                      display: "flex",
-                      flexDirection: isWide && services.length % 3 !== 0 ? "row" : "column",
-                      justifyContent: "space-between",
-                      gap: "1rem",
-                    }}
                   >
-                    <div className="space-y-3" style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
-                      <div className="flex items-center justify-between" style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                        <div
-                          className="w-12 h-12 rounded-2xl flex items-center justify-center shadow-xs"
-                          style={{
-                            width: "3rem",
-                            height: "3rem",
-                            borderRadius: "1rem",
-                            backgroundColor: "var(--sc-primary-light, #e5eeff)",
-                            color: "var(--sc-primary, #00685f)",
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                          }}
-                        >
-                          <Activity className="w-6 h-6" />
-                        </div>
+                    <div className="space-y-3">
+                      {/* Category & Badge Header */}
+                      <div className="flex items-center justify-between gap-2 flex-wrap">
+                        <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                          {item.category || "Perawatan Medis"}
+                        </span>
                         {item.badge && (
-                          <span
-                            className="text-[10px] font-bold px-2.5 py-0.5 rounded-full"
-                            style={{
-                              backgroundColor: "var(--sc-primary-light, #e5eeff)",
-                              color: "var(--sc-primary, #00685f)",
-                              borderRadius: "9999px",
-                              padding: "0.125rem 0.625rem",
-                              fontSize: "0.625rem",
-                              fontWeight: 700,
-                            }}
-                          >
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">
                             {item.badge}
                           </span>
                         )}
                       </div>
+
                       <h3
-                        className="text-lg sm:text-xl font-extrabold"
-                        style={{ color: "var(--sc-text, #0b1c30)", fontWeight: 800, margin: 0 }}
+                        className="text-base sm:text-lg font-bold text-slate-900 leading-snug"
+                        style={{ margin: 0 }}
                       >
                         {item.title}
                       </h3>
+
                       <p
-                        className="text-xs sm:text-sm leading-relaxed"
-                        style={{ color: "var(--sc-text-muted, #576065)", margin: 0 }}
+                        className="text-xs sm:text-sm leading-relaxed text-slate-600"
+                        style={{ margin: 0 }}
                       >
                         {item.description}
                       </p>
+
+                      {/* Pricing & Duration Indicators */}
+                      <div className="flex items-center gap-3 pt-2 text-xs font-semibold text-slate-700">
+                        {item.price && (
+                          <div className="flex items-center gap-1 text-[#00685f]">
+                            <Tag className="w-3.5 h-3.5" />
+                            <span>{item.price}</span>
+                          </div>
+                        )}
+                        {item.duration && (
+                          <div className="flex items-center gap-1 text-slate-500">
+                            <Clock className="w-3.5 h-3.5" />
+                            <span>{item.duration}</span>
+                          </div>
+                        )}
+                      </div>
                     </div>
 
-                    <div className="pt-4 mt-2 sm:mt-0 sm:pt-0" style={{ paddingTop: "0.5rem" }}>
+                    {/* Booking Action Link */}
+                    <div className="pt-4 mt-2 sm:mt-0 border-t border-slate-100 flex items-center justify-between">
                       <a
                         href={item.linkHref || "#appointment"}
-                        className="inline-flex items-center gap-1.5 text-xs font-bold transition-transform"
-                        style={{
-                          color: "var(--sc-primary, #00685f)",
-                          fontWeight: 700,
-                          textDecoration: "none",
-                          display: "inline-flex",
-                          alignItems: "center",
-                          gap: "0.375rem",
-                        }}
+                        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#00685f] hover:underline"
+                        style={{ textDecoration: "none" }}
                       >
-                        <span>{item.linkLabel || "Learn more"}</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
+                        <span>{item.linkLabel || "Konsultasi Jadwal →"}</span>
                       </a>
                     </div>
                   </div>

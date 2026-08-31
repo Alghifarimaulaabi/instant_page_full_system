@@ -1,7 +1,11 @@
 {
   "root": {
     "props": {
-      "title": "SmileCare Dental Clinic - Premium Dental Services"
+      "title": "SmileCare Dental & Implant Center - Klinik Gigi Spesialis Jakarta",
+      "primaryColor": "#00685F",
+      "secondaryColor": "#89F5E7",
+      "bgColor": "#F8FAFC",
+      "textColor": "#0F172A"
     }
   },
   "content": [
@@ -9,16 +13,19 @@
       "type": "Smilecare_Navbar",
       "props": {
         "id": "Smilecare_Navbar-1",
-        "logoText": "SmileCare Dental Clinic",
+        "topbarText": "Kebayoran Baru, Jakarta Selatan • Buka Setiap Hari (08:00 - 20:00 WIB)",
+        "emergencyPhone": "0812-3456-7890",
+        "logoTitle": "SmileCare",
+        "logoSubtitle": "Dental & Implant Center",
         "navLinks": [
-          { "label": "Home", "href": "#home" },
-          { "label": "About", "href": "#about" },
-          { "label": "Services", "href": "#services" },
-          { "label": "Doctors", "href": "#doctors" },
-          { "label": "Gallery", "href": "#gallery" },
+          { "label": "Beranda", "href": "#home" },
+          { "label": "Keunggulan", "href": "#about" },
+          { "label": "Layanan & Biaya", "href": "#services" },
+          { "label": "Dokter Spesialis", "href": "#doctors" },
+          { "label": "Fasilitas", "href": "#gallery" },
           { "label": "FAQ", "href": "#faq" }
         ],
-        "ctaLabel": "Book Appointment",
+        "ctaLabel": "Reservasi Jadwal",
         "ctaHref": "#appointment"
       }
     },
@@ -26,97 +33,124 @@
       "type": "Smilecare_Hero",
       "props": {
         "id": "Smilecare_Hero-1",
-        "badge": "Premium Dental Care",
-        "heading": "Your Smile,",
-        "headingHighlight": "Our Priority",
-        "subtitle": "Experience stress-free, world-class dental care in a warm and welcoming environment. We combine advanced technology with compassionate service.",
-        "primaryCtaLabel": "Book Appointment",
+        "badge": "Klinik Gigi Spesialis & Estetik Terakreditasi",
+        "heading": "Perawatan Gigi Modern & Nyaman",
+        "headingHighlight": "Untuk Senyum Sehat & Percaya Diri",
+        "subtitle": "Didukung teknologi 3D digital scanner, sterilisasi 4-tahap standar rumah sakit, dan tim dokter spesialis berpengalaman untuk pengalaman perawatan minim rasa sakit.",
+        "primaryCtaLabel": "Jadwalkan Konsultasi",
         "primaryCtaHref": "#appointment",
-        "secondaryCtaLabel": "Our Services",
+        "secondaryCtaLabel": "Lihat Layanan & Biaya",
         "secondaryCtaHref": "#services",
-        "stat1Number": "5000+",
-        "stat1Label": "Happy Patients",
-        "stat2Number": "15+ Years",
-        "stat2Label": "Experience",
+        "stat1Number": "12.000+",
+        "stat1Label": "Pasien Puas & Terverifikasi",
+        "stat2Number": "100%",
+        "stat2Label": "Sterilisasi Autoclave Kelas B",
+        "stat3Number": "6 Spesialis",
+        "stat3Label": "Tim Dokter Berpengalaman",
         "imageUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuAOuOD0JANJfiw44yHqG-j4NH1NmLYSJ5ha35lOGl99_JodgNwbusxKzEED5dDM9lRrBUQsG9W3LHAB-XyxDdD8DJoEGyrZbfesLI8JqCNBAvFIRtGToJIfe8vupb0XA5bYYDOFqd0cXJS42m-Gbyp3trRKLMWr-A6-suShRekGkE7XsHa3pLsLGDXMcMQedVzj_QDAww9ugD2oOVrZYhQkVQcw_kSLG5E-XbyrlrXseA-5jSKuSXbn",
-        "imageAlt": "SmileCare Friendly Dental Room",
-        "ratingTitle": "Top Rated Clinic",
-        "ratingSubtitle": "4.9/5 from 1000+ reviews"
+        "imageAlt": "Ruang Tindakan SmileCare Dental Center",
+        "doctorOnDutyName": "drg. Amanda Putri, Sp.Ort",
+        "doctorOnDutySpecialty": "Dokter Spesialis Praktik Hari Ini"
       }
     },
     {
       "type": "Smilecare_WhyUs",
       "props": {
         "id": "Smilecare_WhyUs-1",
-        "badge": "Why Choose SmileCare",
-        "heading": "Why Choose SmileCare?",
-        "subheading": "We redefine the dental experience, focusing on your comfort, safety, and long-term oral health.",
-        "card1Title": "Experienced Dentists",
-        "card1Desc": "Our team comprises board-certified specialists dedicated to continuous learning and providing the highest standard of care.",
-        "card2Title": "Modern Technology",
-        "card2Desc": "State-of-the-art equipment for precise diagnostics and painless treatments.",
-        "card3Title": "Comfortable Clinic",
-        "card3Desc": "A relaxing spa-like environment designed to reduce dental anxiety.",
-        "card4Title": "Safe Sterilization",
-        "card4Desc": "We adhere strictly to international sterilization protocols to ensure a 100% safe and hygienic environment for every procedure."
+        "badge": "Standar Layanan & Fasilitas",
+        "heading": "Mengapa Pasien Memilih SmileCare?",
+        "subheading": "Kami memadukan keahlian dokter spesialis, presisi teknologi diagnostik 3D, dan protokol kenyamanan pasien untuk hasil perawatan optimal.",
+        "card1Tag": "Teknologi Digital & Minim Rasa Sakit",
+        "card1Title": "Diagnostik Digital 3D & Painless Treatment",
+        "card1Desc": "Didukung 3D Intraoral Scanner (tanpa cetak pasta yang memicu mual), Rontgen Panoramik digital rendah radiasi, serta EMS Swiss Piezon Airflow untuk pembersihan karang gigi tanpa ngilu.",
+        "card2Tag": "Kredensial Dokter",
+        "card2Title": "Tim Dokter Spesialis Lengkap",
+        "card2Desc": "Ditangani langsung oleh dokter spesialis (Sp.Ort, Sp.KG, Sp.KGA, Sp.Perio) lulusan universitas terkemuka dengan jam terbang tinggi.",
+        "card3Tag": "Protokol Kebersihan",
+        "card3Title": "Sterilisasi 4-Tahap Standar RS",
+        "card3Desc": "Autoclave Vakum Kelas B berstandar internasional, instrumen pouch sekali pakai, dan HEPA Filter H14 di setiap ruang tindakan.",
+        "card4Tag": "Transparansi Biaya",
+        "card4Title": "Rencana Perawatan Jelas & Tanpa Biaya Tersembunyi",
+        "card4Desc": "Konsultasi komprehensif disertai rincian estimasi biaya transparan sebelum tindakan dimulai. Didukung fasilitas cicilan 0% dan kerja sama asuransi kesehatan terkemuka."
       }
     },
     {
       "type": "Smilecare_Services",
       "props": {
         "id": "Smilecare_Services-1",
-        "badge": "Our Treatments",
-        "heading": "Our Premium Services",
-        "subheading": "Comprehensive dental care tailored to your specific needs and comfort.",
+        "badge": "Layanan Medis & Estetik",
+        "heading": "Perawatan Gigi Komprehensif",
+        "subheading": "Dari perawatan preventif rutin hingga rekonstruksi estetik tingkat lanjut, ditangani langsung oleh dokter spesialis.",
         "services": [
           {
-            "title": "Scaling & Cleaning",
-            "description": "Professional removal of plaque and tartar for healthier gums and fresher breath.",
-            "linkLabel": "Learn more →",
+            "title": "Scaling & Swiss AirFlow Polish",
+            "category": "Preventif & Higienis",
+            "price": "Mulai Rp 350.000",
+            "duration": "45 Menit",
+            "description": "Pembersihan karang gigi ultrasonik + pembersihan noda stain kopi/teh dengan serbuk halus AirFlow tanpa rasa ngilu.",
+            "linkLabel": "Reservasi Scaling →",
             "linkHref": "#appointment",
-            "badge": "Rutin"
+            "badge": "Paling Populer"
           },
           {
-            "title": "Dental Filling",
-            "description": "Tooth-colored composite fillings to restore decayed teeth invisibly and strongly.",
-            "linkLabel": "Learn more →",
+            "title": "Tambal Gigi Estetik Nano-Composite",
+            "category": "Restorasi",
+            "price": "Mulai Rp 450.000 / gigi",
+            "duration": "30-45 Menit",
+            "description": "Penambalan gigi berlubang menggunakan resin komposit nano-hybrid sewarna gigi asli, kuat, rapat, dan tahan lama.",
+            "linkLabel": "Reservasi Tambal →",
             "linkHref": "#appointment",
-            "badge": "Restorasi"
+            "badge": "Bebas Ngilu"
           },
           {
-            "title": "Teeth Whitening",
-            "description": "Advanced laser & bleaching techniques for an instantly brighter white smile.",
-            "linkLabel": "Learn more →",
+            "title": "Laser Teeth Whitening (Bleaching)",
+            "category": "Estetik Senyum",
+            "price": "Mulai Rp 1.850.000",
+            "duration": "60 Menit",
+            "description": "Pemutihan gigi in-office dengan teknologi laser dental dingin, meningkatkan kecerahan gigi 4–8 tingkat dalam 1 kali sesi.",
+            "linkLabel": "Konsultasi Whitening →",
             "linkHref": "#appointment",
-            "badge": "Estetik"
+            "badge": "Hasil Instan"
           },
           {
-            "title": "Veneers Porcelain",
-            "description": "Custom-made shells to cover imperfections and create a symmetrical smile.",
-            "linkLabel": "Learn more →",
+            "title": "Invisalign & Behel Gigi (Ortodonti)",
+            "category": "Spesialis Ortodonti",
+            "price": "Cicilan 0% Mulai Rp 1.2jt/bln",
+            "duration": "Sesuai Kasus",
+            "description": "Perataan susunan gigi berjejal menggunakan aligner transparan Invisalign atau bracket sapphire/self-ligating Damon.",
+            "linkLabel": "Simulasi 3D Gratis →",
             "linkHref": "#appointment",
-            "badge": "Premium"
+            "badge": "Dokter Sp.Ort"
           },
           {
-            "title": "Braces & Aligners",
-            "description": "Traditional braces and modern clear aligners for perfect orthodontic alignment.",
-            "linkLabel": "Learn more →",
+            "title": "Porcelain Veneer E-Max",
+            "category": "Aesthetic Makeover",
+            "price": "Konsultasi & Cetak 3D",
+            "duration": "2 Kunjungan",
+            "description": "Lapisan porselen tipis presisi tinggi untuk menyempurnakan bentuk, ukuran, warna, serta menutup celah gigi depan secara permanen.",
+            "linkLabel": "Desain Senyum 3D →",
             "linkHref": "#appointment",
-            "badge": "Ortodonti"
+            "badge": "Garansi Material"
           },
           {
-            "title": "Dental Checkup & X-Ray",
-            "description": "Comprehensive oral examinations, panoramic digital X-rays, and consultation.",
-            "linkLabel": "Learn more →",
+            "title": "Perawatan Saluran Akar (Root Canal)",
+            "category": "Konservasi Gigi (Sp.KG)",
+            "price": "Mulai Rp 850.000 / saluran",
+            "duration": "60 Menit",
+            "description": "Penyelamatan gigi mati atau berlubang dalam agar tidak perlu dicabut, dilakukan dengan anestesi modern minim rasa sakit.",
+            "linkLabel": "Konsultasi Sp.KG →",
             "linkHref": "#appointment",
-            "badge": "Diagnostik"
+            "badge": "Selamatkan Gigi"
           },
           {
-            "title": "Children's Dentistry",
-            "description": "Gentle, fun, and educational dental care for your little ones to build healthy habits early.",
-            "linkLabel": "Learn more →",
+            "title": "Klinik Gigi Anak (Pediatric Dentistry)",
+            "category": "Gigi Anak (Sp.KGA)",
+            "price": "Mulai Rp 300.000",
+            "duration": "30-45 Menit",
+            "description": "Pemeriksaan gigi susu, tambal anak, fluoride application, dan edukasi sikat gigi dengan pendekatan 'Tell-Show-Do' di ruang tematik ceria.",
+            "linkLabel": "Jadwal Dokter Anak →",
             "linkHref": "#appointment",
-            "badge": "Pediatrik",
+            "badge": "Ramah Anak & Bebas Takut",
             "isWide": true
           }
         ]
@@ -126,30 +160,33 @@
       "type": "Smilecare_Doctors",
       "props": {
         "id": "Smilecare_Doctors-1",
-        "badge": "Medical Team",
-        "heading": "Meet Our Experts",
-        "subheading": "Highly qualified specialists dedicated to crafting your healthiest, brightest smile.",
+        "badge": "Tim Medis & Spesialis",
+        "heading": "Temui Dokter Spesialis Kami",
+        "subheading": "Dokter gigi spesialis berpengalaman yang tersertifikasi dan berdedikasi memberikan perawatan terbaik.",
         "doctors": [
           {
-            "name": "Dr. Sarah Johnson, DDS",
-            "role": "Lead Orthodontist (Spesialis Behel)",
-            "experience": "12+ Years Experience",
+            "name": "drg. Amanda Putri, Sp.Ort",
+            "role": "Spesialis Ortodonti & Certified Invisalign Provider",
+            "alumni": "Alumni Spesialis FKG UI • 12+ Thn Pengalaman",
+            "schedule": "Senin, Rabu, Jumat (14:00 - 20:00 WIB)",
             "imageUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuAn3NKZy1IF45wikkBtHy1STdwZtVrbHr42j_Ys5hhF10z0lcpF7w_cjtXDFMjqFpv8XxSEh1WZHFwv138W2eLbqDQA10EVMH-PJYy-vb1X8NOrfBI4r_PK6CRCtqOBaYoaTVZRJVww0jvm_Wl1IqkX45oujY0tgCQ8PvJ9bPw1UVrMf7u1A4raWID24pU7cE9tLTlj3BAEvXJ-2E9_V4pqIFMs9uibF1nOxKDErcoXXjExZcKtZP79",
-            "badge": "Lead Specialist"
+            "badge": "Lead Orthodontist"
           },
           {
-            "name": "Dr. Michael Chen, DMD",
-            "role": "Cosmetic & Veneer Dentist",
-            "experience": "10+ Years Experience",
+            "name": "drg. Budi Wicaksono, Sp.KG",
+            "role": "Spesialis Konservasi Gigi & Estetik Restorasi",
+            "alumni": "Alumni Spesialis FKG Unair • 10+ Thn Pengalaman",
+            "schedule": "Selasa, Kamis, Sabtu (10:00 - 18:00 WIB)",
             "imageUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuC-MCR6IE2ZyhKfPYxxeHKyQ2DEAsTx5ugKhQQObcH4c7GXoFtMNGy9754W-0SuUNgPr88E0E_g5hwqeARN-VCDlXoFHTACiVesfAWUZ26HvKLEHe0yRN6ExIocf8DOE2_9vD1Ty3O2Xrroc9vPnVCtjlWMx4oAUzW5Ux7HPAzRSuCztTf1dmUWw-LZYy2r-rjeDEXe04CDY5R6_asjltVw2RgUQol04QFdzOqaPu-8hqlg9za7ITtP",
-            "badge": "Aesthetic Pro"
+            "badge": "Endodontic & Veneer Pro"
           },
           {
-            "name": "Dr. Emily Davis, DDS",
-            "role": "Pediatric Dentist (Gigi Anak)",
-            "experience": "8+ Years Experience",
+            "name": "drg. Felicia Gunawan, Sp.KGA",
+            "role": "Spesialis Kedokteran Gigi Anak",
+            "alumni": "Alumni Spesialis FKG UGM • 8+ Thn Pengalaman",
+            "schedule": "Rabu, Sabtu, Minggu (09:00 - 15:00 WIB)",
             "imageUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuB6A2y33fO_36xXlLeoQqKoVmjC9KGJMc4S0Sv6ZgPaQ8wolD_alA9G3Z_gb9swtaN72iATGT0FnajQ2PUyy_4byIfI6vebfv4LERInYKeWFj6WcEF-lp5YTHQ1yGY2V8MDGgBv8jfr3JE0lIu4_BbJ5-lG6Gbgcgq7LtA6sxek66_PUAG4QQS6eEiF-hjng4tnVuQJu2nEVYTOe-D2YsMPWX8Pn24bX6BN2FLl7BsODH58nbDTZT8y",
-            "badge": "Child Friendly"
+            "badge": "Pediatric Expert"
           }
         ]
       }
@@ -158,28 +195,28 @@
       "type": "Smilecare_Testimonials",
       "props": {
         "id": "Smilecare_Testimonials-1",
-        "badge": "Real Reviews",
-        "heading": "Patient Stories",
-        "subheading": "Don't just take our word for it. Hear what our happy patients have to say.",
+        "badge": "Pengalaman Nyata Pasien",
+        "heading": "Cerita Senyum Pasien SmileCare",
+        "subheading": "Lebih dari 12.000 pasien telah mempercayakan kesehatan dan estetika gigi mereka kepada tim dokter spesialis kami.",
         "testimonials": [
           {
-            "name": "Jessica M.",
-            "role": "Invisalign Patient",
-            "quote": "The best dental experience I've ever had. Dr. Sarah was incredibly gentle and explained everything perfectly. Highly recommend SmileCare!",
+            "name": "Nadia Saraswati",
+            "treatment": "Invisalign Treatment • 10 Bulan",
+            "quote": "Awalnya ragu pasang behel karena tuntutan pekerjaan sering presentasi ke klien. Akhirnya konsultasi ke drg. Amanda Sp.Ort dan dibuatkan simulasi 3D. Sekarang gigi rapi dalam 10 bulan tanpa sakit atau sariawan sama sekali!",
             "avatarUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuAdXNP2Af_161xEGplThSNoIsOHmTf6-pw8EDnt3kun210darSkQn7iHE151RpyLc8xaFh9pTzvr-apukIeNl4KDzOPH_9yfBsCmTmGFjrTTKoquQKWMM9kXgIHEzv_qGze6xxVt5ENUUWg-P_8C3mmFIHDYWgudL4G0HldQtpUx90n5H4FdcjPeznIVRUA4LRGYlsawSJqvJo6QCx5c30o3W-_isYIdMovDqJnomGXqH0YgcaPWaM3",
             "rating": 5
           },
           {
-            "name": "David R.",
-            "role": "Pediatric Patient Parent",
-            "quote": "I brought my 5-year-old for her first checkup and Dr. Emily was amazing. She made it so fun that my daughter can't wait to go back.",
+            "name": "Rian Pratama",
+            "treatment": "Scaling AirFlow & Laser Whitening",
+            "quote": "Pertama kali ngerasain scaling yang bener-bener gak ngilu karena pakai Swiss AirFlow. Lanjut bleaching 1 jam, gigi langsung cerah natural tanpa hipersensitif. Ruangannya privat, wangi aromaterapi, dokternya telaten banget!",
             "avatarUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuBfZOioQdtt-tkoBApzLgPqET1ydWxch1v8hUEytqeAujJ5kcInxFhR_wlKromEZm6JVWbgqgTTo42HBfUeLc6KLd_hpDZEbmkmwStPKtquLsYq3BaqTEr6hiZzwJbLwY66uLm7vHLPQ1iiQibkZKlENkLbc6lNwh34nH-2pvCnctYoffBfuspGu4wBQaF0mGHjNqVsricS9M9Erou23ABfmF-LgtEQELFesSXVYd7hdUYscUUNLVvk",
             "rating": 5
           },
           {
-            "name": "Amanda K.",
-            "role": "Cosmetic Patient",
-            "quote": "Got my veneers done here and the results are stunning. The clinic is spotless and the modern technology they use is top-notch.",
+            "name": "Citra Kirana & Mama",
+            "treatment": "Perawatan Saluran Akar (Sp.KG)",
+            "quote": "drg. Budi Sp.KG telaten banget nyelamatin gigi geraham saya yang bolong parah dan sempat infeksi. Dari anestesi awal sampai penambalan estetik gak kerasa sakit sama sekali. Rincian biayanya juga dijelasin transparan di awal.",
             "avatarUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuBDlltY6SLP5Arm3DfdelK8FV3YSGMOIXN9NK9D1boGEH9S8ImRMKQxUgD_-PhcG2B97gj6U5VCYH0ywftgI8K4-l-F0omzwqoRWS6IS8fxL2nksaF1Hn5yi9DB9ilPkkPC4PkR3Je7ZCckva2REYL7-GFWY8-wJRjgZJq2PuBRQ5Q6nS-ZJvBRwPFEsRf4F2aHnz1YagkznVhCxPPtRZCMbPGlZAr8TylS8_Eooh0Cxr1OE4eIeTHN",
             "rating": 5
           }
@@ -190,24 +227,28 @@
       "type": "Smilecare_Gallery",
       "props": {
         "id": "Smilecare_Gallery-1",
-        "badge": "Facility Tour",
-        "heading": "Clinic Gallery",
-        "subheading": "Take a look inside our state-of-the-art dental facility and cozy clinic atmosphere.",
+        "badge": "Tur Fasilitas Medis",
+        "heading": "Kenyamanan & Kebersihan Berstandar Tinggi",
+        "subheading": "Setiap sudut klinik dirancang higienis, privat, dan menenangkan untuk pengalaman perawatan gigi tanpa rasa cemas.",
         "images": [
           {
-            "title": "Clinic Interior & Reception",
+            "title": "Ruang Tindakan Privat dengan HEPA Filter H14",
+            "category": "Ruang Periksa",
             "imageUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuBtp_sMauRkqP4XLzwX0bVLi5OUUU4Q49XZjetHWp2kYDkINIrCRwLMmhM59R1yRYkkHJ6d3qbIJcQ-kCuhOwUXZOsJ_CnY2UnWGpghkWg8du86NMYKdXoAte6ARVFglQTrN_L1-eY6965nEeINlNVypbM7-wwlZ72Ml3zY59MGrVh9k60REIYeiHgkInzhv53zus_D7k7oXDi6hSPD5AJ-1BA0Erct6fxXyqKc8MWJ_H43sW7vMho0"
           },
           {
-            "title": "Ergonomic Dental Chair",
+            "title": "Dental Unit Ergonomis & 3D Intraoral Scanner",
+            "category": "Teknologi Medis",
             "imageUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuAhiw9gUylOg2zdDRk1tWKIq9p1RsvMa1w1ntk7NjWUkQMZKIpFmMsZKN506yCzgbDlch7gZv4nprrbFTiZg6V1yC1lzssAM56PmI-DKaVisEiW4uyXWbHfkW0BkXRFDEitQ6W0TXRbTJF1yVoYtTVvUJ_x0_x75rs3i-Oa9s37syvfSXCnLDVYoWa_2xmHyd93gw2kkhDHLRWbvP3kfL2pKD2_sY3_gawVc0-zO2bDcb-00d-RS0Cl"
           },
           {
-            "title": "Comfortable Waiting Lounge",
+            "title": "Executive Waiting Lounge & Kids Corner",
+            "category": "Area Tunggu",
             "imageUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuAWHw0GmhMUGtqIskNlwwkH7Lwa_r5A_sFs7Ngs22tXaPMGPYgVKsQdry_HEVeZ0IcqRt4DykOdvCzplBaCa4E16BI0OzvcANlnrkCbsmdMpGoH5AzFY0H9KEg6nvt3-3npqu5G-j9OmMjaas3D3N87LTD-6GjZPFmAnb0p0fiE2gY2uCJNWg9Y23o22IFdB6Z0I8sBQ2cvXnP_6LSghAA3Kqi-Xl4HpKe7A3FUKXTa_h970OibIVlq"
           },
           {
-            "title": "Modern Sterilization Equipment",
+            "title": "Pusat Sterilisasi Autoclave Vakum Kelas B",
+            "category": "Standar Sterilisasi",
             "imageUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuBv-dInx3ZVkNMGvWQwxY6z9k92GmyE9l5-UMF5JFqqLrq5g5qZV2LU3dea6ZDFdZcUcn-T-fnnAmMQvq85JwmhHM7jt3jtFlvyh7encFMjdwT5LAn3bC3xhKULZa4-rHHbeCFzOORXBZZe-fK0veUxYKUwSzUdPvo0OodoJMiM1blncBmdcfJi797KtaGxtfMClXxQssMNOJldGH42lVeeEszMn7lUdPDx-rvn_3Tg_E0qaySdHXW2"
           }
         ]
@@ -217,20 +258,29 @@
       "type": "Smilecare_Faq",
       "props": {
         "id": "Smilecare_Faq-1",
-        "badge": "Got Questions?",
+        "badge": "Pertanyaan Umum",
         "heading": "Frequently Asked Questions",
+        "subheading": "Jawaban lengkap atas pertanyaan yang sering diajukan pasien seputar prosedur, kenyamanan, dan biaya perawatan.",
         "faqs": [
           {
-            "question": "How often should I visit the dentist?",
-            "answer": "We recommend visiting for a routine checkup and cleaning every six months. However, your specific needs may require more frequent visits depending on your oral health and treatment plan."
+            "question": "Apakah tindakan scaling (pembersihan karang) dan tambal gigi terasa ngilu/sakit?",
+            "answer": "Di SmileCare, kami menggunakan teknologi EMS Swiss Piezon Airflow yang mengatur getaran ultrasonik secara presisi dengan air hangat, sehingga meminimalisir rasa ngilu secara drastis. Untuk penambalan dalam, dokter kami memberikan anestesi lokal dengan teknik injeksi ultra-gentle."
           },
           {
-            "question": "Do you accept dental insurance & installment plans?",
-            "answer": "Yes, we accept most major dental insurance plans as well as flexible 0% installment options for orthodontic braces and cosmetic veneers. Contact our team to verify coverage."
+            "question": "Apakah klinik menerima klaim asuransi kesehatan & reimbursement?",
+            "answer": "Ya, kami bekerja sama dengan berbagai jaringan asuransi kesehatan terkemuka (AdMedika, Halodoc, BCA Life, Prudential, Manulife, dll) baik untuk sistem cashless maupun reimbursement lengkap dengan surat keterangan medis dokter."
           },
           {
-            "question": "What should I do in a dental emergency?",
-            "answer": "In case of a dental emergency, such as severe pain, bleeding, or a knocked-out tooth, please reach our emergency hotline immediately via WhatsApp. We reserve daily priority slots for urgent care."
+            "question": "Bagaimana alur konsultasi pemasangan behel atau Invisalign?",
+            "answer": "Proses dimulai dengan konsultasi bersama Dokter Spesialis Ortodonti (Sp.Ort), dilanjutkan foto rontgen panoramik dan 3D Intraoral Scanning. Anda akan melihat simulasi pergerakan gigi 3D sebelum memutuskan paket perawatan yang diinginkan."
+          },
+          {
+            "question": "Apakah tersedia fasilitas cicilan 0% untuk perawatan estetik (Veneer/Behel)?",
+            "answer": "Tentu. Kami menyediakan fasilitas cicilan 0% tenor hingga 12-24 bulan menggunakan kartu kredit (BCA, Mandiri, BNI, CIMB Niaga, dll) maupun mitra pembiayaan kesehatan terpercaya."
+          },
+          {
+            "question": "Bagaimana jika saya mengalami kondisi sakit gigi darurat?",
+            "answer": "Klinik kami menyediakan slot darurat harian khusus (Emergency Dental Slot). Anda dapat langsung menghubungi Hotline WhatsApp klinik untuk mendapatkan penanganan prioritas pada hari yang sama."
           }
         ]
       }
@@ -239,30 +289,37 @@
       "type": "Smilecare_CtaBanner",
       "props": {
         "id": "Smilecare_CtaBanner-1",
-        "heading": "Ready for a Healthier, Brighter Smile?",
-        "description": "Book your consultation today and take the first step towards confident, painless, and perfect oral health.",
-        "ctaLabel": "Book Your Appointment Now",
-        "ctaHref": "#appointment"
+        "badge": "Konsultasi & Pemeriksaan Awal",
+        "heading": "Dapatkan Rencana Perawatan Gigi Terbaik Anda Hari Ini",
+        "description": "Jadwalkan kunjungan Anda tanpa antre. Dapatkan konsultasi dokter spesialis, pemeriksaan digital komprehensif, dan estimasi biaya transparan.",
+        "ctaLabel": "Reservasi Jadwal Sekarang",
+        "ctaHref": "#appointment",
+        "secondaryLabel": "Tanya Customer Care via WhatsApp",
+        "secondaryHref": "https://wa.me/6281234567890"
       }
     },
     {
       "type": "Smilecare_Footer",
       "props": {
         "id": "Smilecare_Footer-1",
-        "brandName": "SmileCare Dental Clinic",
-        "brandDescription": "Providing premium, world-class compassionate dental care and aesthetic smile makeover for the whole family.",
-        "copyrightText": "© 2026 SmileCare Dental Clinic. All rights reserved.",
-        "address": "Jl. Kesehatan Medika No. 123, Jakarta Selatan",
-        "operatingHours": "Senin - Jumat: 08:00 - 20:00 WIB\nSabtu: 09:00 - 16:00 WIB",
+        "brandName": "SmileCare Dental & Aesthetic Center",
+        "brandDescription": "Pusat perawatan gigi spesialis, ortodonti, dan estetika senyum keluarga berstandar rumah sakit modern.",
+        "licenseText": "Izin Operasional Klinik Pratama No. 445/098/SIP-KL/2024 • Terakreditasi Kemenkes RI & PDGI",
+        "copyrightText": "© 2026 SmileCare Dental Clinic. Seluruh hak cipta dilindungi undang-undang.",
+        "address": "Jl. Senopati Raya No. 45, Kebayoran Baru, Jakarta Selatan 12190",
+        "operatingHours": "Senin - Jumat: 08:00 - 20:00 WIB\nSabtu - Minggu: 09:00 - 17:00 WIB",
         "quickLinks": [
-          { "label": "Home", "href": "#home" },
-          { "label": "About Us", "href": "#about" },
-          { "label": "Services", "href": "#services" },
-          { "label": "Our Doctors", "href": "#doctors" },
-          { "label": "Patient FAQ", "href": "#faq" }
+          { "label": "Beranda", "href": "#home" },
+          { "label": "Keunggulan & Teknologi", "href": "#about" },
+          { "label": "Katalog Layanan & Biaya", "href": "#services" },
+          { "label": "Profil Dokter Spesialis", "href": "#doctors" },
+          { "label": "Fasilitas & Tur Klinik", "href": "#gallery" },
+          { "label": "FAQ Pasien", "href": "#faq" }
         ],
-        "whatsappText": "Konsultasi WhatsApp 24/7",
-        "whatsappHref": "https://wa.me/6281234567890"
+        "whatsappText": "WhatsApp Reservasi & Konsultasi",
+        "whatsappHref": "https://wa.me/6281234567890",
+        "phoneText": "(021) 7280-9988",
+        "emailText": "care@smilecaredental.id"
       }
     },
     {
@@ -270,8 +327,8 @@
       "props": {
         "id": "Smilecare_FloatingWhatsApp-1",
         "phoneNumber": "6281234567890",
-        "defaultMessage": "Halo SmileCare Dental Clinic, saya ingin konsultasi dan reservasi jadwal dokter gigi.",
-        "tooltipText": "Chat Dokter Kami"
+        "defaultMessage": "Halo SmileCare Dental Center, saya ingin reservasi jadwal konsultasi / info perawatan gigi.",
+        "tooltipText": "Chat Dokter & Reservasi"
       }
     }
   ]

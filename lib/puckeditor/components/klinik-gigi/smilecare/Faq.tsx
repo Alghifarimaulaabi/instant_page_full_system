@@ -13,53 +13,67 @@ type FaqItem = {
 export type SmilecareFaqProps = {
   badge: string;
   heading: string;
+  subheading: string;
   faqs: FaqItem[];
 };
 
 export const faqComponents: Config["components"] = {
   Smilecare_Faq: {
-    label: "🦷 FAQ Tanya Jawab (SmileCare)",
+    label: "🦷 FAQ Tanya Jawab Pasien (SmileCare)",
     fields: {
       badge: { type: "text", label: "Badge Tag" },
       heading: { type: "text", label: "Judul Utama" },
+      subheading: { type: "textarea", label: "Deskripsi Subheading" },
       faqs: {
         type: "array",
         label: "Daftar Pertanyaan & Jawaban",
         arrayFields: {
-          question: { type: "text", label: "Pertanyaan" },
-          answer: { type: "textarea", label: "Jawaban Lengkap" },
+          question: { type: "text", label: "Pertanyaan Pasien" },
+          answer: { type: "textarea", label: "Jawaban Dokter Lengkap" },
         },
         getItemSummary: (item: FaqItem) => item.question || "FAQ Item",
         defaultItemProps: {
-          question: "Pertanyaan baru seputar perawatan gigi?",
-          answer: "Jawaban penjelasan dokter gigi yang informatif dan menenangkan pasien.",
+          question: "Pertanyaan seputar perawatan gigi di SmileCare?",
+          answer: "Jawaban penjelasan dokter spesialis yang menenangkan dan informatif.",
         },
       },
     },
     defaultProps: {
-      badge: "Got Questions?",
+      badge: "Pertanyaan Umum",
       heading: "Frequently Asked Questions",
+      subheading: "Jawaban lengkap atas pertanyaan yang sering diajukan pasien seputar prosedur, kenyamanan, dan biaya perawatan.",
       faqs: [
         {
-          question: "How often should I visit the dentist?",
+          question: "Apakah tindakan scaling (pembersihan karang) dan tambal gigi terasa ngilu/sakit?",
           answer:
-            "We recommend visiting for a routine checkup and cleaning every six months. However, your specific needs may require more frequent visits depending on your oral health and treatment plan.",
+            "Di SmileCare, kami menggunakan teknologi EMS Swiss Piezon Airflow yang mengatur getaran ultrasonik secara presisi dengan air hangat, sehingga meminimalisir rasa ngilu secara drastis. Untuk penambalan dalam, dokter kami memberikan anestesi lokal dengan teknik injeksi ultra-gentle.",
         },
         {
-          question: "Do you accept dental insurance & installment plans?",
+          question: "Apakah klinik menerima klaim asuransi kesehatan & reimbursement?",
           answer:
-            "Yes, we accept most major dental insurance plans as well as flexible 0% installment options for orthodontic braces and cosmetic veneers. Contact our team to verify coverage.",
+            "Ya, kami bekerja sama dengan berbagai jaringan asuransi kesehatan terkemuka (AdMedika, Halodoc, BCA Life, Prudential, Manulife, dll) baik untuk sistem cashless maupun reimbursement lengkap dengan surat keterangan medis dokter.",
         },
         {
-          question: "What should I do in a dental emergency?",
+          question: "Bagaimana alur konsultasi pemasangan behel atau Invisalign?",
           answer:
-            "In case of a dental emergency, such as severe pain, bleeding, or a knocked-out tooth, please reach our emergency hotline immediately via WhatsApp. We reserve daily priority slots for urgent care.",
+            "Proses dimulai dengan konsultasi bersama Dokter Spesialis Ortodonti (Sp.Ort), dilanjutkan foto rontgen panoramik dan 3D Intraoral Scanning. Anda akan melihat simulasi pergerakan gigi 3D sebelum memutuskan paket perawatan yang diinginkan.",
+        },
+        {
+          question: "Apakah tersedia fasilitas cicilan 0% untuk perawatan estetik (Veneer/Behel)?",
+          answer:
+            "Tentu. Kami menyediakan fasilitas cicilan 0% tenor hingga 12-24 bulan menggunakan kartu kredit (BCA, Mandiri, BNI, CIMB Niaga, dll) maupun mitra pembiayaan kesehatan terpercaya.",
+        },
+        {
+          question: "Bagaimana jika saya mengalami kondisi sakit gigi darurat?",
+          answer:
+            "Klinik kami menyediakan slot darurat harian khusus (Emergency Dental Slot). Anda dapat langsung menghubungi Hotline WhatsApp klinik untuk mendapatkan penanganan prioritas pada hari yang sama.",
         },
       ],
     },
     render: ({
       badge,
       heading,
+      subheading,
       faqs = [],
       puck,
       id,
@@ -69,94 +83,54 @@ export const faqComponents: Config["components"] = {
       return (
         <section
           id="faq"
-          className="py-16 md:py-24"
+          className="py-14 md:py-20"
           style={{
             fontFamily: "'Plus Jakarta Sans', sans-serif",
-            backgroundColor: "var(--sc-bg, #f8f9ff)",
-            paddingTop: "4rem",
-            paddingBottom: "5rem",
+            backgroundColor: "#ffffff",
+            borderBottom: "1px solid var(--sc-border, #e2e8f0)",
           }}
         >
           <div className="max-w-4xl mx-auto px-4 sm:px-6">
-            {/* Heading */}
-            <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16 space-y-3" style={{ textAlign: "center", maxWidth: "42rem", margin: "0 auto 3.5rem auto" }}>
-              <div
-                className="sc-badge inline-flex items-center gap-1.5"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "0.375rem",
-                  backgroundColor: "var(--sc-primary-light, #e5eeff)",
-                  color: "var(--sc-primary, #00685f)",
-                  padding: "0.375rem 1rem",
-                  borderRadius: "9999px",
-                  fontSize: "0.75rem",
-                  fontWeight: 800,
-                  marginBottom: "0.75rem",
-                }}
-              >
-                <HelpCircle className="w-3.5 h-3.5" />
+            {/* Header */}
+            <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14 space-y-2.5">
+              <div className="sc-badge">
+                <HelpCircle className="w-3.5 h-3.5 text-[#00685f]" />
                 <InlineText id={componentId} propName="badge" value={badge} tag="span" />
               </div>
               <h2
-                className="sc-section-title text-2xl sm:text-4xl font-black tracking-tight"
-                style={{ color: "var(--sc-text, #0b1c30)", fontWeight: 900, margin: "0" }}
+                className="sc-section-title text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight"
+                style={{ color: "var(--sc-text, #0f172a)" }}
               >
                 <InlineText id={componentId} propName="heading" value={heading} tag="span" />
               </h2>
+              <p
+                className="sc-section-subtitle text-sm sm:text-base leading-relaxed text-slate-600"
+              >
+                <InlineText
+                  id={componentId}
+                  propName="subheading"
+                  value={subheading}
+                  tag="span"
+                  multiline
+                />
+              </p>
             </div>
 
             {/* Accordion FAQ List */}
-            <div className="space-y-4" style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+            <div className="space-y-3">
               {faqs.map((faq: FaqItem, idx: number) => (
                 <details
                   key={idx}
-                  className="rounded-2xl shadow-xs group transition-all"
-                  style={{
-                    backgroundColor: "var(--sc-card-bg, #ffffff)",
-                    padding: "1.5rem",
-                    borderRadius: "1rem",
-                    border: "1px solid var(--sc-border, rgba(0,104,95,0.12))",
-                  }}
+                  className="rounded-xl border border-slate-200 bg-slate-50/50 p-4 sm:p-5 group transition-all open:bg-white open:shadow-subtle"
                   open={idx === 0}
                 >
-                  <summary
-                    className="font-extrabold text-base sm:text-lg cursor-pointer flex justify-between items-center list-none select-none"
-                    style={{
-                      color: "var(--sc-text, #0b1c30)",
-                      fontWeight: 800,
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "center",
-                    }}
-                  >
-                    <span>{faq.question}</span>
-                    <span
-                      className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 ml-4 transition-transform"
-                      style={{
-                        width: "2rem",
-                        height: "2rem",
-                        borderRadius: "9999px",
-                        backgroundColor: "var(--sc-primary-light, #e5eeff)",
-                        color: "var(--sc-primary, #00685f)",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                      }}
-                    >
+                  <summary className="font-bold text-sm sm:text-base text-slate-900 cursor-pointer flex justify-between items-center list-none select-none">
+                    <span className="pr-4">{faq.question}</span>
+                    <span className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 bg-slate-200/60 text-slate-700 group-open:rotate-180 group-open:bg-[#e6f6f4] group-open:text-[#00685f] transition-transform">
                       <ChevronDown className="w-4 h-4" />
                     </span>
                   </summary>
-                  <p
-                    className="mt-4 text-sm leading-relaxed pt-3 border-t"
-                    style={{
-                      color: "var(--sc-text-variant, #3d4947)",
-                      borderColor: "var(--sc-border, rgba(0,104,95,0.12))",
-                      marginTop: "1rem",
-                      paddingTop: "0.75rem",
-                      lineHeight: 1.6,
-                    }}
-                  >
+                  <p className="mt-3 text-xs sm:text-sm leading-relaxed text-slate-600 pt-3 border-t border-slate-100">
                     {faq.answer}
                   </p>
                 </details>
