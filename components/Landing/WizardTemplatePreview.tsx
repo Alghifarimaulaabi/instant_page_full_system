@@ -3,17 +3,7 @@
 import React from "react";
 import {
   Sparkles,
-  Phone,
-  Calendar,
-  Shield,
-  Heart,
-  Clock,
   CheckCircle2,
-  Play,
-  Award,
-  Stethoscope,
-  ChevronRight,
-  Star,
 } from "lucide-react";
 
 interface WizardTemplatePreviewProps {
@@ -298,10 +288,10 @@ export default function WizardTemplatePreview({
                   isKlinikGigi
                     ? "/assets/themes_thumbs/tema-klinik-gigi-thumbs.jpg"
                     : isVetcareV2
-                    ? "/assets/hero_cat.jpg"
+                    ? "/assets/template_v3_preview.png"
                     : isAnabulV3
-                    ? "/assets/banner_golden.jpg"
-                    : "/assets/home_cat.png"
+                    ? "/assets/template_v2_preview.png"
+                    : "/assets/template_v1_preview.png"
                 }
                 alt="Template Visual"
                 className="w-full h-full object-cover object-top"
@@ -310,39 +300,6 @@ export default function WizardTemplatePreview({
                     "/assets/themes_thumbs/tema-klinik-gigi-thumbs.jpg";
                 }}
               />
-
-              {/* Inset Badge or Video Overlay */}
-              {isVetcareV2 && (
-                <div className="absolute bottom-2.5 right-2.5 z-10 bg-black/80 backdrop-blur-md rounded-xl p-2 border border-white/20 flex items-center gap-2 max-w-[170px]">
-                  <div
-                    className="w-6 h-6 rounded-full flex items-center justify-center text-white shrink-0"
-                    style={{ backgroundColor: primaryColor }}
-                  >
-                    <Play className="w-3 h-3 fill-white ml-0.5" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="text-[9px] font-black text-white truncate">Superior Pet Care</div>
-                    <div className="text-[8px] text-slate-300 truncate">Video Showcase</div>
-                  </div>
-                </div>
-              )}
-
-              {isAnabulV3 && (
-                <div
-                  className="absolute top-2.5 left-2.5 z-10 px-2.5 py-1 rounded-lg text-[9px] font-black text-white shadow-md flex items-center gap-1"
-                  style={{ backgroundColor: primaryColor }}
-                >
-                  <Phone className="w-3 h-3" />
-                  <span>Respon Darurat &lt; 5 Menit</span>
-                </div>
-              )}
-
-              {isPetcareV1 && (
-                <div className="absolute top-2.5 left-2.5 z-10 px-2.5 py-1 rounded-full text-[9px] font-bold bg-black/75 text-white backdrop-blur-md border border-white/20 flex items-center gap-1">
-                  <Star className="w-3 h-3 text-amber-400 fill-amber-400" />
-                  <span>4.9 / 5 (1,200+ Ulasan)</span>
-                </div>
-              )}
             </div>
           </div>
         </div>
