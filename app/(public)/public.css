@@ -1,0 +1,145 @@
+﻿/* =============================================================
+   Public Published Page (/p/<slug> renderer)
+   ============================================================= */
+/* ============================================================
+   Public published page (/p/<slug> renderer)
+   ============================================================ */
+
+body.pub {
+  --brand: #159b8c;
+  background: #ffffff;
+  color: #15201d;
+}
+.pub-page {
+  max-width: 760px;
+  margin-inline: auto;
+  padding: 72px 24px 40px;
+}
+.pub-hero {
+  padding-bottom: 40px;
+  border-bottom: 1px solid #ececec;
+}
+.pub-eyebrow {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: var(--brand);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.pub-hero h1 {
+  margin: 0 0 16px;
+  font-size: clamp(32px, 6vw, 52px);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+.pub-hero > p {
+  margin: 0 0 28px;
+  max-width: 560px;
+  color: #51605b;
+  font-size: 18px;
+}
+.pub-cta {
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #fff;
+  font-weight: 700;
+}
+.pub-offer {
+  padding-block: 40px;
+}
+.pub-offer h2 {
+  margin: 0 0 12px;
+  font-size: clamp(24px, 4vw, 32px);
+  letter-spacing: -0.03em;
+}
+.pub-offer > p {
+  margin: 0 0 22px;
+  max-width: 560px;
+  color: #51605b;
+  font-size: 16px;
+}
+.pub-benefits {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pub-benefits li {
+  position: relative;
+  padding-left: 30px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.pub-benefits li::before {
+  position: absolute;
+  left: 0;
+  top: -1px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  content: "✓";
+}
+.pub-testimonial {
+  margin: 8px 0 0;
+  padding: 22px 24px;
+  border-left: 4px solid var(--brand);
+  background: #f7f9f8;
+  color: #3c4a45;
+  font-size: 17px;
+  font-style: italic;
+}
+.pub-contact {
+  margin-top: 12px;
+  padding-top: 36px;
+  border-top: 1px solid #ececec;
+}
+.pub-contact h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+}
+.pub-contact p {
+  margin: 0 0 8px;
+  color: #51605b;
+}
+.pub-contact a {
+  color: var(--brand);
+  font-weight: 700;
+}
+.pub-footer {
+  padding: 28px 24px 48px;
+  text-align: center;
+}
+.pub-footer a {
+  color: #8a958f;
+  font-size: 13px;
+  font-weight: 600;
+}
+.pub-footer a:hover {
+  color: var(--brand);
+}
+.pub-notfound {
+  max-width: 460px;
+  margin: 120px auto;
+  padding: 0 24px;
+  text-align: center;
+}
+.pub-notfound h1 {
+  margin: 0 0 12px;
+  font-size: 30px;
+  letter-spacing: -0.03em;
+}
+.pub-notfound p {
+  margin: 0 0 24px;
+  color: #51605b;
+}

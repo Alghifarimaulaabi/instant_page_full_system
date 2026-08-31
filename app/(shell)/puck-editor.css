@@ -1,0 +1,382 @@
+﻿/* =============================================================
+   Puck Editor — Mobile Responsive Split Layout
+   ============================================================= */
+/* ============================================================
+   PUCK EDITOR — RESPONSIVE MOBILE SPLIT LAYOUT
+   Top: Canvas Preview | Middle-Bottom: Fields/Blocks/Outline | Bottom: Nav Tabs
+   ============================================================ */
+
+/* Main editor container layout */
+.puck-editor-wrapper {
+  overflow: hidden !important;
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  flex: 1 1 auto !important;
+  background: #f8fafc;
+}
+
+/* Override Puck's hardcoded 100dvh height which ignores our custom header */
+.puck-editor-wrapper [class*="_PuckLayout_"],
+.puck-editor-wrapper [class*="PuckLayout_mr"] {
+  height: 100% !important;
+  max-height: 100% !important;
+}
+
+@media (max-width: 638px) {
+  /* Prevent horizontal bounce on mobile editor */
+  body:has(.puck-editor-wrapper) {
+    overflow-x: hidden;
+  }
+
+  .puck-editor-wrapper {
+    height: 100% !important;
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    position: relative !important;
+  }
+
+  /* Force Puck root and PuckLayout to fill 100% height (NOT 100dvh — ignores custom header) */
+  .puck-editor-wrapper > div {
+    height: 100% !important;
+    width: 100% !important;
+    max-height: 100% !important;
+    overflow: hidden !important;
+  }
+
+  /* Override _PuckLayout_ height from 100dvh to 100% */
+  .puck-editor-wrapper [class*="_PuckLayout_"],
+  .puck-editor-wrapper [class*="PuckLayout_"] {
+    height: 100% !important;
+    max-height: 100% !important;
+    width: 100% !important;
+    overflow: hidden !important;
+  }
+
+  /* Hide redundant internal header in Puck on mobile */
+  .puck-editor-wrapper [class*="_Header_"],
+  .puck-editor-wrapper [class*="PuckHeader"] {
+    display: none !important;
+  }
+
+  /* Mobile Grid Layout: Top Canvas -> Middle Panel -> Bottom Nav */
+  .puck-editor-wrapper [class*="PuckLayout-inner_"] {
+    display: grid !important;
+    grid-template-areas:
+      "header"
+      "editor"
+      "left"
+      "right"
+      "sidenav" !important;
+    grid-template-columns: 100% !important;
+    grid-template-rows: 0 1fr 0px 0px calc(52px + env(safe-area-inset-bottom, 0px)) !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    width: 100% !important;
+    overflow: hidden !important;
+    transition: grid-template-rows 0.22s cubic-bezier(0.32, 0.72, 0, 1) !important;
+  }
+
+  /* When Left Sidebar (Blocks / Outline) is active on mobile -> 45vh */
+  .puck-editor-wrapper [class*="PuckLayout--leftSideBarVisible_"] [class*="PuckLayout-inner_"] {
+    grid-template-rows: 0 1fr 45vh 0px calc(52px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  /* When Left Sidebar is expanded -> 70vh */
+  .puck-editor-wrapper [class*="PuckLayout--leftSideBarVisible_"][class*="PuckLayout--isExpanded_"] [class*="PuckLayout-inner_"] {
+    grid-template-rows: 0 1fr 70vh 0px calc(52px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  /* When Right Sidebar (Fields / Edit panel) is active on mobile -> 45vh */
+  .puck-editor-wrapper [class*="PuckLayout--rightSideBarVisible_"] [class*="PuckLayout-inner_"] {
+    grid-template-rows: 0 1fr 0px 45vh calc(52px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  /* When Right Sidebar is expanded -> 70vh */
+  .puck-editor-wrapper [class*="PuckLayout--rightSideBarVisible_"][class*="PuckLayout--isExpanded_"] [class*="PuckLayout-inner_"] {
+    grid-template-rows: 0 1fr 0px 70vh calc(52px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  /* Canvas viewport area */
+  .puck-editor-wrapper [class*="_PuckCanvas_"] {
+    grid-area: editor !important;
+    width: 100% !important;
+    height: 100% !important;
+    overflow: auto !important;
+    background: #f1f5f9 !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    position: relative !important;
+  }
+
+  /* Viewport Controls Bar: force normal inline toolbar mode (never floating/collapsed button) */
+  .puck-editor-wrapper [class*="_PuckCanvas-controls_"] {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    padding: 6px 8px !important;
+    background: #ffffff !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    width: 100% !important;
+    min-height: 42px !important;
+    flex-shrink: 0 !important;
+    z-index: 10 !important;
+    position: relative !important;
+  }
+
+  .puck-editor-wrapper [class*="_ViewportControls_"] {
+    position: static !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+    border: none !important;
+  }
+
+  .puck-editor-wrapper [class*="_ViewportControls-toggleButton_"] {
+    display: none !important;
+  }
+
+  .puck-editor-wrapper [class*="_ViewportControls-actions_"],
+  .puck-editor-wrapper [class*="_ViewportControls-actionsInner_"] {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transform: none !important;
+    position: static !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    gap: 4px !important;
+    overflow: visible !important;
+    width: auto !important;
+  }
+
+  .puck-editor-wrapper [class*="_ViewportControls-zoom_"] {
+    display: flex !important;
+    align-items: center !important;
+  }
+
+  .puck-editor-wrapper [class*="_ViewportControls-zoomSelect_"] {
+    display: block !important;
+  }
+
+  .puck-editor-wrapper [class*="_ViewportButton_"],
+  .puck-editor-wrapper [class*="_ViewportButton-inner_"] {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 32px !important;
+    height: 32px !important;
+  }
+
+  /* Canvas preview frame */
+  .puck-editor-wrapper [class*="_PuckCanvas-inner_"] {
+    flex: 1 1 auto !important;
+    height: 100% !important;
+    width: 100% !important;
+    overflow: auto !important;
+    display: flex !important;
+    justify-content: center !important;
+  }
+
+  /* Enable fluid touch pan on iframe */
+  .puck-editor-wrapper iframe {
+    touch-action: pan-y !important;
+    pointer-events: auto !important;
+  }
+
+  /* By default on mobile, sidebars MUST strictly collapse to 0 height and be hidden */
+  .puck-editor-wrapper [class*="_Sidebar_"] {
+    display: none !important;
+    height: 0 !important;
+    max-height: 0 !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    border: none !important;
+    box-shadow: none !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* Left Sidebar (Blocks / Outline) in bottom-to-middle panel when active */
+  .puck-editor-wrapper [class*="PuckLayout--leftSideBarVisible_"] [class*="_Sidebar--left_"] {
+    grid-area: left !important;
+    display: flex !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    min-height: 0 !important;
+    background: #ffffff !important;
+    border-top: 1px solid #cbd5e1 !important;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08) !important;
+    overflow-y: auto !important;
+    z-index: 20 !important;
+  }
+
+  /* Right Sidebar (Fields / Edit panel) in bottom-to-middle panel when active */
+  .puck-editor-wrapper [class*="PuckLayout--rightSideBarVisible_"] [class*="_Sidebar--right_"] {
+    grid-area: right !important;
+    display: flex !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    min-height: 0 !important;
+    background: #ffffff !important;
+    border-top: 1px solid #cbd5e1 !important;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08) !important;
+    overflow-y: auto !important;
+    z-index: 20 !important;
+  }
+
+  /* Puck Mobile Bottom Navigation Bar (`_Nav`) */
+  .puck-editor-wrapper [class*="_PuckLayout-nav_"],
+  .puck-editor-wrapper [class*="PuckLayout-nav_"],
+  .puck-editor-wrapper [class*="_Nav_"] {
+    grid-area: sidenav !important;
+    width: 100% !important;
+    min-height: 52px !important;
+    height: auto !important;
+    max-height: none !important;
+    background: #ffffff !important;
+    border-top: 1px solid #e2e8f0 !important;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05) !important;
+    z-index: 30 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    overflow: visible !important;
+    flex-shrink: 0 !important;
+    /* Safe area for notched devices (iOS / Android) */
+    padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+  }
+
+  .puck-editor-wrapper [class*="_Nav-list_"] {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-around !important;
+    align-items: center !important;
+    width: 100% !important;
+    flex: 1 1 auto !important;
+    min-height: 52px !important;
+    margin: 0 !important;
+    padding: 0 4px !important;
+    list-style: none !important;
+  }
+
+  .puck-editor-wrapper [class*="_NavItem_"] {
+    flex: 1 !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    height: 100% !important;
+  }
+
+  .puck-editor-wrapper [class*="_NavItem-link_"] {
+    width: 100% !important;
+    max-width: 80px !important;
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 2px !important;
+    padding: 4px 2px !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    color: #64748b !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 8px !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+    transition: all 0.15s ease !important;
+    -webkit-tap-highlight-color: transparent !important;
+  }
+
+  .puck-editor-wrapper [class*="_NavItem-link_"]:hover {
+    color: #0f172a !important;
+    background: #f8fafc !important;
+  }
+
+  .puck-editor-wrapper [class*="_NavItem--active_"] [class*="_NavItem-link_"] {
+    color: #0284c7 !important;
+    background: #f0f9ff !important;
+    font-weight: 700 !important;
+  }
+
+  .puck-editor-wrapper [class*="_NavItem-linkIcon_"] {
+    width: 20px !important;
+    height: 20px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .puck-editor-wrapper [class*="_NavItem-linkIcon_"] svg {
+    width: 18px !important;
+    height: 18px !important;
+  }
+
+  /* Mobile actions in Nav (expand/collapse toggle) */
+  .puck-editor-wrapper [class*="_Nav-mobileActions_"] {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 8px !important;
+    border-left: 1px solid #e2e8f0 !important;
+    height: 32px !important;
+  }
+}
+
+/* Header fixes for small mobile viewports */
+@media (max-width: 640px) {
+  header.relative {
+    overflow: visible;
+    flex-wrap: nowrap;
+  }
+
+  @media (max-width: 360px) {
+    header input[type="text"] {
+      max-width: 85px !important;
+    }
+  }
+
+  .bg-amber-50\/90 > div:first-child > p {
+    white-space: normal !important;
+    overflow: visible !important;
+  }
+}
+
+/* Modal mobile safe height */
+@media (max-width: 640px) {
+  [role="dialog"] {
+    max-height: 92dvh !important;
+    overflow-y: auto !important;
+    display: flex;
+    flex-direction: column;
+  }
+
+  [role="dialog"] > div:not(:first-child):not(:last-child) {
+    overflow-y: auto;
+    flex: 1;
+  }
+}
+
+/* Touch targets */
+@media (max-width: 640px) {
+  .puck-editor-wrapper button,
+  header button,
+  header a {
+    min-height: 34px;
+    min-width: 34px;
+  }
+}
+

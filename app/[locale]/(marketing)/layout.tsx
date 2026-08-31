@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import { MarketingNavbar } from "@/components/marketing/MarketingNavbar";
 import { MarketingFooter } from "@/components/marketing/MarketingFooter";
 import { routing } from "@/i18n/routing";
+import "./marketing.css";
+import "./flow.css";
 
 const baseUrl = process.env.NEXT_PUBLIC_APP_URL || process.env.AUTH_URL || "https://instan.page";
 

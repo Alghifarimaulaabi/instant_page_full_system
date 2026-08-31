@@ -4,6 +4,9 @@ import React from "react";
 import {
   Sparkles,
   CheckCircle2,
+  Star,
+  Play,
+  Phone,
 } from "lucide-react";
 
 interface WizardTemplatePreviewProps {
@@ -320,7 +323,6 @@ export default function WizardTemplatePreview({
                     "/assets/themes_thumbs/tema-klinik-gigi-thumbs.jpg";
                 }}
               />
-<<<<<<< HEAD
 
               {/* Inset Badge or Video Overlay */}
               {isSmilecareV2 && (
@@ -360,8 +362,7 @@ export default function WizardTemplatePreview({
                   <span>4.9 / 5 (1,200+ Ulasan)</span>
                 </div>
               )}
-=======
->>>>>>> 4d2750c707caae78c663f95b411492ad08f11277
+
             </div>
           </div>
         </div>

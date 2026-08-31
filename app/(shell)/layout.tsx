@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { DashboardIntlProvider, LocaleType } from "@/components/providers/DashboardIntlProvider";
+import "./dashboard.css";
+import "./editor.css";
+import "./puck-editor.css";
 
 export const metadata: Metadata = { title: "Instan[page]" };
 
