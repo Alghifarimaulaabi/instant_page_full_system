@@ -698,8 +698,8 @@ export default function SettingsSection({
         onClose={() => !deleteLoading && setShowDeleteModal(false)}
         maxWidth="md"
         title={
-          <span className="flex items-center gap-2 text-rose-600 dark:text-rose-400 font-extrabold text-base">
-            <AlertTriangle className="w-5 h-5 text-rose-600 shrink-0" />
+          <span className="flex items-center gap-2 text-rose-700 dark:text-rose-400 font-black text-base">
+            <AlertTriangle className="w-5 h-5 text-rose-700 dark:text-rose-400 shrink-0" />
             {t("deleteConfirmTitle")}
           </span>
         }
@@ -709,7 +709,7 @@ export default function SettingsSection({
               type="button"
               disabled={deleteLoading}
               onClick={() => setShowDeleteModal(false)}
-              className="px-4 py-2 border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] hover:bg-[var(--surface-soft)] text-xs font-bold rounded-xl transition-all cursor-pointer disabled:opacity-50"
+              className="px-4 py-2 border border-slate-300 dark:border-[var(--line)] bg-slate-100 hover:bg-slate-200 dark:bg-[var(--surface)] dark:hover:bg-[var(--surface-soft)] text-slate-800 dark:text-[var(--ink)] text-xs font-bold rounded-xl transition-all cursor-pointer disabled:opacity-50"
             >
               {t("cancel")}
             </button>
@@ -735,14 +735,14 @@ export default function SettingsSection({
         }
       >
         <div className="space-y-4">
-          <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-900 dark:text-rose-200 text-xs leading-relaxed space-y-2">
-            <p className="font-extrabold text-sm text-rose-700 dark:text-rose-300 flex items-center gap-1.5">
-              <AlertTriangle className="w-4 h-4 shrink-0" /> PERINGATAN PERMANEN
+          <div className="p-4 rounded-2xl bg-rose-50/90 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/50 text-slate-800 dark:text-rose-100 text-xs leading-relaxed space-y-2.5 shadow-xs">
+            <p className="font-black text-sm text-rose-800 dark:text-rose-300 flex items-center gap-1.5">
+              <AlertTriangle className="w-4 h-4 text-rose-700 dark:text-rose-400 shrink-0" /> PERINGATAN PERMANEN
             </p>
-            <p>
+            <p className="font-semibold text-slate-900 dark:text-rose-100">
               Apakah Anda yakin ingin menghapus akun Anda? Seluruh data yang terkait akan langsung dihapus selamanya:
             </p>
-            <ul className="list-disc list-inside space-y-1 pl-1 font-medium">
+            <ul className="list-disc list-inside space-y-1.5 pl-1 font-semibold text-slate-800 dark:text-rose-200">
               <li>Semua Landing Page &amp; domain yang Anda buat</li>
               <li>Seluruh daftar kontak prospek / formulir leads</li>
               <li>File media, gambar, dan aset yang telah diunggah</li>
@@ -750,7 +750,7 @@ export default function SettingsSection({
             </ul>
           </div>
 
-          <p className="text-xs text-[var(--muted)] font-medium">
+          <p className="text-xs text-slate-700 dark:text-slate-300 font-medium leading-relaxed">
             {hasPassword
               ? "Setelah Anda mengonfirmasi, akun akan langsung dihapus dan Anda akan dialihkan ke halaman login."
               : "Akun login Google Anda akan diputus dan seluruh data dihapus secara permanen."}

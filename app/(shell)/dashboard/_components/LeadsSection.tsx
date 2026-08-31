@@ -205,15 +205,15 @@ export default function LeadsSection({
           description={`Apakah Anda yakin ingin menghapus data prospek dari "${leadToDelete.name || leadToDelete.phone || "Anonim"}"?`}
         >
           <div className="space-y-4 text-xs">
-            <div className="p-3 bg-rose-500/10 border border-rose-500/20 rounded-xl text-rose-600 dark:text-rose-400 font-semibold flex items-center gap-2">
-              <AlertTriangle className="w-4 h-4 shrink-0" />
+            <div className="p-3.5 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/50 rounded-xl text-rose-800 dark:text-rose-300 font-semibold flex items-center gap-2">
+              <AlertTriangle className="w-4 h-4 text-rose-700 dark:text-rose-400 shrink-0" />
               <span>Data kontak dan pesan prospek ini akan dihapus secara permanen dari database.</span>
             </div>
             <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[var(--line)] w-full">
               <button
                 type="button"
                 onClick={() => setLeadToDelete(null)}
-                className="px-4 py-2 border border-[var(--line)] text-[var(--muted)] hover:text-[var(--ink)] bg-[var(--surface)] hover:bg-[var(--surface-soft)] rounded-xl font-semibold transition cursor-pointer"
+                className="px-4 py-2 border border-slate-300 dark:border-[var(--line)] text-slate-800 dark:text-[var(--ink)] bg-slate-100 hover:bg-slate-200 dark:bg-[var(--surface)] dark:hover:bg-[var(--surface-soft)] rounded-xl font-bold transition cursor-pointer"
               >
                 {t("cancel", { fallback: "Batal" })}
               </button>

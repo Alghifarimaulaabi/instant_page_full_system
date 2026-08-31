@@ -37,6 +37,18 @@ export interface TemplateItem {
 
 const TEMPLATES: TemplateItem[] = [
   {
+    id: "smilecare",
+    name: "SmileCare Dental Premium",
+    category: "Klinik",
+    badge: "Klinik Gigi Modern",
+    desc: "Desain modern bento grid dengan showcase spesialis, testimoni pasien bintang 5, & booking instan.",
+    imageSrc:
+      "https://lh3.googleusercontent.com/aida-public/AB6AXuAOuOD0JANJfiw44yHqG-j4NH1NmLYSJ5ha35lOGl99_JodgNwbusxKzEED5dDM9lRrBUQsG9W3LHAB-XyxDdD8DJoEGyrZbfesLI8JqCNBAvFIRtGToJIfe8vupb0XA5bYYDOFqd0cXJS42m-Gbyp3trRKLMWr-A6-suShRekGkE7XsHa3pLsLGDXMcMQedVzj_QDAww9ugD2oOVrZYhQkVQcw_kSLG5E-XbyrlrXseA-5jSKuSXbn",
+    icon: <Sparkles className="w-4 h-4 text-teal-500" />,
+    features: ["Bento Grid Keunggulan", "Showcase Spesialis", "Galeri & Testimoni"],
+    available: true,
+  },
+  {
     id: "classic",
     name: "Classic Clinic (Klinik Gigi & Umum)",
     category: "Klinik",
@@ -264,11 +276,15 @@ export default function TemplatesSection({ onUseTemplate }: TemplatesSectionProp
                 <button
                   type="button"
                   onClick={() => setPreviewTemplate(tpl)}
-                  className={`px-3.5 py-2 bg-white text-slate-900 hover:bg-slate-100 font-bold text-xs rounded-xl shadow-lg transition flex items-center gap-1.5 cursor-pointer active:scale-95 ${
+                  className={`px-3.5 py-2 bg-white !text-slate-950 dark:!text-slate-950 hover:bg-slate-100 font-bold text-xs rounded-xl shadow-lg transition flex items-center gap-1.5 cursor-pointer active:scale-95 ${
                     !tpl.available ? "w-4/5 justify-center py-2.5" : ""
                   }`}
+                  style={{ color: "#090d16" }}
                 >
-                  <Eye className="w-3.5 h-3.5 text-slate-900" /> {tpl.available ? t("preview") : t("viewPreview")}
+                  <Eye className="w-3.5 h-3.5 !text-slate-950 dark:!text-slate-950 shrink-0" style={{ color: "#090d16" }} />
+                  <span className="!text-slate-950 dark:!text-slate-950 font-bold" style={{ color: "#090d16" }}>
+                    {tpl.available ? t("preview") : t("viewPreview")}
+                  </span>
                 </button>
                 {tpl.available && (
                   <button

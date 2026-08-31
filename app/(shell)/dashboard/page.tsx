@@ -147,6 +147,9 @@ function DashboardPageInner() {
             if (templateId === "classic") {
               siteActions.setNewBusinessType("klinik-gigi");
               siteActions.setNewLayout("classic");
+            } else if (templateId === "smilecare") {
+              siteActions.setNewBusinessType("klinik-gigi");
+              siteActions.setNewLayout("smilecare");
             } else if (templateId === "petcare") {
               siteActions.setNewBusinessType("klinik-hewan");
               siteActions.setNewLayout("petcare");

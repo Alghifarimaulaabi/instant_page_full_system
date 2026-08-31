@@ -39,15 +39,20 @@ export default function WizardTemplatePreview({
   // - "v1" & "klinik-hewan" -> Petcare Modern
   // - "v2" & "klinik-hewan" -> Vetcare Pro
   // - "v3" & "klinik-hewan" -> Anabul Clinic & Hospital
-  // - "klinik-gigi" -> Klinik Gigi & Dental Care
+  // - "v1" & "klinik-gigi" -> Klinik Gigi Promo
+  // - "v2" & "klinik-gigi" -> SmileCare Dental Premium
   const isKlinikGigi = businessType === "klinik-gigi";
+  const isSmilecareV2 = isKlinikGigi && templateVersionId === "v2";
+  const isKlinikGigiV1 = isKlinikGigi && !isSmilecareV2;
   const isVetcareV2 = businessType === "klinik-hewan" && templateVersionId === "v2";
   const isAnabulV3 = businessType === "klinik-hewan" && templateVersionId === "v3";
   const isPetcareV1 = !isKlinikGigi && !isVetcareV2 && !isAnabulV3;
 
   const displayTitle =
     siteTitle?.trim() ||
-    (isKlinikGigi
+    (isSmilecareV2
+      ? "SmileCare Dental Clinic"
+      : isKlinikGigi
       ? "Klinik Gigi Sehat"
       : isVetcareV2
       ? "VetCare Specialist Clinic"
@@ -180,7 +185,8 @@ export default function WizardTemplatePreview({
                 }}
               >
                 <Sparkles className="w-3 h-3" />
-                {isKlinikGigi && "★ Klinik Gigi Terpercaya & Higienis"}
+                {isSmilecareV2 && "★ Premium Dental Care & Aesthetics"}
+                {isKlinikGigiV1 && "★ Klinik Gigi Terpercaya & Higienis"}
                 {isVetcareV2 && "★ [ About Us ] Premium Pet Health & Surgery"}
                 {isAnabulV3 && "★ Unit Gawat Darurat & Rawat Inap 24 Jam"}
                 {isPetcareV1 && "★ Succesfully treating your friends since 2001"}
@@ -189,7 +195,13 @@ export default function WizardTemplatePreview({
 
             {/* Main Headline */}
             <h3 className="text-lg sm:text-2xl md:text-3xl font-black leading-tight text-slate-900">
-              {isKlinikGigi && (
+              {isSmilecareV2 && (
+                <>
+                  Your Smile,{" "}
+                  <span style={{ color: primaryColor }}>Our Priority</span>
+                </>
+              )}
+              {isKlinikGigiV1 && (
                 <>
                   Senyum Sehat,{" "}
                   <span style={{ color: primaryColor }}>Hidup Bahagia</span>
@@ -217,7 +229,9 @@ export default function WizardTemplatePreview({
 
             {/* Subtitle Description */}
             <p className="text-[11px] sm:text-xs text-slate-600 leading-relaxed max-w-md mx-auto">
-              {isKlinikGigi &&
+              {isSmilecareV2 &&
+                "Experience stress-free, world-class dental care with board-certified dentists, modern technology, and friendly service."}
+              {isKlinikGigiV1 &&
                 "Kami memberikan perawatan gigi terbaik dengan teknologi modern, behel ortodonti, scaling, dan dokter gigi ramah."}
               {isVetcareV2 &&
                 "We make consult a fun, loving, and stress-free experience both human & animal with state-of-the-art diagnostics."}
@@ -238,7 +252,9 @@ export default function WizardTemplatePreview({
                 className="px-4 py-2 rounded-xl text-xs font-bold text-white shadow-md transition transform active:scale-95"
                 style={{ backgroundColor: primaryColor }}
               >
-                {isKlinikGigi
+                {isSmilecareV2
+                  ? "Book Appointment"
+                  : isKlinikGigi
                   ? "Buat Janji Sekarang"
                   : isAnabulV3
                   ? "Hubungi Hotline WA"
@@ -251,7 +267,9 @@ export default function WizardTemplatePreview({
                 type="button"
                 className="px-3.5 py-2 rounded-xl text-xs font-bold border border-black/15 bg-white/80 text-slate-800 shadow-xs"
               >
-                {isKlinikGigi
+                {isSmilecareV2
+                  ? "Our Services"
+                  : isKlinikGigi
                   ? "Lihat Layanan"
                   : isAnabulV3
                   ? "Paket Rawat Inap"
@@ -295,7 +313,9 @@ export default function WizardTemplatePreview({
             <div className="relative rounded-2xl overflow-hidden shadow-lg border border-black/10 aspect-16/10 bg-slate-950">
               <img
                 src={
-                  isKlinikGigi
+                  isSmilecareV2
+                    ? "https://lh3.googleusercontent.com/aida-public/AB6AXuAOuOD0JANJfiw44yHqG-j4NH1NmLYSJ5ha35lOGl99_JodgNwbusxKzEED5dDM9lRrBUQsG9W3LHAB-XyxDdD8DJoEGyrZbfesLI8JqCNBAvFIRtGToJIfe8vupb0XA5bYYDOFqd0cXJS42m-Gbyp3trRKLMWr-A6-suShRekGkE7XsHa3pLsLGDXMcMQedVzj_QDAww9ugD2oOVrZYhQkVQcw_kSLG5E-XbyrlrXseA-5jSKuSXbn"
+                    : isKlinikGigi
                     ? "/assets/themes_thumbs/tema-klinik-gigi-thumbs.jpg"
                     : isVetcareV2
                     ? "/assets/hero_cat.jpg"
@@ -312,6 +332,12 @@ export default function WizardTemplatePreview({
               />
 
               {/* Inset Badge or Video Overlay */}
+              {isSmilecareV2 && (
+                <div className="absolute bottom-2.5 left-2.5 z-10 px-2.5 py-1 rounded-lg text-[9px] font-extrabold bg-white/95 text-slate-900 shadow-md flex items-center gap-1">
+                  <Star className="w-3 h-3 text-amber-400 fill-amber-400" />
+                  <span>4.9 / 5 (1,000+ Ulasan)</span>
+                </div>
+              )}
               {isVetcareV2 && (
                 <div className="absolute bottom-2.5 right-2.5 z-10 bg-black/80 backdrop-blur-md rounded-xl p-2 border border-white/20 flex items-center gap-2 max-w-[170px]">
                   <div
@@ -446,8 +472,29 @@ export default function WizardTemplatePreview({
             </div>
           )}
 
-          {/* KLINIK GIGI: DENTAL SERVICES */}
-          {isKlinikGigi && (
+          {/* KLINIK GIGI: DENTAL SERVICES & BENTO PREVIEW */}
+          {isSmilecareV2 && (
+            <div className="space-y-3">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                {[
+                  { icon: "👨‍⚕️", label: "Experienced Dentists" },
+                  { icon: "⚡", label: "Modern Diagnostics" },
+                  { icon: "🛡️", label: "Safe Sterilization" },
+                  { icon: "✨", label: "Veneers & Whitening" },
+                ].map((item) => (
+                  <div
+                    key={item.label}
+                    className="p-2 rounded-xl border border-black/10 bg-white/80 flex items-center gap-2 shadow-2xs"
+                  >
+                    <span className="text-sm">{item.icon}</span>
+                    <span className="text-[10px] font-bold text-slate-800">{item.label}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {isKlinikGigiV1 && (
             <div className="space-y-3">
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 {[

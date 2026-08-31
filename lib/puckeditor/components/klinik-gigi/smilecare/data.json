@@ -1,0 +1,278 @@
+{
+  "root": {
+    "props": {
+      "title": "SmileCare Dental Clinic - Premium Dental Services"
+    }
+  },
+  "content": [
+    {
+      "type": "Smilecare_Navbar",
+      "props": {
+        "id": "Smilecare_Navbar-1",
+        "logoText": "SmileCare Dental Clinic",
+        "navLinks": [
+          { "label": "Home", "href": "#home" },
+          { "label": "About", "href": "#about" },
+          { "label": "Services", "href": "#services" },
+          { "label": "Doctors", "href": "#doctors" },
+          { "label": "Gallery", "href": "#gallery" },
+          { "label": "FAQ", "href": "#faq" }
+        ],
+        "ctaLabel": "Book Appointment",
+        "ctaHref": "#appointment"
+      }
+    },
+    {
+      "type": "Smilecare_Hero",
+      "props": {
+        "id": "Smilecare_Hero-1",
+        "badge": "Premium Dental Care",
+        "heading": "Your Smile,",
+        "headingHighlight": "Our Priority",
+        "subtitle": "Experience stress-free, world-class dental care in a warm and welcoming environment. We combine advanced technology with compassionate service.",
+        "primaryCtaLabel": "Book Appointment",
+        "primaryCtaHref": "#appointment",
+        "secondaryCtaLabel": "Our Services",
+        "secondaryCtaHref": "#services",
+        "stat1Number": "5000+",
+        "stat1Label": "Happy Patients",
+        "stat2Number": "15+ Years",
+        "stat2Label": "Experience",
+        "imageUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuAOuOD0JANJfiw44yHqG-j4NH1NmLYSJ5ha35lOGl99_JodgNwbusxKzEED5dDM9lRrBUQsG9W3LHAB-XyxDdD8DJoEGyrZbfesLI8JqCNBAvFIRtGToJIfe8vupb0XA5bYYDOFqd0cXJS42m-Gbyp3trRKLMWr-A6-suShRekGkE7XsHa3pLsLGDXMcMQedVzj_QDAww9ugD2oOVrZYhQkVQcw_kSLG5E-XbyrlrXseA-5jSKuSXbn",
+        "imageAlt": "SmileCare Friendly Dental Room",
+        "ratingTitle": "Top Rated Clinic",
+        "ratingSubtitle": "4.9/5 from 1000+ reviews"
+      }
+    },
+    {
+      "type": "Smilecare_WhyUs",
+      "props": {
+        "id": "Smilecare_WhyUs-1",
+        "badge": "Why Choose SmileCare",
+        "heading": "Why Choose SmileCare?",
+        "subheading": "We redefine the dental experience, focusing on your comfort, safety, and long-term oral health.",
+        "card1Title": "Experienced Dentists",
+        "card1Desc": "Our team comprises board-certified specialists dedicated to continuous learning and providing the highest standard of care.",
+        "card2Title": "Modern Technology",
+        "card2Desc": "State-of-the-art equipment for precise diagnostics and painless treatments.",
+        "card3Title": "Comfortable Clinic",
+        "card3Desc": "A relaxing spa-like environment designed to reduce dental anxiety.",
+        "card4Title": "Safe Sterilization",
+        "card4Desc": "We adhere strictly to international sterilization protocols to ensure a 100% safe and hygienic environment for every procedure."
+      }
+    },
+    {
+      "type": "Smilecare_Services",
+      "props": {
+        "id": "Smilecare_Services-1",
+        "badge": "Our Treatments",
+        "heading": "Our Premium Services",
+        "subheading": "Comprehensive dental care tailored to your specific needs and comfort.",
+        "services": [
+          {
+            "title": "Scaling & Cleaning",
+            "description": "Professional removal of plaque and tartar for healthier gums and fresher breath.",
+            "linkLabel": "Learn more →",
+            "linkHref": "#appointment",
+            "badge": "Rutin"
+          },
+          {
+            "title": "Dental Filling",
+            "description": "Tooth-colored composite fillings to restore decayed teeth invisibly and strongly.",
+            "linkLabel": "Learn more →",
+            "linkHref": "#appointment",
+            "badge": "Restorasi"
+          },
+          {
+            "title": "Teeth Whitening",
+            "description": "Advanced laser & bleaching techniques for an instantly brighter white smile.",
+            "linkLabel": "Learn more →",
+            "linkHref": "#appointment",
+            "badge": "Estetik"
+          },
+          {
+            "title": "Veneers Porcelain",
+            "description": "Custom-made shells to cover imperfections and create a symmetrical smile.",
+            "linkLabel": "Learn more →",
+            "linkHref": "#appointment",
+            "badge": "Premium"
+          },
+          {
+            "title": "Braces & Aligners",
+            "description": "Traditional braces and modern clear aligners for perfect orthodontic alignment.",
+            "linkLabel": "Learn more →",
+            "linkHref": "#appointment",
+            "badge": "Ortodonti"
+          },
+          {
+            "title": "Dental Checkup & X-Ray",
+            "description": "Comprehensive oral examinations, panoramic digital X-rays, and consultation.",
+            "linkLabel": "Learn more →",
+            "linkHref": "#appointment",
+            "badge": "Diagnostik"
+          },
+          {
+            "title": "Children's Dentistry",
+            "description": "Gentle, fun, and educational dental care for your little ones to build healthy habits early.",
+            "linkLabel": "Learn more →",
+            "linkHref": "#appointment",
+            "badge": "Pediatrik",
+            "isWide": true
+          }
+        ]
+      }
+    },
+    {
+      "type": "Smilecare_Doctors",
+      "props": {
+        "id": "Smilecare_Doctors-1",
+        "badge": "Medical Team",
+        "heading": "Meet Our Experts",
+        "subheading": "Highly qualified specialists dedicated to crafting your healthiest, brightest smile.",
+        "doctors": [
+          {
+            "name": "Dr. Sarah Johnson, DDS",
+            "role": "Lead Orthodontist (Spesialis Behel)",
+            "experience": "12+ Years Experience",
+            "imageUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuAn3NKZy1IF45wikkBtHy1STdwZtVrbHr42j_Ys5hhF10z0lcpF7w_cjtXDFMjqFpv8XxSEh1WZHFwv138W2eLbqDQA10EVMH-PJYy-vb1X8NOrfBI4r_PK6CRCtqOBaYoaTVZRJVww0jvm_Wl1IqkX45oujY0tgCQ8PvJ9bPw1UVrMf7u1A4raWID24pU7cE9tLTlj3BAEvXJ-2E9_V4pqIFMs9uibF1nOxKDErcoXXjExZcKtZP79",
+            "badge": "Lead Specialist"
+          },
+          {
+            "name": "Dr. Michael Chen, DMD",
+            "role": "Cosmetic & Veneer Dentist",
+            "experience": "10+ Years Experience",
+            "imageUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuC-MCR6IE2ZyhKfPYxxeHKyQ2DEAsTx5ugKhQQObcH4c7GXoFtMNGy9754W-0SuUNgPr88E0E_g5hwqeARN-VCDlXoFHTACiVesfAWUZ26HvKLEHe0yRN6ExIocf8DOE2_9vD1Ty3O2Xrroc9vPnVCtjlWMx4oAUzW5Ux7HPAzRSuCztTf1dmUWw-LZYy2r-rjeDEXe04CDY5R6_asjltVw2RgUQol04QFdzOqaPu-8hqlg9za7ITtP",
+            "badge": "Aesthetic Pro"
+          },
+          {
+            "name": "Dr. Emily Davis, DDS",
+            "role": "Pediatric Dentist (Gigi Anak)",
+            "experience": "8+ Years Experience",
+            "imageUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuB6A2y33fO_36xXlLeoQqKoVmjC9KGJMc4S0Sv6ZgPaQ8wolD_alA9G3Z_gb9swtaN72iATGT0FnajQ2PUyy_4byIfI6vebfv4LERInYKeWFj6WcEF-lp5YTHQ1yGY2V8MDGgBv8jfr3JE0lIu4_BbJ5-lG6Gbgcgq7LtA6sxek66_PUAG4QQS6eEiF-hjng4tnVuQJu2nEVYTOe-D2YsMPWX8Pn24bX6BN2FLl7BsODH58nbDTZT8y",
+            "badge": "Child Friendly"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Smilecare_Testimonials",
+      "props": {
+        "id": "Smilecare_Testimonials-1",
+        "badge": "Real Reviews",
+        "heading": "Patient Stories",
+        "subheading": "Don't just take our word for it. Hear what our happy patients have to say.",
+        "testimonials": [
+          {
+            "name": "Jessica M.",
+            "role": "Invisalign Patient",
+            "quote": "The best dental experience I've ever had. Dr. Sarah was incredibly gentle and explained everything perfectly. Highly recommend SmileCare!",
+            "avatarUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuAdXNP2Af_161xEGplThSNoIsOHmTf6-pw8EDnt3kun210darSkQn7iHE151RpyLc8xaFh9pTzvr-apukIeNl4KDzOPH_9yfBsCmTmGFjrTTKoquQKWMM9kXgIHEzv_qGze6xxVt5ENUUWg-P_8C3mmFIHDYWgudL4G0HldQtpUx90n5H4FdcjPeznIVRUA4LRGYlsawSJqvJo6QCx5c30o3W-_isYIdMovDqJnomGXqH0YgcaPWaM3",
+            "rating": 5
+          },
+          {
+            "name": "David R.",
+            "role": "Pediatric Patient Parent",
+            "quote": "I brought my 5-year-old for her first checkup and Dr. Emily was amazing. She made it so fun that my daughter can't wait to go back.",
+            "avatarUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuBfZOioQdtt-tkoBApzLgPqET1ydWxch1v8hUEytqeAujJ5kcInxFhR_wlKromEZm6JVWbgqgTTo42HBfUeLc6KLd_hpDZEbmkmwStPKtquLsYq3BaqTEr6hiZzwJbLwY66uLm7vHLPQ1iiQibkZKlENkLbc6lNwh34nH-2pvCnctYoffBfuspGu4wBQaF0mGHjNqVsricS9M9Erou23ABfmF-LgtEQELFesSXVYd7hdUYscUUNLVvk",
+            "rating": 5
+          },
+          {
+            "name": "Amanda K.",
+            "role": "Cosmetic Patient",
+            "quote": "Got my veneers done here and the results are stunning. The clinic is spotless and the modern technology they use is top-notch.",
+            "avatarUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuBDlltY6SLP5Arm3DfdelK8FV3YSGMOIXN9NK9D1boGEH9S8ImRMKQxUgD_-PhcG2B97gj6U5VCYH0ywftgI8K4-l-F0omzwqoRWS6IS8fxL2nksaF1Hn5yi9DB9ilPkkPC4PkR3Je7ZCckva2REYL7-GFWY8-wJRjgZJq2PuBRQ5Q6nS-ZJvBRwPFEsRf4F2aHnz1YagkznVhCxPPtRZCMbPGlZAr8TylS8_Eooh0Cxr1OE4eIeTHN",
+            "rating": 5
+          }
+        ]
+      }
+    },
+    {
+      "type": "Smilecare_Gallery",
+      "props": {
+        "id": "Smilecare_Gallery-1",
+        "badge": "Facility Tour",
+        "heading": "Clinic Gallery",
+        "subheading": "Take a look inside our state-of-the-art dental facility and cozy clinic atmosphere.",
+        "images": [
+          {
+            "title": "Clinic Interior & Reception",
+            "imageUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuBtp_sMauRkqP4XLzwX0bVLi5OUUU4Q49XZjetHWp2kYDkINIrCRwLMmhM59R1yRYkkHJ6d3qbIJcQ-kCuhOwUXZOsJ_CnY2UnWGpghkWg8du86NMYKdXoAte6ARVFglQTrN_L1-eY6965nEeINlNVypbM7-wwlZ72Ml3zY59MGrVh9k60REIYeiHgkInzhv53zus_D7k7oXDi6hSPD5AJ-1BA0Erct6fxXyqKc8MWJ_H43sW7vMho0"
+          },
+          {
+            "title": "Ergonomic Dental Chair",
+            "imageUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuAhiw9gUylOg2zdDRk1tWKIq9p1RsvMa1w1ntk7NjWUkQMZKIpFmMsZKN506yCzgbDlch7gZv4nprrbFTiZg6V1yC1lzssAM56PmI-DKaVisEiW4uyXWbHfkW0BkXRFDEitQ6W0TXRbTJF1yVoYtTVvUJ_x0_x75rs3i-Oa9s37syvfSXCnLDVYoWa_2xmHyd93gw2kkhDHLRWbvP3kfL2pKD2_sY3_gawVc0-zO2bDcb-00d-RS0Cl"
+          },
+          {
+            "title": "Comfortable Waiting Lounge",
+            "imageUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuAWHw0GmhMUGtqIskNlwwkH7Lwa_r5A_sFs7Ngs22tXaPMGPYgVKsQdry_HEVeZ0IcqRt4DykOdvCzplBaCa4E16BI0OzvcANlnrkCbsmdMpGoH5AzFY0H9KEg6nvt3-3npqu5G-j9OmMjaas3D3N87LTD-6GjZPFmAnb0p0fiE2gY2uCJNWg9Y23o22IFdB6Z0I8sBQ2cvXnP_6LSghAA3Kqi-Xl4HpKe7A3FUKXTa_h970OibIVlq"
+          },
+          {
+            "title": "Modern Sterilization Equipment",
+            "imageUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuBv-dInx3ZVkNMGvWQwxY6z9k92GmyE9l5-UMF5JFqqLrq5g5qZV2LU3dea6ZDFdZcUcn-T-fnnAmMQvq85JwmhHM7jt3jtFlvyh7encFMjdwT5LAn3bC3xhKULZa4-rHHbeCFzOORXBZZe-fK0veUxYKUwSzUdPvo0OodoJMiM1blncBmdcfJi797KtaGxtfMClXxQssMNOJldGH42lVeeEszMn7lUdPDx-rvn_3Tg_E0qaySdHXW2"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Smilecare_Faq",
+      "props": {
+        "id": "Smilecare_Faq-1",
+        "badge": "Got Questions?",
+        "heading": "Frequently Asked Questions",
+        "faqs": [
+          {
+            "question": "How often should I visit the dentist?",
+            "answer": "We recommend visiting for a routine checkup and cleaning every six months. However, your specific needs may require more frequent visits depending on your oral health and treatment plan."
+          },
+          {
+            "question": "Do you accept dental insurance & installment plans?",
+            "answer": "Yes, we accept most major dental insurance plans as well as flexible 0% installment options for orthodontic braces and cosmetic veneers. Contact our team to verify coverage."
+          },
+          {
+            "question": "What should I do in a dental emergency?",
+            "answer": "In case of a dental emergency, such as severe pain, bleeding, or a knocked-out tooth, please reach our emergency hotline immediately via WhatsApp. We reserve daily priority slots for urgent care."
+          }
+        ]
+      }
+    },
+    {
+      "type": "Smilecare_CtaBanner",
+      "props": {
+        "id": "Smilecare_CtaBanner-1",
+        "heading": "Ready for a Healthier, Brighter Smile?",
+        "description": "Book your consultation today and take the first step towards confident, painless, and perfect oral health.",
+        "ctaLabel": "Book Your Appointment Now",
+        "ctaHref": "#appointment"
+      }
+    },
+    {
+      "type": "Smilecare_Footer",
+      "props": {
+        "id": "Smilecare_Footer-1",
+        "brandName": "SmileCare Dental Clinic",
+        "brandDescription": "Providing premium, world-class compassionate dental care and aesthetic smile makeover for the whole family.",
+        "copyrightText": "© 2026 SmileCare Dental Clinic. All rights reserved.",
+        "address": "Jl. Kesehatan Medika No. 123, Jakarta Selatan",
+        "operatingHours": "Senin - Jumat: 08:00 - 20:00 WIB\nSabtu: 09:00 - 16:00 WIB",
+        "quickLinks": [
+          { "label": "Home", "href": "#home" },
+          { "label": "About Us", "href": "#about" },
+          { "label": "Services", "href": "#services" },
+          { "label": "Our Doctors", "href": "#doctors" },
+          { "label": "Patient FAQ", "href": "#faq" }
+        ],
+        "whatsappText": "Konsultasi WhatsApp 24/7",
+        "whatsappHref": "https://wa.me/6281234567890"
+      }
+    },
+    {
+      "type": "Smilecare_FloatingWhatsApp",
+      "props": {
+        "id": "Smilecare_FloatingWhatsApp-1",
+        "phoneNumber": "6281234567890",
+        "defaultMessage": "Halo SmileCare Dental Clinic, saya ingin konsultasi dan reservasi jadwal dokter gigi.",
+        "tooltipText": "Chat Dokter Kami"
+      }
+    }
+  ]
+}

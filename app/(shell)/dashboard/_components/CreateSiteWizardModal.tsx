@@ -171,9 +171,9 @@ export const BUSINESS_TYPE_OPTIONS = [
     id: "klinik-gigi",
     name: "Klinik Gigi & Dental Care",
     icon: "🦷",
-    badge: "1 Versi Template",
+    badge: "2 Versi Template",
     description: "Untuk klinik gigi spesialis, ortodonti, scaling, penambalan, & perawatan estetik gigi.",
-    versionsCount: 1,
+    versionsCount: 2,
     available: true,
     versions: [
       {
@@ -190,6 +190,23 @@ export const BUSINESS_TYPE_OPTIONS = [
           "Katalog layanan estetik, behel, scaling & implan",
           "Profil dokter gigi bersertifikat & jadwal praktik",
           "Galeri ulasan & testimoni pasien nyata",
+        ],
+      },
+      {
+        versionId: "v2",
+        layoutId: "smilecare",
+        name: "Versi 2: SmileCare Dental Premium",
+        badge: "Bento Grid & Estetik",
+        description:
+          "Desain modern berbasis bento grid, showcase dokter spesialis, galeri fasilitas klinik, review pasien bintang 5, & booking instan.",
+        previewImage:
+          "https://lh3.googleusercontent.com/aida-public/AB6AXuAOuOD0JANJfiw44yHqG-j4NH1NmLYSJ5ha35lOGl99_JodgNwbusxKzEED5dDM9lRrBUQsG9W3LHAB-XyxDdD8DJoEGyrZbfesLI8JqCNBAvFIRtGToJIfe8vupb0XA5bYYDOFqd0cXJS42m-Gbyp3trRKLMWr-A6-suShRekGkE7XsHa3pLsLGDXMcMQedVzj_QDAww9ugD2oOVrZYhQkVQcw_kSLG5E-XbyrlrXseA-5jSKuSXbn",
+        tags: ["Bento Grid", "Showcase Spesialis", "Galeri Interior", "Rating 4.9/5"],
+        features: [
+          "Bento grid keunggulan & sterilisasi klinik modern",
+          "Katalog estetik, whitening, veneer, & pediatrik",
+          "Showcase profil dokter spesialis & galeri foto klinik",
+          "Ulasan pasien bintang 5 & formulir booking instan",
         ],
       },
     ] as TemplateVersionOption[],
@@ -658,10 +675,11 @@ export default function CreateSiteWizardModal({
                                     e.stopPropagation();
                                     setPreviewVersion(ver);
                                   }}
-                                  className="px-3 py-1.5 rounded-xl bg-white text-slate-900 font-bold text-xs shadow-lg flex items-center gap-1.5 cursor-pointer hover:bg-slate-100 active:scale-95 transition"
+                                  className="px-3 py-1.5 rounded-xl bg-white !text-slate-950 dark:!text-slate-950 font-bold text-xs shadow-lg flex items-center gap-1.5 cursor-pointer hover:bg-slate-100 active:scale-95 transition"
+                                  style={{ color: "#090d16" }}
                                 >
-                                  <Eye className="w-3.5 h-3.5" />
-                                  <span>Lihat Preview</span>
+                                  <Eye className="w-3.5 h-3.5 !text-slate-950 dark:!text-slate-950 shrink-0" style={{ color: "#090d16" }} />
+                                  <span className="!text-slate-950 dark:!text-slate-950 font-bold" style={{ color: "#090d16" }}>Lihat Preview</span>
                                 </button>
                               </div>
                             </div>

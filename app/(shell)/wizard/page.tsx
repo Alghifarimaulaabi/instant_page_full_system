@@ -82,6 +82,9 @@ function WizardContent() {
     } else if (templateParam === "petcare") {
       setBusinessType("klinik-hewan");
       setSelectedVersionId("v1");
+    } else if (templateParam === "smilecare") {
+      setBusinessType("klinik-gigi");
+      setSelectedVersionId("v2");
     } else if (templateParam === "classic" || templateParam === "klinik-gigi") {
       setBusinessType("klinik-gigi");
       setSelectedVersionId("v1");

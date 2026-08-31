@@ -18,6 +18,41 @@ export type Template = {
 
 export const TEMPLATES: Template[] = [
   {
+    id: "smilecare",
+    name: "SmileCare Dental Premium",
+    category: "KLINIK",
+    categoryName: "Klinik Gigi & Dental",
+    categoryId: "klinik-gigi",
+    description:
+      "Template klinik gigi modern dengan tata letak bento grid, showcase spesialis, testimoni pasien bintang 5, dan reservasi instan.",
+    previewImage: "https://lh3.googleusercontent.com/aida-public/AB6AXuAOuOD0JANJfiw44yHqG-j4NH1NmLYSJ5ha35lOGl99_JodgNwbusxKzEED5dDM9lRrBUQsG9W3LHAB-XyxDdD8DJoEGyrZbfesLI8JqCNBAvFIRtGToJIfe8vupb0XA5bYYDOFqd0cXJS42m-Gbyp3trRKLMWr-A6-suShRekGkE7XsHa3pLsLGDXMcMQedVzj_QDAww9ugD2oOVrZYhQkVQcw_kSLG5E-XbyrlrXseA-5jSKuSXbn",
+    tags: ["Klinik gigi", "Bento grid", "Showcase dokter", "WhatsApp booking"],
+    features: [
+      "Bento grid keunggulan & standar sterilisasi modern",
+      "Katalog layanan estetik, behel, bleaching, & pediatrik",
+      "Profil dokter spesialis & galeri fasilitas klinik",
+      "Ulasan pasien bintang 5 & formulir booking instan",
+    ],
+    targetTypes: ["jasa", "kelas", "produk", "campaign"],
+    targetGoals: ["booking", "leads"],
+    businessTypeId: "klinik-gigi",
+    layoutId: "smilecare",
+    themeId: "emerald",
+    sections: [
+      "Smilecare_Navbar",
+      "Smilecare_Hero",
+      "Smilecare_WhyUs",
+      "Smilecare_Services",
+      "Smilecare_Doctors",
+      "Smilecare_Testimonials",
+      "Smilecare_Gallery",
+      "Smilecare_Faq",
+      "Smilecare_CtaBanner",
+      "Smilecare_Footer",
+      "Smilecare_FloatingWhatsApp",
+    ],
+  },
+  {
     id: "klinik-gigi",
     name: "Klinik Gigi Promo",
     category: "KLINIK",

@@ -4,6 +4,7 @@ import { getTemplateById } from "./templates";
 import klinikHewanData from "@/lib/puckeditor/components/klinik-hewan/data.json";
 import klinikGigiData from "@/lib/puckeditor/components/klinik-gigi/data.json";
 import vetcareData from "@/lib/puckeditor/components/vetcare/data.json";
+import smilecareData from "@/lib/puckeditor/components/klinik-gigi/smilecare/data.json";
 
 function normalizeAssetUrls<T>(obj: T): T {
   if (!obj) return obj;
@@ -59,6 +60,8 @@ export function buildInitialPuckData(params: {
         },
       });
     }
+  } else if (params.layoutId === "smilecare" || (params.businessTypeId === "klinik-gigi" && params.layoutId === "v2")) {
+    baseData = normalizeAssetUrls(JSON.parse(JSON.stringify(smilecareData)));
   } else if (params.businessTypeId === "klinik-gigi" || params.layoutId === "classic" || params.layoutId === "klinik-gigi") {
     baseData = normalizeAssetUrls(JSON.parse(JSON.stringify(klinikGigiData)));
   }

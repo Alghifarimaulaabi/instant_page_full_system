@@ -10,6 +10,8 @@ import { klinikHewanCategories } from "./components/klinik-hewan/config";
 // ── Template: Klinik Gigi 🦷 ──────────────────────────────────────────────────
 import { klinikGigiComponents } from "./components/klinik-gigi";
 import { klinikGigiCategories } from "./components/klinik-gigi/config";
+import { smilecareComponents } from "./components/klinik-gigi/smilecare";
+import { smilecareCategories } from "./components/klinik-gigi/smilecare/config";
 
 // ── Template: VetCare 🩺 ──────────────────────────────────────────────────────
 import { vetcareComponents } from "./components/vetcare";
@@ -119,6 +121,10 @@ const TEMPLATE_MAP: Record<string, TemplateBundle> = {
     components: klinikGigiComponents,
     categories: klinikGigiCategories,
   },
+  smilecare: {
+    components: smilecareComponents,
+    categories: smilecareCategories,
+  },
 };
 
 import { colorField } from "./fields";
@@ -132,6 +138,13 @@ export interface LayoutColors {
 
 export function getDefaultColors(layoutId?: string | null): LayoutColors {
   switch (layoutId) {
+    case "smilecare":
+      return {
+        primary: "#00685F",
+        secondary: "#89F5E7",
+        background: "#F8F9FF",
+        text: "#0B1C30",
+      };
     case "classic":
       return {
         primary: "#DF9B2D",
