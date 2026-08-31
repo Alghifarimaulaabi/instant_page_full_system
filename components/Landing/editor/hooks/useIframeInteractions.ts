@@ -17,34 +17,43 @@ export function useIframeInteractions({
   useEffect(() => {
     if (!iframeDoc) return;
     const origin = typeof window !== "undefined" ? window.location.origin : "";
-    const activeLayout = layoutId || "petcare";
+    const activeLayout = layoutId || "smilecare";
 
-    // 1. Sync parent stylesheets (including Next.js Tailwind CSS) into iframeDoc
-    if (typeof window !== "undefined" && window.document) {
+    const syncHeadStyles = () => {
+      if (typeof window === "undefined" || !window.document || !iframeDoc.head) return;
       const parentHead = window.document.head;
-      if (parentHead) {
-        // Copy link rel="stylesheet"
-        parentHead.querySelectorAll('link[rel="stylesheet"]').forEach((link) => {
-          const href = link.getAttribute("href");
-          if (href && !iframeDoc.querySelector(`link[href="${href}"]`)) {
-            const clonedLink = iframeDoc.createElement("link");
-            clonedLink.rel = "stylesheet";
-            clonedLink.href = href;
-            iframeDoc.head.appendChild(clonedLink);
-          }
-        });
+      if (!parentHead) return;
 
-        // Copy style tags (compiled Tailwind CSS in dev / production)
-        parentHead.querySelectorAll("style").forEach((styleEl, index) => {
-          const styleId = styleEl.id || `parent-head-style-${index}`;
-          if (!iframeDoc.getElementById(styleId) && styleEl.textContent) {
-            const clonedStyle = iframeDoc.createElement("style");
-            clonedStyle.id = styleId;
-            clonedStyle.textContent = styleEl.textContent;
-            iframeDoc.head.appendChild(clonedStyle);
-          }
-        });
-      }
+      // Copy link rel="stylesheet"
+      parentHead.querySelectorAll('link[rel="stylesheet"]').forEach((link) => {
+        const href = link.getAttribute("href");
+        if (href && !iframeDoc.querySelector(`link[href="${href}"]`)) {
+          const clonedLink = iframeDoc.createElement("link");
+          clonedLink.rel = "stylesheet";
+          clonedLink.href = href;
+          iframeDoc.head.appendChild(clonedLink);
+        }
+      });
+
+      // Copy style tags (compiled Tailwind CSS in dev / production)
+      parentHead.querySelectorAll("style").forEach((styleEl, index) => {
+        const styleId = styleEl.id || `parent-head-style-${index}`;
+        if (!iframeDoc.getElementById(styleId) && styleEl.textContent) {
+          const clonedStyle = iframeDoc.createElement("style");
+          clonedStyle.id = styleId;
+          clonedStyle.textContent = styleEl.textContent;
+          iframeDoc.head.appendChild(clonedStyle);
+        }
+      });
+    };
+
+    syncHeadStyles();
+
+    // Observe parent head mutations to catch dynamically loaded Next.js stylesheets
+    let observer: MutationObserver | null = null;
+    if (typeof window !== "undefined" && window.document?.head) {
+      observer = new MutationObserver(() => syncHeadStyles());
+      observer.observe(window.document.head, { childList: true, subtree: true });
     }
 
     const preconnects = [
@@ -62,7 +71,7 @@ export function useIframeInteractions({
     });
 
     const cssFiles = [
-      "https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Fredoka:wght@300..700&family=Plus+Jakarta+Sans:wght@300..800&display=swap",
+      "https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Fredoka:wght@300..700&family=Plus+Jakarta+Sans:wght@300..900&display=swap",
       "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css",
       `${origin}/themes/${activeLayout}-theme.css`,
       `${origin}/themes/smilecare-theme.css`,
@@ -75,6 +84,10 @@ export function useIframeInteractions({
         iframeDoc.head.appendChild(link);
       }
     });
+
+    return () => {
+      if (observer) observer.disconnect();
+    };
   }, [iframeDoc, layoutId]);
 
   // Inject themeOverrides CSS colors dynamically into iframe
@@ -178,10 +191,24 @@ export function useIframeInteractions({
   useEffect(() => {
     if (!iframeDoc) return;
     const id = "puck-editor-no-breakpoint";
-    if (iframeDoc.getElementById(id)) return;
-    const style = iframeDoc.createElement("style");
-    style.id = id;
+    let style = iframeDoc.getElementById(id) as HTMLStyleElement | null;
+    if (!style) {
+      style = iframeDoc.createElement("style");
+      style.id = id;
+      iframeDoc.head.appendChild(style);
+    }
     style.textContent = `
+      /* Global Editor Reset */
+      body {
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        background-color: var(--sc-bg, #f8fafc) !important;
+        color: var(--sc-text, #0f172a) !important;
+        margin: 0;
+        padding: 0;
+      }
+
       /* Editor: keep desktop grid layout — ignore viewport breakpoints */
       .hero-grid { --grid-cols: unset !important; }
       .about-grid-container { --about-grid-cols: unset !important; }
@@ -253,12 +280,11 @@ export function useIframeInteractions({
       .public-page .sc-navbar .open-booking-modal {
         display: inline-flex !important;
       }
-      .puck-site-render .sc-navbar button,
-      .public-page .sc-navbar button {
+      .puck-site-render .sc-navbar button[aria-label="Toggle mobile menu"],
+      .public-page .sc-navbar button[aria-label="Toggle mobile menu"] {
         display: none !important;
       }
     `;
-    iframeDoc.head.appendChild(style);
   }, [iframeDoc]);
 
   // Intercept all link clicks inside the editor iframe to prevent nested editor looping
@@ -269,45 +295,34 @@ export function useIframeInteractions({
       const target = e.target as HTMLElement;
       if (!target) return;
 
-      // If clicking inside an active inline text editor, let user edit without opening modal or navigating
-      const isEditable = Boolean(
-        target.isContentEditable ||
-        target.closest("[contenteditable='true']") ||
-        target.closest(".puck-inline-text")
-      );
-
-      // Check if target or any parent is an anchor or booking CTA
-      const anchor = target.closest("a") as HTMLAnchorElement | null;
-      const bookingEl = target.closest(
-        ".open-booking-modal, .btn-book-now, .btn-hero-cta, .btn-book-consult, [href='#book'], [href='#booking'], [href='#contact-btn']"
-      );
-
-      // 1. If clicking a booking CTA and NOT editing text, open the GlobalLeadModal
-      if (bookingEl && !isEditable) {
+      // 1. If clicking booking modal CTA, trigger lead modal
+      const bookingTrigger = target.closest(".open-booking-modal");
+      if (bookingTrigger) {
         e.preventDefault();
         e.stopPropagation();
-        window.dispatchEvent(new CustomEvent("open-global-lead-modal"));
+        if (typeof window !== "undefined") {
+          window.dispatchEvent(
+            new CustomEvent("open-global-lead-modal", {
+              detail: {
+                serviceName: "Konsultasi & Perawatan",
+                source: "editor_canvas",
+              },
+            })
+          );
+        }
         return;
       }
 
-      // 2. If it's an anchor tag (or inside one)
+      // 2. Prevent normal anchor navigation to avoid reloading editor inside iframe
+      const anchor = target.closest("a");
       if (anchor) {
         const href = anchor.getAttribute("href");
-
-        // Always prevent default link navigation in the editor canvas!
-        e.preventDefault();
-
-        // If not editing text, handle in-page section scrolling
-        if (!isEditable && href && href.startsWith("#") && href.length > 1) {
-          try {
-            const targetSection = iframeDoc.querySelector(href);
-            if (targetSection) {
-              targetSection.scrollIntoView({ behavior: "smooth" });
-            }
-          } catch (err) {
-            // ignore invalid selectors
-          }
+        // Allow in-page anchor hash jumps (#about, #services, etc.)
+        if (href && href.startsWith("#")) {
+          return;
         }
+        e.preventDefault();
+        e.stopPropagation();
       }
     };
 

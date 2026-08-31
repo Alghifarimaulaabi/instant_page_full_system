@@ -282,11 +282,17 @@ export function InlineImage({
     );
   }
 
+  const isFullWidth = className.includes("w-full") || style?.width === "100%";
+  const isFullHeight = className.includes("h-full") || style?.height === "100%";
+
   return (
     <div
+      className={className}
       style={{
         position: "relative",
-        display: "inline-block",
+        display: isFullWidth ? "block" : "inline-block",
+        width: isFullWidth ? "100%" : (style?.width || undefined),
+        height: isFullHeight ? "100%" : (style?.height || undefined),
         cursor: "pointer",
         outline: dragging ? "2px dashed #3b82f6" : undefined,
         borderRadius: style?.borderRadius || 0,
@@ -312,6 +318,10 @@ export function InlineImage({
         alt={alt}
         className={className}
         style={{
+          width: "100%",
+          height: "100%",
+          objectFit: style?.objectFit || "cover",
+          objectPosition: style?.objectPosition || "center",
           ...style,
           opacity: uploading ? 0.4 : dragging ? 0.6 : 1,
           transition: "opacity .2s, filter .2s",
