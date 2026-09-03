@@ -42,15 +42,22 @@ interface ParsedActivity {
   badgeBg: string;
 }
 
-function parseActivity(activity: string, details?: Record<string, unknown> | null): ParsedActivity {
+function parseActivity(activity: string, details?: Record<string, unknown> | null, locale = "id"): ParsedActivity {
   const code = (activity || "").toUpperCase();
   const d = details || {};
+  const isEn = locale === "en";
 
   switch (code) {
     case "CREATE_SITE":
       return {
-        title: "Membuat Landing Page Baru",
-        description: d.title ? `Situs "${d.title}" berhasil diinisialisasi.` : "Landing page baru berhasil dibuat.",
+        title: isEn ? "Create New Landing Page" : "Membuat Landing Page Baru",
+        description: d.title
+          ? isEn
+            ? `Site "${d.title}" successfully initialized.`
+            : `Situs "${d.title}" berhasil diinisialisasi.`
+          : isEn
+          ? "New landing page successfully created."
+          : "Landing page baru berhasil dibuat.",
         category: "site",
         icon: Globe,
         iconColor: "text-emerald-600 dark:text-emerald-400",
@@ -60,10 +67,14 @@ function parseActivity(activity: string, details?: Record<string, unknown> | nul
     case "PUBLISH_SITE":
     case "SITE_PUBLISH":
       return {
-        title: "Publikasi Landing Page",
+        title: isEn ? "Publish Landing Page" : "Publikasi Landing Page",
         description: d.title
-          ? `Situs "${d.title}" berhasil dipublikasikan dan live ke publik.`
-          : `Situs berhasil dipublikasikan ke URL publik.`,
+          ? isEn
+            ? `Site "${d.title}" is now published and live to the public.`
+            : `Situs "${d.title}" berhasil dipublikasikan dan live ke publik.`
+          : isEn
+          ? "Site successfully published to public URL."
+          : "Situs berhasil dipublikasikan ke URL publik.",
         category: "site",
         icon: Rocket,
         iconColor: "text-emerald-600 dark:text-emerald-400",
@@ -73,9 +84,13 @@ function parseActivity(activity: string, details?: Record<string, unknown> | nul
     case "UNPUBLISH_SITE":
     case "SITE_UNPUBLISH":
       return {
-        title: "Menonaktifkan Publikasi",
+        title: isEn ? "Unpublish Landing Page" : "Menonaktifkan Publikasi",
         description: d.title
-          ? `Situs "${d.title}" dikembalikan ke status draft.`
+          ? isEn
+            ? `Site "${d.title}" reverted to draft status.`
+            : `Situs "${d.title}" dikembalikan ke status draft.`
+          : isEn
+          ? "Site publication status changed to draft."
           : "Status publikasi situs diubah menjadi draft.",
         category: "site",
         icon: Square,
@@ -87,9 +102,13 @@ function parseActivity(activity: string, details?: Record<string, unknown> | nul
     case "UPDATE_SETTINGS":
     case "SITE_SETTINGS_UPDATE":
       return {
-        title: "Pembaruan Pengaturan Situs",
+        title: isEn ? "Site Settings Update" : "Pembaruan Pengaturan Situs",
         description: d.title
-          ? `Pengaturan SEO & informasi pada situs "${d.title}" diperbarui.`
+          ? isEn
+            ? `SEO & details on site "${d.title}" were updated.`
+            : `Pengaturan SEO & informasi pada situs "${d.title}" diperbarui.`
+          : isEn
+          ? "Landing page settings saved successfully."
           : "Pengaturan landing page berhasil disimpan.",
         category: "site",
         icon: Settings,
@@ -99,9 +118,13 @@ function parseActivity(activity: string, details?: Record<string, unknown> | nul
 
     case "DUPLICATE_SITE":
       return {
-        title: "Duplikasi Landing Page",
+        title: isEn ? "Duplicate Landing Page" : "Duplikasi Landing Page",
         description: d.title
-          ? `Salinan baru dari situs "${d.title}" berhasil dibuat.`
+          ? isEn
+            ? `A new copy of "${d.title}" was successfully created.`
+            : `Salinan baru dari situs "${d.title}" berhasil dibuat.`
+          : isEn
+          ? "Landing page duplicated successfully."
           : "Landing page berhasil digandakan.",
         category: "site",
         icon: Copy,
@@ -111,9 +134,13 @@ function parseActivity(activity: string, details?: Record<string, unknown> | nul
 
     case "DELETE_SITE":
       return {
-        title: "Menghapus Landing Page",
+        title: isEn ? "Delete Landing Page" : "Menghapus Landing Page",
         description: d.title
-          ? `Situs "${d.title}" telah dihapus secara permanen.`
+          ? isEn
+            ? `Site "${d.title}" has been permanently deleted.`
+            : `Situs "${d.title}" telah dihapus secara permanen.`
+          : isEn
+          ? "Landing page permanently deleted."
           : "Landing page telah dihapus permanen.",
         category: "site",
         icon: Trash2,
@@ -124,9 +151,13 @@ function parseActivity(activity: string, details?: Record<string, unknown> | nul
     case "UPLOAD_MEDIA":
     case "MEDIA_UPLOAD":
       return {
-        title: "Upload Gambar / Media",
+        title: isEn ? "Upload Media / Image" : "Upload Gambar / Media",
         description: d.filename
-          ? `File gambar "${d.filename}" berhasil diunggah ke storage.`
+          ? isEn
+            ? `Media file "${d.filename}" uploaded successfully to storage.`
+            : `File gambar "${d.filename}" berhasil diunggah ke storage.`
+          : isEn
+          ? "New media file uploaded successfully."
           : "File media baru berhasil diunggah.",
         category: "site",
         icon: ImageIcon,
@@ -137,9 +168,13 @@ function parseActivity(activity: string, details?: Record<string, unknown> | nul
     case "LOGIN":
     case "LOGIN_SUCCESS":
       return {
-        title: "Masuk ke Akun",
+        title: isEn ? "Account Login" : "Masuk ke Akun",
         description: d.provider
-          ? `Berhasil login melalui ${d.provider}.`
+          ? isEn
+            ? `Logged in successfully via ${d.provider}.`
+            : `Berhasil login melalui ${d.provider}.`
+          : isEn
+          ? "Account login session started successfully."
           : "Sesi login akun berhasil dimulai.",
         category: "security",
         icon: LogIn,
@@ -149,8 +184,10 @@ function parseActivity(activity: string, details?: Record<string, unknown> | nul
 
     case "REGISTER_SUCCESS":
       return {
-        title: "Pendaftaran Akun Baru",
-        description: "Selamat datang! Akun Instan[page] Anda berhasil didaftarkan.",
+        title: isEn ? "New Account Registration" : "Pendaftaran Akun Baru",
+        description: isEn
+          ? "Welcome! Your Instan[page] account has been successfully registered."
+          : "Selamat datang! Akun Instan[page] Anda berhasil didaftarkan.",
         category: "security",
         icon: UserCheck,
         iconColor: "text-emerald-600 dark:text-emerald-400",
@@ -160,9 +197,13 @@ function parseActivity(activity: string, details?: Record<string, unknown> | nul
     case "CHANGE_EMAIL":
     case "EMAIL_CHANGE_REQUEST":
       return {
-        title: "Perubahan Alamat Email",
+        title: isEn ? "Email Address Change" : "Perubahan Alamat Email",
         description: d.newEmail
-          ? `Verifikasi perubahan email ke ${d.newEmail} telah diproses.`
+          ? isEn
+            ? `Email change verification to ${d.newEmail} processed.`
+            : `Verifikasi perubahan email ke ${d.newEmail} telah diproses.`
+          : isEn
+          ? "Account email update request submitted."
           : "Permintaan pembaruan email akun berhasil dikirim.",
         category: "security",
         icon: Mail,
@@ -173,8 +214,10 @@ function parseActivity(activity: string, details?: Record<string, unknown> | nul
     case "CHANGE_PASSWORD":
     case "PASSWORD_UPDATE":
       return {
-        title: "Pembaruan Kata Sandi",
-        description: "Kata sandi akun Anda berhasil diperbarui dengan aman.",
+        title: isEn ? "Password Update" : "Pembaruan Kata Sandi",
+        description: isEn
+          ? "Your account password was updated securely."
+          : "Kata sandi akun Anda berhasil diperbarui dengan aman.",
         category: "security",
         icon: KeyRound,
         iconColor: "text-amber-600 dark:text-amber-400",
@@ -184,9 +227,13 @@ function parseActivity(activity: string, details?: Record<string, unknown> | nul
     case "EXPORT_DATA":
     case "PDP_DATA_EXPORT":
       return {
-        title: "Ekspor Data Pribadi (UU PDP)",
+        title: isEn ? "Personal Data Export (PDP)" : "Ekspor Data Pribadi (UU PDP)",
         description: d.format
-          ? `File arsip data pribadi format ${(d.format as string).toUpperCase()} berhasil diunduh.`
+          ? isEn
+            ? `Personal data archive in ${(d.format as string).toUpperCase()} format downloaded.`
+            : `File arsip data pribadi format ${(d.format as string).toUpperCase()} berhasil diunduh.`
+          : isEn
+          ? "Personal data archive export processed."
           : "Ekspor arsip data pribadi Anda berhasil diproses.",
         category: "security",
         icon: Download,
@@ -196,8 +243,10 @@ function parseActivity(activity: string, details?: Record<string, unknown> | nul
 
     case "REQUEST_ACCOUNT_DELETION":
       return {
-        title: "Permohonan Penghapusan Akun",
-        description: "Permohonan hapus akun permanen telah dicatat dalam sistem.",
+        title: isEn ? "Account Deletion Request" : "Permohonan Penghapusan Akun",
+        description: isEn
+          ? "Permanent account deletion request has been recorded in the system."
+          : "Permohonan hapus akun permanen telah dicatat dalam sistem.",
         category: "security",
         icon: AlertTriangle,
         iconColor: "text-rose-600 dark:text-rose-400",
@@ -208,9 +257,13 @@ function parseActivity(activity: string, details?: Record<string, unknown> | nul
     case "UPGRADE_SUBSCRIPTION":
     case "BILLING_PAYMENT":
       return {
-        title: "Pembayaran & Aktivasi Paket",
+        title: isEn ? "Payment & Subscription Activation" : "Pembayaran & Aktivasi Paket",
         description: d.plan
-          ? `Paket langganan ${d.plan} berhasil diaktifkan via Midtrans.`
+          ? isEn
+            ? `Subscription plan ${d.plan} activated via Midtrans.`
+            : `Paket langganan ${d.plan} berhasil diaktifkan via Midtrans.`
+          : isEn
+          ? "Subscription payment processed successfully."
           : "Transaksi pembayaran paket langganan berhasil.",
         category: "billing",
         icon: CreditCard,
@@ -221,9 +274,13 @@ function parseActivity(activity: string, details?: Record<string, unknown> | nul
     case "NEW_LEAD":
     case "LEAD_SUBMISSION":
       return {
-        title: "Prospek / Leads Masuk",
+        title: isEn ? "New Lead Received" : "Prospek / Leads Masuk",
         description: d.name
-          ? `Pesan baru dari ${d.name} (${d.phone || "WhatsApp"}) berhasil tercatat.`
+          ? isEn
+            ? `New lead from ${d.name} (${d.phone || "WhatsApp"}) recorded.`
+            : `Pesan baru dari ${d.name} (${d.phone || "WhatsApp"}) berhasil tercatat.`
+          : isEn
+          ? "New prospect submitted contact form on your landing page."
           : "Prospek baru mengisi formulir kontak di landing page Anda.",
         category: "lead",
         icon: Users,
@@ -245,8 +302,8 @@ function parseActivity(activity: string, details?: Record<string, unknown> | nul
         .join(" • ");
 
       return {
-        title: formattedTitle || "Aktivitas Akun",
-        description: summaryDetail || "Aktivitas sistem berhasil dicatat.",
+        title: formattedTitle || (isEn ? "Account Activity" : "Aktivitas Akun"),
+        description: summaryDetail || (isEn ? "System activity recorded." : "Aktivitas sistem berhasil dicatat."),
         category: "system",
         icon: Activity,
         iconColor: "text-[var(--ink)]",
@@ -262,7 +319,7 @@ export default function LogsSection({ activityLogs, loadingLogs }: LogsSectionPr
   const [searchQuery, setSearchQuery] = useState<string>("");
 
   const filteredLogs = activityLogs.filter((log) => {
-    const parsed = parseActivity(log.activity, log.details as Record<string, unknown> | null);
+    const parsed = parseActivity(log.activity, log.details as Record<string, unknown> | null, locale);
     if (filterCategory !== "all" && parsed.category !== filterCategory) return false;
     if (searchQuery) {
       const q = searchQuery.toLowerCase();
@@ -288,11 +345,11 @@ export default function LogsSection({ activityLogs, loadingLogs }: LogsSectionPr
       <div className="p-3 border border-[var(--line)] rounded-2xl bg-[var(--surface)] flex flex-col md:flex-row items-center justify-between gap-3 shadow-2xs">
         <div className="flex items-center gap-1.5 overflow-x-auto w-full md:w-auto pb-1 md:pb-0">
           {[
-            { id: "all", label: "Semua Aktivitas" },
-            { id: "site", label: "Landing Page" },
-            { id: "lead", label: "Leads" },
-            { id: "billing", label: "Langganan" },
-            { id: "security", label: "Keamanan" },
+            { id: "all", label: t("filterAll") },
+            { id: "site", label: t("filterSite") },
+            { id: "lead", label: t("filterLead") },
+            { id: "billing", label: t("filterBilling") },
+            { id: "security", label: t("filterSecurity") },
           ].map((tab) => (
             <button
               key={tab.id}
@@ -312,7 +369,7 @@ export default function LogsSection({ activityLogs, loadingLogs }: LogsSectionPr
           <Search className="w-3.5 h-3.5 text-[var(--muted)] absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
-            placeholder="Cari riwayat aktivitas..."
+            placeholder={t("searchPlaceholder")}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full pl-8 pr-3 py-1.5 text-xs border border-[var(--line)] bg-[var(--surface-soft)] text-[var(--ink)] rounded-xl outline-hidden focus:border-emerald-500 transition"
@@ -331,7 +388,7 @@ export default function LogsSection({ activityLogs, loadingLogs }: LogsSectionPr
       ) : (
         <div className="border border-[var(--line)] rounded-2xl bg-[var(--surface)] overflow-hidden shadow-2xs divide-y divide-[var(--line)]">
           {filteredLogs.map((log) => {
-            const parsed = parseActivity(log.activity, log.details as Record<string, unknown> | null);
+            const parsed = parseActivity(log.activity, log.details as Record<string, unknown> | null, locale);
             const Icon = parsed.icon;
 
             return (

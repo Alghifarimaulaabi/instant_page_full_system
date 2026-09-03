@@ -40,6 +40,31 @@ interface SiteSettingsModalProps {
   onSaved?: () => void;
 }
 
+export function cleanWhatsAppDisplayNumber(val?: string | null): string {
+  if (!val) return "";
+  let digits = val.replace(/\D/g, "");
+  if (digits.startsWith("62")) {
+    digits = digits.slice(2);
+  }
+  while (digits.startsWith("0")) {
+    digits = digits.slice(1);
+  }
+  return digits;
+}
+
+export function buildWhatsAppUrl(val?: string | null): string {
+  if (!val) return "";
+  let digits = val.replace(/\D/g, "");
+  if (!digits) return "";
+  if (digits.startsWith("62")) {
+    return `https://wa.me/${digits}`;
+  }
+  while (digits.startsWith("0")) {
+    digits = digits.slice(1);
+  }
+  return digits ? `https://wa.me/62${digits}` : "";
+}
+
 export default function SiteSettingsModal({
   site,
   open,
@@ -50,7 +75,7 @@ export default function SiteSettingsModal({
   const [seoDescription, setSeoDescription] = useState(site.seoDescription || "");
   const [seoKeywords, setSeoKeywords] = useState(site.seoKeywords || "");
   const [seoOgImage, setSeoOgImage] = useState(site.seoOgImage || "");
-  const [socialWhatsapp, setSocialWhatsapp] = useState(site.socialWhatsapp || "");
+  const [socialWhatsapp, setSocialWhatsapp] = useState(cleanWhatsAppDisplayNumber(site.socialWhatsapp));
   const [socialInstagram, setSocialInstagram] = useState(site.socialInstagram || "");
 
   const [saving, setSaving] = useState(false);
@@ -179,7 +204,7 @@ export default function SiteSettingsModal({
     setSeoDescription(site.seoDescription || "");
     setSeoKeywords(site.seoKeywords || "");
     setSeoOgImage(site.seoOgImage || "");
-    setSocialWhatsapp(site.socialWhatsapp || "");
+    setSocialWhatsapp(cleanWhatsAppDisplayNumber(site.socialWhatsapp));
     setSocialInstagram(site.socialInstagram || "");
     setSaveStatus("idle");
     setErrorMsg(null);
@@ -196,6 +221,9 @@ export default function SiteSettingsModal({
     setSaveStatus("idle");
     setErrorMsg(null);
 
+    const cleanWa = cleanWhatsAppDisplayNumber(socialWhatsapp);
+    const normalizedWhatsapp = cleanWa ? `62${cleanWa}` : null;
+
     try {
       const res = await fetch(`/api/sites/${site.id}`, {
         method: "PUT",
@@ -205,7 +233,7 @@ export default function SiteSettingsModal({
           seoDescription: seoDescription || null,
           seoKeywords: seoKeywords || null,
           seoOgImage: seoOgImage || null,
-          socialWhatsapp: socialWhatsapp || null,
+          socialWhatsapp: normalizedWhatsapp,
           socialInstagram: socialInstagram || null,
         }),
       });
@@ -427,15 +455,17 @@ export default function SiteSettingsModal({
                   <input
                     type="tel"
                     value={socialWhatsapp}
-                    onChange={(e) => setSocialWhatsapp(e.target.value)}
+                    onChange={(e) => setSocialWhatsapp(cleanWhatsAppDisplayNumber(e.target.value))}
                     placeholder="8123456789"
                 className="w-full pl-12 pr-3.5 py-2.5 text-xs font-medium border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition placeholder:text-[var(--muted)]"
                   />
                 </div>
-                <p className="text-[11px] text-[var(--muted)] mt-1">Nomor ini digunakan untuk tombol "Hubungi via WhatsApp" di halaman publik.</p>
+                <p className="text-[11px] text-[var(--muted)] mt-1">
+                  Masukkan nomor tanpa 0 atau +62 (contoh: <strong>8123456789</strong>). Nomor ini digunakan untuk tombol "Hubungi via WhatsApp" di halaman publik.
+                </p>
                 {socialWhatsapp && (
                   <a
-                    href={`https://wa.me/${socialWhatsapp.replace(/\D/g, "").replace(/^0/, "62")}`}
+                    href={buildWhatsAppUrl(socialWhatsapp)}
                     target="_blank"
                     rel="noreferrer"
                     className="mt-2 inline-flex items-center gap-1 text-xs text-emerald-600 dark:text-emerald-400 font-bold hover:underline"

@@ -124,8 +124,9 @@ export async function GET(req: NextRequest) {
     return successResponse({
       sites: sitesWithAnalytics,
       leads,
+      hasActivePlan: !!plan,
       activePlan: {
-        id: plan ? plan.id : "starter",
+        id: plan ? plan.id : null,
         name: plan ? plan.name : "Belum Berlangganan",
         maxSites: plan ? plan.maxSites : 0,
         maxPublishedSites: plan ? plan.maxPublishedSites : 0,

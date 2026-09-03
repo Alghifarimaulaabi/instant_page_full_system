@@ -89,7 +89,7 @@ export default function SiteModals({
         <div className="space-y-4 text-xs">
           <div className="p-3.5 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/50 rounded-xl text-rose-800 dark:text-rose-300 font-semibold flex items-center gap-2">
             <AlertTriangle className="w-4 h-4 text-rose-700 dark:text-rose-400 shrink-0" />
-            <span>Tindakan ini permanen. Seluruh konten, media, dan riwayat leads situs ini akan dihapus.</span>
+            <span>{t("deleteWarning")}</span>
           </div>
           <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[var(--line)] w-full">
             <button
@@ -121,7 +121,7 @@ export default function SiteModals({
       >
         <div className="space-y-4 text-xs">
           <p className="text-[var(--muted)] leading-relaxed">
-            Salinan baru akan dibuat sebagai draft dengan seluruh susunan blok, copywriting, dan tema yang sama.
+            {t("duplicateNotice")}
           </p>
           <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[var(--line)] w-full">
             <button
@@ -149,12 +149,12 @@ export default function SiteModals({
         <Modal
           isOpen={!!siteToArchive}
           onClose={onCloseArchive || (() => {})}
-          title="Arsipkan Landing Page?"
-          description={`Apakah Anda yakin ingin mengarsipkan situs "${siteToArchive.title}"?`}
+          title={t("archiveTitle")}
+          description={t("archiveDesc", { title: siteToArchive.title })}
         >
           <div className="space-y-4 text-xs">
             <p className="text-[var(--muted)] leading-relaxed">
-              Situs yang diarsipkan tidak akan tampil di publik dan statusnya menjadi nonaktif. Anda dapat mengaktifkannya kembali kapan saja.
+              {t("archiveNotice")}
             </p>
             <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[var(--line)] w-full">
               <button
@@ -171,7 +171,7 @@ export default function SiteModals({
                 className="px-5 py-2 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-xl flex items-center justify-center gap-1.5 cursor-pointer shrink-0 transition disabled:opacity-50"
               >
                 {actionLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Archive className="w-3.5 h-3.5" />}
-                <span>Arsipkan Sekarang</span>
+                <span>{t("archiveConfirm")}</span>
               </button>
             </div>
           </div>

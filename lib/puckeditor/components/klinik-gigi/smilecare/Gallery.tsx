@@ -124,7 +124,7 @@ export const galleryComponents: Config["components"] = {
               {images.map((item: GalleryItem, idx: number) => (
                 <div
                   key={idx}
-                  className="group relative rounded-xl overflow-hidden shadow-card border border-slate-200 aspect-4/3 sm:aspect-1/1 bg-slate-900"
+                  className="group relative rounded-2xl overflow-hidden shadow-card border border-slate-200 aspect-4/3 sm:aspect-1/1 min-h-[220px] bg-slate-900"
                 >
                   <img
                     src={item.imageUrl}
@@ -134,12 +134,12 @@ export const galleryComponents: Config["components"] = {
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div
-                    className="absolute inset-0 flex flex-col justify-end p-3.5 bg-gradient-to-t from-black/85 via-black/30 to-transparent"
+                    className="absolute inset-0 flex flex-col justify-end p-3.5 sm:p-4 bg-gradient-to-t from-black/90 via-black/40 to-transparent"
                   >
-                    <span className="text-[10px] font-bold text-emerald-300 uppercase tracking-wider mb-0.5">
+                    <span className="inline-block text-[9px] font-extrabold text-emerald-300 uppercase tracking-wider mb-1">
                       {item.category}
                     </span>
-                    <p className="text-white text-xs font-semibold leading-snug" style={{ margin: 0 }}>
+                    <p className="text-white text-xs sm:text-sm font-bold leading-snug line-clamp-2" style={{ margin: 0 }}>
                       {item.title}
                     </p>
                   </div>

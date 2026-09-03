@@ -289,6 +289,13 @@ export default function ClientDashboardShell({
     setSidebarOpen(false);
     setAccountMenuOpen(false);
     setNotifMenuOpen(false);
+
+    // Jika user tidak memiliki paket dan bukan superadmin, paksa ke billing
+    if (!activePlan.hasPlan && session?.user?.role !== "superadmin" && view !== "billing") {
+      router.push("/dashboard/billing?notice=no_plan");
+      return;
+    }
+
     if (targetHref) {
       router.push(targetHref);
     } else if (view === "billing") {
@@ -313,10 +320,10 @@ export default function ClientDashboardShell({
             <div className="client-sidebar-head flex items-center justify-between">
               <SidebarTooltip
                 label="instan.page"
-                sublabel={tSidebar("mainDashboard")}
+                sublabel={tSidebar("backToHome")}
                 isCollapsed={isCollapsed}
               >
-                <Link href="/dashboard" className="brand flex items-center group" title={isCollapsed ? undefined : "instan.page"}>
+                <Link href="/" className="brand flex items-center group" title={isCollapsed ? undefined : tSidebar("backToHome")}>
                   <div className="brand-full flex items-center">
                     <Image
                       src={theme === "dark" ? "/assets/logo/logo-light.svg" : "/assets/logo/logo-dark.svg"}

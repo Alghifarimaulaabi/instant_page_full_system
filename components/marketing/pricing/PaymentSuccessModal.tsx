@@ -2,6 +2,7 @@
 
 import React from "react";
 import { useRouter } from "next/navigation";
+import { useLocale } from "next-intl";
 import { CheckCircle2, Sparkles, ArrowRight, LayoutDashboard, Globe, Clock, Loader2 } from "lucide-react";
 import Modal from "@/components/ui/Modal";
 import { PendingWizardDraft, CreatedSiteData } from "./types";
@@ -24,13 +25,18 @@ export function PaymentSuccessModal({
   onClose,
 }: PaymentSuccessModalProps) {
   const router = useRouter();
+  const locale = useLocale();
+  const isEn = locale === "en";
 
   const handleDashboardRedirect = () => {
     if (onClose) onClose();
     router.push("/dashboard");
   };
 
-  const siteTitle = createdSite?.title || pendingDraft?.title || "Landing Page Anda";
+  const siteTitle =
+    createdSite?.title ||
+    pendingDraft?.title ||
+    (isEn ? "Your Landing Page" : "Landing Page Anda");
   const siteSlug = createdSite?.slug;
 
   return (
@@ -42,10 +48,14 @@ export function PaymentSuccessModal({
       title={
         <span className="flex items-center gap-2 text-base font-black text-emerald-600 dark:text-emerald-400">
           <CheckCircle2 className="w-6 h-6 text-emerald-600 dark:text-emerald-400 shrink-0" />
-          Pembayaran Berhasil! 🎉
+          {isEn ? "Payment Successful! 🎉" : "Pembayaran Berhasil! 🎉"}
         </span>
       }
-      description="Paket langganan Anda telah aktif dan transaksi Midtrans berhasil diverifikasi."
+      description={
+        isEn
+          ? "Your subscription plan is now active and the Midtrans transaction has been verified."
+          : "Paket langganan Anda telah aktif dan transaksi Midtrans berhasil diverifikasi."
+      }
     >
       <div className="space-y-5 text-center py-1">
         {/* Animated Celebration Icon */}
@@ -61,11 +71,11 @@ export function PaymentSuccessModal({
         <div className="p-4 rounded-2xl bg-[var(--surface-soft)] border border-[var(--line)] space-y-2 text-left">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-              Situs Siap Diedit
+              {isEn ? "Site Ready to Edit" : "Situs Siap Diedit"}
             </span>
             <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 bg-emerald-500/10 px-2 py-0.5 rounded-full">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-              Aktif
+              {isEn ? "Active" : "Aktif"}
             </span>
           </div>
 
@@ -80,7 +90,9 @@ export function PaymentSuccessModal({
             </div>
           ) : (
             <p className="text-xs text-[var(--muted)]">
-              Template telah disesuaikan dan siap Anda kustomisasi di Editor.
+              {isEn
+                ? "Your template has been set up and is ready to customize in the Editor."
+                : "Template telah disesuaikan dan siap Anda kustomisasi di Editor."}
             </p>
           )}
         </div>
@@ -96,11 +108,17 @@ export function PaymentSuccessModal({
             <div className="text-xs space-y-0.5">
               <p className="font-bold text-[var(--ink)]">
                 {isPreparing
-                  ? "Menyiapkan sesi editor situs Anda..."
+                  ? isEn
+                    ? "Preparing your site editor session..."
+                    : "Menyiapkan sesi editor situs Anda..."
+                  : isEn
+                  ? `Redirecting to the Site Editor in ${countdown} seconds...`
                   : `Mengarahkan langsung ke Editor Situs dalam ${countdown} detik...`}
               </p>
               <p className="text-[11px] text-[var(--muted)]">
-                Anda dapat langsung masuk sekarang atau sistem akan mengalihkan secara otomatis.
+                {isEn
+                  ? "You can enter now or the system will redirect you automatically."
+                  : "Anda dapat langsung masuk sekarang atau sistem akan mengalihkan secara otomatis."}
               </p>
             </div>
           </div>
@@ -129,12 +147,12 @@ export function PaymentSuccessModal({
             {isPreparing ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin" />
-                <span>Menyiapkan Editor...</span>
+                <span>{isEn ? "Preparing Editor..." : "Menyiapkan Editor..."}</span>
               </>
             ) : (
               <>
                 <Sparkles className="w-4 h-4" />
-                <span>Buka Editor Sekarang</span>
+                <span>{isEn ? "Open Editor Now" : "Buka Editor Sekarang"}</span>
                 <ArrowRight className="w-4 h-4" />
               </>
             )}
@@ -146,7 +164,7 @@ export function PaymentSuccessModal({
             className="w-full py-2.5 bg-transparent hover:bg-[var(--surface-soft)] text-[var(--ink)] font-bold text-xs rounded-xl border border-[var(--line)] transition flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <LayoutDashboard className="w-3.5 h-3.5 text-[var(--muted)]" />
-            <span>Atau Menuju ke Dashboard</span>
+            <span>{isEn ? "Or Go to Dashboard" : "Atau Menuju ke Dashboard"}</span>
           </button>
         </div>
       </div>

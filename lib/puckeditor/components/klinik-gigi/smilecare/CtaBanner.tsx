@@ -110,12 +110,7 @@ export const ctaBannerComponents: Config["components"] = {
                 <div className="flex flex-col sm:flex-row items-center gap-3 pt-3">
                   <a
                     href={ctaHref || "#appointment"}
-                    className="sc-btn-primary open-booking-modal bg-white text-[#00685f] hover:bg-slate-100 font-extrabold"
-                    style={{
-                      backgroundColor: "#ffffff",
-                      color: "#00685f",
-                      boxShadow: "0 8px 20px rgba(0,0,0,0.15)",
-                    }}
+                    className="sc-cta-btn-white open-booking-modal"
                   >
                     <Calendar className="w-4 h-4" />
                     <InlineText id={componentId} propName="ctaLabel" value={ctaLabel} tag="span" />

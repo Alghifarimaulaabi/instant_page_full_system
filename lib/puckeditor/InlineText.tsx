@@ -172,7 +172,7 @@ export function InlineText({
         position: style?.position || "relative",
         zIndex: style?.zIndex || 20,
         pointerEvents: "auto",
-        display: style?.display || (Tag === "span" ? "inline-block" : undefined),
+        display: style?.display || (Tag === "span" ? "inline" : undefined),
       }}
       onPointerDown={(e: React.PointerEvent) => e.stopPropagation()}
       onMouseDown={handleMouseDown}

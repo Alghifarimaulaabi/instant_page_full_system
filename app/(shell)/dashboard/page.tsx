@@ -68,7 +68,7 @@ function DashboardPageInner() {
     session, status,
     sites, leads, activityLogs,
     loading, loadingLogs,
-    activePlan,
+    activePlan, hasActivePlan,
     leadStatusFilter, setLeadStatusFilter,
     leadSearch, setLeadSearch,
     setLeads,
@@ -81,6 +81,17 @@ function DashboardPageInner() {
       router.push("/login");
     }
   }, [status, router]);
+
+  // Redirect ke billing jika user belum memiliki paket langganan aktif
+  useEffect(() => {
+    if (
+      status === "authenticated" &&
+      hasActivePlan === false &&
+      session?.user?.role !== "superadmin"
+    ) {
+      router.replace("/dashboard/billing?notice=no_plan");
+    }
+  }, [status, hasActivePlan, session, router]);
 
   const siteActions = useSiteActions({ fetchSites, showToast });
   const { updateLeadStatus, deleteLead } = useLeadActions({ setLeads, showToast });
@@ -156,7 +167,7 @@ function DashboardPageInner() {
             } else if (templateId === "vetcare") {
               siteActions.setNewBusinessType("klinik-hewan");
               siteActions.setNewLayout("vetcare");
-            } else if (templateId === "lumiere") {
+            } else if (templateId === "lumiere" || templateId === "kuliner") {
               siteActions.setNewBusinessType("kuliner");
               siteActions.setNewLayout("lumiere");
             } else {

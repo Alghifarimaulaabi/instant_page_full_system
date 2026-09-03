@@ -121,16 +121,16 @@ export const faqComponents: Config["components"] = {
               {faqs.map((faq: FaqItem, idx: number) => (
                 <details
                   key={idx}
-                  className="rounded-xl border border-slate-200 bg-slate-50/50 p-4 sm:p-5 group transition-all open:bg-white open:shadow-subtle"
+                  className="rounded-xl border border-slate-200 bg-slate-50/50 p-4 sm:p-5 group transition-all open:bg-white open:border-[#00685f]/30 open:shadow-xs"
                   open={idx === 0}
                 >
-                  <summary className="font-bold text-sm sm:text-base text-slate-900 cursor-pointer flex justify-between items-center list-none select-none">
-                    <span className="pr-4">{faq.question}</span>
-                    <span className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 bg-slate-200/60 text-slate-700 group-open:rotate-180 group-open:bg-[#e6f6f4] group-open:text-[#00685f] transition-transform">
+                  <summary className="font-bold text-sm sm:text-base text-slate-900 cursor-pointer flex justify-between items-center list-none select-none outline-none">
+                    <span className="pr-4 leading-snug">{faq.question}</span>
+                    <span className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 bg-slate-200/60 text-slate-700 group-open:rotate-180 group-open:bg-[#e6f6f4] group-open:text-[#00685f] transition-all duration-300">
                       <ChevronDown className="w-4 h-4" />
                     </span>
                   </summary>
-                  <p className="mt-3 text-xs sm:text-sm leading-relaxed text-slate-600 pt-3 border-t border-slate-100">
+                  <p className="mt-3 text-xs sm:text-sm leading-relaxed text-slate-600 pt-3 border-t border-slate-100/80">
                     {faq.answer}
                   </p>
                 </details>
