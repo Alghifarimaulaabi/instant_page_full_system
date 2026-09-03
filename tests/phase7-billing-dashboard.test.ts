@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { describe, it, expect, beforeEach, vi } from "vitest";
 
 // Mocking NextAuth session
@@ -10,10 +11,22 @@ vi.mock("@/lib/domain/plans", () => ({
   getUserActivePlan: vi.fn().mockResolvedValue({
     id: "growth",
     name: "Growth",
-    price: 99000,
+    price: 249000,
     maxSites: 5,
     maxPublishedSites: 5,
   }),
+  getUserActiveSubscriptionDetail: vi.fn().mockResolvedValue({
+    plan: {
+      id: "growth",
+      name: "Growth",
+      price: 249000,
+      maxSites: 5,
+      maxPublishedSites: 5,
+    },
+    status: "active",
+    isTrial: false,
+  }),
+  canUserUseTrial: vi.fn().mockResolvedValue(true),
   checkSiteQuota: vi.fn().mockResolvedValue({
     currentCount: 2,
     limit: 5,

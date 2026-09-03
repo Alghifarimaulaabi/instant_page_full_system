@@ -139,20 +139,18 @@ export default function ClientDashboardShell({
 
   // Layout & Theme State
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [isCollapsed, setIsCollapsed] = useState(false);
+  const [isCollapsed, setIsCollapsed] = useState(() => {
+    if (typeof window === "undefined") return false;
+    return localStorage.getItem("ip-sidebar-collapsed") === "true";
+  });
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const [notifMenuOpen, setNotifMenuOpen] = useState(false);
   const [showLogoutModal, setShowLogoutModal] = useState(false);
-  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [theme, setTheme] = useState<"light" | "dark">(() => {
+    if (typeof window === "undefined") return "light";
+    return (localStorage.getItem("ip-theme") as "light" | "dark") || "light";
+  });
   const [globalSearch, setGlobalSearch] = useState("");
-
-  // Restore sidebar collapse state from localStorage
-  useEffect(() => {
-    const savedCollapsed = localStorage.getItem("ip-sidebar-collapsed");
-    if (savedCollapsed === "true") {
-      setIsCollapsed(true);
-    }
-  }, []);
 
   const toggleCollapse = () => {
     const nextState = !isCollapsed;
@@ -184,16 +182,15 @@ export default function ClientDashboardShell({
       getMessage: () => tTopbar("domainMsg"),
     },
   ];
-  const [readNotifIds, setReadNotifIds] = useState<Set<string>>(new Set());
-
-  useEffect(() => {
+  const [readNotifIds, setReadNotifIds] = useState<Set<string>>(() => {
+    if (typeof window === "undefined") return new Set();
     try {
       const stored = localStorage.getItem(NOTIF_STORAGE_KEY);
-      if (stored) setReadNotifIds(new Set(JSON.parse(stored)));
+      return stored ? new Set(JSON.parse(stored)) : new Set();
     } catch {
-      /* ignore */
+      return new Set();
     }
-  }, []);
+  });
 
   const unreadCount = SYSTEM_NOTIFICATIONS.filter((n) => !readNotifIds.has(n.id)).length;
 
@@ -229,16 +226,10 @@ export default function ClientDashboardShell({
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Theme Sync
+  // Theme Sync attribute on mount & change
   useEffect(() => {
-    const savedTheme = localStorage.getItem("ip-theme") as "light" | "dark" | null;
-    if (savedTheme) {
-      setTheme(savedTheme);
-      document.documentElement.setAttribute("data-theme", savedTheme);
-    } else {
-      document.documentElement.setAttribute("data-theme", "light");
-    }
-  }, []);
+    document.documentElement.setAttribute("data-theme", theme);
+  }, [theme]);
 
   const toggleTheme = () => {
     const nextTheme = theme === "light" ? "dark" : "light";
@@ -289,12 +280,6 @@ export default function ClientDashboardShell({
     setSidebarOpen(false);
     setAccountMenuOpen(false);
     setNotifMenuOpen(false);
-
-    // Jika user tidak memiliki paket dan bukan superadmin, paksa ke billing
-    if (!activePlan.hasPlan && session?.user?.role !== "superadmin" && view !== "billing") {
-      router.push("/dashboard/billing?notice=no_plan");
-      return;
-    }
 
     if (targetHref) {
       router.push(targetHref);
