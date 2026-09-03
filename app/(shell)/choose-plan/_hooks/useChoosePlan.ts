@@ -31,7 +31,6 @@ export function useChoosePlan() {
   const [actionLoading, setActionLoading] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
-  const [showEnterpriseModal, setShowEnterpriseModal] = useState(false);
 
   // SWR for fetching subscription data
   const isAuth = authStatus === "authenticated";
@@ -229,8 +228,6 @@ export function useChoosePlan() {
     canUseTrial,
     currentPlan,
     currentSubscription,
-    showEnterpriseModal,
-    setShowEnterpriseModal,
     handleSelectFree,
     handleSelectTrial,
     handleBuyPaidPlan,

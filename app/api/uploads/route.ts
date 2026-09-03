@@ -1,9 +1,9 @@
-// app/api/uploads/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { uploadFile } from "@/lib/storage";
 import { logActivity } from "@/lib/activity-logger";
+import { checkStorageQuota } from "@/lib/domain/plans";
 
 const MAX_SIZE = 5 * 1024 * 1024; // 5MB
 const ALLOWED_MIME = [
@@ -45,8 +45,24 @@ export async function POST(req: NextRequest) {
     }
     if (file.size > MAX_SIZE) {
       return NextResponse.json(
-        { success: false, data: null, error: { code: "FILE_TOO_LARGE", message: "Ukuran file maksimal 5MB" } },
+        { success: false, data: null, error: { code: "FILE_TOO_LARGE", message: "Ukuran file maksimal 5MB per upload" } },
         { status: 400 }
+      );
+    }
+
+    // Validasi kuota penyimpanan media user (berdasarkan paket langganan)
+    const storageQuota = await checkStorageQuota(session.user.id, file.size);
+    if (!storageQuota.allowed) {
+      return NextResponse.json(
+        {
+          success: false,
+          data: null,
+          error: {
+            code: "STORAGE_QUOTA_EXCEEDED",
+            message: `Kuota penyimpanan media Anda (${storageQuota.limitMb} MB) telah penuh. Silakan upgrade paket untuk kapasitas lebih besar.`,
+          },
+        },
+        { status: 403 }
       );
     }
 

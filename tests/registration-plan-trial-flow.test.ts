@@ -79,14 +79,20 @@ describe("Registration + Package Selection + Free Trial Flow", () => {
       expect(trialEnd.getTime() - trialStart.getTime()).toBe(14 * 24 * 60 * 60 * 1000);
     });
 
-    it("memiliki konfigurasi paket Free, Starter, Growth, Pro (supportsTrial: true), dan Enterprise", () => {
+    it("memiliki konfigurasi 4 paket resmi: Free, Starter, Growth, Pro (supportsTrial: true)", () => {
       expect(PLAN_CONFIGS.free).toBeDefined();
       expect(PLAN_CONFIGS.free.price).toBe(0);
       expect(PLAN_CONFIGS.free.isFree).toBe(true);
       expect(PLAN_CONFIGS.free.supportsTrial).toBe(false);
+      expect(PLAN_CONFIGS.free.maxMediaStorageMb).toBe(25);
+      expect(PLAN_CONFIGS.free.leadExportAllowed).toBe(false);
+      expect(PLAN_CONFIGS.free.noBranding).toBe(false);
 
       expect(PLAN_CONFIGS.starter).toBeDefined();
       expect(PLAN_CONFIGS.starter.price).toBe(99000);
+      expect(PLAN_CONFIGS.starter.maxMediaStorageMb).toBe(100);
+      expect(PLAN_CONFIGS.starter.leadExportAllowed).toBe(true);
+      expect(PLAN_CONFIGS.starter.noBranding).toBe(true);
 
       expect(PLAN_CONFIGS.growth).toBeDefined();
       expect(PLAN_CONFIGS.growth.price).toBe(249000);
@@ -95,7 +101,8 @@ describe("Registration + Package Selection + Free Trial Flow", () => {
       expect(PLAN_CONFIGS.pro.price).toBe(799000);
       expect(PLAN_CONFIGS.pro.supportsTrial).toBe(true);
 
-      expect(PLAN_CONFIGS.enterprise).toBeDefined();
+      // Pastikan paket enterprise sudah tidak ada
+      expect((PLAN_CONFIGS as any).enterprise).toBeUndefined();
     });
   });
 

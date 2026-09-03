@@ -1,12 +1,12 @@
 import { prisma } from "@/lib/prisma";
 
-export type PlanId = "free" | "starter" | "growth" | "pro" | "enterprise";
+export type PlanId = "free" | "starter" | "growth" | "pro";
 
 export interface PlanConfig {
   id: PlanId;
   name: string;
   price: number; // Dalam IDR (0, 99000, 249000, 799000)
-  interval: "forever" | "3_months" | "year" | "custom";
+  interval: "forever" | "3_months" | "year";
   intervalLabel: string;
   description: string;
   maxSites: number; // Batas total situs yang boleh dibuat/disimpan oleh user
@@ -16,6 +16,7 @@ export interface PlanConfig {
   analyticsAllowed: boolean;
   prioritySupport: boolean;
   maxMediaStorageMb: number;
+  noBranding: boolean; // true = tidak ada watermark "Made with InstanPage"
   supportsTrial?: boolean;
   isFree?: boolean;
 }
@@ -27,14 +28,15 @@ export const PLAN_CONFIGS: Record<PlanId, PlanConfig> = {
     price: 0,
     interval: "forever",
     intervalLabel: "selamanya",
-    description: "Paket dasar gratis untuk mencoba membuat landing page di InstantPage",
+    description: "Coba buat landing page gratis, cocok untuk yang baru mulai.",
     maxSites: 1,
     maxPublishedSites: 1,
     customDomainAllowed: false,
     leadExportAllowed: false,
     analyticsAllowed: false,
     prioritySupport: false,
-    maxMediaStorageMb: 50,
+    maxMediaStorageMb: 25,
+    noBranding: false,
     supportsTrial: false,
     isFree: true,
   },
@@ -44,7 +46,7 @@ export const PLAN_CONFIGS: Record<PlanId, PlanConfig> = {
     price: 99000,
     interval: "3_months",
     intervalLabel: "3 bulan",
-    description: "Cocok untuk mencoba dan membangun landing page pertama Anda",
+    description: "Cocok untuk UKM dan individu yang sudah serius ingin hadir online.",
     maxSites: 1,
     maxPublishedSites: 1,
     customDomainAllowed: false,
@@ -52,6 +54,7 @@ export const PLAN_CONFIGS: Record<PlanId, PlanConfig> = {
     analyticsAllowed: false,
     prioritySupport: false,
     maxMediaStorageMb: 100,
+    noBranding: true,
     supportsTrial: false,
     isFree: false,
   },
@@ -61,7 +64,7 @@ export const PLAN_CONFIGS: Record<PlanId, PlanConfig> = {
     price: 249000,
     interval: "3_months",
     intervalLabel: "3 bulan",
-    description: "Ideal untuk UMKM dan bisnis berkembang yang butuh beberapa landing page",
+    description: "Ideal untuk UMKM dan bisnis berkembang yang butuh beberapa landing page.",
     maxSites: 5,
     maxPublishedSites: 5,
     customDomainAllowed: true,
@@ -69,6 +72,7 @@ export const PLAN_CONFIGS: Record<PlanId, PlanConfig> = {
     analyticsAllowed: true,
     prioritySupport: false,
     maxMediaStorageMb: 500,
+    noBranding: true,
     supportsTrial: false,
     isFree: false,
   },
@@ -78,7 +82,7 @@ export const PLAN_CONFIGS: Record<PlanId, PlanConfig> = {
     price: 799000,
     interval: "year",
     intervalLabel: "tahun",
-    description: "Untuk agensi & bisnis profesional tanpa batasan kuota berlebihan",
+    description: "Untuk agensi & bisnis profesional dengan kuota besar dan priority support.",
     maxSites: 20,
     maxPublishedSites: 20,
     customDomainAllowed: true,
@@ -86,24 +90,8 @@ export const PLAN_CONFIGS: Record<PlanId, PlanConfig> = {
     analyticsAllowed: true,
     prioritySupport: true,
     maxMediaStorageMb: 2000,
-    supportsTrial: true, // Mendukung Free Trial
-    isFree: false,
-  },
-  enterprise: {
-    id: "enterprise",
-    name: "Enterprise",
-    price: 0,
-    interval: "custom",
-    intervalLabel: "kustom",
-    description: "Solusi kustom untuk korporasi dengan kebutuhan khusus dan integrasi mendalam",
-    maxSites: 100,
-    maxPublishedSites: 100,
-    customDomainAllowed: true,
-    leadExportAllowed: true,
-    analyticsAllowed: true,
-    prioritySupport: true,
-    maxMediaStorageMb: 10000,
-    supportsTrial: false,
+    noBranding: true,
+    supportsTrial: true, // Mendukung Free Trial 14 hari
     isFree: false,
   },
 };
@@ -140,7 +128,6 @@ export function calculateTrialPeriodEnd(startDate: Date = new Date(), days?: num
  * - "starter" -> "starter"
  * - "growth" -> "growth"
  * - "pro" / "business" -> "pro"
- * - "enterprise" -> "enterprise"
  * - fallback -> "starter"
  */
 export function normalizePlanId(planId?: string | null): PlanId {
@@ -150,7 +137,6 @@ export function normalizePlanId(planId?: string | null): PlanId {
   if (clean === "growth") return "growth";
   if (clean === "pro") return "pro";
   if (clean === "starter") return "starter";
-  if (clean === "enterprise" || clean.includes("enterprise")) return "enterprise";
   if (clean === "business" || clean.includes("business")) return "pro";
   if (clean in PLAN_CONFIGS) {
     return clean as PlanId;
@@ -171,11 +157,11 @@ export function getPlanConfig(planId?: string | null): PlanConfig {
  * Hitung tanggal kedaluwarsa langganan berbayar.
  * - starter / growth: 3 bulan (+90 hari)
  * - pro: 1 tahun (+365 hari)
- * - free / enterprise: null
+ * - free: null (berlaku selamanya)
  */
 export function calculateSubscriptionPeriodEnd(paidDate: Date = new Date(), planId?: string | null): Date | null {
   const plan = getPlanConfig(planId);
-  if (plan.id === "free" || plan.id === "enterprise") {
+  if (plan.id === "free") {
     return null;
   }
   const baseTime = paidDate.getTime();
@@ -374,6 +360,60 @@ export async function checkPublishQuota(
     allowed: currentPublishedCount < plan.maxPublishedSites,
     currentPublishedCount,
     limit: plan.maxPublishedSites,
+    plan,
+  };
+}
+
+/**
+ * Periksa apakah user masih memiliki kuota penyimpanan media (`maxMediaStorageMb`).
+ */
+export async function checkStorageQuota(
+  userId: string,
+  incomingBytes: number = 0,
+  existingPlan?: PlanConfig | null
+): Promise<{
+  allowed: boolean;
+  usedBytes: number;
+  usedMb: number;
+  limitMb: number;
+  plan: PlanConfig | null;
+}> {
+  const plan = existingPlan !== undefined ? existingPlan : (await getUserActivePlan(userId));
+
+  if (!plan) {
+    return {
+      allowed: false,
+      usedBytes: 0,
+      usedMb: 0,
+      limitMb: 0,
+      plan: null,
+    };
+  }
+
+  // Hitung total penggunaan storage saat ini dari tabel Media
+  const userSites = await prisma.site.findMany({
+    where: { userId },
+    select: { id: true },
+  });
+
+  const siteIds = userSites.map((s) => s.id);
+  const mediaSum = siteIds.length > 0
+    ? await prisma.media.aggregate({
+        where: { siteId: { in: siteIds } },
+        _sum: { size: true },
+      })
+    : { _sum: { size: 0 } };
+
+  const currentBytes = mediaSum._sum.size || 0;
+  const totalBytesAfterUpload = currentBytes + incomingBytes;
+  const limitBytes = plan.maxMediaStorageMb * 1024 * 1024;
+  const usedMb = Math.round((currentBytes / (1024 * 1024)) * 100) / 100;
+
+  return {
+    allowed: totalBytesAfterUpload <= limitBytes,
+    usedBytes: currentBytes,
+    usedMb,
+    limitMb: plan.maxMediaStorageMb,
     plan,
   };
 }

@@ -13,8 +13,8 @@ import { logActivity } from "@/lib/activity-logger";
 import { z } from "zod";
 
 const selectPlanSchema = z.object({
-  plan: z.enum(["free", "starter", "growth", "pro", "enterprise"], {
-    message: "Paket yang valid adalah 'free', 'starter', 'growth', 'pro', atau 'enterprise'",
+  plan: z.enum(["free", "starter", "growth", "pro"], {
+    message: "Paket yang valid adalah 'free', 'starter', 'growth', atau 'pro'",
   }),
   isTrial: z.boolean().optional(),
   finishUrl: z.string().optional(),
@@ -140,23 +140,7 @@ export async function POST(req: NextRequest) {
     }
 
     // =========================================================================
-    // 3. ALUR ENTERPRISE -> Kontak Sales / Flow Khusus
-    // =========================================================================
-    if (normalizedPlan === "enterprise") {
-      await logActivity(userId, "ENTERPRISE_INQUIRY", {
-        plan: "enterprise",
-      });
-
-      return successResponse({
-        plan: planConfig,
-        status: "enterprise",
-        contactUrl: "https://wa.me/6281234567890?text=Halo%20saya%20tertarik%20dengan%20paket%20Enterprise%20Instanpage",
-        message: "Silakan hubungi tim sales kami untuk paket Enterprise.",
-      });
-    }
-
-    // =========================================================================
-    // 4. ALUR PAKET BERBAYAR (STARTER / GROWTH / PRO) -> PENDING -> Checkout
+    // 3. ALUR PAKET BERBAYAR (STARTER / GROWTH / PRO) -> PENDING -> Checkout
     // =========================================================================
     // Ambil/Buat Subscription ber-status 'pending'
     let subscription = await prisma.subscription.findFirst({
