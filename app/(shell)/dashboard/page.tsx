@@ -82,16 +82,7 @@ function DashboardPageInner() {
     }
   }, [status, router]);
 
-  // Redirect ke billing jika user belum memiliki paket langganan aktif
-  useEffect(() => {
-    if (
-      status === "authenticated" &&
-      hasActivePlan === false &&
-      session?.user?.role !== "superadmin"
-    ) {
-      router.replace("/dashboard/billing?notice=no_plan");
-    }
-  }, [status, hasActivePlan, session, router]);
+  // User tanpa paket tetap diperbolehkan masuk ke Client Dashboard (empty state & CTA ditampilkan di Overview)
 
   const siteActions = useSiteActions({ fetchSites, showToast });
   const { updateLeadStatus, deleteLead } = useLeadActions({ setLeads, showToast });

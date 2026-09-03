@@ -13,6 +13,8 @@ import {
   Eye,
   Lock,
   BarChart2,
+  AlertCircle,
+  Sparkles,
 } from "lucide-react";
 import { useTranslations, useLocale } from "next-intl";
 import Badge, { BadgeVariant } from "@/components/ui/Badge";
@@ -45,14 +47,18 @@ export default function OverviewSection({
   const publishedCount = sites.filter((s) => s.status === "published").length;
 
   const displayPlanName =
-    !activePlan.name || activePlan.name === "Belum Berlangganan"
+    activePlan.isTrial
+      ? `${activePlan.name} (Trial)`
+      : !activePlan.name || activePlan.name === "Belum Berlangganan" || !activePlan.id
       ? locale === "en"
         ? "No Active Plan"
         : "Belum Berlangganan"
       : activePlan.name;
 
+  const hasNoPlan = !activePlan.id || activePlan.name === "Belum Berlangganan";
+
   return (
-    <section className="space-y-8 animate-in fade-in duration-200">
+    <section className="space-y-6 animate-in fade-in duration-200">
       {/* Welcome Banner */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[var(--line)] pb-6">
         <div>
@@ -74,6 +80,56 @@ export default function OverviewSection({
           <span>{t("createButton")}</span>
         </button>
       </div>
+
+      {/* ── EMPTY STATE BANNER FOR USER WITHOUT ACTIVE PLAN ── */}
+      {hasNoPlan && (
+        <div className="p-6 rounded-3xl bg-amber-500/10 border border-amber-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-in fade-in">
+          <div className="space-y-1">
+            <div className="flex items-center gap-2 text-amber-800 dark:text-amber-300 font-black text-sm">
+              <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
+              <span>You don't have an active plan yet.</span>
+            </div>
+            <p className="text-xs text-[var(--muted)] leading-relaxed">
+              {locale === "en"
+                ? "Choose a subscription plan or activate a 14-day Free Trial to start creating and publishing landing pages."
+                : "Pilih paket langganan atau aktifkan Free Trial 14 hari untuk mulai membuat dan mempublikasikan landing page Anda."}
+            </p>
+          </div>
+          <Link
+            href="/choose-plan"
+            className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-xs transition flex items-center justify-center gap-2 shrink-0 cursor-pointer"
+          >
+            <Sparkles className="w-4 h-4" />
+            <span>Choose a Plan</span>
+          </Link>
+        </div>
+      )}
+
+      {/* ── TRIAL ACTIVE BANNER ── */}
+      {activePlan.isTrial && (
+        <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs animate-in fade-in">
+          <div className="flex items-center gap-2 text-emerald-900 dark:text-emerald-200 font-bold">
+            <Sparkles className="w-4 h-4 text-emerald-600 shrink-0" />
+            <span>
+              {locale === "en"
+                ? `Free Trial Active (${activePlan.name} Plan)`
+                : `Free Trial Aktif (Paket ${activePlan.name})`}
+              {activePlan.trialEndsAt && (
+                <span className="font-normal text-[var(--muted)] ml-1">
+                  · {locale === "en" ? "Ends on" : "Berakhir pada"}{" "}
+                  {new Date(activePlan.trialEndsAt).toLocaleDateString(locale === "en" ? "en-US" : "id-ID")}
+                </span>
+              )}
+            </span>
+          </div>
+          <Link
+            href="/choose-plan"
+            className="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition shrink-0 text-center"
+          >
+            {locale === "en" ? "Upgrade Plan" : "Upgrade Paket"}
+          </Link>
+        </div>
+      )}
 
       {/* Metric Cards Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -127,12 +183,21 @@ export default function OverviewSection({
           </div>
           <div>
             <strong className="text-2xl font-black text-[var(--ink)] block">{displayPlanName}</strong>
-            <button
-              onClick={() => onViewChange("billing")}
-              className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 hover:underline inline-flex items-center gap-1 cursor-pointer mt-0.5"
-            >
-              {t("manageQuota")}
-            </button>
+            {hasNoPlan ? (
+              <Link
+                href="/choose-plan"
+                className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 hover:underline inline-flex items-center gap-1 cursor-pointer mt-0.5"
+              >
+                Choose a Plan &rarr;
+              </Link>
+            ) : (
+              <button
+                onClick={() => onViewChange("billing")}
+                className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 hover:underline inline-flex items-center gap-1 cursor-pointer mt-0.5"
+              >
+                {t("manageQuota")}
+              </button>
+            )}
           </div>
         </div>
       </div>

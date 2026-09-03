@@ -1,10 +1,14 @@
-import { NextRequest } from "next/server";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { successResponse, errorResponse } from "@/lib/api-response";
-import { getUserActivePlan, checkSiteQuota, checkPublishQuota } from "@/lib/domain/plans";
+import {
+  getUserActiveSubscriptionDetail,
+  checkSiteQuota,
+  checkPublishQuota,
+  canUserUseTrial,
+} from "@/lib/domain/plans";
 
-export async function GET(req: NextRequest) {
+export async function GET() {
   try {
     const session = await auth();
     if (!session?.user?.id) {
@@ -13,17 +17,17 @@ export async function GET(req: NextRequest) {
 
     const userId = session.user.id;
 
-    // Ambil plan dan subscription aktif secara paralel
-    const [plan, subscription] = await Promise.all([
-      getUserActivePlan(userId),
+    // Ambil detail subscription aktif (termasuk trialing) & eligibility trial secara paralel
+    const [activeDetail, isEligibleForTrial, latestSub] = await Promise.all([
+      getUserActiveSubscriptionDetail(userId),
+      canUserUseTrial(userId),
       prisma.subscription.findFirst({
-        where: {
-          userId,
-          status: "active",
-        },
-        orderBy: { createdAt: "desc" },
+        where: { userId },
+        orderBy: [{ updatedAt: "desc" }, { createdAt: "desc" }],
       }),
     ]);
+
+    const plan = activeDetail ? activeDetail.plan : null;
 
     // Ambil kuota situs & kuota publikasi secara paralel dengan menyertakan plan yang sudah ada
     const [siteQuota, publishQuota] = await Promise.all([
@@ -33,13 +37,18 @@ export async function GET(req: NextRequest) {
 
     return successResponse({
       plan,
-      subscription: subscription
+      isTrial: activeDetail?.isTrial ?? false,
+      canUseTrial: isEligibleForTrial,
+      subscription: latestSub
         ? {
-            id: subscription.id,
-            plan: subscription.plan,
-            status: subscription.status,
-            currentPeriodEnd: subscription.currentPeriodEnd,
-            createdAt: subscription.createdAt,
+            id: latestSub.id,
+            plan: latestSub.plan,
+            status: latestSub.status,
+            currentPeriodEnd: latestSub.currentPeriodEnd,
+            trialStartedAt: latestSub.trialStartedAt,
+            trialEndsAt: latestSub.trialEndsAt,
+            createdAt: latestSub.createdAt,
+            updatedAt: latestSub.updatedAt,
           }
         : null,
       siteQuota: {
@@ -53,9 +62,10 @@ export async function GET(req: NextRequest) {
         allowed: publishQuota.allowed,
       },
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("[GET_BILLING_SUBSCRIPTION_ERROR]", error);
     return errorResponse("SERVER_ERROR", "Gagal mengambil data langganan", 500);
   }
 }
+
 

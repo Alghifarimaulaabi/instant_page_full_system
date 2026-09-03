@@ -47,15 +47,16 @@ describe("Phase 7.1 — Subscription Plans & Quota Rules", () => {
     expect(PLAN_CONFIGS.pro.customDomainAllowed).toBe(true);
   });
 
-  it("getPlanConfig memberikan fallback ke paket starter jika input invalid/null dan memetakan Business/Enterprise ke pro", () => {
+  it("getPlanConfig memberikan fallback ke paket starter jika input invalid/null dan memetakan Free, Business, Enterprise sesuai ID", () => {
     expect(getPlanConfig(null).id).toBe("starter");
     expect(getPlanConfig("unknown_plan").id).toBe("starter");
+    expect(getPlanConfig("free").id).toBe("free");
     expect(getPlanConfig("growth").id).toBe("growth");
     expect(getPlanConfig("Growth").id).toBe("growth");
     expect(getPlanConfig("pro").id).toBe("pro");
     expect(getPlanConfig("Pro").id).toBe("pro");
     expect(getPlanConfig("Business").id).toBe("pro");
-    expect(getPlanConfig("Enterprise").id).toBe("pro");
+    expect(getPlanConfig("Enterprise").id).toBe("enterprise");
   });
 
   it("getUserActivePlan mengambil paket aktif dari DB dan mengembalikan null jika tidak ada paket aktif", async () => {

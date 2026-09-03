@@ -2,7 +2,7 @@ import { NextRequest } from "next/server";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { successResponse, errorResponse } from "@/lib/api-response";
-import { getUserActivePlan } from "@/lib/domain/plans";
+import { getUserActiveSubscriptionDetail } from "@/lib/domain/plans";
 
 export async function GET(req: NextRequest) {
   try {
@@ -13,8 +13,8 @@ export async function GET(req: NextRequest) {
 
     const userId = session.user.id;
 
-    // 1. Fetch core data: sites and active subscription plan
-    const [sites, plan] = await Promise.all([
+    // 1. Fetch core data: sites and active subscription plan details
+    const [sites, activeDetail] = await Promise.all([
       prisma.site.findMany({
         where: { userId },
         select: {
@@ -38,8 +38,10 @@ export async function GET(req: NextRequest) {
         },
         orderBy: { updatedAt: "desc" },
       }),
-      getUserActivePlan(userId).catch(() => null),
+      getUserActiveSubscriptionDetail(userId).catch(() => null),
     ]);
+
+    const plan = activeDetail ? activeDetail.plan : null;
 
     const siteIds = sites.map((s) => s.id);
 
@@ -133,6 +135,9 @@ export async function GET(req: NextRequest) {
         customDomainAllowed: plan ? plan.customDomainAllowed : false,
         leadExportAllowed: plan ? plan.leadExportAllowed : true,
         analyticsAllowed: plan ? plan.analyticsAllowed : false,
+        isTrial: activeDetail?.isTrial ?? false,
+        status: activeDetail?.status ?? "none",
+        trialEndsAt: activeDetail?.trialEndsAt ?? null,
       },
     });
   } catch (error) {

@@ -49,13 +49,16 @@ export interface ActivityLogItem {
 }
 
 export interface ActivePlan {
-  id?: string;
+  id?: string | null;
   name: string;
   maxSites: number;
   maxPublishedSites: number;
   customDomainAllowed?: boolean;
   leadExportAllowed?: boolean;
   analyticsAllowed?: boolean;
+  isTrial?: boolean;
+  status?: string;
+  trialEndsAt?: string | null;
 }
 
 export type DashboardView =

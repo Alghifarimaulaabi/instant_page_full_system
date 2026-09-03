@@ -138,7 +138,7 @@ export async function POST(req: NextRequest) {
         }),
         prisma.subscription.update({
           where: { id: invoice.subscriptionId },
-          data: { status: "expired" },
+          data: { status: "pending" },
         }),
       ]);
 
@@ -150,7 +150,7 @@ export async function POST(req: NextRequest) {
 
       return NextResponse.json({
         success: true,
-        message: `Transaksi ber-status '${transaction_status}', invoice ditandai failed`,
+        message: `Transaksi ber-status '${transaction_status}', invoice ditandai failed, subscription tetap pending`,
       });
     }
 

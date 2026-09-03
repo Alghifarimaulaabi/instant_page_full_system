@@ -48,7 +48,19 @@ export default function RegisterPage() {
         return;
       }
 
-      router.push(`/login?message=${encodeURIComponent(t("registrationSuccess"))}`);
+      // Auto sign-in setelah account berhasil dibuat, lalu arahkan ke pemilihan paket
+      const signInRes = await signIn("credentials", {
+        redirect: false,
+        email: email.trim().toLowerCase(),
+        password,
+      });
+
+      if (signInRes?.error) {
+        router.push(`/login?message=${encodeURIComponent(t("registrationSuccess"))}`);
+        return;
+      }
+
+      router.push("/choose-plan");
     } catch (err) {
       console.error(err);
       setError(t("errors.registrationConnection"));
@@ -60,7 +72,7 @@ export default function RegisterPage() {
     setGoogleLoading(true);
     setError(null);
     try {
-      await signIn("google", { callbackUrl: "/dashboard" });
+      await signIn("google", { callbackUrl: "/choose-plan" });
     } catch (err) {
       console.error(err);
       setError(t("errors.oauthFailed"));

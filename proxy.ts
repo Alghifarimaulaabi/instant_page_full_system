@@ -89,7 +89,8 @@ export default auth(async (req) => {
     pathnameWithoutLocale.startsWith("/admin") ||
     pathnameWithoutLocale.startsWith("/pages") ||
     pathnameWithoutLocale.startsWith("/profile") ||
-    pathnameWithoutLocale.startsWith("/templates");
+    pathnameWithoutLocale.startsWith("/templates") ||
+    pathnameWithoutLocale.startsWith("/choose-plan");
 
   const isShellRoute = isProtected || pathnameWithoutLocale.startsWith("/wizard");
 

@@ -118,7 +118,7 @@ export function useDashboardData() {
     loadingLogs,
     error: overviewError ? overviewError.message || "Gagal memuat data" : null,
     activePlan,
-    hasActivePlan: overviewData ? overviewData.hasActivePlan ?? true : undefined,
+    hasActivePlan: overviewData ? (overviewData.hasActivePlan ?? false) : undefined,
     leadStatusFilter,
     setLeadStatusFilter,
     leadSearch,

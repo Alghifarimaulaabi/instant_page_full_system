@@ -1,12 +1,12 @@
 import { prisma } from "@/lib/prisma";
 
-export type PlanId = "starter" | "growth" | "pro";
+export type PlanId = "free" | "starter" | "growth" | "pro" | "enterprise";
 
 export interface PlanConfig {
   id: PlanId;
   name: string;
-  price: number; // Dalam IDR (99000, 249000, 799000)
-  interval: "3_months" | "year";
+  price: number; // Dalam IDR (0, 99000, 249000, 799000)
+  interval: "forever" | "3_months" | "year" | "custom";
   intervalLabel: string;
   description: string;
   maxSites: number; // Batas total situs yang boleh dibuat/disimpan oleh user
@@ -16,9 +16,28 @@ export interface PlanConfig {
   analyticsAllowed: boolean;
   prioritySupport: boolean;
   maxMediaStorageMb: number;
+  supportsTrial?: boolean;
+  isFree?: boolean;
 }
 
 export const PLAN_CONFIGS: Record<PlanId, PlanConfig> = {
+  free: {
+    id: "free",
+    name: "Free",
+    price: 0,
+    interval: "forever",
+    intervalLabel: "selamanya",
+    description: "Paket dasar gratis untuk mencoba membuat landing page di InstantPage",
+    maxSites: 1,
+    maxPublishedSites: 1,
+    customDomainAllowed: false,
+    leadExportAllowed: false,
+    analyticsAllowed: false,
+    prioritySupport: false,
+    maxMediaStorageMb: 50,
+    supportsTrial: false,
+    isFree: true,
+  },
   starter: {
     id: "starter",
     name: "Starter",
@@ -33,6 +52,8 @@ export const PLAN_CONFIGS: Record<PlanId, PlanConfig> = {
     analyticsAllowed: false,
     prioritySupport: false,
     maxMediaStorageMb: 100,
+    supportsTrial: false,
+    isFree: false,
   },
   growth: {
     id: "growth",
@@ -48,6 +69,8 @@ export const PLAN_CONFIGS: Record<PlanId, PlanConfig> = {
     analyticsAllowed: true,
     prioritySupport: false,
     maxMediaStorageMb: 500,
+    supportsTrial: false,
+    isFree: false,
   },
   pro: {
     id: "pro",
@@ -63,24 +86,72 @@ export const PLAN_CONFIGS: Record<PlanId, PlanConfig> = {
     analyticsAllowed: true,
     prioritySupport: true,
     maxMediaStorageMb: 2000,
+    supportsTrial: true, // Mendukung Free Trial
+    isFree: false,
+  },
+  enterprise: {
+    id: "enterprise",
+    name: "Enterprise",
+    price: 0,
+    interval: "custom",
+    intervalLabel: "kustom",
+    description: "Solusi kustom untuk korporasi dengan kebutuhan khusus dan integrasi mendalam",
+    maxSites: 100,
+    maxPublishedSites: 100,
+    customDomainAllowed: true,
+    leadExportAllowed: true,
+    analyticsAllowed: true,
+    prioritySupport: true,
+    maxMediaStorageMb: 10000,
+    supportsTrial: false,
+    isFree: false,
   },
 };
 
 /**
+ * Konfigurasi durasi Free Trial.
+ * Dapat dikonfigurasi melalui environment variable `TRIAL_DURATION_DAYS` (default 14 hari).
+ * Jangan hardcode di banyak tempat.
+ */
+export const DEFAULT_TRIAL_DURATION_DAYS = 14;
+
+export function getTrialDurationDays(): number {
+  if (typeof process !== "undefined" && process.env?.TRIAL_DURATION_DAYS) {
+    const parsed = parseInt(process.env.TRIAL_DURATION_DAYS, 10);
+    if (!isNaN(parsed) && parsed > 0) {
+      return parsed;
+    }
+  }
+  return DEFAULT_TRIAL_DURATION_DAYS;
+}
+
+/**
+ * Hitung tanggal berakhirnya Free Trial berdasarkan tanggal mulai dan durasi trial.
+ */
+export function calculateTrialPeriodEnd(startDate: Date = new Date(), days?: number): Date {
+  const durationDays = days ?? getTrialDurationDays();
+  const baseTime = startDate.getTime();
+  return new Date(baseTime + durationDays * 24 * 60 * 60 * 1000);
+}
+
+/**
  * Normalisasi ID paket (case-insensitive & pemetaan alias).
- * - "business" / "enterprise" -> "pro"
- * - "starter" / "growth" / "pro" -> id masing-masing
+ * - "free" -> "free"
+ * - "starter" -> "starter"
+ * - "growth" -> "growth"
+ * - "pro" / "business" -> "pro"
+ * - "enterprise" -> "enterprise"
  * - fallback -> "starter"
  */
 export function normalizePlanId(planId?: string | null): PlanId {
   if (!planId) return "starter";
   const clean = planId.trim().toLowerCase();
+  if (clean === "free") return "free";
   if (clean === "growth") return "growth";
   if (clean === "pro") return "pro";
   if (clean === "starter") return "starter";
-  if (clean === "business" || clean === "enterprise" || clean.includes("business") || clean.includes("enterprise")) {
-    return "pro";
-  }
+  if (clean === "enterprise" || clean.includes("enterprise")) return "enterprise";
+  if (clean === "business" || clean.includes("business")) return "pro";
   if (clean in PLAN_CONFIGS) {
     return clean as PlanId;
   }
@@ -97,12 +168,16 @@ export function getPlanConfig(planId?: string | null): PlanConfig {
 }
 
 /**
- * Hitung tanggal kedaluwarsa langganan berdasarkan paket.
+ * Hitung tanggal kedaluwarsa langganan berbayar.
  * - starter / growth: 3 bulan (+90 hari)
  * - pro: 1 tahun (+365 hari)
+ * - free / enterprise: null
  */
-export function calculateSubscriptionPeriodEnd(paidDate: Date = new Date(), planId?: string | null): Date {
+export function calculateSubscriptionPeriodEnd(paidDate: Date = new Date(), planId?: string | null): Date | null {
   const plan = getPlanConfig(planId);
+  if (plan.id === "free" || plan.id === "enterprise") {
+    return null;
+  }
   const baseTime = paidDate.getTime();
   if (plan.interval === "year") {
     return new Date(baseTime + 365 * 24 * 60 * 60 * 1000);
@@ -112,19 +187,51 @@ export function calculateSubscriptionPeriodEnd(paidDate: Date = new Date(), plan
 }
 
 /**
- * Ambil paket aktif user dari database.
- * Jika user tidak memiliki langganan berbayar ber-status 'active' yang belum kedaluwarsa,
- * maka mengembalikan null (user belum berlangganan paket apapun).
+ * Periksa apakah user berhak menggunakan Free Trial.
+ * Business Rule: User hanya boleh menggunakan free trial 1 kali.
+ */
+export async function canUserUseTrial(userId: string): Promise<boolean> {
+  const existingTrialSub = await prisma.subscription.findFirst({
+    where: {
+      userId,
+      OR: [
+        { trialStartedAt: { not: null } },
+        { status: { in: ["trialing", "TRIALING"] } },
+      ],
+    },
+  });
+
+  return !existingTrialSub;
+}
+
+export interface UserActivePlanResult {
+  plan: PlanConfig;
+  status: "active" | "trialing";
+  isTrial: boolean;
+  trialEndsAt?: Date | null;
+  currentPeriodEnd?: Date | null;
+}
+
+/**
+ * Ambil paket aktif user dari database (termasuk status ACTIVE dan TRIALING).
+ * Jika status TRIALING atau ACTIVE sudah lewat tanggal berakhirnya:
+ * - Status di database di-update secara lazy menjadi 'expired'.
+ * - Mengembalikan null (user tidak memiliki langganan aktif).
+ * Akun user TIDAK dihapus, user tetap bisa login dan masuk dashboard.
  */
 export async function getUserActivePlan(userId: string): Promise<PlanConfig | null> {
+  const activeDetail = await getUserActiveSubscriptionDetail(userId);
+  return activeDetail ? activeDetail.plan : null;
+}
+
+/**
+ * Ambil detail langganan aktif user lengkap beserta status trial/aktif.
+ */
+export async function getUserActiveSubscriptionDetail(userId: string): Promise<UserActivePlanResult | null> {
   const sub = await prisma.subscription.findFirst({
     where: {
       userId,
-      status: "active",
-      OR: [
-        { currentPeriodEnd: null },
-        { currentPeriodEnd: { gte: new Date() } },
-      ],
+      status: { in: ["active", "trialing", "ACTIVE", "TRIALING"] },
     },
     orderBy: [
       { updatedAt: "desc" },
@@ -136,7 +243,52 @@ export async function getUserActivePlan(userId: string): Promise<PlanConfig | nu
     return null;
   }
 
-  return getPlanConfig(sub.plan);
+  const statusNormalized = sub.status.toLowerCase();
+  const now = new Date();
+
+  // 1. Kasus status TRIALING
+  if (statusNormalized === "trialing") {
+    if (sub.trialEndsAt && sub.trialEndsAt < now) {
+      // Trial sudah expired -> update DB status ke 'expired'
+      await prisma.subscription.update({
+        where: { id: sub.id },
+        data: { status: "expired" },
+      }).catch((e) => console.warn("[TRIAL_EXPIRATION_UPDATE_ERROR]", e));
+
+      return null;
+    }
+
+    return {
+      plan: getPlanConfig(sub.plan),
+      status: "trialing",
+      isTrial: true,
+      trialEndsAt: sub.trialEndsAt,
+      currentPeriodEnd: sub.currentPeriodEnd,
+    };
+  }
+
+  // 2. Kasus status ACTIVE
+  if (statusNormalized === "active") {
+    if (sub.currentPeriodEnd && sub.currentPeriodEnd < now) {
+      // Paket berbayar sudah expired -> update DB status ke 'expired'
+      await prisma.subscription.update({
+        where: { id: sub.id },
+        data: { status: "expired" },
+      }).catch((e) => console.warn("[ACTIVE_EXPIRATION_UPDATE_ERROR]", e));
+
+      return null;
+    }
+
+    return {
+      plan: getPlanConfig(sub.plan),
+      status: "active",
+      isTrial: false,
+      trialEndsAt: sub.trialEndsAt,
+      currentPeriodEnd: sub.currentPeriodEnd,
+    };
+  }
+
+  return null;
 }
 
 /**
