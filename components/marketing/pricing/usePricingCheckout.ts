@@ -129,59 +129,17 @@ export function usePricingCheckout({
           }
         }
 
-        // If no draft produced a site, fetch user's most recent site
+        // Jika tidak ada draft dari wizard flow, jangan buat situs default otomatis. Langsung arahkan ke dashboard!
         if (!resolvedSiteData) {
-          try {
-            const sitesRes = await fetch("/api/sites");
-            const sitesJson = await sitesRes.json();
-            if (
-              sitesRes.ok &&
-              sitesJson.success &&
-              Array.isArray(sitesJson.data) &&
-              sitesJson.data.length > 0
-            ) {
-              resolvedSiteData = sitesJson.data[0];
-            }
-          } catch (e) {
-            console.error("Gagal mengambil situs pengguna:", e);
-          }
+          setIsPreparingSite(false);
+          setPaymentLoading(false);
+          router.push("/dashboard");
+          return;
         }
 
-        // If user still has no site, automatically create a new landing page site
-        if (!resolvedSiteData) {
-          try {
-            const defaultPayload = {
-              title: "Landing Page Saya",
-              businessTypeId: "klinik-hewan",
-              layoutId: "petcare",
-              themeId: "warm-terracotta",
-              themeOverrides: {
-                primary: "#CD8560",
-                secondary: "#2C1A0E",
-                background: "#FAF8F5",
-                layoutAlignment: "left",
-                templateVersion: "v1",
-              },
-            };
-            const createRes = await fetch("/api/sites", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify(defaultPayload),
-            });
-            const createJson = await createRes.json();
-            if (createRes.ok && createJson.success && createJson.data?.id) {
-              resolvedSiteData = createJson.data;
-            }
-          } catch (e) {
-            console.error("Gagal auto-create default site:", e);
-          }
-        }
-
-        if (resolvedSiteData) {
-          setCreatedSite(resolvedSiteData);
-          setTargetSiteId(resolvedSiteData.id);
-          targetSiteIdRef.current = resolvedSiteData.id;
-        }
+        setCreatedSite(resolvedSiteData);
+        setTargetSiteId(resolvedSiteData.id);
+        targetSiteIdRef.current = resolvedSiteData.id;
 
         setIsPreparingSite(false);
 

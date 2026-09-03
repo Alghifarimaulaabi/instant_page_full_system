@@ -44,6 +44,13 @@ export default function OverviewSection({
   const locale = useLocale();
   const publishedCount = sites.filter((s) => s.status === "published").length;
 
+  const displayPlanName =
+    !activePlan.name || activePlan.name === "Belum Berlangganan"
+      ? locale === "en"
+        ? "No Active Plan"
+        : "Belum Berlangganan"
+      : activePlan.name;
+
   return (
     <section className="space-y-8 animate-in fade-in duration-200">
       {/* Welcome Banner */}
@@ -119,7 +126,7 @@ export default function OverviewSection({
             </div>
           </div>
           <div>
-            <strong className="text-2xl font-black text-[var(--ink)] block">{activePlan.name}</strong>
+            <strong className="text-2xl font-black text-[var(--ink)] block">{displayPlanName}</strong>
             <button
               onClick={() => onViewChange("billing")}
               className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 hover:underline inline-flex items-center gap-1 cursor-pointer mt-0.5"
@@ -151,7 +158,7 @@ export default function OverviewSection({
           </div>
 
           {loading ? (
-            <LoadingState label="Memuat situs..." minHeight="min-h-[160px]" />
+            <LoadingState label={locale === "en" ? "Loading sites..." : "Memuat situs..."} minHeight="min-h-[160px]" />
           ) : sites.length === 0 ? (
             <EmptyState
               title={t("noRecentPages")}
@@ -185,12 +192,12 @@ export default function OverviewSection({
                     </p>
                     {activePlan?.analyticsAllowed ? (
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1.5 text-[11px] text-[var(--muted)]">
-                        <span className="flex items-center gap-1 shrink-0" title="Pengunjung Unik">
+                        <span className="flex items-center gap-1 shrink-0" title={t("visitors")}>
                           <Users className="w-3 h-3 text-purple-500" />
                           <strong className="text-[var(--ink)] font-bold">{site.analytics?.visitors ?? 0}</strong> {t("visitors")}
                         </span>
                         <span className="hidden sm:inline text-[var(--line)]">•</span>
-                        <span className="flex items-center gap-1 shrink-0" title="Total Tayangan">
+                        <span className="flex items-center gap-1 shrink-0" title={t("views")}>
                           <Eye className="w-3 h-3 text-sky-500" />
                           <strong className="text-[var(--ink)] font-bold">{site.analytics?.views ?? 0}</strong> {t("views")}
                         </span>
@@ -206,7 +213,7 @@ export default function OverviewSection({
                         <Link
                           href={`/dashboard/sites/${site.id}/insights`}
                           className="text-emerald-700 dark:text-emerald-400 hover:underline font-bold inline-flex items-center gap-0.5"
-                          title="Lihat Detail Insight Performa"
+                          title={locale === "en" ? "View Performance Insights" : "Lihat Detail Insight Performa"}
                         >
                           <BarChart2 className="w-3 h-3" />
                           <span>Detail</span>
@@ -215,7 +222,7 @@ export default function OverviewSection({
                     ) : (
                       <div className="flex items-center gap-1.5 mt-1.5 text-[10px] text-[var(--muted)]">
                         <Lock className="w-3 h-3 text-purple-500 shrink-0" />
-                        <span>Insight ({activePlan?.name})</span>
+                        <span>Insight ({displayPlanName})</span>
                       </div>
                     )}
                   </div>
@@ -233,7 +240,7 @@ export default function OverviewSection({
                         rel="noreferrer"
                         className="p-1.5 rounded-lg border border-[var(--line)] text-[var(--ink)] hover:text-emerald-500 bg-[var(--surface-soft)] hover:bg-[var(--surface)] transition flex items-center justify-center"
                         title={t("visit")}
-                        aria-label={`Kunjungi situs ${site.title}`}
+                        aria-label={locale === "en" ? `Visit site ${site.title}` : `Kunjungi situs ${site.title}`}
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
                       </a>
@@ -274,7 +281,7 @@ export default function OverviewSection({
                 >
                   <div className="flex justify-between items-center text-xs">
                     <strong className="text-[var(--ink)] font-bold truncate">
-                      {lead.name || "Anonim"}
+                      {lead.name || (locale === "en" ? "Anonymous" : "Anonim")}
                     </strong>
                     <span className="text-[10px] text-[var(--muted)]">
                       {new Date(lead.createdAt).toLocaleDateString(locale === "en" ? "en-US" : "id-ID")}

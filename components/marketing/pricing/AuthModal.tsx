@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useLocale } from "next-intl";
 import { User, Lock, Mail, ArrowRight, Loader2, AlertCircle, Eye, EyeOff } from "lucide-react";
 import Modal from "@/components/ui/Modal";
 import { PricingPlan, PendingWizardDraft } from "./types";
@@ -48,6 +49,9 @@ export function AuthModal({
   onSwitchMode,
   onClose,
 }: AuthModalProps) {
+  const locale = useLocale();
+  const isEn = locale === "en";
+
   return (
     <Modal
       isOpen={true}
@@ -57,18 +61,22 @@ export function AuthModal({
         mode === "REGISTER" ? (
           <span className="flex items-center gap-2 text-base font-black">
             <User className="w-5 h-5 text-emerald-600" />
-            Daftar Akun Baru
+            {isEn ? "Create New Account" : "Daftar Akun Baru"}
           </span>
         ) : (
           <span className="flex items-center gap-2 text-base font-black">
             <Lock className="w-5 h-5 text-emerald-600" />
-            Masuk ke Akun Anda
+            {isEn ? "Sign In to Your Account" : "Masuk ke Akun Anda"}
           </span>
         )
       }
       description={
         mode === "REGISTER"
-          ? `Lengkapi pendaftaran untuk memilih paket ${selectedPlan?.name || ""}.`
+          ? isEn
+            ? `Complete registration to select the ${selectedPlan?.name || ""} plan.`
+            : `Lengkapi pendaftaran untuk memilih paket ${selectedPlan?.name || ""}.`
+          : isEn
+          ? "Sign in to continue with your subscription payment."
           : "Masuk untuk melanjutkan proses pembayaran paket langganan Anda."
       }
     >
@@ -78,11 +86,13 @@ export function AuthModal({
           <div className="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-between text-xs">
             <div>
               <span className="font-bold text-emerald-700 dark:text-emerald-300 block">
-                Paket: {selectedPlan.name}
+                {isEn ? "Plan:" : "Paket:"} {selectedPlan.name}
               </span>
               <span className="text-[11px] text-[var(--muted)]">
                 {pendingDraft?.title
-                  ? `Template: ${pendingDraft.title}`
+                  ? `${isEn ? "Template:" : "Template:"} ${pendingDraft.title}`
+                  : isEn
+                  ? selectedPlan.descriptionEn ?? selectedPlan.description
                   : selectedPlan.description}
               </span>
             </div>
@@ -108,7 +118,7 @@ export function AuthModal({
           {mode === "REGISTER" && (
             <div className="space-y-1">
               <label className="block text-xs font-bold text-[var(--ink)]">
-                Nama Lengkap
+                {isEn ? "Full Name" : "Nama Lengkap"}
               </label>
               <div className="relative">
                 <User className="w-4 h-4 text-[var(--muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -117,7 +127,7 @@ export function AuthModal({
                   required
                   value={regName}
                   onChange={(e) => setRegName(e.target.value)}
-                  placeholder="Nama lengkap Anda"
+                  placeholder={isEn ? "Your full name" : "Nama lengkap Anda"}
                   className="w-full pl-10 pr-4 py-2.5 bg-[var(--surface-soft)] border border-[var(--line)] rounded-xl text-xs font-semibold outline-hidden focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/10 transition"
                 />
               </div>
@@ -126,7 +136,7 @@ export function AuthModal({
 
           <div className="space-y-1">
             <label className="block text-xs font-bold text-[var(--ink)]">
-              Alamat Email
+              {isEn ? "Email Address" : "Alamat Email"}
             </label>
             <div className="relative">
               <Mail className="w-4 h-4 text-[var(--muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -143,7 +153,7 @@ export function AuthModal({
 
           <div className="space-y-1">
             <label className="block text-xs font-bold text-[var(--ink)]">
-              Kata Sandi
+              {isEn ? "Password" : "Kata Sandi"}
             </label>
             <div className="relative">
               <Lock className="w-4 h-4 text-[var(--muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -153,7 +163,7 @@ export function AuthModal({
                 minLength={8}
                 value={regPassword}
                 onChange={(e) => setRegPassword(e.target.value)}
-                placeholder="Minimal 8 karakter"
+                placeholder={isEn ? "Minimum 8 characters" : "Minimal 8 karakter"}
                 className="w-full pl-10 pr-10 py-2.5 bg-[var(--surface-soft)] border border-[var(--line)] rounded-xl text-xs font-semibold outline-hidden focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/10 transition"
               />
               <button
@@ -174,12 +184,14 @@ export function AuthModal({
             {formLoading ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin" />
-                <span>Memproses Data...</span>
+                <span>{isEn ? "Processing..." : "Memproses Data..."}</span>
               </>
             ) : (
               <>
                 <span>
-                  {mode === "REGISTER" ? "Daftar & Lanjutkan" : "Masuk & Lanjutkan"}
+                  {mode === "REGISTER"
+                    ? isEn ? "Register & Continue" : "Daftar & Lanjutkan"
+                    : isEn ? "Sign In & Continue" : "Masuk & Lanjutkan"}
                 </span>
                 <ArrowRight className="w-4 h-4" />
               </>
@@ -191,7 +203,7 @@ export function AuthModal({
         <div className="pt-2 text-center text-xs text-[var(--muted)] border-t border-[var(--line)]">
           {mode === "REGISTER" ? (
             <span>
-              Sudah punya akun?{" "}
+              {isEn ? "Already have an account?" : "Sudah punya akun?"}{" "}
               <button
                 type="button"
                 onClick={() => {
@@ -200,12 +212,12 @@ export function AuthModal({
                 }}
                 className="font-bold text-emerald-600 hover:underline cursor-pointer"
               >
-                Masuk di sini
+                {isEn ? "Sign in here" : "Masuk di sini"}
               </button>
             </span>
           ) : (
             <span>
-              Belum punya akun?{" "}
+              {isEn ? "Don't have an account?" : "Belum punya akun?"}{" "}
               <button
                 type="button"
                 onClick={() => {
@@ -214,7 +226,7 @@ export function AuthModal({
                 }}
                 className="font-bold text-emerald-600 hover:underline cursor-pointer"
               >
-                Daftar akun baru
+                {isEn ? "Create a new account" : "Daftar akun baru"}
               </button>
             </span>
           )}
@@ -223,3 +235,4 @@ export function AuthModal({
     </Modal>
   );
 }
+

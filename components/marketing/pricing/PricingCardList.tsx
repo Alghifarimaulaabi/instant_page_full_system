@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useLocale } from "next-intl";
 import { PricingPlan, PRICING_PLANS } from "./types";
 
 interface PricingCardListProps {
@@ -14,18 +15,28 @@ export function PricingCardList({
   onSelectPlan,
   formatPrice,
 }: PricingCardListProps) {
+  const locale = useLocale();
+  const isEn = locale === "en";
+
   return (
     <div className="pricing-grid">
       {PRICING_PLANS.map((plan, idx) => {
         const isFeatured = plan.featured;
-        const planLabel = `Paket ${idx + 1}`;
+        const planLabel = isEn ? `Plan ${idx + 1}` : `Paket ${idx + 1}`;
+        const planBadge = plan.badge
+          ? isEn
+            ? plan.badgeEn ?? plan.badge
+            : plan.badge
+          : null;
+        const planDesc = isEn ? plan.descriptionEn ?? plan.description : plan.description;
+        const planBenefits = isEn ? plan.benefitsEn ?? plan.benefits : plan.benefits;
         return (
           <article
             key={plan.id}
             className={`pricing-card ${isFeatured ? "featured" : ""} reveal`}
           >
             <span className="plan-label">{planLabel}</span>
-            {plan.badge && <span className="recommended">{plan.badge}</span>}
+            {planBadge && <span className="recommended">{planBadge}</span>}
 
             <h3>{plan.name}</h3>
 
@@ -36,10 +47,10 @@ export function PricingCardList({
               </span>
             </div>
 
-            <p className="plan-description">{plan.description}</p>
+            <p className="plan-description">{planDesc}</p>
 
             <ul className="plan-benefits">
-              {plan.benefits.map((b, bIdx) => (
+              {planBenefits.map((b, bIdx) => (
                 <li key={bIdx}>✓ {b}</li>
               ))}
             </ul>
@@ -49,7 +60,7 @@ export function PricingCardList({
               onClick={() => onSelectPlan(plan)}
               className={`btn ${isFeatured ? "btn-primary" : "btn-secondary"}`}
             >
-              Pilih {plan.name}
+              {isEn ? `Choose ${plan.name}` : `Pilih ${plan.name}`}
             </button>
           </article>
         );

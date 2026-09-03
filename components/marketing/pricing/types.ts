@@ -10,9 +10,12 @@ export interface PricingPlan {
   interval: string;
   intervalUsd: string;
   description: string;
+  descriptionEn?: string;
   badge?: string;
+  badgeEn?: string;
   featured?: boolean;
   benefits: string[];
+  benefitsEn?: string[];
 }
 
 export const PRICING_PLANS: PricingPlan[] = [
@@ -24,11 +27,18 @@ export const PRICING_PLANS: PricingPlan[] = [
     interval: "per 3 bulan",
     intervalUsd: "per 3 months",
     description: "Cocok untuk mencoba dan membangun landing page pertama Anda",
+    descriptionEn: "Perfect for getting started and building your very first landing page.",
     benefits: [
       "1 Landing Page Aktif",
       "Pilihan Template Terarah",
       "Lead Capture & Integrasi WhatsApp",
       "Subdomain instan.page/nama-bisnis",
+    ],
+    benefitsEn: [
+      "1 Active Landing Page",
+      "Guided Template Selection",
+      "Lead Capture & WhatsApp Integration",
+      "Subdomain instan.page/your-business",
     ],
   },
   {
@@ -39,7 +49,9 @@ export const PRICING_PLANS: PricingPlan[] = [
     interval: "per 3 bulan",
     intervalUsd: "per 3 months",
     description: "Paling populer untuk bisnis & UMKM yang butuh fleksibilitas",
+    descriptionEn: "Most popular for SMBs and entrepreneurs who need full flexibility.",
     badge: "Paling Populer",
+    badgeEn: "Most Popular",
     featured: true,
     benefits: [
       "5 Landing Page Aktif",
@@ -47,6 +59,13 @@ export const PRICING_PLANS: PricingPlan[] = [
       "Analitik & Insight Pengunjung",
       "Hapus Branding InstanPage",
       "Ekspor Data Lead (CSV)",
+    ],
+    benefitsEn: [
+      "5 Active Landing Pages",
+      "Custom Domain (Your Own Domain)",
+      "Visitor Analytics & Insights",
+      "Remove InstanPage Branding",
+      "Export Lead Data (CSV)",
     ],
   },
   {
@@ -57,6 +76,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     interval: "per tahun",
     intervalUsd: "per year",
     description: "Solusi lengkap untuk brand berkembang, agency, & profesional",
+    descriptionEn: "The complete solution for growing brands, agencies & professionals.",
     benefits: [
       "20 Landing Page Aktif",
       "Semua Fitur Growth",
@@ -64,8 +84,16 @@ export const PRICING_PLANS: PricingPlan[] = [
       "Penyimpanan Media Hingga 2 GB",
       "Akses Template Eksklusif",
     ],
+    benefitsEn: [
+      "20 Active Landing Pages",
+      "All Growth Features Included",
+      "Priority 24/7 Support",
+      "Up to 2 GB Media Storage",
+      "Exclusive Template Access",
+    ],
   },
 ];
+
 
 export interface PendingWizardDraft {
   title: string;

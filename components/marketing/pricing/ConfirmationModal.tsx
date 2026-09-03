@@ -2,6 +2,7 @@
 
 import React from "react";
 import { useRouter } from "next/navigation";
+import { useLocale } from "next-intl";
 import { CheckCircle2, Sparkles, CreditCard, ArrowRight, Loader2, AlertCircle } from "lucide-react";
 import Modal from "@/components/ui/Modal";
 import { PricingPlan, PendingWizardDraft } from "./types";
@@ -28,6 +29,8 @@ export function ConfirmationModal({
   onClose,
 }: ConfirmationModalProps) {
   const router = useRouter();
+  const locale = useLocale();
+  const isEn = locale === "en";
 
   if (!selectedPlan) return null;
 
@@ -39,10 +42,14 @@ export function ConfirmationModal({
       title={
         <span className="flex items-center gap-2 text-base font-black">
           <CheckCircle2 className="w-5 h-5 text-emerald-600" />
-          Pendaftaran Berhasil! 🎉
+          {isEn ? "Registration Successful! 🎉" : "Pendaftaran Berhasil! 🎉"}
         </span>
       }
-      description="Akun Anda siap digunakan. Silakan lanjutkan pembayaran untuk mengaktifkan paket dan mulai mengedit landing page."
+      description={
+        isEn
+          ? "Your account is ready. Please proceed with payment to activate your plan and start editing your landing page."
+          : "Akun Anda siap digunakan. Silakan lanjutkan pembayaran untuk mengaktifkan paket dan mulai mengedit landing page."
+      }
     >
       <div className="space-y-5">
         {errorMessage && (
@@ -57,10 +64,10 @@ export function ConfirmationModal({
           <div className="flex items-center justify-between pb-3 border-b border-[var(--line)]">
             <div>
               <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 block">
-                Paket Langganan
+                {isEn ? "Subscription Plan" : "Paket Langganan"}
               </span>
               <h4 className="text-sm font-extrabold text-[var(--ink)]">
-                Paket {selectedPlan.name}
+                {isEn ? "Plan" : "Paket"} {selectedPlan.name}
               </h4>
             </div>
             <span className="text-base font-black text-emerald-600">
@@ -72,16 +79,16 @@ export function ConfirmationModal({
             <div className="flex items-center justify-between text-xs">
               <span className="text-[var(--muted)] flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
-                Template Terpilih:
+                {isEn ? "Selected Template:" : "Template Terpilih:"}
               </span>
               <span className="font-bold text-[var(--ink)] truncate max-w-[200px]">
-                {pendingDraft.title || "Template Kustom"}
+                {pendingDraft.title || (isEn ? "Custom Template" : "Template Kustom")}
               </span>
             </div>
           )}
 
           <div className="flex items-center justify-between text-xs text-[var(--muted)]">
-            <span>Akun Terdaftar:</span>
+            <span>{isEn ? "Registered Account:" : "Akun Terdaftar:"}</span>
             <span className="font-semibold text-[var(--ink)]">
               {userEmail}
             </span>
@@ -99,12 +106,12 @@ export function ConfirmationModal({
             {paymentLoading ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin" />
-                <span>Menyiapkan Midtrans Snap...</span>
+                <span>{isEn ? "Preparing Midtrans Snap..." : "Menyiapkan Midtrans Snap..."}</span>
               </>
             ) : (
               <>
                 <CreditCard className="w-4 h-4" />
-                <span>Lanjutkan Pembayaran</span>
+                <span>{isEn ? "Proceed to Payment" : "Lanjutkan Pembayaran"}</span>
                 <ArrowRight className="w-4 h-4" />
               </>
             )}
@@ -116,7 +123,7 @@ export function ConfirmationModal({
             onClick={() => router.push("/dashboard")}
             className="w-full py-2.5 bg-transparent hover:bg-[var(--surface-soft)] text-[var(--ink)] font-bold text-xs rounded-xl border border-[var(--line)] transition flex items-center justify-center gap-2 cursor-pointer"
           >
-            <span>Ke Halaman Dashboard</span>
+            <span>{isEn ? "Go to Dashboard" : "Ke Halaman Dashboard"}</span>
           </button>
         </div>
       </div>

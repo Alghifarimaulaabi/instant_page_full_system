@@ -2,6 +2,7 @@
 
 import React from "react";
 import { Sparkles, FileEdit } from "lucide-react";
+import { useLocale } from "next-intl";
 import { PendingWizardDraft } from "./types";
 
 interface PendingDraftBannerProps {
@@ -9,6 +10,9 @@ interface PendingDraftBannerProps {
 }
 
 export function PendingDraftBanner({ draft }: PendingDraftBannerProps) {
+  const locale = useLocale();
+  const isEn = locale === "en";
+
   if (!draft) return null;
 
   return (
@@ -20,20 +24,22 @@ export function PendingDraftBanner({ draft }: PendingDraftBannerProps) {
         <div>
           <div className="flex items-center gap-2">
             <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300">
-              Draft Siap Diaktifkan
+              {isEn ? "Draft Ready to Activate" : "Draft Siap Diaktifkan"}
             </span>
           </div>
           <p className="text-sm font-bold text-[var(--ink)] mt-0.5">
-            {draft.title || "Landing Page Baru Anda"}
+            {draft.title || (isEn ? "Your New Landing Page" : "Landing Page Baru Anda")}
           </p>
           <p className="text-xs text-[var(--muted)]">
-            Pilih paket langganan di bawah untuk menyelesaikan pembayaran dan langsung masuk ke Editor Situs.
+            {isEn
+              ? "Select a subscription plan below to complete payment and start customizing in the site editor."
+              : "Pilih paket langganan di bawah untuk menyelesaikan pembayaran dan langsung masuk ke Editor Situs."}
           </p>
         </div>
       </div>
       <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400 shrink-0 self-end sm:self-center">
         <FileEdit className="w-4 h-4" />
-        <span>Template Terpilih</span>
+        <span>{isEn ? "Selected Template" : "Template Terpilih"}</span>
       </div>
     </div>
   );

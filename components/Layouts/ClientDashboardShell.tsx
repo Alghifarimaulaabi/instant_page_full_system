@@ -289,6 +289,13 @@ export default function ClientDashboardShell({
     setSidebarOpen(false);
     setAccountMenuOpen(false);
     setNotifMenuOpen(false);
+
+    // Jika user tidak memiliki paket dan bukan superadmin, paksa ke billing
+    if (!activePlan.hasPlan && session?.user?.role !== "superadmin" && view !== "billing") {
+      router.push("/dashboard/billing?notice=no_plan");
+      return;
+    }
+
     if (targetHref) {
       router.push(targetHref);
     } else if (view === "billing") {

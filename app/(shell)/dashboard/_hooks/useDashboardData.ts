@@ -8,6 +8,7 @@ import { Site, Lead, ActivityLogItem, ActivePlan } from "../_types";
 interface DashboardOverviewData {
   sites: Site[];
   leads: Lead[];
+  hasActivePlan?: boolean;
   activePlan: ActivePlan;
 }
 
@@ -117,6 +118,7 @@ export function useDashboardData() {
     loadingLogs,
     error: overviewError ? overviewError.message || "Gagal memuat data" : null,
     activePlan,
+    hasActivePlan: overviewData ? overviewData.hasActivePlan ?? true : undefined,
     leadStatusFilter,
     setLeadStatusFilter,
     leadSearch,

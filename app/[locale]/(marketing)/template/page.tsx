@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { Link } from "@/i18n/routing";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 
 interface TemplateItem {
   id: string;
@@ -18,16 +18,20 @@ interface TemplateItem {
 
 export default function TemplatesPage() {
   const t = useTranslations("TemplatesPage");
+  const locale = useLocale();
+  const isEn = locale === "en";
   const [activeFilter, setActiveFilter] = useState<string>("all");
 
   const templates: TemplateItem[] = [
     {
       id: "klinik-gigi",
       num: "01",
-      name: "Klinik Gigi Promo",
+      name: isEn ? "Dental Clinic Promo" : "Klinik Gigi Promo",
       category: "business",
-      categoryLabel: "Klinik",
-      desc: "Untuk layanan, booking pasien, benefit, dan CTA WhatsApp.",
+      categoryLabel: isEn ? "Clinic" : "Klinik",
+      desc: isEn
+        ? "Designed for dental services, patient bookings, clinical highlights, and WhatsApp CTA."
+        : "Untuk layanan, booking pasien, benefit, dan CTA WhatsApp.",
       tags: ["Booking", "WhatsApp", "Service"],
       thumb: "/assets/themes_thumbs/tema-klinik-gigi-thumbs.jpg",
       wizardType: "klinik-gigi",
@@ -35,10 +39,12 @@ export default function TemplatesPage() {
     {
       id: "klinik-hewan",
       num: "02",
-      name: "Klinik Hewan Care",
+      name: isEn ? "Petcare Vet Clinic" : "Klinik Hewan Care",
       category: "business",
-      categoryLabel: "Klinik",
-      desc: "Untuk dokter hewan, vaksin, grooming, rawat inap, dan booking WhatsApp.",
+      categoryLabel: isEn ? "Clinic" : "Klinik",
+      desc: isEn
+        ? "Tailored for veterinary doctors, vaccinations, pet grooming, hospitalization, and WhatsApp bookings."
+        : "Untuk dokter hewan, vaksin, grooming, rawat inap, dan booking WhatsApp.",
       tags: ["Booking", "Vaccine", "Vet"],
       thumb: "/assets/themes_thumbs/tema-klinik-hewan-thumbs.svg",
       wizardType: "klinik-hewan",
@@ -49,7 +55,9 @@ export default function TemplatesPage() {
       name: "Creative Summit",
       category: "event",
       categoryLabel: "Event",
-      desc: "Untuk agenda, pembicara, sponsor, dan registrasi tiket.",
+      desc: isEn
+        ? "For conference schedules, keynote speakers, event sponsors, and online ticketing."
+        : "Untuk agenda, pembicara, sponsor, dan registrasi tiket.",
       tags: ["Ticketing", "Agenda", "Speaker"],
       thumb: "/assets/themes_thumbs/tema-event-thumbs.jpg",
       wizardType: "event",
@@ -57,10 +65,12 @@ export default function TemplatesPage() {
     {
       id: "ebook-launch",
       num: "04",
-      name: "Ebook Launch Kit",
+      name: isEn ? "Ebook & Resource Launch" : "Ebook Launch Kit",
       category: "digital",
-      categoryLabel: "Ebook",
-      desc: "Untuk isi produk, bonus, testimoni, dan checkout.",
+      categoryLabel: isEn ? "Ebook" : "Ebook",
+      desc: isEn
+        ? "Showcase digital guides, chapter bonus lists, social proof, and direct checkout."
+        : "Untuk isi produk, bonus, testimoni, dan checkout.",
       tags: ["Sales", "Checkout", "Digital"],
       thumb: "/assets/themes_thumbs/tema-ebook-thumbs.jpg",
       wizardType: "ebook",
@@ -68,10 +78,12 @@ export default function TemplatesPage() {
     {
       id: "webinar-conversion",
       num: "05",
-      name: "Webinar Conversion",
+      name: isEn ? "Webinar & Masterclass" : "Webinar Conversion",
       category: "digital",
-      categoryLabel: "Webinar",
-      desc: "Untuk topik, host, hasil belajar, dan form registrasi.",
+      categoryLabel: isEn ? "Webinar" : "Webinar",
+      desc: isEn
+        ? "Highlight class topics, instructor credentials, learning outcomes, and registration forms."
+        : "Untuk topik, host, hasil belajar, dan form registrasi.",
       tags: ["Leads", "Form", "Class"],
       thumb: "/assets/themes_thumbs/tema-webinar-thumbs.jpg",
       wizardType: "webinar",
@@ -81,8 +93,10 @@ export default function TemplatesPage() {
       num: "06",
       name: "Taste & Table",
       category: "lifestyle",
-      categoryLabel: "Cafe & Resto",
-      desc: "Untuk menu, suasana, lokasi, dan reservasi WhatsApp.",
+      categoryLabel: isEn ? "Cafe & Dining" : "Cafe & Resto",
+      desc: isEn
+        ? "Present food & drink menus, ambient photos, Google Maps location, and WhatsApp reservations."
+        : "Untuk menu, suasana, lokasi, dan reservasi WhatsApp.",
       tags: ["Booking", "Menu", "Location"],
       thumb: "/assets/themes_thumbs/tema-cafe-thumbs.jpg",
       wizardType: "kuliner",
@@ -93,7 +107,9 @@ export default function TemplatesPage() {
       name: "Studio Drop",
       category: "lifestyle",
       categoryLabel: "Fashion",
-      desc: "Untuk campaign visual, produk pilihan, dan CTA belanja.",
+      desc: isEn
+        ? "High-impact visual lookbook, curated drop collections, and quick order shop buttons."
+        : "Untuk campaign visual, produk pilihan, dan CTA belanja.",
       tags: ["Sales", "Product", "Campaign"],
       thumb: "/assets/themes_thumbs/tema-fashion-thumbs.jpg",
       wizardType: "fashion",

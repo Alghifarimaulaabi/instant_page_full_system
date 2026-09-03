@@ -17,7 +17,7 @@ import {
   Check,
   LayoutTemplate,
 } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 
 interface TemplatesSectionProps {
   onUseTemplate: (businessTypeId: string) => void;
@@ -27,6 +27,7 @@ export interface TemplateItem {
   id: string;
   name: string;
   category: "Klinik" | "Kuliner" | "Fashion" | "Digital" | "Event" | "Jasa";
+  categoryLabel: string;
   badge: string;
   desc: string;
   imageSrc: string;
@@ -35,130 +36,194 @@ export interface TemplateItem {
   available: boolean;
 }
 
-const TEMPLATES: TemplateItem[] = [
-  {
-    id: "smilecare",
-    name: "SmileCare Dental Premium",
-    category: "Klinik",
-    badge: "Klinik Gigi Modern",
-    desc: "Desain modern bento grid dengan showcase spesialis, testimoni pasien bintang 5, & booking instan.",
-    imageSrc:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuAOuOD0JANJfiw44yHqG-j4NH1NmLYSJ5ha35lOGl99_JodgNwbusxKzEED5dDM9lRrBUQsG9W3LHAB-XyxDdD8DJoEGyrZbfesLI8JqCNBAvFIRtGToJIfe8vupb0XA5bYYDOFqd0cXJS42m-Gbyp3trRKLMWr-A6-suShRekGkE7XsHa3pLsLGDXMcMQedVzj_QDAww9ugD2oOVrZYhQkVQcw_kSLG5E-XbyrlrXseA-5jSKuSXbn",
-    icon: <Sparkles className="w-4 h-4 text-teal-500" />,
-    features: ["Bento Grid Keunggulan", "Showcase Spesialis", "Galeri & Testimoni"],
-    available: true,
-  },
-  {
-    id: "classic",
-    name: "Classic Clinic (Klinik Gigi & Umum)",
-    category: "Klinik",
-    badge: "Klinik & Medis",
-    desc: "Desain bersih & higienis untuk reservasi jadwal konsultasi spesialis gigi & kesehatan.",
-    imageSrc: "/assets/themes_thumbs/tema-klinik-gigi-thumbs.jpg",
-    icon: <Shield className="w-4 h-4 text-emerald-500" />,
-    features: ["Form Reservasi WA", "Jadwal Dokter", "Tampilan Higienis"],
-    available: true,
-  },
-  {
-    id: "petcare",
-    name: "Petcare Modern (Klinik Hewan)",
-    category: "Klinik",
-    badge: "Pet Care & Vet",
-    desc: "Desain hangat dan ramah khusus untuk klinik hewan, dokter hewan, petshop, & grooming.",
-    imageSrc: "/assets/petcare_preview.jpg",
-    icon: <Heart className="w-4 h-4 text-rose-500" />,
-    features: ["Form Janji Temu Pet", "Layanan Grooming", "Ulasan Owners"],
-    available: true,
-  },
-  {
-    id: "vetcare",
-    name: "Vetcare Pro (Klinik Hewan)",
-    category: "Klinik",
-    badge: "Vet Care & Medis",
-    desc: "Desain elegan dan terpercaya khusus untuk klinik dokter hewan profesional.",
-    imageSrc: "/assets/vetcare_preview.jpg",
-    icon: <Shield className="w-4 h-4 text-emerald-500" />,
-    features: ["Vet About Us", "Vet Doctors Grid", "Gallery Carousel"],
-    available: true,
-  },
-  {
-    id: "kuliner",
-    name: "Restoran & Artisan Cafe",
-    category: "Kuliner",
-    badge: "Cafe & Resto",
-    desc: "Showcase menu makanan & minuman estetik dengan tombol order cepat langsung ke WhatsApp.",
-    imageSrc: "/assets/themes_thumbs/tema-cafe-thumbs.jpg",
-    icon: <Zap className="w-4 h-4 text-amber-500" />,
-    features: ["Katalog Menu", "Order Direct WA", "Pemesanan Meja"],
-    available: false,
-  },
-  {
-    id: "fashion",
-    name: "Fashion & Boutique",
-    category: "Fashion",
-    badge: "Lookbook Modern",
-    desc: "Katalog produk elegan dengan visual lookbook melimpah untuk brand fashion & lifestyle.",
-    imageSrc: "/assets/themes_thumbs/tema-fashion-thumbs.jpg",
-    icon: <Sparkles className="w-4 h-4 text-purple-500" />,
-    features: ["Grid Photo Lookbook", "Quick Order Chat", "Highlight Promo"],
-    available: false,
-  },
-  {
-    id: "ebook",
-    name: "Ebook & Digital Magnet",
-    category: "Digital",
-    badge: "Produk Digital",
-    desc: "Layout konversi tinggi untuk promosi buku digital, panduan PDF, atau materi edukasi online.",
-    imageSrc: "/assets/themes_thumbs/tema-ebook-thumbs.jpg",
-    icon: <BookOpen className="w-4 h-4 text-blue-500" />,
-    features: ["Preview Outlines", "Download Sample", "Form Checkout WA"],
-    available: false,
-  },
-  {
-    id: "webinar",
-    name: "Webinar & Online Class",
-    category: "Event",
-    badge: "Webinar & Class",
-    desc: "Halaman pendaftaran kelas online & webinar profesional untuk mengumpulkan calon peserta.",
-    imageSrc: "/assets/themes_thumbs/tema-webinar-thumbs.jpg",
-    icon: <Video className="w-4 h-4 text-indigo-500" />,
-    features: ["Profil Speakers", "Silabus Kelas", "Form Pendaftaran"],
-    available: false,
-  },
-  {
-    id: "event",
-    name: "Concert & Ticket Festival",
-    category: "Event",
-    badge: "Event & Hiburan",
-    desc: "Layout dinamis dan atraktif untuk konser musik, pameran, festival, & registrasi tiket.",
-    imageSrc: "/assets/themes_thumbs/tema-event-thumbs.jpg",
-    icon: <Ticket className="w-4 h-4 text-orange-500" />,
-    features: ["Line-up Performers", "Widget Countdown", "Peta Lokasi Google Maps"],
-    available: false,
-  },
-  {
-    id: "jasa",
-    name: "Jasa Profesional & Layanan",
-    category: "Jasa",
-    badge: "Konsultan & Jasa",
-    desc: "Layout trust-building dengan testimoni pelanggan, daftar keunggulan, dan form konsultasi.",
-    imageSrc: "/assets/about_card_left.png",
-    icon: <CheckCircle2 className="w-4 h-4 text-teal-500" />,
-    features: ["Trust-Building Section", "Review Testimoni", "Konsultasi Gratis WA"],
-    available: false,
-  },
-];
+function getTemplates(locale: string): TemplateItem[] {
+  const isEn = locale === "en";
 
-const CATEGORIES = ["Semua", "Klinik", "Kuliner", "Fashion", "Digital", "Event", "Jasa"] as const;
+  return [
+    {
+      id: "smilecare",
+      name: "SmileCare Dental Premium",
+      category: "Klinik",
+      categoryLabel: isEn ? "Clinic" : "Klinik",
+      badge: isEn ? "Modern Dental Clinic" : "Klinik Gigi Modern",
+      desc: isEn
+        ? "Modern bento grid design featuring specialist showcase, 5-star patient reviews, & instant WhatsApp booking."
+        : "Desain modern bento grid dengan showcase spesialis, testimoni pasien bintang 5, & booking instan.",
+      imageSrc:
+        "https://lh3.googleusercontent.com/aida-public/AB6AXuAOuOD0JANJfiw44yHqG-j4NH1NmLYSJ5ha35lOGl99_JodgNwbusxKzEED5dDM9lRrBUQsG9W3LHAB-XyxDdD8DJoEGyrZbfesLI8JqCNBAvFIRtGToJIfe8vupb0XA5bYYDOFqd0cXJS42m-Gbyp3trRKLMWr-A6-suShRekGkE7XsHa3pLsLGDXMcMQedVzj_QDAww9ugD2oOVrZYhQkVQcw_kSLG5E-XbyrlrXseA-5jSKuSXbn",
+      icon: <Sparkles className="w-4 h-4 text-teal-500" />,
+      features: isEn
+        ? ["Bento Grid Highlights", "Specialist Showcase", "Gallery & Testimonials"]
+        : ["Bento Grid Keunggulan", "Showcase Spesialis", "Galeri & Testimoni"],
+      available: true,
+    },
+    {
+      id: "classic",
+      name: isEn ? "Classic Clinic (Dental & Medical)" : "Classic Clinic (Klinik Gigi & Umum)",
+      category: "Klinik",
+      categoryLabel: isEn ? "Clinic" : "Klinik",
+      badge: isEn ? "Clinic & Medical" : "Klinik & Medis",
+      desc: isEn
+        ? "Clean, clinical layout tailored for specialist consultation scheduling and healthcare trust."
+        : "Desain bersih & higienis untuk reservasi jadwal konsultasi spesialis gigi & kesehatan.",
+      imageSrc: "/assets/themes_thumbs/tema-klinik-gigi-thumbs.jpg",
+      icon: <Shield className="w-4 h-4 text-emerald-500" />,
+      features: isEn
+        ? ["WhatsApp Booking Form", "Doctor Schedule", "Hygienic Layout"]
+        : ["Form Reservasi WA", "Jadwal Dokter", "Tampilan Higienis"],
+      available: true,
+    },
+    {
+      id: "petcare",
+      name: isEn ? "Petcare Modern (Veterinary Clinic)" : "Petcare Modern (Klinik Hewan)",
+      category: "Klinik",
+      categoryLabel: isEn ? "Clinic" : "Klinik",
+      badge: "Pet Care & Vet",
+      desc: isEn
+        ? "Warm and welcoming design crafted for veterinary clinics, vets, pet shops, and grooming services."
+        : "Desain hangat dan ramah khusus untuk klinik hewan, dokter hewan, petshop, & grooming.",
+      imageSrc: "/assets/petcare_preview.jpg",
+      icon: <Heart className="w-4 h-4 text-rose-500" />,
+      features: isEn
+        ? ["Pet Appointment Form", "Grooming Services", "Owner Reviews"]
+        : ["Form Janji Temu Pet", "Layanan Grooming", "Ulasan Owners"],
+      available: true,
+    },
+    {
+      id: "vetcare",
+      name: isEn ? "Vetcare Pro (Veterinary Clinic)" : "Vetcare Pro (Klinik Hewan)",
+      category: "Klinik",
+      categoryLabel: isEn ? "Clinic" : "Klinik",
+      badge: isEn ? "Vet Care & Medical" : "Vet Care & Medis",
+      desc: isEn
+        ? "An authoritative, credible design built for veterinary specialists and animal hospitals."
+        : "Desain elegan dan terpercaya khusus untuk klinik dokter hewan profesional.",
+      imageSrc: "/assets/vetcare_preview.jpg",
+      icon: <Shield className="w-4 h-4 text-emerald-500" />,
+      features: isEn
+        ? ["Vet About Us", "Vet Doctors Grid", "Gallery Carousel"]
+        : ["Vet About Us", "Vet Doctors Grid", "Gallery Carousel"],
+      available: true,
+    },
+    {
+      id: "kuliner",
+      name: isEn ? "Restaurant & Artisan Cafe" : "Restoran & Artisan Cafe",
+      category: "Kuliner",
+      categoryLabel: isEn ? "Culinary" : "Kuliner",
+      badge: isEn ? "Cafe & Dining" : "Cafe & Resto",
+      desc: isEn
+        ? "Aesthetic food & drink showcase featuring quick direct ordering and table booking via WhatsApp."
+        : "Showcase menu makanan & minuman estetik dengan tombol order cepat langsung ke WhatsApp.",
+      imageSrc: "/assets/themes_thumbs/tema-cafe-thumbs.jpg",
+      icon: <Zap className="w-4 h-4 text-amber-500" />,
+      features: isEn
+        ? ["Menu Catalog", "Direct WhatsApp Order", "Table Reservation"]
+        : ["Katalog Menu", "Order Direct WA", "Pemesanan Meja"],
+      available: false,
+    },
+    {
+      id: "fashion",
+      name: isEn ? "Fashion & Lifestyle Boutique" : "Fashion & Boutique",
+      category: "Fashion",
+      categoryLabel: "Fashion",
+      badge: isEn ? "Modern Lookbook" : "Lookbook Modern",
+      desc: isEn
+        ? "High-aesthetic product catalog with editorial lookbook visuals for fashion and lifestyle apparel."
+        : "Katalog produk elegan dengan visual lookbook melimpah untuk brand fashion & lifestyle.",
+      imageSrc: "/assets/themes_thumbs/tema-fashion-thumbs.jpg",
+      icon: <Sparkles className="w-4 h-4 text-purple-500" />,
+      features: isEn
+        ? ["Lookbook Photo Grid", "Quick Order Chat", "Promotion Highlights"]
+        : ["Grid Photo Lookbook", "Quick Order Chat", "Highlight Promo"],
+      available: false,
+    },
+    {
+      id: "ebook",
+      name: isEn ? "Ebook & Digital Product Launch" : "Ebook & Digital Magnet",
+      category: "Digital",
+      categoryLabel: "Digital",
+      badge: isEn ? "Digital Product" : "Produk Digital",
+      desc: isEn
+        ? "High-converting layout for promoting digital books, PDF guides, courses, or online resources."
+        : "Layout konversi tinggi untuk promosi buku digital, panduan PDF, atau materi edukasi online.",
+      imageSrc: "/assets/themes_thumbs/tema-ebook-thumbs.jpg",
+      icon: <BookOpen className="w-4 h-4 text-blue-500" />,
+      features: isEn
+        ? ["Chapter Preview Outline", "Download Sample", "WhatsApp Checkout"]
+        : ["Preview Outlines", "Download Sample", "Form Checkout WA"],
+      available: false,
+    },
+    {
+      id: "webinar",
+      name: isEn ? "Webinar & Online Class" : "Webinar & Online Class",
+      category: "Event",
+      categoryLabel: "Event",
+      badge: isEn ? "Webinar & Class" : "Webinar & Class",
+      desc: isEn
+        ? "Registration page for bootcamps, workshops, and webinars with agenda and speaker highlights."
+        : "Halaman pendaftaran kelas online & webinar profesional untuk mengumpulkan calon peserta.",
+      imageSrc: "/assets/themes_thumbs/tema-webinar-thumbs.jpg",
+      icon: <Video className="w-4 h-4 text-indigo-500" />,
+      features: isEn
+        ? ["Speaker Profiles", "Class Curriculum", "Registration Form"]
+        : ["Profil Speakers", "Silabus Kelas", "Form Pendaftaran"],
+      available: false,
+    },
+    {
+      id: "event",
+      name: isEn ? "Concert & Festival Ticketing" : "Concert & Ticket Festival",
+      category: "Event",
+      categoryLabel: "Event",
+      badge: isEn ? "Event & Tickets" : "Event & Hiburan",
+      desc: isEn
+        ? "Vibrant, high-energy layout for music concerts, conferences, festivals, and ticket bookings."
+        : "Layout dinamis dan atraktif untuk konser musik, pameran, festival, & registrasi tiket.",
+      imageSrc: "/assets/themes_thumbs/tema-event-thumbs.jpg",
+      icon: <Ticket className="w-4 h-4 text-orange-500" />,
+      features: isEn
+        ? ["Artist Line-up", "Countdown Timer", "Location & Directions"]
+        : ["Line-up Performers", "Widget Countdown", "Peta Lokasi Google Maps"],
+      available: false,
+    },
+    {
+      id: "jasa",
+      name: isEn ? "Professional Services & Agency" : "Jasa Profesional & Layanan",
+      category: "Jasa",
+      categoryLabel: isEn ? "Services" : "Jasa",
+      badge: isEn ? "Consultant & Services" : "Konsultan & Jasa",
+      desc: isEn
+        ? "Trust-building layout with client testimonials, value propositions, and free consultation booking."
+        : "Layout trust-building dengan testimoni pelanggan, daftar keunggulan, dan form konsultasi.",
+      imageSrc: "/assets/about_card_left.png",
+      icon: <CheckCircle2 className="w-4 h-4 text-teal-500" />,
+      features: isEn
+        ? ["Trust Building Section", "Client Reviews", "WhatsApp Consultation"]
+        : ["Trust-Building Section", "Review Testimoni", "Konsultasi Gratis WA"],
+      available: false,
+    },
+  ];
+}
+
+const CATEGORY_TABS = [
+  { key: "Semua", labelEn: "All", labelId: "Semua" },
+  { key: "Klinik", labelEn: "Clinic", labelId: "Klinik" },
+  { key: "Kuliner", labelEn: "Culinary", labelId: "Kuliner" },
+  { key: "Fashion", labelEn: "Fashion", labelId: "Fashion" },
+  { key: "Digital", labelEn: "Digital", labelId: "Digital" },
+  { key: "Event", labelEn: "Event", labelId: "Event" },
+  { key: "Jasa", labelEn: "Services", labelId: "Jasa" },
+] as const;
 
 export default function TemplatesSection({ onUseTemplate }: TemplatesSectionProps) {
   const t = useTranslations("Dashboard.templates");
+  const locale = useLocale();
+  const templates = getTemplates(locale);
   const [selectedCategory, setSelectedCategory] = useState<string>("Semua");
   const [searchQuery, setSearchQuery] = useState("");
   const [previewTemplate, setPreviewTemplate] = useState<TemplateItem | null>(null);
 
   // Filter templates based on category & search query
-  const filteredTemplates = TEMPLATES.filter((tpl) => {
+  const filteredTemplates = templates.filter((tpl) => {
     const matchesCategory = selectedCategory === "Semua" || tpl.category === selectedCategory;
     const matchesSearch =
       tpl.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -204,17 +269,17 @@ export default function TemplatesSection({ onUseTemplate }: TemplatesSectionProp
 
       {/* Category Filter Tabs */}
       <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
-        {CATEGORIES.map((cat) => (
+        {CATEGORY_TABS.map((cat) => (
           <button
-            key={cat}
-            onClick={() => setSelectedCategory(cat)}
+            key={cat.key}
+            onClick={() => setSelectedCategory(cat.key)}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap cursor-pointer ${
-              selectedCategory === cat
+              selectedCategory === cat.key
                 ? "bg-emerald-600 text-white shadow-xs"
                 : "bg-[var(--surface-soft)] text-[var(--muted)] hover:text-[var(--ink)] border border-[var(--line)] hover:border-emerald-500/40"
             }`}
           >
-            {cat === "Semua" ? t("categoryAll") : cat}
+            {locale === "en" ? cat.labelEn : cat.labelId}
           </button>
         ))}
       </div>
@@ -380,7 +445,7 @@ export default function TemplatesSection({ onUseTemplate }: TemplatesSectionProp
                     {previewTemplate.name}
                   </h3>
                   <span className="text-xs text-[var(--muted)]">
-                    {t("categoryLabel")}: {previewTemplate.category} · {previewTemplate.badge}
+                    {t("categoryLabel")}: {previewTemplate.categoryLabel || previewTemplate.category} · {previewTemplate.badge}
                   </span>
                 </div>
               </div>
