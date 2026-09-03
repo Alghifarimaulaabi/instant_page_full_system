@@ -235,31 +235,31 @@ export default function TemplatesSection({ onUseTemplate }: TemplatesSectionProp
   return (
     <section className="space-y-6 animate-in fade-in duration-200">
       {/* Header Bar */}
-      <div className="border-b border-[var(--line)] pb-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div className="border-b border-(--line) pb-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-black text-[var(--ink)] tracking-tight flex items-center gap-2.5">
+          <h1 className="text-2xl font-black text-(--ink) tracking-tight flex items-center gap-2.5">
             <LayoutTemplate className="w-6 h-6 text-emerald-500" />
             {t("title")}
           </h1>
-          <p className="text-xs text-[var(--muted)] mt-1">
+          <p className="text-xs text-(--muted) mt-1">
             {t("subtitle")}
           </p>
         </div>
 
         {/* Search Bar */}
-        <div className="relative min-w-[240px]">
-          <Search className="w-4 h-4 text-[var(--muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
+        <div className="relative min-w-60">
+          <Search className="w-4 h-4 text-(--muted) absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             placeholder={t("searchPlaceholder")}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 border border-[var(--line)] bg-[var(--surface-soft)] text-[var(--ink)] rounded-xl text-xs outline-hidden focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition"
+            className="w-full pl-9 pr-4 py-2 border border-(--line) bg-(--surface-soft) text-(--ink) rounded-xl text-xs outline-hidden focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition"
           />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery("")}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--muted)] hover:text-[var(--ink)]"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-(--muted) hover:text-(--ink)"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -276,7 +276,7 @@ export default function TemplatesSection({ onUseTemplate }: TemplatesSectionProp
             className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap cursor-pointer ${
               selectedCategory === cat.key
                 ? "bg-emerald-600 text-white shadow-xs"
-                : "bg-[var(--surface-soft)] text-[var(--muted)] hover:text-[var(--ink)] border border-[var(--line)] hover:border-emerald-500/40"
+                : "bg-(--surface-soft) text-(--muted) hover:text-(--ink) border border-(--line) hover:border-emerald-500/40"
             }`}
           >
             {locale === "en" ? cat.labelEn : cat.labelId}
@@ -286,12 +286,12 @@ export default function TemplatesSection({ onUseTemplate }: TemplatesSectionProp
 
       {/* Empty Search State */}
       {filteredTemplates.length === 0 && (
-        <div className="p-12 text-center border border-dashed border-[var(--line)] rounded-2xl bg-[var(--surface-soft)] space-y-3">
+        <div className="p-12 text-center border border-dashed border-(--line) rounded-2xl bg-(--surface-soft) space-y-3">
           <div className="w-12 h-12 rounded-full bg-emerald-500/10 text-emerald-500 flex items-center justify-center mx-auto">
             <Search className="w-6 h-6" />
           </div>
-          <h3 className="text-sm font-bold text-[var(--ink)]">{t("emptyTitle")}</h3>
-          <p className="text-xs text-[var(--muted)] max-w-sm mx-auto">
+          <h3 className="text-sm font-bold text-(--ink)">{t("emptyTitle")}</h3>
+          <p className="text-xs text-(--muted) max-w-sm mx-auto">
             {t("emptyDesc", { query: searchQuery })}
           </p>
           <button
@@ -299,7 +299,7 @@ export default function TemplatesSection({ onUseTemplate }: TemplatesSectionProp
               setSearchQuery("");
               setSelectedCategory("Semua");
             }}
-            className="px-4 py-2 bg-[var(--surface)] border border-[var(--line)] rounded-xl text-xs font-bold text-[var(--ink)] hover:border-emerald-500 transition cursor-pointer"
+            className="px-4 py-2 bg-(--surface) border border-(--line) rounded-xl text-xs font-bold text-(--ink) hover:border-emerald-500 transition cursor-pointer"
           >
             {t("resetFilter")}
           </button>
@@ -311,10 +311,10 @@ export default function TemplatesSection({ onUseTemplate }: TemplatesSectionProp
         {filteredTemplates.map((tpl) => (
           <div
             key={tpl.id}
-            className="group relative flex flex-col justify-between border border-[var(--line)] rounded-2xl bg-[var(--surface)] overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 hover:border-emerald-500/50"
+            className="group relative flex flex-col justify-between border border-(--line) rounded-2xl bg-(--surface) overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 hover:border-emerald-500/50"
           >
             {/* Image Preview Header */}
-            <div className="relative w-full aspect-16/10 overflow-hidden bg-[var(--surface-soft)] border-b border-[var(--line)] group">
+            <div className="relative w-full aspect-16/10 overflow-hidden bg-(--surface-soft) border-b border-(--line) group">
               <img
                 src={tpl.imageSrc}
                 alt={tpl.name}
@@ -341,13 +341,13 @@ export default function TemplatesSection({ onUseTemplate }: TemplatesSectionProp
                 <button
                   type="button"
                   onClick={() => setPreviewTemplate(tpl)}
-                  className={`px-3.5 py-2 bg-white !text-slate-950 dark:!text-slate-950 hover:bg-slate-100 font-bold text-xs rounded-xl shadow-lg transition flex items-center gap-1.5 cursor-pointer active:scale-95 ${
+                  className={`px-3.5 py-2 bg-white text-slate-950! dark:text-slate-950! hover:bg-slate-100 font-bold text-xs rounded-xl shadow-lg transition flex items-center gap-1.5 cursor-pointer active:scale-95 ${
                     !tpl.available ? "w-4/5 justify-center py-2.5" : ""
                   }`}
                   style={{ color: "#090d16" }}
                 >
-                  <Eye className="w-3.5 h-3.5 !text-slate-950 dark:!text-slate-950 shrink-0" style={{ color: "#090d16" }} />
-                  <span className="!text-slate-950 dark:!text-slate-950 font-bold" style={{ color: "#090d16" }}>
+                  <Eye className="w-3.5 h-3.5 text-slate-950! dark:text-slate-950! shrink-0" style={{ color: "#090d16" }} />
+                  <span className="text-slate-950! dark:text-slate-950! font-bold" style={{ color: "#090d16" }}>
                     {tpl.available ? t("preview") : t("viewPreview")}
                   </span>
                 </button>
@@ -367,15 +367,15 @@ export default function TemplatesSection({ onUseTemplate }: TemplatesSectionProp
             <div className="p-4 space-y-3 flex-1 flex flex-col justify-between">
               <div className="space-y-2">
                 <div className="flex items-center gap-2">
-                  <div className="p-1.5 rounded-lg bg-[var(--surface-soft)] border border-[var(--line)] shrink-0">
+                  <div className="p-1.5 rounded-lg bg-(--surface-soft) border border-(--line) shrink-0">
                     {tpl.icon}
                   </div>
-                  <h3 className="text-sm font-extrabold text-[var(--ink)] line-clamp-1 group-hover:text-emerald-600 transition-colors">
+                  <h3 className="text-sm font-extrabold text-(--ink) line-clamp-1 group-hover:text-emerald-600 transition-colors">
                     {tpl.name}
                   </h3>
                 </div>
 
-                <p className="text-xs text-[var(--muted)] leading-relaxed line-clamp-2">
+                <p className="text-xs text-(--muted) leading-relaxed line-clamp-2">
                   {tpl.desc}
                 </p>
 
@@ -384,7 +384,7 @@ export default function TemplatesSection({ onUseTemplate }: TemplatesSectionProp
                   {tpl.features.map((feat) => (
                     <span
                       key={feat}
-                      className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-[var(--surface-soft)] text-[var(--muted)] border border-[var(--line)] flex items-center gap-1"
+                      className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-(--surface-soft) text-(--muted) border border-(--line) flex items-center gap-1"
                     >
                       <Check className="w-2.5 h-2.5 text-emerald-500 shrink-0" />
                       {feat}
@@ -394,17 +394,17 @@ export default function TemplatesSection({ onUseTemplate }: TemplatesSectionProp
               </div>
 
               {/* Bottom Action Button */}
-              <div className="pt-3 border-t border-[var(--line)]">
+              <div className="pt-3 border-t border-(--line)">
                 {tpl.available ? (
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
                       onClick={() => setPreviewTemplate(tpl)}
-                      className="p-2.5 border border-[var(--line)] bg-[var(--surface-soft)] hover:bg-[var(--surface)] hover:border-emerald-500 text-[var(--ink)] hover:text-emerald-500 rounded-xl transition cursor-pointer shrink-0 shadow-xs flex items-center justify-center"
+                      className="p-2.5 border border-(--line) bg-(--surface-soft) hover:bg-(--surface) hover:border-emerald-500 text-(--ink) hover:text-emerald-500 rounded-xl transition cursor-pointer shrink-0 shadow-xs flex items-center justify-center"
                       title={t("previewImageTitle")}
                       aria-label={t("previewImageTitle")}
                     >
-                      <Eye className="w-4 h-4 text-[var(--ink)] hover:text-emerald-500" />
+                      <Eye className="w-4 h-4 text-(--ink) hover:text-emerald-500" />
                     </button>
                     <button
                       type="button"
@@ -418,7 +418,7 @@ export default function TemplatesSection({ onUseTemplate }: TemplatesSectionProp
                   <button
                     type="button"
                     onClick={() => setPreviewTemplate(tpl)}
-                    className="w-full py-2.5 px-3 border border-[var(--line)] bg-[var(--surface-soft)] hover:bg-[var(--surface)] hover:border-emerald-500 text-[var(--ink)] hover:text-emerald-500 rounded-xl transition flex items-center justify-center gap-1.5 font-bold text-xs cursor-pointer shadow-xs"
+                    className="w-full py-2.5 px-3 border border-(--line) bg-(--surface-soft) hover:bg-(--surface) hover:border-emerald-500 text-(--ink) hover:text-emerald-500 rounded-xl transition flex items-center justify-center gap-1.5 font-bold text-xs cursor-pointer shadow-xs"
                   >
                     <Eye className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
                     <span>{t("viewPreview")}</span>
@@ -432,19 +432,19 @@ export default function TemplatesSection({ onUseTemplate }: TemplatesSectionProp
 
       {/* LIGHTBOX PREVIEW MODAL */}
       {previewTemplate && (
-        <div className="fixed inset-0 z-[300] bg-black/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 animate-in fade-in duration-150">
-          <div className="bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] rounded-3xl w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col shadow-2xl animate-in zoom-in-95 duration-150">
+        <div className="fixed inset-0 z-300 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 animate-in fade-in duration-150">
+          <div className="bg-(--surface) text-(--ink) border border-(--line) rounded-3xl w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col shadow-2xl animate-in zoom-in-95 duration-150">
             {/* Modal Header */}
-            <div className="px-6 py-4 border-b border-[var(--line)] flex items-center justify-between shrink-0">
+            <div className="px-6 py-4 border-b border-(--line) flex items-center justify-between shrink-0">
               <div className="flex items-center gap-3">
-                <div className="p-2 rounded-xl bg-[var(--surface-soft)] border border-[var(--line)]">
+                <div className="p-2 rounded-xl bg-(--surface-soft) border border-(--line)">
                   {previewTemplate.icon}
                 </div>
                 <div>
-                  <h3 className="text-base font-extrabold text-[var(--ink)]">
+                  <h3 className="text-base font-extrabold text-(--ink)">
                     {previewTemplate.name}
                   </h3>
-                  <span className="text-xs text-[var(--muted)]">
+                  <span className="text-xs text-(--muted)">
                     {t("categoryLabel")}: {previewTemplate.categoryLabel || previewTemplate.category} · {previewTemplate.badge}
                   </span>
                 </div>
@@ -453,16 +453,16 @@ export default function TemplatesSection({ onUseTemplate }: TemplatesSectionProp
               <button
                 type="button"
                 onClick={() => setPreviewTemplate(null)}
-                className="p-2 rounded-xl border border-[var(--line)] bg-[var(--surface-soft)] text-[var(--ink)] hover:bg-[var(--surface)] transition cursor-pointer"
+                className="p-2 rounded-xl border border-(--line) bg-(--surface-soft) text-(--ink) hover:bg-(--surface) transition cursor-pointer"
                 title={t("closeModal")}
               >
-                <X className="w-5 h-5 text-[var(--ink)]" />
+                <X className="w-5 h-5 text-(--ink)" />
               </button>
             </div>
 
             {/* Modal Scrollable Content */}
             <div className="p-6 overflow-y-auto space-y-5 flex-1">
-              <div className="relative w-full rounded-2xl overflow-hidden border border-[var(--line)] bg-slate-900 shadow-inner">
+              <div className="relative w-full rounded-2xl overflow-hidden border border-(--line) bg-slate-900 shadow-inner">
                 <img
                   src={previewTemplate.imageSrc}
                   alt={previewTemplate.name}
@@ -471,23 +471,23 @@ export default function TemplatesSection({ onUseTemplate }: TemplatesSectionProp
               </div>
 
               <div className="space-y-2">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-[var(--muted)]">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-(--muted)">
                   {t("descTitle")}
                 </h4>
-                <p className="text-xs text-[var(--ink)] leading-relaxed">
+                <p className="text-xs text-(--ink) leading-relaxed">
                   {previewTemplate.desc}
                 </p>
               </div>
 
               <div className="space-y-2">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-[var(--muted)]">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-(--muted)">
                   {t("featuresTitle")}
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   {previewTemplate.features.map((feat) => (
                     <div
                       key={feat}
-                      className="p-2.5 rounded-xl border border-[var(--line)] bg-[var(--surface-soft)] text-xs font-bold text-[var(--ink)] flex items-center gap-2"
+                      className="p-2.5 rounded-xl border border-(--line) bg-(--surface-soft) text-xs font-bold text-(--ink) flex items-center gap-2"
                     >
                       <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
                       <span>{feat}</span>
@@ -496,12 +496,13 @@ export default function TemplatesSection({ onUseTemplate }: TemplatesSectionProp
                 </div>
               </div>
             </div>
-             {/* Modal Footer Actions */}
-            <div className="px-6 py-4 border-t border-[var(--line)] bg-[var(--surface-soft)] flex items-center justify-end gap-3 shrink-0">
+
+            {/* Modal Footer Actions */}
+            <div className="px-6 py-4 border-t border-(--line) bg-(--surface-soft) flex items-center justify-end gap-3 shrink-0">
               <button
                 type="button"
                 onClick={() => setPreviewTemplate(null)}
-                className={`px-4 py-2.5 border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] hover:bg-[var(--surface-soft)] rounded-xl text-xs font-bold transition cursor-pointer ${
+                className={`px-4 py-2.5 border border-(--line) bg-(--surface) text-(--ink) hover:bg-(--surface-soft) rounded-xl text-xs font-bold transition cursor-pointer ${
                   !previewTemplate.available ? "w-full text-center" : ""
                 }`}
               >
