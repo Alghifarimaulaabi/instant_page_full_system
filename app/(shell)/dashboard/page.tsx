@@ -156,6 +156,9 @@ function DashboardPageInner() {
             } else if (templateId === "vetcare") {
               siteActions.setNewBusinessType("klinik-hewan");
               siteActions.setNewLayout("vetcare");
+            } else if (templateId === "lumiere") {
+              siteActions.setNewBusinessType("kuliner");
+              siteActions.setNewLayout("lumiere");
             } else {
               siteActions.setNewBusinessType(templateId);
               siteActions.setNewLayout("classic");

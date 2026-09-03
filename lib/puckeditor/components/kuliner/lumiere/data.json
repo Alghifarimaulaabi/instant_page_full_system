@@ -1,0 +1,241 @@
+{
+  "root": {
+    "props": {
+      "title": "Lumière Café & Resto — Coffee, Cuisine & Cozy Vibes",
+      "primaryColor": "#C9A876",
+      "secondaryColor": "#E8DCC8",
+      "bgColor": "#0B1424",
+      "textColor": "#F2EBDD"
+    }
+  },
+  "content": [
+    {
+      "type": "Lumiere_Navbar",
+      "props": {
+        "id": "Lumiere_Navbar-1",
+        "logoTitle": "LUMIÈRE",
+        "logoSubtitle": "CAFÉ & RESTO",
+        "navLinks": [
+          { "label": "Home", "href": "#home" },
+          { "label": "Menu", "href": "#menu" },
+          { "label": "About", "href": "#about" },
+          { "label": "Gallery", "href": "#gallery" },
+          { "label": "Reservation", "href": "#reservation" },
+          { "label": "Contact", "href": "#footer" }
+        ],
+        "ctaLabel": "RESERVE A TABLE",
+        "ctaHref": "#reservation"
+      }
+    },
+    {
+      "type": "Lumiere_Hero",
+      "props": {
+        "id": "Lumiere_Hero-1",
+        "eyebrow": "GOOD FOOD, GOOD MOOD",
+        "headingLine1": "Coffee, Cuisine",
+        "headingLine2": "& Cozy Vibes",
+        "description": "Nikmati perpaduan rasa, tekstur, dan pilihan hidangan inovatif, dalam suasana yang hangat dan bersahabat.",
+        "primaryCtaLabel": "EXPLORE MENU",
+        "primaryCtaHref": "#menu",
+        "secondaryCtaLabel": "OUR STORY",
+        "secondaryCtaHref": "#about",
+        "scrollHintLabel": "SCROLL DOWN",
+        "imageUrl": "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1920&q=80",
+        "imageAlt": "Suasana interior Lumière Café & Resto",
+        "overlayOpacity": 0.55
+      }
+    },
+    {
+      "type": "Lumiere_About",
+      "props": {
+        "id": "Lumiere_About-1",
+        "eyebrow": "OUR STORY",
+        "heading": "Crafted Slowly, Served Warmly",
+        "paragraph1": "Lumière lahir dari kecintaan pada kopi single-origin dan masakan musiman. Setiap biji disangrai sendiri setiap pagi, dan setiap hidangan diracik dari bahan segar petani lokal.",
+        "paragraph2": "Kami percaya sebuah meja yang hangat adalah tempat cerita terbaik dimulai — jadi kami merancang setiap sudut café untuk terasa intim, tenang, dan mengundang obrolan panjang.",
+        "signatureName": "— Amara & Bistro Team",
+        "stat1Value": "2016",
+        "stat1Label": "Berdiri Sejak",
+        "stat2Value": "40+",
+        "stat2Label": "Menu Signature",
+        "stat3Value": "4.9",
+        "stat3Label": "Rating Tamu",
+        "imageUrl": "https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1200&q=80",
+        "imageAlt": "Barista menyeduh kopi di Lumière Café"
+      }
+    },
+    {
+      "type": "Lumiere_Menu",
+      "props": {
+        "id": "Lumiere_Menu-1",
+        "eyebrow": "SIGNATURE MENU",
+        "heading": "Crafted with Passion",
+        "subheading": "Dari biji kopi pilihan petani lokal hingga hidangan musiman racikan chef — setiap piringan dirancang untuk momen yang tak terlupakan.",
+        "items": [
+          {
+            "name": "Signature Lumière Latte",
+            "category": "Coffee",
+            "description": "Double shot espresso single-origin, susu oat steamed lembut, dan hint kayu manis gula aren.",
+            "price": "Rp 38K",
+            "imageUrl": "https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=900&q=80"
+          },
+          {
+            "name": "Slow-Braised Beef Rigatoni",
+            "category": "Main Course",
+            "description": "Rigatoni al dente dengan slow-braised beef rib 8 jam, demi-glace merah, dan parmesan aged.",
+            "price": "Rp 95K",
+            "imageUrl": "https://images.unsplash.com/photo-1563379926898-05f4575a45d8?auto=format&fit=crop&w=900&q=80"
+          },
+          {
+            "name": "Butter Croissant & Jam",
+            "category": "Pastry",
+            "description": "Croissant laminasi 27 lapis mentega premium, disajikan hangat dengan homemade berry jam.",
+            "price": "Rp 35K",
+            "imageUrl": "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=80"
+          },
+          {
+            "name": "Burnt Basque Cheesecake",
+            "category": "Dessert",
+            "description": "Cheesecake panggang caramelized dengan tekstur lembut lumer, disajikan dengan kopi es kopi susu.",
+            "price": "Rp 45K",
+            "imageUrl": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=80"
+          },
+          {
+            "name": "Truffle Mushroom Risotto",
+            "category": "Main Course",
+            "description": "Arborio rice creamy dengan mix mushroom, truffle oil, dan grana padano yang gurih.",
+            "price": "Rp 88K",
+            "imageUrl": "https://images.unsplash.com/photo-1476124369491-e7addf5db371?auto=format&fit=crop&w=900&q=80"
+          },
+          {
+            "name": "Cold Brew Tonic",
+            "category": "Coffee",
+            "description": "Cold brew 18 jam dengan tonic water, slice grapefruit, dan rosemary segar — refreshing.",
+            "price": "Rp 42K",
+            "imageUrl": "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=900&q=80"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Lumiere_Gallery",
+      "props": {
+        "id": "Lumiere_Gallery-1",
+        "eyebrow": "GALLERY",
+        "heading": "Moments at Lumière",
+        "subheading": "Setiap sudut dirancang untuk kenyamanan — dari cahaya hangat sore hari hingga aroma kopi yang segar disangrai.",
+        "images": [
+          {
+            "title": "Lounge Utama & Cahaya Senja",
+            "imageUrl": "https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=1000&q=80"
+          },
+          {
+            "title": "Coffee Bar & Pours",
+            "imageUrl": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=80"
+          },
+          {
+            "title": "Meja Intim di Sudut Jendela",
+            "imageUrl": "https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=1000&q=80"
+          },
+          {
+            "title": "Sajian Brunch Pagi Hari",
+            "imageUrl": "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=1000&q=80"
+          },
+          {
+            "title": "Ruang Private Dining",
+            "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80"
+          },
+          {
+            "title": "Detail Plating Chef",
+            "imageUrl": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1000&q=80"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Lumiere_Testimonials",
+      "props": {
+        "id": "Lumiere_Testimonials-1",
+        "eyebrow": "GUEST REVIEWS",
+        "heading": "Words from Our Guests",
+        "subheading": "Ribuan tamu telah menikmati momen hangat di Lumière — inilah cerita mereka.",
+        "testimonials": [
+          {
+            "quote": "Latte-nya terbaik yang pernah saya coba di kota ini. Suasananya bikin betah berjam-jam — perfect untuk kerja atau sekadar me time.",
+            "name": "Sarah Wijaya",
+            "role": "Food Blogger",
+            "rating": 5
+          },
+          {
+            "quote": "Kami reservasi untuk anniversary dan timnya menyiapkan meja dengan candle & bunga. Detailnya luar biasa, rasanya sangat personal.",
+            "name": "Daniel & Maya",
+            "role": "Tamu Setia Sejak 2019",
+            "rating": 5
+          },
+          {
+            "quote": "Rigatoni braised beef-nya luar biasa — tender dan seasoning-nya pas. Pelayanan ramah, dan interior café-nya estetik banget untuk foto.",
+            "name": "Rizky Pratama",
+            "role": "Konsultan Kreatif",
+            "rating": 5
+          }
+        ]
+      }
+    },
+    {
+      "type": "Lumiere_Reservation",
+      "props": {
+        "id": "Lumiere_Reservation-1",
+        "eyebrow": "RESERVATION",
+        "heading": "Reserve Your Table",
+        "description": "Amankan meja favorit Anda untuk brunch, dinner, atau momen spesial. Reservasi instan via WhatsApp atau form booking online.",
+        "addressLabel": "LOCATION",
+        "address": "Jl. Kemang Raya No. 27\nJakarta Selatan 12730",
+        "hoursLabel": "OPENING HOURS",
+        "hours": "Senin – Jumat: 08.00 – 22.00\nSabtu – Minggu: 07.00 – 23.00",
+        "phoneLabel": "RESERVATION LINE",
+        "phone": "+62 812-8899-2145",
+        "phoneHref": "tel:+6281288992145",
+        "ctaLabel": "RESERVE A TABLE",
+        "ctaHref": "#book",
+        "whatsappLabel": "CHAT WHATSAPP",
+        "whatsappHref": "https://wa.me/6281288992145?text=Halo%20Lumi%C3%A8re%2C%20saya%20ingin%20reservasi%20meja."
+      }
+    },
+    {
+      "type": "Lumiere_Footer",
+      "props": {
+        "id": "Lumiere_Footer-1",
+        "logoTitle": "LUMIÈRE",
+        "logoSubtitle": "CAFÉ & RESTO",
+        "brandDescription": "Artisan café & resto yang merayakan kopi single-origin, hidangan musiman, dan momen hangat bersama orang tersayang.",
+        "quickLinks": [
+          { "label": "Home", "href": "#home" },
+          { "label": "Menu", "href": "#menu" },
+          { "label": "Our Story", "href": "#about" },
+          { "label": "Gallery", "href": "#gallery" },
+          { "label": "Reservation", "href": "#reservation" }
+        ],
+        "addressLabel": "VISIT US",
+        "address": "Jl. Kemang Raya No. 27\nJakarta Selatan 12730",
+        "contactLabel": "GET IN TOUCH",
+        "phone": "+62 812-8899-2145",
+        "phoneHref": "tel:+6281288992145",
+        "email": "hello@lumierecafe.id",
+        "emailHref": "mailto:hello@lumierecafe.id",
+        "instagramHref": "https://instagram.com",
+        "facebookHref": "https://facebook.com",
+        "twitterHref": "https://twitter.com",
+        "copyrightText": "© 2026 Lumière Café & Resto. All rights reserved."
+      }
+    },
+    {
+      "type": "Lumiere_FloatingWhatsApp",
+      "props": {
+        "id": "Lumiere_FloatingWhatsApp-1",
+        "phoneNumber": "6281288992145",
+        "defaultMessage": "Halo Lumière Café & Resto, saya ingin reservasi meja / tanya menu hari ini.",
+        "tooltipText": "Reservasi Meja via WhatsApp"
+      }
+    }
+  ]
+}

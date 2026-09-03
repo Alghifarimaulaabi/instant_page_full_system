@@ -5,6 +5,7 @@ import klinikHewanData from "@/lib/puckeditor/components/klinik-hewan/data.json"
 import klinikGigiData from "@/lib/puckeditor/components/klinik-gigi/data.json";
 import vetcareData from "@/lib/puckeditor/components/vetcare/data.json";
 import smilecareData from "@/lib/puckeditor/components/klinik-gigi/smilecare/data.json";
+import lumiereData from "@/lib/puckeditor/components/kuliner/lumiere/data.json";
 
 function normalizeAssetUrls<T>(obj: T): T {
   if (!obj) return obj;
@@ -62,14 +63,27 @@ export function buildInitialPuckData(params: {
     }
   } else if (params.layoutId === "smilecare" || (params.businessTypeId === "klinik-gigi" && params.layoutId === "v2")) {
     baseData = normalizeAssetUrls(JSON.parse(JSON.stringify(smilecareData)));
+  } else if (params.layoutId === "lumiere" || (params.businessTypeId === "kuliner" && params.layoutId === "v1")) {
+    baseData = normalizeAssetUrls(JSON.parse(JSON.stringify(lumiereData)));
   } else if (params.businessTypeId === "klinik-gigi" || params.layoutId === "classic" || params.layoutId === "klinik-gigi") {
     baseData = normalizeAssetUrls(JSON.parse(JSON.stringify(klinikGigiData)));
   }
 
   if (baseData && baseData.content && baseData.content.length > 0) {
-    if (params.title) {
-      baseData.root = { props: { title: params.title } };
-    }
+    baseData.root = {
+      props: {
+        ...(baseData.root?.props || {}),
+        title: params.title || baseData.root?.props?.title || "Situs Saya",
+        ...(params.themeOverrides?.primary ? { primaryColor: params.themeOverrides.primary } : {}),
+        ...(params.themeOverrides?.secondary ? { secondaryColor: params.themeOverrides.secondary } : {}),
+        ...(params.themeOverrides?.background
+          ? {
+              bgColor: params.themeOverrides.background,
+              backgroundColor: params.themeOverrides.background,
+            }
+          : {}),
+      },
+    };
 
     const alignment = params.themeOverrides?.layoutAlignment;
     if (alignment) {
@@ -80,7 +94,8 @@ export function buildInitialPuckData(params: {
           item.type === "HeroSection" ||
           item.type === "HeroSplit" ||
           item.type === "HeroSlider" ||
-          item.type === "Vetcare_HeroSection"
+          item.type === "Vetcare_HeroSection" ||
+          item.type === "Lumiere_Hero"
         ) {
           return {
             ...item,
@@ -88,7 +103,7 @@ export function buildInitialPuckData(params: {
               ...item.props,
               imagePosition: alignment,
               layoutAlignment: alignment,
-              textAlign: alignment === "center" ? "center" : "left",
+              textAlign: alignment === "center" ? "center" : alignment === "right" ? "right" : "left",
             },
           };
         }

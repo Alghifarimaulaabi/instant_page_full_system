@@ -1,0 +1,239 @@
+/* ==========================================================================
+   Lumière Café & Resto — Bespoke Artisan Café Design System
+   Theme: Dark Elegant Bistro (Deep Navy, Ivory Cream, Warm Gold)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600;700&display=swap');
+
+:root,
+.lumiere-theme,
+.puck-site-render,
+.public-page {
+  /* Palette */
+  --lm-bg: #0B1424;
+  --lm-surface: #101B2D;
+  --lm-card: #142238;
+  --lm-cream: #F2EBDD;
+  --lm-cream-muted: rgba(242, 235, 221, 0.72);
+  --lm-cream-62: rgba(242, 235, 221, 0.62);
+  --lm-cream-60: rgba(242, 235, 221, 0.60);
+  --lm-cream-50: rgba(242, 235, 221, 0.50);
+  --lm-cream-45: rgba(242, 235, 221, 0.45);
+  --lm-cream-40: rgba(242, 235, 221, 0.40);
+  --lm-cream-30: rgba(242, 235, 221, 0.30);
+  --lm-cream-22: rgba(242, 235, 221, 0.22);
+  --lm-cream-18: rgba(242, 235, 221, 0.18);
+  --lm-cream-16: rgba(242, 235, 221, 0.16);
+  --lm-cream-14: rgba(242, 235, 221, 0.14);
+  --lm-cream-12: rgba(242, 235, 221, 0.12);
+  --lm-cream-10: rgba(242, 235, 221, 0.10);
+  --lm-cream-08: rgba(242, 235, 221, 0.08);
+  --lm-cream-06: rgba(242, 235, 221, 0.06);
+  --lm-cream-04: rgba(242, 235, 221, 0.04);
+  --lm-gold: #C9A876;
+  --lm-gold-dark: #B08D5B;
+  --lm-gold-12: rgba(201, 168, 118, 0.12);
+  --lm-gold-22: rgba(201, 168, 118, 0.22);
+  --lm-gold-32: rgba(201, 168, 118, 0.32);
+  --lm-gold-50: rgba(201, 168, 118, 0.50);
+  --lm-border: rgba(242, 235, 221, 0.12);
+  --lm-border-strong: rgba(242, 235, 221, 0.4);
+
+  /* Aliases for theme-override system */
+  --lm-primary: #C9A876;
+  --lm-secondary: #E8DCC8;
+  --lm-text: #F2EBDD;
+
+  /* Typography */
+  --lm-font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --lm-font-sans: 'Jost', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Motion */
+  --lm-transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* --------------------------------------------------------------------------
+   Base & Typography (scoped to avoid leaking into Puck Editor UI)
+   -------------------------------------------------------------------------- */
+.lumiere-theme,
+.puck-site-render,
+.public-page {
+  font-family: var(--lm-font-sans);
+  background-color: var(--lm-bg);
+  color: var(--lm-cream);
+  line-height: 1.6;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.lumiere-theme *,
+.lumiere-theme *::before,
+.lumiere-theme *::after {
+  box-sizing: border-box;
+}
+
+.lumiere-theme h1,
+.lumiere-theme h2,
+.lumiere-theme h3,
+.lumiere-theme h4,
+.puck-site-render h1,
+.puck-site-render h2,
+.puck-site-render h3,
+.puck-site-render h4,
+.public-page h1,
+.public-page h2,
+.public-page h3,
+.public-page h4 {
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.lumiere-theme a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.lumiere-theme img {
+  max-width: 100%;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   Scroll-down wheel animation
+   -------------------------------------------------------------------------- */
+@keyframes lmScrollWheel {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  60% {
+    transform: translateY(8px);
+    opacity: 0.2;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Gallery hover interactions
+   -------------------------------------------------------------------------- */
+.lm-gallery-item:hover img {
+  transform: scale(1.06);
+}
+
+.lm-gallery-item:hover .lm-gallery-caption {
+  opacity: 1;
+}
+
+.lm-menu-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--lm-gold, #C9A876);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.lm-menu-card:hover .lm-menu-card-img img {
+  transform: scale(1.05);
+}
+
+.lm-testi-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--lm-gold, #C9A876);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.3);
+}
+
+.lm-btn-gold:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(201, 168, 118, 0.32);
+}
+
+.lm-btn-outline:hover {
+  background-color: var(--lm-gold, #C9A876);
+  border-color: var(--lm-gold, #C9A876);
+  color: #14202F;
+}
+
+.lm-footer a:hover {
+  color: var(--lm-gold, #C9A876);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 960px) {
+  .lm-about-grid {
+    grid-template-columns: 1fr !important;
+    gap: 2.5rem !important;
+  }
+
+  .lm-menu-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  .lm-gallery-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  .lm-testi-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .lm-reservation-info-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .lm-footer-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 2.2rem !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .lm-menu-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .lm-gallery-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .lm-footer-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .lm-nav-links {
+    display: none !important;
+  }
+
+  .lm-navbar .lm-btn-outline {
+    display: none !important;
+  }
+
+  .lm-menu-toggle {
+    display: flex !important;
+  }
+
+  .lm-hero-content {
+    padding: 8rem 1.4rem 6rem !important;
+  }
+
+  .lm-hero-cta {
+    gap: 1.2rem !important;
+  }
+
+  .lm-about-stats {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 1rem !important;
+  }
+
+  .lm-floating-wa span {
+    display: none;
+  }
+
+  .lm-floating-wa {
+    padding: 0.9rem !important;
+  }
+}

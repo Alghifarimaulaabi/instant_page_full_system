@@ -70,8 +70,9 @@ function WizardContent() {
     const templateParam = searchParams.get("template");
     const layoutParam = searchParams.get("layout");
 
-    if (typeParam && ["klinik-hewan", "klinik-gigi"].includes(typeParam)) {
+    if (typeParam && ["klinik-hewan", "klinik-gigi", "kuliner"].includes(typeParam)) {
       setBusinessType(typeParam);
+      if (typeParam === "kuliner") setSelectedVersionId("kuliner-v1");
     }
     if (templateParam === "vetcare") {
       setBusinessType("klinik-hewan");
@@ -85,6 +86,9 @@ function WizardContent() {
     } else if (templateParam === "smilecare") {
       setBusinessType("klinik-gigi");
       setSelectedVersionId("v2");
+    } else if (templateParam === "lumiere") {
+      setBusinessType("kuliner");
+      setSelectedVersionId("kuliner-v1");
     } else if (templateParam === "classic" || templateParam === "klinik-gigi") {
       setBusinessType("klinik-gigi");
       setSelectedVersionId("v1");
@@ -140,10 +144,18 @@ function WizardContent() {
 
   const handleSelectBusinessType = (bizId: string) => {
     setBusinessType(bizId);
-    setSelectedVersionId("v1");
-    if (!siteTitle || siteTitle.startsWith("Klinik")) {
+    setSelectedVersionId(bizId === "kuliner" ? "kuliner-v1" : "v1");
+    if (bizId === "kuliner") {
+      setSelectedPresetId("artisan-gold");
+    } else if (bizId === "klinik-gigi") {
+      setSelectedPresetId("emerald-fresh");
+    } else {
+      setSelectedPresetId("warm-terracotta");
+    }
+    if (!siteTitle || siteTitle.startsWith("Klinik") || siteTitle.startsWith("Lumière")) {
       if (bizId === "klinik-hewan") setSiteTitle("Klinik Hewan Sahabat");
       else if (bizId === "klinik-gigi") setSiteTitle("Klinik Gigi Sehat");
+      else if (bizId === "kuliner") setSiteTitle("Lumière Café & Resto");
     }
   };
 
@@ -174,7 +186,13 @@ function WizardContent() {
   async function handleFinishWizard() {
     const titleToUse =
       siteTitle.trim() ||
-      (businessType === "klinik-hewan" ? "Klinik Hewan Sahabat" : "Klinik Gigi Sehat");
+      (businessType === "klinik-hewan"
+        ? "Klinik Hewan Sahabat"
+        : businessType === "klinik-gigi"
+        ? "Klinik Gigi Sehat"
+        : businessType === "kuliner"
+        ? "Lumière Café & Resto"
+        : "Situs Saya");
 
     const layoutIdToUse = currentVersionObj.layoutId || "petcare";
 
@@ -307,6 +325,8 @@ function WizardContent() {
                 placeholder={
                   businessType === "klinik-hewan"
                     ? t("petTitlePlaceholder")
+                    : businessType === "kuliner"
+                    ? safeT("kulinerTitlePlaceholder", "Contoh: Lumière Café & Resto")
                     : t("dentalTitlePlaceholder")
                 }
                 className="w-full px-4 py-3 border border-[#DDE8E1] rounded-2xl text-sm font-semibold outline-hidden focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 transition"
@@ -542,14 +562,14 @@ function WizardContent() {
 
                       {layout.id === "left" && (
                         <div className="grid grid-cols-2 gap-2.5 items-center flex-1 py-1">
+                          <div className="w-full h-14 rounded-xl bg-emerald-950/80 border border-emerald-500/40 flex items-center justify-center text-[10px] text-emerald-300 font-bold">
+                            Visual Image
+                          </div>
                           <div className="space-y-2">
                             <div className="w-14 h-2 rounded bg-emerald-400" />
                             <div className="w-full h-3 rounded bg-white" />
                             <div className="w-3/4 h-2 rounded bg-slate-400" />
                             <div className="w-12 h-3.5 rounded-md bg-emerald-500" />
-                          </div>
-                          <div className="w-full h-14 rounded-xl bg-emerald-950/80 border border-emerald-500/40 flex items-center justify-center text-[10px] text-emerald-300 font-bold">
-                            Visual Image
                           </div>
                         </div>
                       )}
@@ -565,14 +585,14 @@ function WizardContent() {
 
                       {layout.id === "right" && (
                         <div className="grid grid-cols-2 gap-2.5 items-center flex-1 py-1">
-                          <div className="w-full h-14 rounded-xl bg-emerald-950/80 border border-emerald-500/40 flex items-center justify-center text-[10px] text-emerald-300 font-bold">
-                            Visual Image
-                          </div>
                           <div className="space-y-2">
                             <div className="w-14 h-2 rounded bg-emerald-400" />
                             <div className="w-full h-3 rounded bg-white" />
                             <div className="w-3/4 h-2 rounded bg-slate-400" />
                             <div className="w-12 h-3.5 rounded-md bg-emerald-500" />
+                          </div>
+                          <div className="w-full h-14 rounded-xl bg-emerald-950/80 border border-emerald-500/40 flex items-center justify-center text-[10px] text-emerald-300 font-bold">
+                            Visual Image
                           </div>
                         </div>
                       )}
@@ -606,6 +626,30 @@ function WizardContent() {
                   </button>
                 );
               })}
+            </div>
+
+            {/* ── REAL-TIME LIVE PREVIEW FOR STEP 2 ── */}
+            <div className="space-y-3 pt-6 border-t border-[#DDE8E1]">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-black uppercase tracking-wider text-[#66736F] flex items-center gap-2">
+                  <Sparkles className="w-4 h-4 text-emerald-600" />
+                  {t("livePreview")} ({selectedLayoutAlignment === "left" ? "Gambar di Kiri" : selectedLayoutAlignment === "center" ? "Gambar di Tengah" : "Gambar di Kanan"})
+                </span>
+                <span className="text-xs text-[#66736F]">
+                  {t("layoutLabel")}: <strong className="capitalize">{selectedLayoutAlignment}</strong> · {t("templateLabel")}:{" "}
+                  <strong>{currentVersionObj.name}</strong>
+                </span>
+              </div>
+
+              <WizardTemplatePreview
+                businessType={businessType}
+                templateVersionId={selectedVersionId}
+                layoutAlignment={selectedLayoutAlignment}
+                siteTitle={siteTitle}
+                primaryColor={effectivePrimary}
+                secondaryColor={effectiveSecondary}
+                backgroundColor={effectiveBg}
+              />
             </div>
 
             {/* Step 2 Footer Actions */}

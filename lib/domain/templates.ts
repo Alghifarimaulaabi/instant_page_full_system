@@ -18,6 +18,39 @@ export type Template = {
 
 export const TEMPLATES: Template[] = [
   {
+    id: "lumiere",
+    name: "Lumière Café & Resto",
+    category: "CAFE & RESTO",
+    categoryName: "Kuliner & Resto",
+    categoryId: "kuliner",
+    description:
+      "Template restoran & artisan cafe elegan bernuansa gelap mewah dengan hero foto imersif, menu signature, galeri suasana, dan reservasi meja WhatsApp.",
+    previewImage: "/assets/themes_thumbs/tema-cafe-thumbs.jpg",
+    tags: ["Cafe & Resto", "Reservasi Meja", "Signature Menu", "Galeri Suasana"],
+    features: [
+      "Hero foto imersif dengan overlay sinematik & scroll hint",
+      "Katalog menu signature lengkap foto, deskripsi & harga",
+      "Galeri suasana cafe & testimoni tamu bintang 5",
+      "Reservasi meja instan via WhatsApp & form booking online",
+    ],
+    targetTypes: ["produk", "jasa", "campaign"],
+    targetGoals: ["booking", "sales", "leads"],
+    businessTypeId: "kuliner",
+    layoutId: "lumiere",
+    themeId: "emerald",
+    sections: [
+      "Lumiere_Navbar",
+      "Lumiere_Hero",
+      "Lumiere_About",
+      "Lumiere_Menu",
+      "Lumiere_Gallery",
+      "Lumiere_Testimonials",
+      "Lumiere_Reservation",
+      "Lumiere_Footer",
+      "Lumiere_FloatingWhatsApp",
+    ],
+  },
+  {
     id: "smilecare",
     name: "SmileCare Dental Premium",
     category: "KLINIK",

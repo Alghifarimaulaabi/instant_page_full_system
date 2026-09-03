@@ -62,10 +62,11 @@ export function useIframeInteractions({
     });
 
     const cssFiles = [
-      "https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Fredoka:wght@300..700&family=Plus+Jakarta+Sans:wght@300..800&display=swap",
+      "https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Fredoka:wght@300..700&family=Plus+Jakarta+Sans:wght@300..800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600;700&display=swap",
       "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css",
       `${origin}/themes/${activeLayout}-theme.css`,
       `${origin}/themes/smilecare-theme.css`,
+      `${origin}/themes/lumiere-theme.css`,
     ];
     cssFiles.forEach((href) => {
       if (!iframeDoc.querySelector(`link[href="${href}"]`)) {
@@ -96,7 +97,7 @@ export function useIframeInteractions({
     let css = "";
     if (primary) {
       css += `
-        :root, .puck-site-render, .public-page, .petcare-theme, .classic-theme, .vetcare-theme, .anabul-theme, .smilecare-theme {
+        :root, .puck-site-render, .public-page, .petcare-theme, .classic-theme, .vetcare-theme, .anabul-theme, .smilecare-theme, .lumiere-theme {
           --color-sage: ${primary} !important;
           --primary-gold: ${primary} !important;
           --primary-orange: ${primary} !important;
@@ -106,6 +107,8 @@ export function useIframeInteractions({
           --sc-primary-hover: ${primary} !important;
           --sc-primary-light: ${primary}18 !important;
           --sc-primary-tint: ${primary}14 !important;
+          --lm-primary: ${primary} !important;
+          --lm-gold: ${primary} !important;
         }
         .btn-primary, .btn-hero-cta, .btn-book-consult, .btn-contact-us, .btn-hero-primary, .btn-view-all, .sc-btn-primary {
           background-color: ${primary} !important;
@@ -118,11 +121,14 @@ export function useIframeInteractions({
         .sc-cta-box {
           background-color: ${primary} !important;
         }
+        .lm-btn-gold {
+          background-color: ${primary} !important;
+        }
       `;
     }
     if (secondary) {
       css += `
-        :root, .puck-site-render, .public-page, .petcare-theme, .classic-theme, .vetcare-theme, .anabul-theme, .smilecare-theme {
+        :root, .puck-site-render, .public-page, .petcare-theme, .classic-theme, .vetcare-theme, .anabul-theme, .smilecare-theme, .lumiere-theme {
           --color-terracotta: ${secondary} !important;
           --primary-gold-light: ${secondary} !important;
           --primary-orange-light: ${secondary} !important;
@@ -131,6 +137,7 @@ export function useIframeInteractions({
           --color-secondary: ${secondary} !important;
           --sc-secondary: ${secondary} !important;
           --sc-secondary-light: ${secondary}26 !important;
+          --lm-secondary: ${secondary} !important;
         }
         .btn-secondary, .btn-hero-secondary, .sc-btn-secondary {
           border-color: ${secondary} !important;
@@ -139,7 +146,7 @@ export function useIframeInteractions({
     }
     if (background) {
       css += `
-        :root, .puck-site-render, .public-page, .petcare-theme, .classic-theme, .vetcare-theme, .anabul-theme, .smilecare-theme, body {
+        :root, .puck-site-render, .public-page, .petcare-theme, .classic-theme, .vetcare-theme, .anabul-theme, .smilecare-theme, .lumiere-theme, body {
           --color-bg: ${background} !important;
           --bg-cream: ${background} !important;
           --gray-bg: ${background} !important;
@@ -148,13 +155,14 @@ export function useIframeInteractions({
           --sc-bg: ${background} !important;
           --sc-bg-alt: ${background} !important;
           --sc-bg-low: ${background} !important;
+          --lm-bg: ${background} !important;
           background-color: ${background} !important;
         }
       `;
     }
     if (textColor) {
       css += `
-        :root, .puck-site-render, .public-page, .petcare-theme, .classic-theme, .vetcare-theme, .anabul-theme, .smilecare-theme {
+        :root, .puck-site-render, .public-page, .petcare-theme, .classic-theme, .vetcare-theme, .anabul-theme, .smilecare-theme, .lumiere-theme {
           --color-dark: ${textColor} !important;
           --text-dark: ${textColor} !important;
           --deep-espresso: ${textColor} !important;
@@ -163,10 +171,12 @@ export function useIframeInteractions({
           --color-text: ${textColor} !important;
           --sc-text: ${textColor} !important;
           --sc-text-variant: ${textColor} !important;
+          --lm-text: ${textColor} !important;
+          --lm-cream: ${textColor} !important;
         }
         .puck-site-render h1, .puck-site-render h2, .puck-site-render h3, .puck-site-render h4,
         .public-page h1, .public-page h2, .public-page h3, .public-page h4,
-        .sc-section-title {
+        .sc-section-title, .lm-section-title, .lm-hero-title {
           color: ${textColor} !important;
         }
       `;
@@ -255,6 +265,57 @@ export function useIframeInteractions({
       }
       .puck-site-render .sc-navbar button,
       .public-page .sc-navbar button {
+        display: none !important;
+      }
+
+      /* Lumière Layout Editor Canvas desktop preservation */
+      .puck-site-render .lm-about-grid,
+      .public-page .lm-about-grid {
+        display: grid !important;
+        grid-template-columns: 0.95fr 1.05fr !important;
+        gap: 4.5rem !important;
+        align-items: center !important;
+      }
+      .puck-site-render .lm-menu-grid,
+      .public-page .lm-menu-grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 1.6rem !important;
+      }
+      .puck-site-render .lm-gallery-grid,
+      .public-page .lm-gallery-grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 1.2rem !important;
+      }
+      .puck-site-render .lm-testi-grid,
+      .public-page .lm-testi-grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 1.6rem !important;
+      }
+      .puck-site-render .lm-reservation-info-grid,
+      .public-page .lm-reservation-info-grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 1.6rem !important;
+      }
+      .puck-site-render .lm-footer-grid,
+      .public-page .lm-footer-grid {
+        display: grid !important;
+        grid-template-columns: 1.4fr 0.8fr 1fr !important;
+        gap: 3rem !important;
+      }
+      .puck-site-render .lm-nav-links,
+      .public-page .lm-nav-links {
+        display: flex !important;
+      }
+      .puck-site-render .lm-navbar .lm-btn-outline,
+      .public-page .lm-navbar .lm-btn-outline {
+        display: inline-flex !important;
+      }
+      .puck-site-render .lm-menu-toggle,
+      .public-page .lm-menu-toggle {
         display: none !important;
       }
     `;

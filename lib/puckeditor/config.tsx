@@ -17,6 +17,10 @@ import { smilecareCategories } from "./components/klinik-gigi/smilecare/config";
 import { vetcareComponents } from "./components/vetcare";
 import { vetcareCategories } from "./components/vetcare/config";
 
+// ── Template: Lumière Café & Resto ☕ ─────────────────────────────────────────
+import { lumiereComponents } from "./components/kuliner/lumiere";
+import { lumiereCategories } from "./components/kuliner/lumiere/config";
+
 // =============================================================================
 // Kategori Shared (section generik tanpa prefix)
 // =============================================================================
@@ -125,6 +129,10 @@ const TEMPLATE_MAP: Record<string, TemplateBundle> = {
     components: smilecareComponents,
     categories: smilecareCategories,
   },
+  lumiere: {
+    components: lumiereComponents,
+    categories: lumiereCategories,
+  },
 };
 
 import { colorField } from "./fields";
@@ -138,6 +146,13 @@ export interface LayoutColors {
 
 export function getDefaultColors(layoutId?: string | null): LayoutColors {
   switch (layoutId) {
+    case "lumiere":
+      return {
+        primary: "#C9A876",
+        secondary: "#E8DCC8",
+        background: "#0B1424",
+        text: "#F2EBDD",
+      };
     case "smilecare":
       return {
         primary: "#00685F",

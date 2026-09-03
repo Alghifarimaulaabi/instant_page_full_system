@@ -120,7 +120,7 @@
     "business": {
       "klinik-hewan": { "name": "Klinik Hewan & Pet Care", "badge": "3 Versi Template", "description": "Untuk klinik hewan, dokter hewan, pet shop, salon grooming, dan rawat inap anabul." },
       "klinik-gigi": { "name": "Klinik Gigi & Dental Care", "badge": "1 Versi Template", "description": "Untuk klinik gigi spesialis, ortodonti, scaling, penambalan, dan perawatan estetik gigi." },
-      "kuliner": { "name": "Restoran & Artisan Cafe", "badge": "Segera Hadir", "description": "Katalog menu hidangan estetik dan pemesanan meja WhatsApp." },
+      "kuliner": { "name": "Restoran & Artisan Cafe", "badge": "1 Versi Template", "description": "Katalog menu hidangan estetik dan pemesanan meja WhatsApp." },
       "fashion": { "name": "Fashion & Lifestyle Boutique", "badge": "Segera Hadir", "description": "Lookbook outfit modern dan katalog busana terkini." },
       "ebook": { "name": "Produk Digital & Ebook", "badge": "Segera Hadir", "description": "Halaman konversi tinggi untuk promosi buku dan materi digital." },
       "webinar": { "name": "Webinar & Kelas Online", "badge": "Segera Hadir", "description": "Pendaftaran bootcamp, workshop, dan kelas online." }
@@ -128,9 +128,11 @@
     "versions": {
       "v1": { "name": "Versi 1: Petcare Modern", "badge": "Ceria & Ramah", "description": "Desain hangat dan playful untuk petshop, salon grooming, dan praktik dokter hewan harian." },
       "v2": { "name": "Versi 2: Vetcare Pro", "badge": "Medis & Elegan", "description": "Desain profesional dan kredibel untuk klinik spesialis dokter hewan dan rumah sakit hewan terpadu." },
-      "v3": { "name": "Versi 3: Anabul Clinic & Hospital", "badge": "Layanan 24 Jam", "description": "Desain komprehensif fokus pada unit darurat 24 jam, rawat inap, paket vaksinasi & operasi, serta reservasi WhatsApp cepat." }
+      "v3": { "name": "Versi 3: Anabul Clinic & Hospital", "badge": "Layanan 24 Jam", "description": "Desain komprehensif fokus pada unit darurat 24 jam, rawat inap, paket vaksinasi & operasi, serta reservasi WhatsApp cepat." },
+      "kuliner-v1": { "name": "Versi 1: Lumière Café & Resto", "badge": "Elegan & Cozy", "description": "Desain dark-elegant bergaya artisan cafe dengan hero foto imersif, menu signature, galeri suasana, dan reservasi meja WhatsApp." }
     },
     "colors": {
+      "artisan-gold": { "name": "Artisan Gold", "badge": "Café & Kuliner" },
       "emerald-fresh": { "name": "Emerald Fresh", "badge": "Klinik & Medis" },
       "warm-terracotta": { "name": "Warm Terracotta", "badge": "Pet Care & Warmth" },
       "forest-nature": { "name": "Forest Nature", "badge": "Natural & Terpercaya" },
@@ -139,9 +141,9 @@
       "modern-slate": { "name": "Modern Slate", "badge": "Monokrom Bersih" }
     },
     "layouts": {
-      "left": { "name": "Layout Kiri", "badge": "Paling Populer", "description": "Teks dan tombol aksi di kiri; visual di kanan. Alur baca natural." },
-      "center": { "name": "Layout Tengah", "badge": "Simetris & Fokus", "description": "Headline, subjudul, dan CTA terpusat dengan visual simetris." },
-      "right": { "name": "Layout Kanan", "badge": "Visual First", "description": "Menonjolkan visual di kiri sebelum mengajak pengunjung mengambil aksi di kanan." }
+      "right": { "name": "Gambar di Kanan", "badge": "Paling Populer", "description": "Teks dan tombol aksi di kiri; gambar visual di kanan. Alur baca natural." },
+      "center": { "name": "Gambar di Tengah", "badge": "Simetris & Fokus", "description": "Headline, subjudul, foto visual, dan CTA terpusat di tengah secara simetris." },
+      "left": { "name": "Gambar di Kiri", "badge": "Visual First", "description": "Menonjolkan foto visual di kiri sebelum mengajak pengunjung mengambil aksi di kanan." }
     }
   },
   "HomePage": {

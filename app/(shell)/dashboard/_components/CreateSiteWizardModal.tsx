@@ -40,6 +40,15 @@ export interface ColorPreset {
 
 export const COLOR_PRESETS: ColorPreset[] = [
   {
+    id: "artisan-gold",
+    name: "Artisan Gold",
+    badge: "Café & Kuliner",
+    primary: "#C9A876",
+    secondary: "#E8DCC8",
+    background: "#0B1424",
+    text: "#F2EBDD",
+  },
+  {
     id: "emerald-fresh",
     name: "Emerald Fresh",
     badge: "Klinik & Medis",
@@ -215,11 +224,28 @@ export const BUSINESS_TYPE_OPTIONS = [
     id: "kuliner",
     name: "Restoran & Artisan Cafe",
     icon: "☕",
-    badge: "Segera Hadir",
+    badge: "1 Versi Template",
     description: "Katalog menu hidangan estetik dan pemesanan meja WhatsApp.",
-    versionsCount: 0,
-    available: false,
-    versions: [],
+    versionsCount: 1,
+    available: true,
+    versions: [
+      {
+        versionId: "kuliner-v1",
+        layoutId: "lumiere",
+        name: "Versi 1: Lumière Café & Resto",
+        badge: "Elegan & Cozy",
+        description:
+          "Desain dark-elegant bergaya artisan cafe dengan hero foto imersif, menu signature, galeri suasana, dan reservasi meja WhatsApp.",
+        previewImage: "/assets/themes_thumbs/tema-cafe-thumbs.jpg",
+        tags: ["Reservasi Meja", "Signature Menu", "Galeri Suasana", "Dark Elegant"],
+        features: [
+          "Hero foto imersif dengan overlay sinematik & scroll hint",
+          "Katalog menu signature lengkap foto, deskripsi & harga",
+          "Galeri suasana cafe & testimoni tamu bintang 5",
+          "Reservasi meja instan via WhatsApp & form booking online",
+        ],
+      },
+    ] as TemplateVersionOption[],
   },
   {
     id: "fashion",
@@ -352,10 +378,18 @@ export default function CreateSiteWizardModal({
   // Handle Business Type Change
   const handleSelectBusinessType = (bizId: string) => {
     setBusinessType(bizId);
-    setSelectedVersionId("v1");
-    if (!siteTitle || siteTitle.startsWith("Klinik")) {
+    setSelectedVersionId(bizId === "kuliner" ? "kuliner-v1" : "v1");
+    if (bizId === "kuliner") {
+      setSelectedPresetId("artisan-gold");
+    } else if (bizId === "klinik-gigi") {
+      setSelectedPresetId("emerald-fresh");
+    } else {
+      setSelectedPresetId("warm-terracotta");
+    }
+    if (!siteTitle || siteTitle.startsWith("Klinik") || siteTitle.startsWith("Lumière")) {
       if (bizId === "klinik-hewan") setSiteTitle("Klinik Hewan Sahabat");
       else if (bizId === "klinik-gigi") setSiteTitle("Klinik Gigi Sehat");
+      else if (bizId === "kuliner") setSiteTitle("Lumière Café & Resto");
     }
   };
 
@@ -366,7 +400,13 @@ export default function CreateSiteWizardModal({
 
     const titleToUse =
       siteTitle.trim() ||
-      (businessType === "klinik-hewan" ? "Klinik Hewan Sahabat" : "Klinik Gigi Sehat");
+      (businessType === "klinik-hewan"
+        ? "Klinik Hewan Sahabat"
+        : businessType === "klinik-gigi"
+        ? "Klinik Gigi Sehat"
+        : businessType === "kuliner"
+        ? "Lumière Café & Resto"
+        : "Situs Saya");
 
     const layoutIdToUse = currentVersionObj.layoutId || "petcare";
 
@@ -555,6 +595,8 @@ export default function CreateSiteWizardModal({
                     placeholder={
                       businessType === "klinik-hewan"
                         ? "Contoh: Klinik Hewan Pet Care Sahabat"
+                        : businessType === "kuliner"
+                        ? "Contoh: Lumière Café & Resto"
                         : "Contoh: Klinik Gigi Senyum Sehat"
                     }
                     className="w-full px-4 py-2.5 border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] rounded-xl text-xs font-semibold outline-hidden focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition"
@@ -778,14 +820,14 @@ export default function CreateSiteWizardModal({
                           {/* Mini Hero Content Wireframe */}
                           {layout.id === "left" && (
                             <div className="grid grid-cols-2 gap-2 items-center flex-1 py-1">
+                              <div className="w-full h-12 rounded-lg bg-emerald-950/60 border border-emerald-500/30 flex items-center justify-center">
+                                <span className="text-[9px] text-emerald-300 font-bold">Image</span>
+                              </div>
                               <div className="space-y-1.5">
                                 <div className="w-12 h-1.5 rounded-full bg-emerald-500/80" />
                                 <div className="w-full h-2.5 rounded bg-white" />
                                 <div className="w-3/4 h-2 rounded bg-slate-400" />
                                 <div className="w-10 h-3 rounded-md bg-emerald-500 mt-1" />
-                              </div>
-                              <div className="w-full h-12 rounded-lg bg-emerald-950/60 border border-emerald-500/30 flex items-center justify-center">
-                                <span className="text-[9px] text-emerald-300 font-bold">Image</span>
                               </div>
                             </div>
                           )}
@@ -801,14 +843,14 @@ export default function CreateSiteWizardModal({
 
                           {layout.id === "right" && (
                             <div className="grid grid-cols-2 gap-2 items-center flex-1 py-1">
-                              <div className="w-full h-12 rounded-lg bg-emerald-950/60 border border-emerald-500/30 flex items-center justify-center">
-                                <span className="text-[9px] text-emerald-300 font-bold">Image</span>
-                              </div>
                               <div className="space-y-1.5">
                                 <div className="w-12 h-1.5 rounded-full bg-emerald-500/80" />
                                 <div className="w-full h-2.5 rounded bg-white" />
                                 <div className="w-3/4 h-2 rounded bg-slate-400" />
                                 <div className="w-10 h-3 rounded-md bg-emerald-500 mt-1" />
+                              </div>
+                              <div className="w-full h-12 rounded-lg bg-emerald-950/60 border border-emerald-500/30 flex items-center justify-center">
+                                <span className="text-[9px] text-emerald-300 font-bold">Image</span>
                               </div>
                             </div>
                           )}
@@ -844,6 +886,30 @@ export default function CreateSiteWizardModal({
                       </button>
                     );
                   })}
+                </div>
+
+                {/* ── REAL-TIME INTERACTIVE LIVE MINI PREVIEW FOR STEP 2 ── */}
+                <div className="space-y-2 pt-2 border-t border-[var(--line)]">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] font-black uppercase tracking-wider text-[var(--muted)] flex items-center gap-1.5">
+                      <Sparkles className="w-3.5 h-3.5 text-emerald-500" />
+                      Live Preview Tata Letak ({selectedLayoutAlignment === "left" ? "Gambar di Kiri" : selectedLayoutAlignment === "center" ? "Gambar di Tengah" : "Gambar di Kanan"})
+                    </span>
+                    <span className="text-[10px] text-[var(--muted)] font-medium">
+                      Layout: <strong className="capitalize">{selectedLayoutAlignment}</strong> · Template:{" "}
+                      <strong>{currentVersionObj.name}</strong>
+                    </span>
+                  </div>
+
+                  <WizardTemplatePreview
+                    businessType={businessType}
+                    templateVersionId={selectedVersionId}
+                    layoutAlignment={selectedLayoutAlignment}
+                    siteTitle={siteTitle}
+                    primaryColor={effectivePrimary}
+                    secondaryColor={effectiveSecondary}
+                    backgroundColor={effectiveBg}
+                  />
                 </div>
               </div>
             )}

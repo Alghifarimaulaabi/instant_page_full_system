@@ -120,7 +120,7 @@
     "business": {
       "klinik-hewan": { "name": "Veterinary Clinic & Pet Care", "badge": "3 Template Versions", "description": "For veterinary clinics, vets, pet shops, grooming salons, and pet boarding." },
       "klinik-gigi": { "name": "Dental Clinic & Dental Care", "badge": "1 Template Version", "description": "For dental clinics, orthodontics, scaling, fillings, and cosmetic dental care." },
-      "kuliner": { "name": "Restaurant & Artisan Cafe", "badge": "Coming Soon", "description": "Aesthetic food menu catalog and WhatsApp table reservations." },
+      "kuliner": { "name": "Restaurant & Artisan Cafe", "badge": "1 Template Version", "description": "Aesthetic food menu catalog and WhatsApp table reservations." },
       "fashion": { "name": "Fashion & Lifestyle Boutique", "badge": "Coming Soon", "description": "Modern outfit lookbook and the latest fashion catalog." },
       "ebook": { "name": "Digital Products & Ebook", "badge": "Coming Soon", "description": "High-converting pages for books and digital materials." },
       "webinar": { "name": "Webinar & Online Class", "badge": "Coming Soon", "description": "Registration for bootcamps, workshops, and online classes." }
@@ -128,9 +128,11 @@
     "versions": {
       "v1": { "name": "Version 1: Modern Petcare", "badge": "Bright & Friendly", "description": "A warm and playful design for pet shops, grooming salons, and everyday veterinary practices." },
       "v2": { "name": "Version 2: Pro Vetcare", "badge": "Medical & Elegant", "description": "A professional and credible design for specialist veterinary clinics and integrated animal hospitals." },
-      "v3": { "name": "Version 3: Anabul Clinic & Hospital", "badge": "24h Emergency", "description": "A comprehensive design focusing on 24-hour emergency units, pet boarding, vaccination & surgery packages, and instant WhatsApp booking." }
+      "v3": { "name": "Version 3: Anabul Clinic & Hospital", "badge": "24h Emergency", "description": "A comprehensive design focusing on 24-hour emergency units, pet boarding, vaccination & surgery packages, and instant WhatsApp booking." },
+      "kuliner-v1": { "name": "Version 1: Lumière Café & Resto", "badge": "Elegant & Cozy", "description": "A dark-elegant artisan café design with an immersive photo hero, signature menu, ambiance gallery, and WhatsApp table reservations." }
     },
     "colors": {
+      "artisan-gold": { "name": "Artisan Gold", "badge": "Café & Culinary" },
       "emerald-fresh": { "name": "Emerald Fresh", "badge": "Clinic & Medical" },
       "warm-terracotta": { "name": "Warm Terracotta", "badge": "Pet Care & Warmth" },
       "forest-nature": { "name": "Forest Nature", "badge": "Natural & Trusted" },
@@ -139,9 +141,9 @@
       "modern-slate": { "name": "Modern Slate", "badge": "Clean Monochrome" }
     },
     "layouts": {
-      "left": { "name": "Left-Aligned Layout", "badge": "Most Popular", "description": "Headline, description, and action button on the left; visual on the right. A natural reading flow." },
-      "center": { "name": "Centered Layout", "badge": "Symmetric & Focused", "description": "Headline, subtitle, and CTA centered with a symmetric visual. Strong for key messages." },
-      "right": { "name": "Right-Aligned Layout", "badge": "Visual First", "description": "Highlights the visual on the left before inviting visitors to take action on the right." }
+      "right": { "name": "Image on Right", "badge": "Most Popular", "description": "Headline, description, and action button on the left; visual on the right. A natural reading flow." },
+      "center": { "name": "Centered Layout", "badge": "Symmetric & Focused", "description": "Headline, subtitle, visual, and CTA centered with a symmetric layout. Strong for key messages." },
+      "left": { "name": "Image on Left", "badge": "Visual First", "description": "Highlights the visual on the left before inviting visitors to take action on the right." }
     }
   },
   "HomePage": {

@@ -19,6 +19,18 @@ interface WizardTemplatePreviewProps {
   backgroundColor: string;
 }
 
+function isDarkColor(hex?: string): boolean {
+  if (!hex) return false;
+  const c = hex.replace("#", "");
+  if (c.length !== 6 && c.length !== 3) return false;
+  const fullHex = c.length === 3 ? c.split("").map((x) => x + x).join("") : c;
+  const r = parseInt(fullHex.substring(0, 2), 16);
+  const g = parseInt(fullHex.substring(2, 4), 16);
+  const b = parseInt(fullHex.substring(4, 6), 16);
+  const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  return lum < 0.55;
+}
+
 export default function WizardTemplatePreview({
   businessType,
   templateVersionId,
@@ -34,16 +46,20 @@ export default function WizardTemplatePreview({
   // - "v3" & "klinik-hewan" -> Anabul Clinic & Hospital
   // - "v1" & "klinik-gigi" -> Klinik Gigi Promo
   // - "v2" & "klinik-gigi" -> SmileCare Dental Premium
+  // - "kuliner-v1" & "kuliner" -> Lumière Café & Resto
+  const isKulinerLumiere = businessType === "kuliner";
   const isKlinikGigi = businessType === "klinik-gigi";
   const isSmilecareV2 = isKlinikGigi && templateVersionId === "v2";
   const isKlinikGigiV1 = isKlinikGigi && !isSmilecareV2;
   const isVetcareV2 = businessType === "klinik-hewan" && templateVersionId === "v2";
   const isAnabulV3 = businessType === "klinik-hewan" && templateVersionId === "v3";
-  const isPetcareV1 = !isKlinikGigi && !isVetcareV2 && !isAnabulV3;
+  const isPetcareV1 = !isKulinerLumiere && !isKlinikGigi && !isVetcareV2 && !isAnabulV3;
 
   const displayTitle =
     siteTitle?.trim() ||
-    (isSmilecareV2
+    (isKulinerLumiere
+      ? "Lumière Café & Resto"
+      : isSmilecareV2
       ? "SmileCare Dental Clinic"
       : isKlinikGigi
       ? "Klinik Gigi Sehat"
@@ -57,10 +73,22 @@ export default function WizardTemplatePreview({
   const secondaryTint = `${secondaryColor}18`;
   const secondaryBorder = `${secondaryColor}35`;
 
+  // Dynamic colors for Kuliner Lumière to react to user-selected color palettes
+  const effectiveBg = backgroundColor || (isKulinerLumiere ? "#0B1424" : "#FFFFFF");
+  const isDarkBg = isDarkColor(effectiveBg);
+  const kulinerText = isDarkBg ? "#F2EBDD" : "#111827";
+  const kulinerTextMuted = isDarkBg ? "rgba(242,235,221,0.72)" : "#475569";
+  const kulinerBorder = isDarkBg ? "rgba(242,235,221,0.18)" : "rgba(0,0,0,0.12)";
+  const kulinerCardBg = isDarkBg ? "rgba(242,235,221,0.06)" : "rgba(0,0,0,0.04)";
+  const isPrimaryDark = isDarkColor(primaryColor);
+
   return (
     <div
-      className="w-full rounded-2xl border border-black/15 shadow-md overflow-hidden transition-all duration-300 select-none text-[#111827]"
-      style={{ backgroundColor: backgroundColor || "#FFFFFF" }}
+      className="w-full rounded-2xl border border-black/15 shadow-md overflow-hidden transition-all duration-300 select-none"
+      style={{
+        backgroundColor: effectiveBg,
+        color: isKulinerLumiere ? kulinerText : "#111827",
+      }}
     >
       {/* ───────────────────────────────────────────────────────────── */}
       {/* 1. ANABUL V3: EMERGENCY TOP BANNER                            */}
@@ -88,7 +116,17 @@ export default function WizardTemplatePreview({
       <div className="px-4 sm:px-6 py-3 border-b border-black/10 flex items-center justify-between gap-2">
         {/* Brand Logo */}
         <div className="flex items-center gap-2">
-          {isKlinikGigi ? (
+          {isKulinerLumiere ? (
+            <div className="flex items-center gap-1.5">
+              <span className="text-lg">☕</span>
+              <span
+                className="text-xs sm:text-sm font-semibold tracking-[0.18em] uppercase"
+                style={{ color: kulinerText, fontFamily: "'Playfair Display', Georgia, serif" }}
+              >
+                {displayTitle}
+              </span>
+            </div>
+          ) : isKlinikGigi ? (
             <div className="flex items-center gap-1.5">
               <span className="text-lg">🦷</span>
               <span className="text-xs sm:text-sm font-black tracking-tight" style={{ color: primaryColor }}>
@@ -118,32 +156,55 @@ export default function WizardTemplatePreview({
         </div>
 
         {/* Nav Links (Simulation) */}
-        <div className="hidden md:flex items-center gap-4 text-[10px] font-bold text-slate-600">
+        <div
+          className="hidden md:flex items-center gap-4 text-[10px] font-bold"
+          style={{ color: isKulinerLumiere ? kulinerTextMuted : "#475569" }}
+        >
           <span className="hover:text-black cursor-pointer">Home</span>
           <span className="hover:text-black cursor-pointer">
-            {isKlinikGigi ? "Layanan Gigi" : "Services"}
+            {isKulinerLumiere ? "Menu" : isKlinikGigi ? "Layanan Gigi" : "Services"}
           </span>
           <span className="hover:text-black cursor-pointer">
-            {isKlinikGigi ? "Dokter Spesialis" : "Doctors"}
+            {isKulinerLumiere ? "About" : isKlinikGigi ? "Dokter Spesialis" : "Doctors"}
           </span>
-          <span className="hover:text-black cursor-pointer">Reviews</span>
-          <span className="hover:text-black cursor-pointer">Kontak</span>
+          <span className="hover:text-black cursor-pointer">
+            {isKulinerLumiere ? "Gallery" : "Reviews"}
+          </span>
+          <span className="hover:text-black cursor-pointer">
+            {isKulinerLumiere ? "Reservation" : "Kontak"}
+          </span>
         </div>
 
         {/* Action Button */}
-        <button
-          type="button"
-          className="px-3.5 py-1.5 rounded-full text-[10px] sm:text-xs font-bold text-white shadow-xs transition transform active:scale-95"
-          style={{ backgroundColor: primaryColor }}
-        >
-          {isKlinikGigi
-            ? "Buat Janji Gigi"
-            : isAnabulV3
-            ? "Hubungi WA 24 Jam"
-            : isVetcareV2
-            ? "Book Consult"
-            : "Book Now"}
-        </button>
+        {isKulinerLumiere ? (
+          <button
+            type="button"
+            className="px-3.5 py-1.5 rounded-full text-[10px] sm:text-xs font-bold shadow-xs transition transform active:scale-95"
+            style={{
+              border: `1px solid ${primaryColor}`,
+              color: isDarkBg ? "#FFFFFF" : primaryColor,
+              backgroundColor: `${primaryColor}18`,
+              letterSpacing: "0.14em",
+              textTransform: "uppercase",
+            }}
+          >
+            Reserve a Table
+          </button>
+        ) : (
+          <button
+            type="button"
+            className="px-3.5 py-1.5 rounded-full text-[10px] sm:text-xs font-bold text-white shadow-xs transition transform active:scale-95"
+            style={{ backgroundColor: primaryColor }}
+          >
+            {isKlinikGigi
+              ? "Buat Janji Gigi"
+              : isAnabulV3
+              ? "Hubungi WA 24 Jam"
+              : isVetcareV2
+              ? "Book Consult"
+              : "Book Now"}
+          </button>
+        )}
       </div>
 
       {/* ───────────────────────────────────────────────────────────── */}
@@ -154,13 +215,17 @@ export default function WizardTemplatePreview({
           className={`grid gap-5 items-center ${
             layoutAlignment === "center"
               ? "grid-cols-1 text-center"
-              : "grid-cols-1 md:grid-cols-2"
+              : "grid-cols-1 sm:grid-cols-2"
           }`}
         >
           {/* Text Column (Left in Right-layout, Right in Left-layout, Centered in Center) */}
           <div
             className={`space-y-3 ${
-              layoutAlignment === "left" ? "md:order-2" : "md:order-1"
+              layoutAlignment === "left"
+                ? "order-2 sm:order-2"
+                : layoutAlignment === "right"
+                ? "order-1 sm:order-1"
+                : "order-1"
             }`}
           >
             {/* Badge pill */}
@@ -171,13 +236,24 @@ export default function WizardTemplatePreview({
             >
               <span
                 className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-extrabold px-3 py-1 rounded-full"
-                style={{
-                  backgroundColor: secondaryTint,
-                  color: secondaryColor,
-                  border: `1px solid ${secondaryBorder}`,
-                }}
+                style={
+                  isKulinerLumiere
+                    ? {
+                        backgroundColor: secondaryTint,
+                        color: secondaryColor,
+                        border: `1px solid ${secondaryBorder}`,
+                        letterSpacing: "0.18em",
+                        textTransform: "uppercase",
+                      }
+                    : {
+                        backgroundColor: secondaryTint,
+                        color: secondaryColor,
+                        border: `1px solid ${secondaryBorder}`,
+                      }
+                }
               >
                 <Sparkles className="w-3 h-3" />
+                {isKulinerLumiere && "★ Good Food, Good Mood"}
                 {isSmilecareV2 && "★ Premium Dental Care & Aesthetics"}
                 {isKlinikGigiV1 && "★ Klinik Gigi Terpercaya & Higienis"}
                 {isVetcareV2 && "★ [ About Us ] Premium Pet Health & Surgery"}
@@ -187,7 +263,24 @@ export default function WizardTemplatePreview({
             </div>
 
             {/* Main Headline */}
-            <h3 className="text-lg sm:text-2xl md:text-3xl font-black leading-tight text-slate-900">
+            <h3
+              className="text-lg sm:text-2xl md:text-3xl font-black leading-tight"
+              style={{ color: isKulinerLumiere ? kulinerText : "#0f172a" }}
+            >
+              {isKulinerLumiere && (
+                <>
+                  Coffee, Cuisine{" "}
+                  <span
+                    style={{
+                      color: primaryColor,
+                      fontFamily: "'Playfair Display', Georgia, serif",
+                      fontWeight: 600,
+                    }}
+                  >
+                    & Cozy Vibes
+                  </span>
+                </>
+              )}
               {isSmilecareV2 && (
                 <>
                   Your Smile,{" "}
@@ -221,7 +314,14 @@ export default function WizardTemplatePreview({
             </h3>
 
             {/* Subtitle Description */}
-            <p className="text-[11px] sm:text-xs text-slate-600 leading-relaxed max-w-md mx-auto">
+            <p
+              className={`text-[11px] sm:text-xs leading-relaxed max-w-md ${
+                layoutAlignment === "center" ? "mx-auto text-center" : ""
+              }`}
+              style={{ color: isKulinerLumiere ? kulinerTextMuted : "#475569" }}
+            >
+              {isKulinerLumiere &&
+                "Nikmati perpaduan rasa, tekstur, dan pilihan hidangan inovatif, dalam suasana yang hangat dan bersahabat."}
               {isSmilecareV2 &&
                 "Experience stress-free, world-class dental care with board-certified dentists, modern technology, and friendly service."}
               {isKlinikGigiV1 &&
@@ -240,36 +340,69 @@ export default function WizardTemplatePreview({
                 layoutAlignment === "center" ? "justify-center" : ""
               }`}
             >
-              <button
-                type="button"
-                className="px-4 py-2 rounded-xl text-xs font-bold text-white shadow-md transition transform active:scale-95"
-                style={{ backgroundColor: primaryColor }}
-              >
-                {isSmilecareV2
-                  ? "Book Appointment"
-                  : isKlinikGigi
-                  ? "Buat Janji Sekarang"
-                  : isAnabulV3
-                  ? "Hubungi Hotline WA"
-                  : isVetcareV2
-                  ? "Book Consult Now"
-                  : "Book Appointment"}
-              </button>
+              {isKulinerLumiere && (
+                <>
+                  <button
+                    type="button"
+                    className="px-4 py-2 rounded-full text-[10px] sm:text-xs font-bold shadow-md transition transform active:scale-95"
+                    style={{
+                      backgroundColor: primaryColor,
+                      color: isPrimaryDark ? "#FFFFFF" : "#0F172A",
+                      letterSpacing: "0.16em",
+                      textTransform: "uppercase",
+                    }}
+                  >
+                    Explore Menu
+                  </button>
+                  <button
+                    type="button"
+                    className="px-3.5 py-2 rounded-full text-[10px] sm:text-xs font-bold shadow-xs"
+                    style={{
+                      border: `1px solid ${kulinerBorder}`,
+                      color: kulinerText,
+                      background: "transparent",
+                      letterSpacing: "0.16em",
+                      textTransform: "uppercase",
+                    }}
+                  >
+                    Our Story →
+                  </button>
+                </>
+              )}
+              {!isKulinerLumiere && (
+                <>
+                  <button
+                    type="button"
+                    className="px-4 py-2 rounded-xl text-xs font-bold text-white shadow-md transition transform active:scale-95"
+                    style={{ backgroundColor: primaryColor }}
+                  >
+                    {isSmilecareV2
+                      ? "Book Appointment"
+                      : isKlinikGigi
+                      ? "Buat Janji Sekarang"
+                      : isAnabulV3
+                      ? "Hubungi Hotline WA"
+                      : isVetcareV2
+                      ? "Book Consult Now"
+                      : "Book Appointment"}
+                  </button>
 
-              <button
-                type="button"
-                className="px-3.5 py-2 rounded-xl text-xs font-bold border border-black/15 bg-white/80 text-slate-800 shadow-xs"
-              >
-                {isSmilecareV2
-                  ? "Our Services"
-                  : isKlinikGigi
-                  ? "Lihat Layanan"
-                  : isAnabulV3
-                  ? "Paket Rawat Inap"
-                  : isVetcareV2
-                  ? "Tour Fasilitas"
-                  : "Our Services"}
-              </button>
+                  <button
+                    type="button"
+                    className="px-3.5 py-2 rounded-xl text-xs font-bold border border-black/15 bg-white/80 text-slate-800 shadow-xs"
+                  >
+                    {isSmilecareV2
+                      ? "Our Services"
+                      : isKlinikGigi
+                      ? "Lihat Layanan"
+                      : isAnabulV3
+                      ? "Paket Rawat Inap"
+                      : isVetcareV2
+                      ? "Tour Fasilitas"
+                      : "Our Services"}
+                  </button>
+                </>
+              )}
             </div>
 
             {/* Extra Tag Pills for Vetcare */}
@@ -299,14 +432,20 @@ export default function WizardTemplatePreview({
           {/* Visual Showcase Mockup Column */}
           <div
             className={`relative ${
-              layoutAlignment === "left" ? "md:order-1" : "md:order-2"
-            } ${layoutAlignment === "center" ? "max-w-md mx-auto w-full" : ""}`}
+              layoutAlignment === "left"
+                ? "order-1 sm:order-1"
+                : layoutAlignment === "right"
+                ? "order-2 sm:order-2"
+                : "order-2 max-w-md mx-auto w-full"
+            }`}
           >
             {/* Visual Card Wrapper */}
             <div className="relative rounded-2xl overflow-hidden shadow-lg border border-black/10 aspect-16/10 bg-slate-950">
               <img
                 src={
-                  isSmilecareV2
+                  isKulinerLumiere
+                    ? "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80"
+                    : isSmilecareV2
                     ? "https://lh3.googleusercontent.com/aida-public/AB6AXuAOuOD0JANJfiw44yHqG-j4NH1NmLYSJ5ha35lOGl99_JodgNwbusxKzEED5dDM9lRrBUQsG9W3LHAB-XyxDdD8DJoEGyrZbfesLI8JqCNBAvFIRtGToJIfe8vupb0XA5bYYDOFqd0cXJS42m-Gbyp3trRKLMWr-A6-suShRekGkE7XsHa3pLsLGDXMcMQedVzj_QDAww9ugD2oOVrZYhQkVQcw_kSLG5E-XbyrlrXseA-5jSKuSXbn"
                     : isKlinikGigi
                     ? "/assets/themes_thumbs/tema-klinik-gigi-thumbs.jpg"
@@ -460,6 +599,57 @@ export default function WizardTemplatePreview({
                       <span>{item.label}</span>
                     </div>
                     <div className="text-[9px] text-slate-500 pl-4.5">{item.desc}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* KULINER: SIGNATURE MENU MINI ROW */}
+          {isKulinerLumiere && (
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <span
+                  className="text-[10px] font-black uppercase tracking-wider"
+                  style={{ color: primaryColor, letterSpacing: "0.2em" }}
+                >
+                  Signature Menu
+                </span>
+                <span
+                  className="text-[10px] font-bold"
+                  style={{ color: kulinerTextMuted }}
+                >
+                  Explore Menu →
+                </span>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                {[
+                  { name: "Lumière Latte", price: "Rp 38K" },
+                  { name: "Beef Rigatoni", price: "Rp 95K" },
+                  { name: "Butter Croissant", price: "Rp 35K" },
+                  { name: "Basque Cheesecake", price: "Rp 45K" },
+                ].map((m) => (
+                  <div
+                    key={m.name}
+                    className="p-2 rounded-xl border flex items-center justify-between gap-1.5"
+                    style={{
+                      backgroundColor: kulinerCardBg,
+                      borderColor: kulinerBorder,
+                    }}
+                  >
+                    <span
+                      className="text-[10px] font-bold truncate"
+                      style={{ color: kulinerText }}
+                    >
+                      {m.name}
+                    </span>
+                    <span
+                      className="text-[9px] font-bold shrink-0"
+                      style={{ color: primaryColor }}
+                    >
+                      {m.price}
+                    </span>
                   </div>
                 ))}
               </div>
