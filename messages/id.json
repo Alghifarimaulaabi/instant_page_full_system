@@ -838,7 +838,15 @@
       "deleteConfirmTitle": "Konfirmasi Hapus Akun Permanen",
       "deleteLoading": "Menghapus Akun...",
       "deleteConfirmBtn": "Ya, Hapus Akun Sekarang",
-      "cancel": "Batal"
+      "cancel": "Batal",
+      "deleteWarningPermanent": "PERINGATAN PERMANEN",
+      "deleteConfirmText": "Apakah Anda yakin ingin menghapus akun Anda? Seluruh data yang terkait akan langsung dihapus selamanya:",
+      "deletePoint1": "Semua Landing Page & domain yang Anda buat",
+      "deletePoint2": "Seluruh daftar kontak prospek / formulir leads",
+      "deletePoint3": "File media, gambar, dan aset yang telah diunggah",
+      "deletePoint4": "Langganan, riwayat tagihan, dan sesi akun Anda",
+      "deletePostConfirmPassword": "Setelah Anda mengonfirmasi, akun akan langsung dihapus dan Anda akan dialihkan ke halaman login.",
+      "deletePostConfirmGoogle": "Akun login Google Anda akan diputus dan seluruh data dihapus secara permanen."
     },
     "billing": {
       "badge": "Paket & Billing",

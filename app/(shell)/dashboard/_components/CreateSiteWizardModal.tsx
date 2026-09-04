@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import {
   X,
   ArrowLeft,
@@ -332,6 +333,21 @@ export default function CreateSiteWizardModal({
 }: CreateSiteWizardModalProps) {
   const router = useRouter();
 
+  const t = useTranslations("Wizard");
+  const safeT = (key: string, fallback: string) => {
+    try {
+      return t.has(key) ? t(key) : fallback;
+    } catch {
+      return fallback;
+    }
+  };
+
+  const businessLabel = (id: string, fallback: string) => safeT(`business.${id}.name`, fallback);
+  const businessDescription = (id: string, fallback: string) => safeT(`business.${id}.description`, fallback);
+  const businessBadge = (id: string, fallback: string) => safeT(`business.${id}.badge`, fallback);
+  const versionLabel = (id: string, fallback: string) => safeT(`versions.${id}.name`, fallback);
+  const versionDescription = (id: string, fallback: string) => safeT(`versions.${id}.description`, fallback);
+
   // Wizard state
   const [currentStep, setCurrentStep] = useState<1 | 2 | 3>(1);
 
@@ -454,12 +470,12 @@ export default function CreateSiteWizardModal({
               <div className="min-w-0 flex-1">
                 <span className="text-[10px] sm:text-[11px] font-extrabold tracking-widest text-emerald-600 dark:text-emerald-400 uppercase flex items-center gap-1.5">
                   <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
-                  <span className="truncate">WIZARD PEMBUATAN LANDING PAGE</span>
+                  <span className="truncate">{safeT("wizardTitle", "WIZARD PEMBUATAN LANDING PAGE")}</span>
                 </span>
                 <h2 className="text-sm sm:text-xl md:text-2xl font-black text-[var(--ink)] tracking-tight mt-0.5 leading-tight">
-                  {currentStep === 1 && "Langkah 1: Pilih Jenis Bisnis & Template"}
-                  {currentStep === 2 && "Langkah 2: Tentukan Pilihan Layout"}
-                  {currentStep === 3 && "Langkah 3: Pilih Skema Warna & Gaya"}
+                  {currentStep === 1 && safeT("step1TitleModal", "Langkah 1: Pilih Jenis Bisnis & Template")}
+                  {currentStep === 2 && safeT("step2TitleModal", "Langkah 2: Tentukan Pilihan Layout")}
+                  {currentStep === 3 && safeT("step3TitleModal", "Langkah 3: Pilih Skema Warna & Gaya")}
                 </h2>
               </div>
 
@@ -468,7 +484,7 @@ export default function CreateSiteWizardModal({
                 onClick={onClose}
                 disabled={isSubmitting}
                 className="p-1.5 sm:p-2 rounded-full border border-[var(--line)] bg-[var(--surface)] hover:bg-[var(--surface-soft)] text-[var(--muted)] hover:text-[var(--ink)] transition cursor-pointer shrink-0 mt-0.5"
-                title="Tutup Wizard"
+                title={safeT("closeWizard", "Tutup Wizard")}
               >
                 <X className="w-4 h-4 sm:w-5 sm:h-5" />
               </button>
@@ -501,10 +517,10 @@ export default function CreateSiteWizardModal({
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="text-[10px] sm:text-xs font-bold truncate">
-                    <span className="sm:hidden">Bisnis</span>
-                    <span className="hidden sm:inline">Jenis Bisnis</span>
+                    <span className="sm:hidden">{safeT("pillBiz", "Bisnis")}</span>
+                    <span className="hidden sm:inline">{safeT("pillBizFull", "Jenis Bisnis")}</span>
                   </div>
-                  <div className="hidden sm:block text-[10px] text-[var(--muted)] truncate">Template & Versi</div>
+                  <div className="hidden sm:block text-[10px] text-[var(--muted)] truncate">{safeT("pillBizDesc", "Template & Versi")}</div>
                 </div>
               </button>
 
@@ -533,10 +549,10 @@ export default function CreateSiteWizardModal({
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="text-[10px] sm:text-xs font-bold truncate">
-                    <span className="sm:hidden">Layout</span>
-                    <span className="hidden sm:inline">Pilihan Layout</span>
+                    <span className="sm:hidden">{safeT("pillLayout", "Layout")}</span>
+                    <span className="hidden sm:inline">{safeT("pillLayoutFull", "Pilihan Layout")}</span>
                   </div>
-                  <div className="hidden sm:block text-[10px] text-[var(--muted)] truncate">Tata Letak Hero</div>
+                  <div className="hidden sm:block text-[10px] text-[var(--muted)] truncate">{safeT("pillLayoutDesc", "Tata Letak Hero")}</div>
                 </div>
               </button>
 
@@ -560,10 +576,10 @@ export default function CreateSiteWizardModal({
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="text-[10px] sm:text-xs font-bold truncate">
-                    <span className="sm:hidden">Warna</span>
-                    <span className="hidden sm:inline">Pilihan Warna</span>
+                    <span className="sm:hidden">{safeT("pillColor", "Warna")}</span>
+                    <span className="hidden sm:inline">{safeT("pillColorFull", "Pilihan Warna")}</span>
                   </div>
-                  <div className="hidden sm:block text-[10px] text-[var(--muted)] truncate">Palet & Preview</div>
+                  <div className="hidden sm:block text-[10px] text-[var(--muted)] truncate">{safeT("pillColorDesc", "Palet & Preview")}</div>
                 </div>
               </button>
             </div>
@@ -586,7 +602,7 @@ export default function CreateSiteWizardModal({
                 {/* Title Input */}
                 <div className="bg-[var(--surface-soft)] p-4 rounded-2xl border border-[var(--line)] space-y-2">
                   <label className="block text-xs font-black uppercase tracking-wider text-[var(--ink)]">
-                    Judul / Nama Landing Page
+                    {safeT("siteTitleLabel", "Judul / Nama Landing Page")}
                   </label>
                   <input
                     type="text"
@@ -594,15 +610,15 @@ export default function CreateSiteWizardModal({
                     onChange={(e) => setSiteTitle(e.target.value)}
                     placeholder={
                       businessType === "klinik-hewan"
-                        ? "Contoh: Klinik Hewan Pet Care Sahabat"
+                        ? safeT("petTitlePlaceholder", "Contoh: Klinik Hewan Pet Care Sahabat")
                         : businessType === "kuliner"
-                        ? "Contoh: Lumière Café & Resto"
-                        : "Contoh: Klinik Gigi Senyum Sehat"
+                        ? safeT("cafeTitlePlaceholder", "Contoh: Lumière Café & Resto")
+                        : safeT("dentalTitlePlaceholder", "Contoh: Klinik Gigi Senyum Sehat")
                     }
                     className="w-full px-4 py-2.5 border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] rounded-xl text-xs font-semibold outline-hidden focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition"
                   />
                   <p className="text-[11px] text-[var(--muted)]">
-                    Nama ini akan menjadi judul utama halaman dan dapat diubah kapan saja di editor.
+                    {safeT("siteTitleHint", "Nama ini akan menjadi judul utama halaman dan dapat diubah kapan saja di editor.")}
                   </p>
                 </div>
 
@@ -610,7 +626,7 @@ export default function CreateSiteWizardModal({
                 <div>
                   <h3 className="text-xs font-black uppercase tracking-wider text-[var(--muted)] mb-3 flex items-center gap-2">
                     <Briefcase className="w-3.5 h-3.5 text-emerald-500" />
-                    Pilih Kategori Bisnis
+                    {safeT("businessCategory", "Pilih Kategori Bisnis")}
                   </h3>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -633,10 +649,10 @@ export default function CreateSiteWizardModal({
                           <div className="space-y-1">
                             <div className="flex items-center gap-2">
                               <span className="text-xl">{biz.icon}</span>
-                              <h4 className="text-sm font-black text-[var(--ink)]">{biz.name}</h4>
+                              <h4 className="text-sm font-black text-[var(--ink)]">{businessLabel(biz.id, biz.name)}</h4>
                             </div>
                             <p className="text-[11px] text-[var(--muted)] leading-relaxed">
-                              {biz.description}
+                              {businessDescription(biz.id, biz.description)}
                             </p>
                           </div>
 
@@ -649,7 +665,7 @@ export default function CreateSiteWizardModal({
                                 : "bg-slate-200 text-slate-500"
                             }`}
                           >
-                            {biz.badge}
+                            {businessBadge(biz.id, biz.badge)}
                           </span>
                         </button>
                       );
@@ -663,10 +679,10 @@ export default function CreateSiteWizardModal({
                     <div className="flex items-center justify-between">
                       <h3 className="text-xs font-black uppercase tracking-wider text-[var(--muted)] flex items-center gap-2">
                         <Layers className="w-3.5 h-3.5 text-emerald-500" />
-                        Pilih Versi Template {currentBusinessObj.name} ({currentBusinessObj.versions.length} Pilihan)
+                        {safeT("chooseTemplateVersion", "Pilih Versi Template")} {businessLabel(currentBusinessObj.id, currentBusinessObj.name)} ({currentBusinessObj.versions.length} {safeT("choices", "Pilihan")})
                       </h3>
                       <span className="text-[11px] text-emerald-600 font-bold">
-                        Pilih salah satu versi untuk mulai
+                        {safeT("chooseOneToStart", "Pilih salah satu versi untuk mulai")}
                       </span>
                     </div>
 
@@ -687,7 +703,7 @@ export default function CreateSiteWizardModal({
                             <div className="relative w-full aspect-16/10 overflow-hidden bg-slate-900 border-b border-[var(--line)]">
                               <img
                                 src={ver.previewImage}
-                                alt={ver.name}
+                                alt={versionLabel(ver.versionId, ver.name)}
                                 className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
                                 onError={(e) => {
                                   (e.target as HTMLImageElement).src =
@@ -698,7 +714,7 @@ export default function CreateSiteWizardModal({
                               {/* Version Badge */}
                               <div className="absolute top-2.5 left-2.5 z-10">
                                 <span className="px-2.5 py-0.5 text-[10px] font-black rounded-full bg-black/75 text-white backdrop-blur-md border border-white/20">
-                                  {ver.badge}
+                                  {safeT(`versions.${ver.versionId}.badge`, ver.badge)}
                                 </span>
                               </div>
 
@@ -721,7 +737,7 @@ export default function CreateSiteWizardModal({
                                   style={{ color: "#090d16" }}
                                 >
                                   <Eye className="w-3.5 h-3.5 !text-slate-950 dark:!text-slate-950 shrink-0" style={{ color: "#090d16" }} />
-                                  <span className="!text-slate-950 dark:!text-slate-950 font-bold" style={{ color: "#090d16" }}>Lihat Preview</span>
+                                  <span className="!text-slate-950 dark:!text-slate-950 font-bold" style={{ color: "#090d16" }}>{safeT("viewPreview", "Lihat Preview")}</span>
                                 </button>
                               </div>
                             </div>
@@ -729,9 +745,9 @@ export default function CreateSiteWizardModal({
                             {/* Card Body */}
                             <div className="p-4 space-y-2.5 flex-1 flex flex-col justify-between">
                               <div className="space-y-1.5">
-                                <h4 className="text-xs font-black text-[var(--ink)]">{ver.name}</h4>
+                                <h4 className="text-xs font-black text-[var(--ink)]">{versionLabel(ver.versionId, ver.name)}</h4>
                                 <p className="text-[11px] text-[var(--muted)] leading-relaxed line-clamp-2">
-                                  {ver.description}
+                                  {versionDescription(ver.versionId, ver.description)}
                                 </p>
                               </div>
 
@@ -764,7 +780,7 @@ export default function CreateSiteWizardModal({
                                     isSelectedVersion ? "text-emerald-600" : "text-[var(--muted)]"
                                   }`}
                                 >
-                                  {isSelectedVersion ? "✓ Terpilih" : "Pilih"}
+                                  {isSelectedVersion ? safeT("selected", "✓ Terpilih") : safeT("choose", "Pilih")}
                                 </span>
                               </div>
                             </div>
@@ -784,10 +800,10 @@ export default function CreateSiteWizardModal({
               <div className="space-y-6 animate-in fade-in duration-200">
                 <div>
                   <h3 className="text-xs font-black uppercase tracking-wider text-[var(--muted)] mb-1">
-                    Susunan Tata Letak (Hero & Konten Utama)
+                    {safeT("layoutAlignmentLabel", "Susunan Tata Letak (Hero & Konten Utama)")}
                   </h3>
                   <p className="text-xs text-[var(--muted)]">
-                    Pilih penataan visual dan posisi konten headline yang paling cocok untuk gaya promosi Anda.
+                    {safeT("layoutAlignmentHint", "Pilih penataan visual dan posisi konten headline yang paling cocok untuk gaya promosi Anda.")}
                   </p>
                 </div>
 
@@ -868,7 +884,7 @@ export default function CreateSiteWizardModal({
                           <div className="flex items-center justify-between">
                             <div className="flex items-center gap-2">
                               {layout.icon}
-                              <h4 className="text-xs font-black text-[var(--ink)]">{layout.name}</h4>
+                              <h4 className="text-xs font-black text-[var(--ink)]">{safeT(`layouts.${layout.id}.name`, layout.name)}</h4>
                             </div>
                             {isSelectedLayout && (
                               <span className="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs">
@@ -877,10 +893,10 @@ export default function CreateSiteWizardModal({
                             )}
                           </div>
                           <span className="inline-block text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 border border-emerald-500/20">
-                            {layout.badge}
+                            {safeT(`layouts.${layout.id}.badge`, layout.badge)}
                           </span>
                           <p className="text-[11px] text-[var(--muted)] leading-relaxed">
-                            {layout.description}
+                            {safeT(`layouts.${layout.id}.description`, layout.description)}
                           </p>
                         </div>
                       </button>
@@ -948,7 +964,7 @@ export default function CreateSiteWizardModal({
                         }`}
                       >
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-extrabold text-[var(--ink)]">{preset.name}</span>
+                          <span className="text-xs font-extrabold text-[var(--ink)]">{safeT(`colors.${preset.id}.name`, preset.name)}</span>
                           {isSelected && <Check className="w-3.5 h-3.5 text-emerald-600 stroke-[3]" />}
                         </div>
 
@@ -972,7 +988,7 @@ export default function CreateSiteWizardModal({
                         </div>
 
                         <span className="text-[10px] text-[var(--muted)] font-medium">
-                          {preset.badge}
+                          {safeT(`colors.${preset.id}.badge`, preset.badge)}
                         </span>
                       </button>
                     );
@@ -1009,7 +1025,7 @@ export default function CreateSiteWizardModal({
                       {/* Primary Color Picker */}
                       <div className="p-3 rounded-xl border border-[var(--line)] bg-[var(--surface)] space-y-1.5">
                         <label className="text-[11px] font-bold text-[var(--ink)] block">
-                          Warna Utama (Primary)
+                          {safeT("primaryColor", "Warna Utama (Primary)")}
                         </label>
                         <div className="flex items-center gap-2">
                           <input
@@ -1109,8 +1125,8 @@ export default function CreateSiteWizardModal({
                 className="px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl border border-[var(--line)] bg-[var(--surface)] hover:bg-[var(--surface-soft)] text-xs font-bold text-[var(--ink)] flex items-center gap-1.5 sm:gap-2 cursor-pointer transition"
               >
                 <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                <span className="sm:hidden">Kembali</span>
-                <span className="hidden sm:inline">Sebelumnya</span>
+                <span className="sm:hidden">{safeT("previous", "Kembali")}</span>
+                <span className="hidden sm:inline">{safeT("previousFull", "Sebelumnya")}</span>
               </button>
             ) : (
               <button
@@ -1119,7 +1135,7 @@ export default function CreateSiteWizardModal({
                 disabled={isSubmitting}
                 className="px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl border border-[var(--line)] bg-[var(--surface)] hover:bg-[var(--surface-soft)] text-xs font-bold text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer transition"
               >
-                Batal
+                {safeT("cancel", "Batal")}
               </button>
             )}
 
@@ -1129,8 +1145,8 @@ export default function CreateSiteWizardModal({
                 onClick={() => setCurrentStep((s) => (s + 1) as 1 | 2 | 3)}
                 className="px-4 sm:px-6 py-2 sm:py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 sm:gap-2 shadow-md transition cursor-pointer active:scale-95"
               >
-                <span className="sm:hidden">{currentStep === 1 ? "Lanjut" : "Lanjut"}</span>
-                <span className="hidden sm:inline">{currentStep === 1 ? "Lanjut ke Layout" : "Lanjut ke Warna"}</span>
+                <span className="sm:hidden">{safeT("next", "Lanjut")}</span>
+                <span className="hidden sm:inline">{currentStep === 1 ? safeT("continueLayout", "Lanjut ke Layout") : safeT("continueColors", "Lanjut ke Warna")}</span>
                 <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </button>
             ) : (
@@ -1143,14 +1159,14 @@ export default function CreateSiteWizardModal({
                 {isSubmitting ? (
                   <>
                     <Loader2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 animate-spin" />
-                    <span className="sm:hidden">Menyiapkan...</span>
-                    <span className="hidden sm:inline">Menyiapkan Editor...</span>
+                    <span className="sm:hidden">{safeT("preparing", "Menyiapkan...")}</span>
+                    <span className="hidden sm:inline">{safeT("preparingFull", "Menyiapkan Editor...")}</span>
                   </>
                 ) : (
                   <>
                     <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                    <span className="sm:hidden">Buat Situs →</span>
-                    <span className="hidden sm:inline">Buat & Buka Editor Situs →</span>
+                    <span className="sm:hidden">{safeT("createSite", "Buat Situs →")}</span>
+                    <span className="hidden sm:inline">{safeT("createAndOpenEditor", "Buat & Buka Editor Situs →")}</span>
                   </>
                 )}
               </button>
@@ -1193,7 +1209,7 @@ export default function CreateSiteWizardModal({
 
               <div className="space-y-1.5">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-[var(--muted)]">
-                  Deskripsi Template
+                  {safeT("templateDescription", "Deskripsi Template")}
                 </h4>
                 <p className="text-xs text-[var(--ink)] leading-relaxed">
                   {previewVersion.description}
@@ -1202,7 +1218,7 @@ export default function CreateSiteWizardModal({
 
               <div className="space-y-2">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-[var(--muted)]">
-                  Fitur & Komponen Siap Pakai
+                  {safeT("featuresAndComponents", "Fitur & Komponen Siap Pakai")}
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {previewVersion.features.map((feat) => (
@@ -1225,7 +1241,7 @@ export default function CreateSiteWizardModal({
                 onClick={() => setPreviewVersion(null)}
                 className="px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl border border-[var(--line)] bg-[var(--surface)] text-xs font-bold text-[var(--ink)] hover:bg-[var(--surface-soft)] transition cursor-pointer"
               >
-                Tutup Preview
+                {safeT("closePreview", "Tutup Preview")}
               </button>
               <button
                 type="button"
@@ -1236,7 +1252,7 @@ export default function CreateSiteWizardModal({
                 className="px-5 sm:px-6 py-2 sm:py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-md transition flex items-center gap-1.5 cursor-pointer"
               >
                 <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                <span>Pilih Template Ini</span>
+                <span>{safeT("chooseThisTemplate", "Pilih Template Ini")}</span>
               </button>
             </div>
           </div>
