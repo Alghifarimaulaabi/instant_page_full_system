@@ -665,7 +665,9 @@ export default function CreateSiteWizardModal({
                                 : "bg-slate-200 text-slate-500"
                             }`}
                           >
-                            {businessBadge(biz.id, biz.badge)}
+                            {biz.versionsCount > 0 
+                              ? `${biz.versionsCount} ${safeT("templateVersionsBadge", "Versi Template")}` 
+                              : businessBadge(biz.id, biz.badge)}
                           </span>
                         </button>
                       );

@@ -145,26 +145,8 @@ function DashboardPageInner() {
 
       {activeView === "templates" && (
         <TemplatesSection
-          onUseTemplate={(templateId) => {
-            if (templateId === "classic") {
-              siteActions.setNewBusinessType("klinik-gigi");
-              siteActions.setNewLayout("classic");
-            } else if (templateId === "smilecare") {
-              siteActions.setNewBusinessType("klinik-gigi");
-              siteActions.setNewLayout("smilecare");
-            } else if (templateId === "petcare") {
-              siteActions.setNewBusinessType("klinik-hewan");
-              siteActions.setNewLayout("petcare");
-            } else if (templateId === "vetcare") {
-              siteActions.setNewBusinessType("klinik-hewan");
-              siteActions.setNewLayout("vetcare");
-            } else if (templateId === "lumiere" || templateId === "kuliner") {
-              siteActions.setNewBusinessType("kuliner");
-              siteActions.setNewLayout("lumiere");
-            } else {
-              siteActions.setNewBusinessType(templateId);
-              siteActions.setNewLayout("classic");
-            }
+          onUseTemplate={(businessTypeId) => {
+            siteActions.setNewBusinessType(businessTypeId);
             siteActions.setIsCreateModalOpen(true);
           }}
         />

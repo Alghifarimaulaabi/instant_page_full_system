@@ -280,10 +280,10 @@ function WizardContent() {
           </div>
 
           <Link
-            href="/dashboard"
+            href="/"
             className="text-xs font-bold text-slate-600 hover:text-black transition"
           >
-            {t("backToDashboard")}
+            {t("backToHome")}
           </Link>
         </div>
       </header>
@@ -376,7 +376,9 @@ function WizardContent() {
                             : "bg-slate-200 text-slate-500"
                         }`}
                       >
-                        {businessBadge(biz.id, biz.badge)}
+                        {biz.versionsCount > 0 
+                          ? `${biz.versionsCount} ${safeT("templateVersionsBadge", "Versi Template")}` 
+                          : businessBadge(biz.id, biz.badge)}
                       </span>
                     </button>
                   );
@@ -502,11 +504,11 @@ function WizardContent() {
             {/* Step 1 Footer Action */}
             <div className="pt-8 flex items-center justify-between">
               <Link
-                href="/dashboard"
+                href="/"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[#DDE8E1] bg-white text-sm font-bold text-[#071A17] hover:bg-slate-50 transition shadow-xs"
               >
                 <ArrowLeft className="w-4 h-4" />
-                <span>{t("dashboard")}</span>
+                <span>{t("home")}</span>
               </Link>
 
               <button
