@@ -395,10 +395,24 @@ export function useIframeInteractions({
       .public-page .lm-navbar button[aria-label="Toggle mobile menu"] {
         display: none !important;
       }
+
+      /* In editor canvas: set default cursor on interactive buttons & links while keeping inline editing */
+      a, button, [role="button"], input[type="submit"] {
+        cursor: default !important;
+      }
+      [contenteditable="true"], input, textarea {
+        cursor: text !important;
+        pointer-events: auto !important;
+      }
+      .inline-image-overlay {
+        cursor: pointer !important;
+        pointer-events: auto !important;
+      }
     `;
   }, [iframeDoc]);
 
-  // Intercept all link clicks inside the editor iframe to prevent nested editor looping
+  // Intercept all interactive elements (links, buttons, form submissions) inside the editor iframe
+  // to prevent canvas loop recursion, page reloads, and unintended action triggers while editing.
   useEffect(() => {
     if (!iframeDoc) return;
 
@@ -406,40 +420,62 @@ export function useIframeInteractions({
       const target = e.target as HTMLElement;
       if (!target) return;
 
-      // 1. If clicking booking modal CTA, trigger lead modal
-      const bookingTrigger = target.closest(".open-booking-modal");
-      if (bookingTrigger) {
-        e.preventDefault();
-        e.stopPropagation();
-        if (typeof window !== "undefined") {
-          window.dispatchEvent(
-            new CustomEvent("open-global-lead-modal", {
-              detail: {
-                serviceName: "Konsultasi & Perawatan",
-                source: "editor_canvas",
-              },
-            })
-          );
-        }
+      // Allow inline text editing and inline image uploading to work normally
+      if (
+        target.closest('[contenteditable="true"]') ||
+        target.closest(".inline-image-overlay") ||
+        target.tagName === "INPUT" ||
+        target.tagName === "TEXTAREA"
+      ) {
         return;
       }
 
-      // 2. Prevent normal anchor navigation to avoid reloading editor inside iframe
-      const anchor = target.closest("a");
-      if (anchor) {
-        const href = anchor.getAttribute("href");
-        // Allow in-page anchor hash jumps (#about, #services, etc.)
-        if (href && href.startsWith("#")) {
-          return;
-        }
+      // Prevent ALL link navigations, button triggers, and CTA actions in editor canvas
+      const interactiveEl = target.closest(
+        'a, button, [role="button"], input[type="submit"], input[type="button"], .btn, .open-booking-modal'
+      );
+      if (interactiveEl) {
         e.preventDefault();
-        e.stopPropagation();
+        // Prevent browser navigation, modal popup, or external link opening inside editor canvas
       }
     };
 
+    const handleIframeAuxClick = (e: MouseEvent) => {
+      // Prevent middle-click navigation
+      const target = e.target as HTMLElement;
+      if (target?.closest("a, button")) {
+        e.preventDefault();
+      }
+    };
+
+    const handleIframeSubmit = (e: Event) => {
+      // Prevent all form submissions in editor iframe to avoid reloading editor inside canvas
+      e.preventDefault();
+      e.stopPropagation();
+    };
+
+    // Attach capture listeners
     iframeDoc.addEventListener("click", handleIframeClick, true);
+    iframeDoc.addEventListener("auxclick", handleIframeAuxClick, true);
+    iframeDoc.addEventListener("submit", handleIframeSubmit, true);
+
+    // Prevent programmatic window navigation inside editor iframe
+    const iframeWin = iframeDoc.defaultView;
+    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = "";
+    };
+    if (iframeWin) {
+      iframeWin.addEventListener("beforeunload", handleBeforeUnload);
+    }
+
     return () => {
       iframeDoc.removeEventListener("click", handleIframeClick, true);
+      iframeDoc.removeEventListener("auxclick", handleIframeAuxClick, true);
+      iframeDoc.removeEventListener("submit", handleIframeSubmit, true);
+      if (iframeWin) {
+        iframeWin.removeEventListener("beforeunload", handleBeforeUnload);
+      }
     };
   }, [iframeDoc]);
 }

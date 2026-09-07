@@ -5,7 +5,6 @@ import { Puck } from "@puckeditor/core";
 import "@puckeditor/core/dist/index.css";
 import { getConfig } from "@/lib/puckeditor/config";
 import { EditorContextProvider } from "@/lib/puckeditor/EditorContext";
-import GlobalLeadModal from "@/components/public/GlobalLeadModal";
 import PublishModal from "./PublishModal";
 import UnpublishModal from "./UnpublishModal";
 import SiteSettingsModal from "./SiteSettingsModal";
@@ -307,9 +306,6 @@ export default function PuckEditorClient({
             onSaved={handleSeoSaved}
           />
         )}
-
-        {/* Global Lead Modal for booking in editor */}
-        <GlobalLeadModal siteId={siteId} />
       </div>
     </EditorContextProvider>
   );

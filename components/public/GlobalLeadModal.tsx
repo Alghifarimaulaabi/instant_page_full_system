@@ -19,7 +19,7 @@ export default function GlobalLeadModal({ siteId }: { siteId: string }) {
       if (!target) return;
       if (
         target.closest(
-          ".open-booking-modal, .btn-book-now, .btn-hero-cta, .btn-book-consult, .btn-contact-us, [href='#book'], [href='#booking'], [href='#contact-btn']"
+          ".open-booking-modal, .btn-book-now, .btn-hero-cta, .btn-book-consult, .btn-contact-us, [href='#book'], [href='#booking'], [href='#appointment'], [href='#reservation'], [href='#contact-btn']"
         ) ||
         target.classList.contains("open-booking-modal")
       ) {

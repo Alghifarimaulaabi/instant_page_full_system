@@ -235,14 +235,14 @@ export const heroComponents: Config["components"] = {
                 onClick={() => {
                   const modal = document.getElementById(uniqueModalId);
                   const iframe = modal?.querySelector("iframe") as HTMLIFrameElement | null;
-                  if (iframe) iframe.src = "";
+                  if (iframe) iframe.src = "about:blank";
                   if (modal) modal.classList.remove("active");
                 }}
               >
                 &times;
               </button>
               <div className="video-modal-iframe-wrap">
-                <iframe src="" title="Video Player" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
+                <iframe src="about:blank" title="Video Player" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
               </div>
             </div>
           </div>
