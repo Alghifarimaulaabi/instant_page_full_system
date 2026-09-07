@@ -3,6 +3,7 @@
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
+import { InlineImage } from "@/lib/puckeditor/InlineImage";
 import { imageField } from "@/lib/puckeditor/fields";
 import { ShoppingBag, ArrowUpRight } from "lucide-react";
 
@@ -55,7 +56,7 @@ export const productsComponents: Config["components"] = {
     defaultProps: {
       eyebrow: "NEW SEASON RELEASES",
       heading: "The Autumn Edition",
-      description: "Setiap helai dirancang dalam jumlah terbatas untuk menjaga eksklusivitas dan keanggunan siluet Anda.",
+      description: "Koleksi terbatas: eksklusivitas dan keanggunan siluet untuk setiap momen.",
       whatsappNumber: "6281234567890",
       products: [
         {
@@ -211,72 +212,72 @@ export const productsComponents: Config["components"] = {
                     </div>
 
                     {/* Meta Card Info */}
-                    <div className="p-6 space-y-4 flex flex-col justify-between flex-1">
-                      <div className="space-y-2.5">
-                        <div className="flex items-center justify-between">
-                          <span
-                            className="text-[9.5px] font-bold uppercase tracking-[0.2em] px-2.5 py-0.5 rounded-full border"
-                            style={{
-                              color: "var(--mode-primary, #B38B6D)",
-                              borderColor: "var(--mode-border-strong, rgba(179,139,109,0.3))",
-                              backgroundColor: "rgba(179,139,109,0.06)",
-                            }}
-                          >
-                            {item.category}
-                          </span>
-                          {item.colors && (
-                            <div className="flex items-center gap-1.5">
-                              {item.colors.map((c, cIdx) => (
-                                <span
-                                  key={cIdx}
-                                  className="w-3 h-3 rounded-full border border-black/20"
-                                  style={{ backgroundColor: c }}
-                                />
-                              ))}
-                            </div>
-                          )}
-                        </div>
-
-                        <h3
-                          className="mode-serif text-lg sm:text-xl font-medium leading-snug line-clamp-1"
-                          style={{
-                            fontFamily: "var(--mode-font-serif, 'Playfair Display', serif)",
-                            color: "var(--mode-text, #1A1918)",
-                          }}
-                        >
-                          {item.name}
-                        </h3>
-                      </div>
-
-                      <div className="pt-3.5 border-t flex items-center justify-between gap-3" style={{ borderColor: "var(--mode-border, rgba(26,25,24,0.10))" }}>
-                        <div className="flex items-baseline gap-2">
-                          <span
-                            className="mode-serif text-base sm:text-lg font-bold tracking-tight"
-                            style={{
-                              fontFamily: "var(--mode-font-serif, 'Playfair Display', serif)",
-                              color: "var(--mode-text, #1A1918)",
-                            }}
-                          >
-                            {item.price}
-                          </span>
-                          {item.originalPrice && (
-                            <span className="text-xs line-through text-black/40 font-sans">
-                              {item.originalPrice}
-                            </span>
-                          )}
-                        </div>
-
-                        <a
-                          href={orderWaLink}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="px-4 py-2 text-[10px] sm:text-[11px] font-bold tracking-[0.16em] uppercase flex items-center gap-1.5 bg-[#1A1918] text-white hover:bg-[#B38B6D] transition-colors rounded-none shadow-xs shrink-0 no-underline"
-                        >
-                          <span>BELI</span>
-                          <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.5]" />
-                        </a>
-                      </div>
+                    <div className="p-5 sm:p-6 space-y-3 flex flex-col justify-between flex-1">
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <span
+                    className="text-[9px] font-bold uppercase tracking-[0.18em] px-2 py-0.5 rounded-full border"
+                    style={{
+                      color: "var(--mode-primary, #B38B6D)",
+                      borderColor: "var(--mode-border-strong, rgba(179,139,109,0.3))",
+                      backgroundColor: "rgba(179,139,109,0.06)",
+                    }}
+                  >
+                    {item.category}
+                  </span>
+                  {item.colors && (
+                    <div className="flex items-center gap-1">
+                      {item.colors.slice(0, 3).map((c, cIdx) => (
+                        <span
+                          key={cIdx}
+                          className="w-3 h-3 rounded-full border border-black/10"
+                          style={{ backgroundColor: c }}
+                        />
+                      ))}
                     </div>
+                  )}
+                </div>
+
+                <h3
+                  className="mode-serif text-base sm:text-lg font-medium leading-snug line-clamp-2"
+                  style={{
+                    fontFamily: "var(--mode-font-serif, 'Playfair Display', serif)",
+                    color: "var(--mode-text, #1A1918)",
+                  }}
+                >
+                  {item.name}
+                </h3>
+              </div>
+
+              <div className="pt-3 border-t flex items-center justify-between gap-3" style={{ borderColor: "var(--mode-border, rgba(26,25,24,0.10))" }}>
+                <div className="flex items-baseline gap-2">
+                  <span
+                    className="mode-serif text-sm sm:text-base font-bold tracking-tight"
+                    style={{
+                      fontFamily: "var(--mode-font-serif, 'Playfair Display', serif)",
+                      color: "var(--mode-text, #1A1918)",
+                    }}
+                  >
+                    {item.price}
+                  </span>
+                  {item.originalPrice && (
+                    <span className="text-[11px] line-through text-black/35 font-sans">
+                      {item.originalPrice}
+                    </span>
+                  )}
+                </div>
+
+                <a
+                  href={orderWaLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3.5 py-2 text-[10px] sm:text-[11px] font-bold tracking-[0.14em] uppercase flex items-center gap-1.5 bg-[#1A1918] text-white hover:bg-[#B38B6D] transition-colors rounded-none shadow-xs shrink-0 no-underline"
+                >
+                  <span>BELI</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.5]" />
+                </a>
+              </div>
+            </div>
                   </div>
                 );
               })}

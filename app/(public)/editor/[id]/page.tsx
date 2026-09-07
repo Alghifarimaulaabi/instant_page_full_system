@@ -47,6 +47,9 @@ export default function EditorPage({
 
   // Fetch site details from GET /api/sites/:id
   useEffect(() => {
+    if (status === "loading") return;
+    if (status === "unauthenticated") return;
+
     async function loadSite() {
       setLoading(true);
       setError(null);
@@ -67,7 +70,7 @@ export default function EditorPage({
     }
 
     loadSite();
-  }, [id]);
+  }, [id, status]);
 
   if (loading) {
     return (

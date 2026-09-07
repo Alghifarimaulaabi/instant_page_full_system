@@ -3,6 +3,7 @@
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
+import { InlineImage } from "@/lib/puckeditor/InlineImage";
 import { imageField } from "@/lib/puckeditor/fields";
 import { ArrowUpRight, ArrowDown } from "lucide-react";
 
@@ -119,7 +120,7 @@ export const heroComponents: Config["components"] = {
       eyebrow = "NEW COLLECTION",
       headingLine1 = "Elevate Your",
       headingLine2 = "Every Moment",
-      description = "Timeless style crafted for confidence, designed for every you.",
+      description = "Timeless style crafted for confidence.",
       primaryCtaLabel = "SHOP NOW",
       primaryCtaHref = "#shop",
       secondaryCtaLabel = "EXPLORE COLLECTION",
@@ -327,13 +328,17 @@ export const heroComponents: Config["components"] = {
                     backgroundColor: "var(--mode-surface-soft, #EFECE6)",
                   }}
                 >
-                  <img
-                    src={imageUrl}
-                    alt={imageAlt || "MODE. Fashion Editorial Model"}
+                  <InlineImage
+                    id={componentId}
+                    propName="imageUrl"
+                    src={imageUrl || "/assets/mode-editorial-hero.jpg"}
+                    alt={imageAlt || "MODE. Editorial Fashion - Elevate Your Every Moment"}
                     className="w-full h-full object-cover object-top filter contrast-[1.03]"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src =
-                        "/assets/mode-editorial-hero.jpg";
+                    style={{
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "cover",
+                      objectPosition: "top",
                     }}
                   />
 
@@ -348,8 +353,8 @@ export const heroComponents: Config["components"] = {
                 </div>
 
                 {/* Circular Rotating Stamp Badge (Top Right of image) */}
-                <div className="absolute -top-4 -right-2 sm:-top-6 sm:-right-4 lg:-top-6 lg:-right-6 z-20 pointer-events-none select-none">
-                  <div className="relative w-24 h-24 sm:w-32 sm:h-32 flex items-center justify-center">
+                <div className="absolute -top-3 -right-1 sm:-top-4 sm:-right-3 lg:-top-5 lg:-right-5 z-20 pointer-events-none select-none">
+                  <div className="relative w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center">
                     {/* SVG Circular Text Path */}
                     <svg
                       viewBox="0 0 100 100"

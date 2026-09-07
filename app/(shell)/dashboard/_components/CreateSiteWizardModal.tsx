@@ -480,6 +480,11 @@ export default function CreateSiteWizardModal({
 
       const json = await res.json();
       if (!res.ok || !json.success) {
+        if (res.status === 402 || json.error?.code === "QUOTA_EXCEEDED") {
+          if (onClose) onClose();
+          router.push("/choose-plan");
+          return;
+        }
         throw new Error(json.error?.message || "Gagal membuat landing page");
       }
 

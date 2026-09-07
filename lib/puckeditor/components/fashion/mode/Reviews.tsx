@@ -60,35 +60,32 @@ export const reviewsComponents: Config["components"] = {
     defaultProps: {
       eyebrow: "ACCLAIM & TESTIMONIALS",
       heading: "Celebrated by Connoisseurs",
-      pressQuote1: "“The ultimate archetype of understated Indonesian luxury tailoring.”",
+      pressQuote1: "Understated Indonesian luxury tailoring at its finest.",
       pressName1: "VOGUE EDITORIAL",
-      pressQuote2: "“Breathable natural fibers executed with architectural sharpness.”",
+      pressQuote2: "Breathable natural fibers with architectural sharpness.",
       pressName2: "ELLE STYLE",
-      pressQuote3: "“A wardrobe investment that refuses to submit to temporary micro-trends.”",
+      pressQuote3: "A wardrobe investment beyond temporary trends.",
       pressName3: "HARPER'S BAZAAR",
       reviews: [
         {
           author: "Nadira S.",
           itemPurchased: "Oversized Camel Wool Blazer",
           rating: 5,
-          content:
-            "Jatuh kainnya sangat mewah dan tidak kaku sama sekali. Saat dipakai meeting formal maupun kasual, siluetnya membuat postur tubuh terlihat jauh lebih tegap dan percaya diri.",
+          content: "Kainnya mewah dan tidak kaku. Cocok untuk meeting maupun kasual.",
           location: "Jakarta Selatan",
         },
         {
           author: "Valerie P.",
           itemPurchased: "Ivory Pleated Trousers",
           rating: 5,
-          content:
-            "Celana pleat paling pas yang pernah saya beli. Pinggangnya fleksibel tapi tetap terstruktur rapi. Pengiriman sangat cepat dengan kemasan kotak linen yang harum.",
+          content: "Celana pleat paling pas yang pernah saya beli. Pengiriman cepat.",
           location: "Surabaya",
         },
         {
           author: "Cynthia M.",
           itemPurchased: "Structured Calfskin Tote",
           rating: 5,
-          content:
-            "Kulit aslinya tebal dan wanginya khas. Jahitan sudut tas sangat rapi. Customer care WhatsApp juga sangat membantu saat konsultasi detail ukuran.",
+          content: "Kulit asli tebal dan wanginya khas. Jahitan sangat rapi.",
           location: "Bandung",
         },
       ],

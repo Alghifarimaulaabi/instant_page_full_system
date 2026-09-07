@@ -35,7 +35,7 @@
         "eyebrow": "NEW COLLECTION",
         "headingLine1": "Elevate Your",
         "headingLine2": "Every Moment",
-        "description": "Timeless style crafted for confidence, designed for every you.",
+        "description": "Timeless style crafted for confidence.",
         "primaryCtaLabel": "SHOP NOW",
         "primaryCtaHref": "#shop",
         "secondaryCtaLabel": "EXPLORE COLLECTION",
@@ -72,7 +72,7 @@
         "id": "Mode_Categories-1",
         "eyebrow": "CURATED SERIES",
         "heading": "Explore By Category",
-        "description": "Dari jas potongan presisi hingga aksesori kulit pilihan, temukan busana yang melengkapi karakter elegan Anda.",
+        "description": "Temukan koleksi yang melengkapi karakter elegan Anda.",
         "categories": [
           {
             "title": "Tailored Outerwear",
@@ -111,7 +111,7 @@
         "id": "Mode_Products-1",
         "eyebrow": "NEW SEASON RELEASES",
         "heading": "The Autumn Edition",
-        "description": "Setiap helai dirancang dalam jumlah terbatas untuk menjaga eksklusivitas dan keanggunan siluet Anda.",
+        "description": "Koleksi terbatas: eksklusivitas dan keanggunan siluet.",
         "whatsappNumber": "6281234567890",
         "products": [
           {
@@ -189,8 +189,8 @@
         "id": "Mode_BrandStory-1",
         "eyebrow": "THE ATELIER PHILOSOPHY",
         "heading": "Crafted with Intention, Worn with Quiet Confidence",
-        "paragraph1": "MODE. didirikan atas dasar penolakan terhadap tren musiman yang lekas memudar. Kami percaya sebuah pakaian terbaik lahir dari pertemuan antara garis arsitektural yang tegas, bahan alami pilihan, serta kenyamanan saat dikenakan sehari-hari.",
-        "paragraph2": "Setiap helai dijahit oleh perajin garmen berpengalaman dengan detail jahitan yang presisi. Kami hanya memproduksi dalam jumlah terbatas (small batches) untuk meminimalisasi limbah tekstil dan menjaga keistimewaan setiap pemiliknya.",
+        "paragraph1": "MODE. menolak tren musiman yang lekas memudar. Setiap pakaian lahir dari pertemuan garis arsitektural yang tegas, bahan alami pilihan, dan kenyamanan sehari-hari.",
+        "paragraph2": "Setiap helai dijahit perajin berpengalaman dengan detail presisi. Kami produksi dalam jumlah terbatas untuk meminimalisasi limbah dan menjaga keistimewaan setiap pemiliknya.",
         "signatureName": "Aura & The MODE. Collective",
         "signatureRole": "Creative Director & Lead Tailor",
         "imageUrl": "https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=1000&q=85",
@@ -222,32 +222,32 @@
         "id": "Mode_Reviews-1",
         "eyebrow": "ACCLAIM & TESTIMONIALS",
         "heading": "Celebrated by Connoisseurs",
-        "pressQuote1": "“The ultimate archetype of understated Indonesian luxury tailoring.”",
+        "pressQuote1": "Understated Indonesian luxury tailoring at its finest.",
         "pressName1": "VOGUE EDITORIAL",
-        "pressQuote2": "“Breathable natural fibers executed with architectural sharpness.”",
+        "pressQuote2": "Breathable natural fibers with architectural sharpness.",
         "pressName2": "ELLE STYLE",
-        "pressQuote3": "“A wardrobe investment that refuses to submit to temporary micro-trends.”",
+        "pressQuote3": "A wardrobe investment beyond temporary trends.",
         "pressName3": "HARPER'S BAZAAR",
         "reviews": [
           {
             "author": "Nadira S.",
             "itemPurchased": "Oversized Camel Wool Blazer",
             "rating": 5,
-            "content": "Jatuh kainnya sangat mewah dan tidak kaku sama sekali. Saat dipakai meeting formal maupun kasual, siluetnya membuat postur tubuh terlihat jauh lebih tegap dan percaya diri.",
+            "content": "Kainnya mewah dan tidak kaku. Cocok untuk meeting maupun kasual.",
             "location": "Jakarta Selatan"
           },
           {
             "author": "Valerie P.",
             "itemPurchased": "Ivory Pleated Trousers",
             "rating": 5,
-            "content": "Celana pleat paling pas yang pernah saya beli. Pinggangnya fleksibel tapi tetap terstruktur rapi. Pengiriman sangat cepat dengan kemasan kotak linen yang harum.",
+            "content": "Celana pleat paling pas yang pernah saya beli. Pengiriman cepat.",
             "location": "Surabaya"
           },
           {
             "author": "Cynthia M.",
             "itemPurchased": "Structured Calfskin Tote",
             "rating": 5,
-            "content": "Kulit aslinya tebal dan wanginya khas. Jahitan sudut tas sangat rapi. Customer care WhatsApp juga sangat membantu saat konsultasi detail ukuran.",
+            "content": "Kulit asli tebal dan wanginya khas. Jahitan sangat rapi.",
             "location": "Bandung"
           }
         ]
@@ -258,14 +258,14 @@
       "props": {
         "id": "Mode_Footer-1",
         "brandName": "MODE.",
-        "tagline": "Timeless style crafted for confidence, designed for every you.",
+        "tagline": "Timeless style crafted for confidence.",
         "atelierAddress": "Jl. Senopati No. 42, Kebayoran Baru, Jakarta Selatan",
         "whatsappNumber": "6281234567890",
         "emailAddress": "concierge@mode-atelier.com",
         "operatingHours": "Senin – Minggu: 10:00 – 21:00 WIB",
-        "copyrightText": "© 2026 MODE. All rights reserved. Crafted for elegance.",
+        "copyrightText": "© 2026 MODE. All rights reserved.",
         "newsletterHeading": "Join the Atelier Private Society",
-        "newsletterSubtext": "Dapatkan undangan eksklusif private viewing, rilis katalog rahasia, dan diskon drop perdana langsung ke inbox Anda."
+        "newsletterSubtext": "Dapatkan undangan eksklusif private viewing dan diskon drop perdana langsung ke inbox Anda."
       }
     },
     {

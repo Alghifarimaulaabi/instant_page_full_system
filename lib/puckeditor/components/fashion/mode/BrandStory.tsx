@@ -42,11 +42,11 @@ export const brandStoryComponents: Config["components"] = {
     },
     defaultProps: {
       eyebrow: "THE ATELIER PHILOSOPHY",
-      heading: "Crafted with Intention, Worn with Quiet Confidence",
+      heading: "Crafted with Intention",
       paragraph1:
-        "MODE. didirikan atas dasar penolakan terhadap tren musiman yang lekas memudar. Kami percaya sebuah pakaian terbaik lahir dari pertemuan antara garis arsitektural yang tegas, bahan alami pilihan, serta kenyamanan saat dikenakan sehari-hari.",
+        "MODE. menolak tren musiman yang lekas memudar. Setiap pakaian lahir dari pertemuan garis arsitektural yang tegas, bahan alami pilihan, dan kenyamanan sehari-hari.",
       paragraph2:
-        "Setiap helai dijahit oleh perajin garmen berpengalaman dengan detail jahitan yang presisi. Kami hanya memproduksi dalam jumlah terbatas (small batches) untuk meminimalisasi limbah tekstil dan menjaga keistimewaan setiap pemiliknya.",
+        "Setiap helai dijahit perajin berpengalaman dengan detail presisi. Kami produksi dalam jumlah terbatas untuk meminimalisasi limbah dan menjaga keistimewaan setiap pemiliknya.",
       signatureName: "Aura & The MODE. Collective",
       signatureRole: "Creative Director & Lead Tailor",
       imageUrl:
@@ -108,19 +108,19 @@ export const brandStoryComponents: Config["components"] = {
 
                 {/* Floating Atelier Badge */}
                 <div
-                  className="hidden sm:block absolute -bottom-6 -right-4 p-5 sm:p-6 rounded-2xl shadow-2xl backdrop-blur-md max-w-xs space-y-1.5"
+                  className="hidden sm:block absolute -bottom-4 -right-3 sm:-bottom-5 sm:-right-5 p-4 sm:p-5 rounded-xl shadow-xl backdrop-blur-md max-w-[220px] space-y-1"
                   style={{
                     backgroundColor: "rgba(255, 255, 255, 0.98)",
                     border: "1px solid var(--mode-border, rgba(26,25,24,0.12))",
                   }}
                 >
                   <div className="flex items-center gap-2" style={{ color: "var(--mode-primary, #B38B6D)" }}>
-                    <Feather className="w-4 h-4" />
-                    <span className="text-[10px] font-bold uppercase tracking-[0.2em]">
+                    <Feather className="w-3.5 h-3.5" />
+                    <span className="text-[9px] font-bold uppercase tracking-[0.18em]">
                       HANDMADE PRECISION
                     </span>
                   </div>
-                  <p className="text-xs text-[#1A1918]/80 font-medium leading-relaxed">
+                  <p className="text-[11px] text-[#1A1918]/75 font-medium leading-relaxed">
                     Dipotong dan diselesaikan secara individual dengan jahitan tangan standar haute couture.
                   </p>
                 </div>

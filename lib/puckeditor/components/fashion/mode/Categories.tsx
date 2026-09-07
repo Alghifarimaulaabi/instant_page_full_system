@@ -3,6 +3,7 @@
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
+import { InlineImage } from "@/lib/puckeditor/InlineImage";
 import { imageField } from "@/lib/puckeditor/fields";
 import { ArrowUpRight } from "lucide-react";
 
@@ -51,7 +52,7 @@ export const categoriesComponents: Config["components"] = {
     defaultProps: {
       eyebrow: "CURATED SERIES",
       heading: "Explore By Category",
-      description: "Dari jas potongan presisi hingga aksesori kulit pilihan, temukan busana yang melengkapi karakter elegan Anda.",
+      description: "Temukan busana yang melengkapi karakter elegan Anda.",
       categories: [
         {
           title: "Tailored Outerwear",
@@ -142,14 +143,13 @@ export const categoriesComponents: Config["components"] = {
                   }}
                 >
                   {/* Background Photo */}
-                  <img
+                  <InlineImage
+                    propName="imageUrl"
+                    arrayPropName="categories"
+                    arrayIndex={idx}
                     src={cat.imageUrl}
                     alt={cat.title}
                     className="absolute inset-0 w-full h-full object-cover object-center filter contrast-[1.02]"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src =
-                        "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=80";
-                    }}
                   />
 
                   {/* Gradient Shadow Overlay */}

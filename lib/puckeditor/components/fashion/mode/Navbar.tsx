@@ -186,7 +186,7 @@ export const navbarComponents: Config["components"] = {
           {/* Mobile Drawer Menu */}
           {mobileMenuOpen && (
             <div
-              className="lg:hidden border-t px-6 py-6 space-y-4 animate-in fade-in slide-in-from-top-2 duration-200"
+              className="lg:hidden border-t px-6 py-6 space-y-4"
               style={{
                 backgroundColor: "var(--mode-bg, #F6F4F0)",
                 borderColor: "var(--mode-border, rgba(26,25,24,0.1))",
