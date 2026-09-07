@@ -4,7 +4,25 @@ import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
 import { imageField } from "@/lib/puckeditor/fields";
-import { ArrowUpRight, ArrowDown, Instagram } from "lucide-react";
+import { ArrowUpRight, ArrowDown } from "lucide-react";
+
+function InstagramIcon({ className = "w-3.5 h-3.5 stroke-[1.75]" }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  );
+}
 
 export type ModeHeroProps = {
   eyebrow: string;
@@ -236,7 +254,7 @@ export const heroComponents: Config["components"] = {
                       className="p-1 hover:text-[#1A1918] transition-colors"
                       aria-label="Instagram"
                     >
-                      <Instagram className="w-3.5 h-3.5 stroke-[1.75]" />
+                      <InstagramIcon className="w-3.5 h-3.5 stroke-[1.75]" />
                     </a>
                     <a
                       href={pinterestUrl || "#"}
