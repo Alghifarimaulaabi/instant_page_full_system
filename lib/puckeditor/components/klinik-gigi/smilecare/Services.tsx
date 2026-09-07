@@ -157,20 +157,46 @@ export const servicesComponents: Config["components"] = {
         >
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             {/* Section Header */}
-            <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14 space-y-2.5">
-              <div className="sc-badge">
+            <div
+              className="sc-section-header text-center max-w-2xl mx-auto mb-10 sm:mb-14 space-y-2.5"
+              style={{
+                textAlign: "center",
+                maxWidth: "42rem",
+                marginLeft: "auto",
+                marginRight: "auto",
+                marginBottom: "2.5rem",
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <div className="sc-badge" style={{ margin: "0 auto" }}>
                 <Sparkles className="w-3.5 h-3.5" style={{ color: "var(--sc-primary, #00685f)" }} />
                 <InlineText id={componentId} propName="badge" value={badge} tag="span" />
               </div>
               <h2
                 className="sc-section-title text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight"
-                style={{ color: "var(--sc-text, #0f172a)" }}
+                style={{
+                  color: "var(--sc-text, #0f172a)",
+                  textAlign: "center",
+                  width: "100%",
+                  margin: 0,
+                }}
               >
                 <InlineText id={componentId} propName="heading" value={heading} tag="span" />
               </h2>
               <p
                 className="sc-section-subtitle text-sm sm:text-base leading-relaxed"
-                style={{ color: "var(--sc-text-variant, #334155)" }}
+                style={{
+                  color: "var(--sc-text-variant, #334155)",
+                  textAlign: "center",
+                  width: "100%",
+                  maxWidth: "38rem",
+                  marginLeft: "auto",
+                  marginRight: "auto",
+                  margin: "0 auto",
+                }}
               >
                 <InlineText
                   id={componentId}

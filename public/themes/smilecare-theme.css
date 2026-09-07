@@ -193,19 +193,38 @@
   font-weight: 700;
 }
 
-/* Headings */
+/* Headings & Section Headers */
+.sc-section-header {
+  text-align: center;
+  max-width: 42rem;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
 .sc-section-title {
   font-size: clamp(1.75rem, 3.5vw, 2.375rem);
   font-weight: 900;
   color: var(--sc-text);
   line-height: 1.25;
   letter-spacing: -0.025em;
+  text-align: center;
+  width: 100%;
 }
 
 .sc-section-subtitle {
   font-size: clamp(0.875rem, 1.75vw, 1rem);
   color: var(--sc-text-variant);
   line-height: 1.65;
+  text-align: center;
+  width: 100%;
+  max-width: 38rem;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 /* Navbar */

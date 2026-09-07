@@ -296,6 +296,38 @@ export function useIframeInteractions({
       .nav-links { display: flex !important; position: static !important; flex-direction: row !important; }
 
       /* SmileCare Layout Editor Canvas desktop preservation */
+      .puck-site-render .sc-section-header,
+      .public-page .sc-section-header,
+      .sc-section-header {
+        text-align: center !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+      }
+      .puck-site-render .sc-section-title,
+      .public-page .sc-section-title,
+      .sc-section-title {
+        text-align: center !important;
+        width: 100% !important;
+      }
+      .puck-site-render .sc-section-subtitle,
+      .public-page .sc-section-subtitle,
+      .sc-section-subtitle {
+        text-align: center !important;
+        width: 100% !important;
+        max-width: 38rem !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+      }
+      .puck-site-render .sc-badge,
+      .public-page .sc-badge,
+      .sc-badge {
+        margin-left: auto !important;
+        margin-right: auto !important;
+      }
       .puck-site-render .sc-hero-grid,
       .public-page .sc-hero-grid {
         display: grid !important;
