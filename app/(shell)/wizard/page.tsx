@@ -70,9 +70,10 @@ function WizardContent() {
     const templateParam = searchParams.get("template");
     const layoutParam = searchParams.get("layout");
 
-    if (typeParam && ["klinik-hewan", "klinik-gigi", "kuliner"].includes(typeParam)) {
+    if (typeParam && ["klinik-hewan", "klinik-gigi", "kuliner", "fashion"].includes(typeParam)) {
       setBusinessType(typeParam);
       if (typeParam === "kuliner") setSelectedVersionId("kuliner-v1");
+      if (typeParam === "fashion") setSelectedVersionId("fashion-v1");
     }
     if (templateParam === "vetcare") {
       setBusinessType("klinik-hewan");
@@ -89,6 +90,9 @@ function WizardContent() {
     } else if (templateParam === "lumiere") {
       setBusinessType("kuliner");
       setSelectedVersionId("kuliner-v1");
+    } else if (templateParam === "mode" || templateParam === "fashion" || templateParam === "fashion-store") {
+      setBusinessType("fashion");
+      setSelectedVersionId("fashion-v1");
     } else if (templateParam === "classic" || templateParam === "klinik-gigi") {
       setBusinessType("klinik-gigi");
       setSelectedVersionId("v1");
@@ -144,18 +148,23 @@ function WizardContent() {
 
   const handleSelectBusinessType = (bizId: string) => {
     setBusinessType(bizId);
-    setSelectedVersionId(bizId === "kuliner" ? "kuliner-v1" : "v1");
+    setSelectedVersionId(
+      bizId === "kuliner" ? "kuliner-v1" : bizId === "fashion" ? "fashion-v1" : "v1"
+    );
     if (bizId === "kuliner") {
       setSelectedPresetId("artisan-gold");
+    } else if (bizId === "fashion") {
+      setSelectedPresetId("editorial-camel");
     } else if (bizId === "klinik-gigi") {
       setSelectedPresetId("emerald-fresh");
     } else {
       setSelectedPresetId("warm-terracotta");
     }
-    if (!siteTitle || siteTitle.startsWith("Klinik") || siteTitle.startsWith("Lumière")) {
+    if (!siteTitle || siteTitle.startsWith("Klinik") || siteTitle.startsWith("Lumière") || siteTitle.startsWith("MODE.")) {
       if (bizId === "klinik-hewan") setSiteTitle("Klinik Hewan Sahabat");
       else if (bizId === "klinik-gigi") setSiteTitle("Klinik Gigi Sehat");
       else if (bizId === "kuliner") setSiteTitle("Lumière Café & Resto");
+      else if (bizId === "fashion") setSiteTitle("MODE. Atelier Boutique");
     }
   };
 

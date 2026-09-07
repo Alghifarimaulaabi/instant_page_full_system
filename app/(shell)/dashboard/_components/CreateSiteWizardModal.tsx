@@ -41,6 +41,15 @@ export interface ColorPreset {
 
 export const COLOR_PRESETS: ColorPreset[] = [
   {
+    id: "editorial-camel",
+    name: "Editorial Camel",
+    badge: "Fashion & Boutique",
+    primary: "#B38B6D",
+    secondary: "#1A1918",
+    background: "#F6F4F0",
+    text: "#1A1918",
+  },
+  {
     id: "artisan-gold",
     name: "Artisan Gold",
     badge: "Café & Kuliner",
@@ -252,11 +261,28 @@ export const BUSINESS_TYPE_OPTIONS = [
     id: "fashion",
     name: "Fashion & Lifestyle Boutique",
     icon: "👗",
-    badge: "Segera Hadir",
+    badge: "1 Versi Template",
     description: "Lookbook outfit modern & katalog busana terkini.",
-    versionsCount: 0,
-    available: false,
-    versions: [],
+    versionsCount: 1,
+    available: true,
+    versions: [
+      {
+        versionId: "fashion-v1",
+        layoutId: "mode",
+        name: "Versi 1: MODE. Atelier & Lookbook",
+        badge: "Editorial Luxury",
+        description:
+          "Desain editorial fashion mewah dengan hero model portrait, circular badge, katalog produk New Drop, lookbook majalah, dan order WhatsApp.",
+        previewImage: "/assets/themes_thumbs/tema-fashion-thumbs.jpg",
+        tags: ["Lookbook Majalah", "Katalog New Drop", "WhatsApp Order", "Editorial Luxury"],
+        features: [
+          "Hero editorial berkelas dengan stempel lencana berputar & tipografi serif",
+          "Katalog New Drop lengkap harga Rupiah, status badge, & varian warna",
+          "Spread editorial lookbook asimetris ala majalah mode Vogue",
+          "Promo seasonal drop countdown & order instan WhatsApp",
+        ],
+      },
+    ] as TemplateVersionOption[],
   },
   {
     id: "ebook",
@@ -394,18 +420,23 @@ export default function CreateSiteWizardModal({
   // Handle Business Type Change
   const handleSelectBusinessType = (bizId: string) => {
     setBusinessType(bizId);
-    setSelectedVersionId(bizId === "kuliner" ? "kuliner-v1" : "v1");
+    setSelectedVersionId(
+      bizId === "kuliner" ? "kuliner-v1" : bizId === "fashion" ? "fashion-v1" : "v1"
+    );
     if (bizId === "kuliner") {
       setSelectedPresetId("artisan-gold");
+    } else if (bizId === "fashion") {
+      setSelectedPresetId("editorial-camel");
     } else if (bizId === "klinik-gigi") {
       setSelectedPresetId("emerald-fresh");
     } else {
       setSelectedPresetId("warm-terracotta");
     }
-    if (!siteTitle || siteTitle.startsWith("Klinik") || siteTitle.startsWith("Lumière")) {
+    if (!siteTitle || siteTitle.startsWith("Klinik") || siteTitle.startsWith("Lumière") || siteTitle.startsWith("MODE.")) {
       if (bizId === "klinik-hewan") setSiteTitle("Klinik Hewan Sahabat");
       else if (bizId === "klinik-gigi") setSiteTitle("Klinik Gigi Sehat");
       else if (bizId === "kuliner") setSiteTitle("Lumière Café & Resto");
+      else if (bizId === "fashion") setSiteTitle("MODE. Atelier Boutique");
     }
   };
 
@@ -422,6 +453,8 @@ export default function CreateSiteWizardModal({
         ? "Klinik Gigi Sehat"
         : businessType === "kuliner"
         ? "Lumière Café & Resto"
+        : businessType === "fashion"
+        ? "MODE. Atelier Boutique"
         : "Situs Saya");
 
     const layoutIdToUse = currentVersionObj.layoutId || "petcare";

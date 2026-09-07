@@ -18,6 +18,41 @@ export type Template = {
 
 export const TEMPLATES: Template[] = [
   {
+    id: "mode",
+    name: "MODE. Atelier & Boutique",
+    category: "FASHION",
+    categoryName: "Fashion & Lifestyle",
+    categoryId: "fashion",
+    description:
+      "Template editorial fashion & brand promo mewah dengan hero portrait model, circular badge, katalog produk, lookbook majalah, dan order WhatsApp.",
+    previewImage: "/assets/themes_thumbs/tema-fashion-thumbs.jpg",
+    tags: ["Fashion", "Lookbook", "WhatsApp order", "New Drops", "Editorial"],
+    features: [
+      "Hero editorial mewah dengan circular stamp badge & typography serif",
+      "Katalog New Drop lengkap foto produk, harga Rupiah & color swatches",
+      "Spread lookbook asimetris bergaya majalah fashion Vogue",
+      "Promo seasonal drop countdown & order instan WhatsApp",
+    ],
+    targetTypes: ["produk", "campaign"],
+    targetGoals: ["sales", "leads"],
+    businessTypeId: "fashion",
+    layoutId: "mode",
+    themeId: "editorial-camel",
+    sections: [
+      "Mode_Navbar",
+      "Mode_Hero",
+      "Mode_Marquee",
+      "Mode_Categories",
+      "Mode_Products",
+      "Mode_Lookbook",
+      "Mode_BrandStory",
+      "Mode_PromoBanner",
+      "Mode_Reviews",
+      "Mode_Footer",
+      "Mode_FloatingWhatsApp",
+    ],
+  },
+  {
     id: "lumiere",
     name: "Lumière Café & Resto",
     category: "CAFE & RESTO",

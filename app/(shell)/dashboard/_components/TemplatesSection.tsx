@@ -90,19 +90,19 @@ function getTemplates(locale: string): TemplateItem[] {
     },
     {
       id: "fashion",
-      name: isEn ? "Fashion & Lifestyle Boutique" : "Fashion & Lifestyle Boutique",
+      name: isEn ? "MODE. Atelier & Boutique" : "MODE. Atelier & Boutique",
       category: "Fashion",
       categoryLabel: "Fashion",
-      badge: isEn ? "Coming Soon" : "Segera Hadir",
+      badge: isEn ? "Editorial Luxury" : "Editorial Luxury",
       desc: isEn
-        ? "Modern outfit lookbook and the latest fashion catalog."
-        : "Lookbook outfit modern dan katalog busana terkini.",
+        ? "Luxury editorial fashion lookbook, New Drop apparel catalog, magazine spreads, and WhatsApp VIP order."
+        : "Template editorial fashion mewah, katalog busana New Drop, spread lookbook majalah, dan order WhatsApp.",
       imageSrc: "/assets/themes_thumbs/tema-fashion-thumbs.jpg",
-      icon: <Sparkles className="w-4 h-4 text-purple-500" />,
+      icon: <Sparkles className="w-4 h-4 text-amber-600" />,
       features: isEn
-        ? ["Lookbook Photo Grid", "Quick Order Chat", "Promotion Highlights"]
-        : ["Grid Photo Lookbook", "Quick Order Chat", "Highlight Promo"],
-      available: false,
+        ? ["Editorial Model Hero", "New Drops Catalog", "Vogue Lookbook Spread", "WhatsApp VIP Order"]
+        : ["Hero Editorial Mewah", "Katalog New Drops", "Spread Lookbook Majalah", "Order Instan WhatsApp"],
+      available: true,
     },
     {
       id: "ebook",

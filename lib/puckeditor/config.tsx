@@ -21,6 +21,10 @@ import { vetcareCategories } from "./components/vetcare/config";
 import { lumiereComponents } from "./components/kuliner/lumiere";
 import { lumiereCategories } from "./components/kuliner/lumiere/config";
 
+// ── Template: MODE. Fashion & Atelier 👗 ──────────────────────────────────────
+import { modeComponents } from "./components/fashion/mode";
+import { modeCategories } from "./components/fashion/mode/config";
+
 // =============================================================================
 // Kategori Shared (section generik tanpa prefix)
 // =============================================================================
@@ -133,6 +137,14 @@ const TEMPLATE_MAP: Record<string, TemplateBundle> = {
     components: lumiereComponents,
     categories: lumiereCategories,
   },
+  mode: {
+    components: modeComponents,
+    categories: modeCategories,
+  },
+  fashion: {
+    components: modeComponents,
+    categories: modeCategories,
+  },
 };
 
 import { colorField } from "./fields";
@@ -146,6 +158,14 @@ export interface LayoutColors {
 
 export function getDefaultColors(layoutId?: string | null): LayoutColors {
   switch (layoutId) {
+    case "mode":
+    case "fashion":
+      return {
+        primary: "#B38B6D",
+        secondary: "#1A1918",
+        background: "#F6F4F0",
+        text: "#1A1918",
+      };
     case "lumiere":
       return {
         primary: "#C9A876",

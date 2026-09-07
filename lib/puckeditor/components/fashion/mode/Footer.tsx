@@ -1,0 +1,243 @@
+// @ts-nocheck
+"use client";
+import React from "react";
+import type { Config } from "@puckeditor/core";
+import { InlineText } from "@/lib/puckeditor/InlineText";
+import { ArrowUpRight, Instagram, Mail, Phone, MapPin } from "lucide-react";
+
+export type ModeFooterProps = {
+  brandName: string;
+  tagline: string;
+  atelierAddress: string;
+  whatsappNumber: string;
+  emailAddress: string;
+  operatingHours: string;
+  copyrightText: string;
+  newsletterHeading: string;
+  newsletterSubtext: string;
+};
+
+export const footerComponents: Config["components"] = {
+  Mode_Footer: {
+    label: "👗 Footer & Atelier Contact (MODE.)",
+    fields: {
+      brandName: { type: "text", label: "Nama Brand (Logo)" },
+      tagline: { type: "text", label: "Tagline / Slogan Brand" },
+      atelierAddress: { type: "text", label: "Alamat Atelier / Boutique" },
+      whatsappNumber: { type: "text", label: "WhatsApp Concierge (+62)" },
+      emailAddress: { type: "text", label: "Email Layanan Pelanggan" },
+      operatingHours: { type: "text", label: "Jam Operasional" },
+      copyrightText: { type: "text", label: "Hak Cipta (Copyright)" },
+      newsletterHeading: { type: "text", label: "Judul Newsletter VIP" },
+      newsletterSubtext: { type: "text", label: "Subtext Newsletter VIP" },
+    },
+    defaultProps: {
+      brandName: "MODE.",
+      tagline: "Timeless style crafted for confidence, designed for every you.",
+      atelierAddress: "Jl. Senopati No. 42, Kebayoran Baru, Jakarta Selatan",
+      whatsappNumber: "6281234567890",
+      emailAddress: "concierge@mode-atelier.com",
+      operatingHours: "Senin – Minggu: 10:00 – 21:00 WIB",
+      copyrightText: "© 2026 MODE. All rights reserved. Crafted for elegance.",
+      newsletterHeading: "Join the Atelier Private Society",
+      newsletterSubtext: "Dapatkan undangan eksklusif private viewing, rilis katalog rahasia, dan diskon drop perdana langsung ke inbox Anda.",
+    },
+    render: ({
+      brandName = "MODE.",
+      tagline = "Timeless style crafted...",
+      atelierAddress = "Jl. Senopati No. 42...",
+      whatsappNumber = "6281234567890",
+      emailAddress = "concierge@mode-atelier.com",
+      operatingHours = "Senin – Minggu...",
+      copyrightText = "© 2026 MODE. All rights reserved.",
+      newsletterHeading = "Join the Atelier Private Society",
+      newsletterSubtext = "Dapatkan undangan eksklusif...",
+      puck,
+      id,
+    }: any) => {
+      const componentId = id || puck?.id;
+      const cleanWa = (whatsappNumber || "6281234567890").replace(/\D/g, "");
+      const waLink = `https://wa.me/${cleanWa}?text=Halo%20MODE.%20saya%20ingin%20berkonsultasi%20dengan%20stylist.`;
+
+      return (
+        <footer
+          id="footer"
+          className="relative pt-16 sm:pt-24 pb-12 overflow-hidden border-t"
+          style={{
+            backgroundColor: "var(--mode-bg, #F6F4F0)",
+            borderColor: "var(--mode-border, rgba(26,25,24,0.1))",
+            color: "var(--mode-text, #1A1918)",
+          }}
+        >
+          {/* Subtle giant typographic watermark background */}
+          <div
+            className="absolute bottom-6 left-1/2 -translate-x-1/2 select-none pointer-events-none opacity-[0.035] mode-serif text-[18vw] font-black leading-none uppercase tracking-widest text-[#1A1918]"
+            style={{ fontFamily: "var(--mode-font-serif, 'Playfair Display', serif)" }}
+          >
+            {brandName}
+          </div>
+
+          <div className="mode-container relative z-10 space-y-16 sm:space-y-20">
+            {/* Top Newsletter Card */}
+            <div
+              className="rounded-3xl p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-8 shadow-xs"
+              style={{
+                backgroundColor: "var(--mode-surface, #FFFFFF)",
+                border: "1px solid var(--mode-border, rgba(26,25,24,0.08))",
+              }}
+            >
+              <div className="space-y-2 max-w-xl text-center md:text-left">
+                <span className="text-[10px] font-bold tracking-[0.24em] uppercase" style={{ color: "var(--mode-primary, #B38B6D)" }}>
+                  VIP NEWSLETTER
+                </span>
+                <h3
+                  className="mode-serif text-2xl sm:text-3xl font-normal leading-tight"
+                  style={{ fontFamily: "var(--mode-font-serif, 'Playfair Display', serif)" }}
+                >
+                  <InlineText id={componentId} propName="newsletterHeading" value={newsletterHeading} tag="span" />
+                </h3>
+                <p className="text-xs text-[#1A1918]/70 leading-relaxed">
+                  <InlineText id={componentId} propName="newsletterSubtext" value={newsletterSubtext} tag="span" />
+                </p>
+              </div>
+
+              {/* Form Subscribe Input */}
+              <div className="w-full md:w-auto flex flex-col sm:flex-row items-center gap-3">
+                <input
+                  type="email"
+                  placeholder="Masukkan email Anda..."
+                  className="w-full sm:w-72 px-4 py-3 text-xs rounded-xl border outline-hidden transition focus:border-black"
+                  style={{
+                    backgroundColor: "var(--mode-bg, #F6F4F0)",
+                    borderColor: "var(--mode-border, rgba(26,25,24,0.15))",
+                    color: "var(--mode-text, #1A1918)",
+                  }}
+                />
+                <button
+                  type="button"
+                  className="mode-btn-primary w-full sm:w-auto shrink-0"
+                >
+                  SUBSCRIBE
+                </button>
+              </div>
+            </div>
+
+            {/* Middle Main Footer Links & Info */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12">
+              {/* Brand Column (4 col) */}
+              <div className="lg:col-span-4 space-y-4">
+                <a
+                  href="#home"
+                  className="mode-serif text-3xl font-bold tracking-[0.04em] uppercase text-inherit no-underline"
+                  style={{ fontFamily: "var(--mode-font-serif, 'Playfair Display', serif)" }}
+                >
+                  <InlineText id={componentId} propName="brandName" value={brandName} tag="span" />
+                </a>
+                <p className="text-xs text-[#1A1918]/70 leading-relaxed max-w-sm">
+                  <InlineText id={componentId} propName="tagline" value={tagline} tag="span" multiline />
+                </p>
+                <div className="pt-2 flex items-center gap-3">
+                  <a
+                    href="https://instagram.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-9 h-9 rounded-full border flex items-center justify-center hover:bg-[#1A1918] hover:text-white transition-colors"
+                    style={{ borderColor: "var(--mode-border, rgba(26,25,24,0.15))" }}
+                    aria-label="Instagram"
+                  >
+                    <Instagram className="w-4 h-4" />
+                  </a>
+                  <a
+                    href={waLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-9 h-9 rounded-full border flex items-center justify-center hover:bg-[#1A1918] hover:text-white transition-colors"
+                    style={{ borderColor: "var(--mode-border, rgba(26,25,24,0.15))" }}
+                    aria-label="WhatsApp"
+                  >
+                    <Phone className="w-4 h-4" />
+                  </a>
+                  <a
+                    href={`mailto:${emailAddress}`}
+                    className="w-9 h-9 rounded-full border flex items-center justify-center hover:bg-[#1A1918] hover:text-white transition-colors"
+                    style={{ borderColor: "var(--mode-border, rgba(26,25,24,0.15))" }}
+                    aria-label="Email"
+                  >
+                    <Mail className="w-4 h-4" />
+                  </a>
+                </div>
+              </div>
+
+              {/* Navigation Links (2 col) */}
+              <div className="lg:col-span-2 space-y-3">
+                <h4 className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#1A1918]">
+                  COLLECTION
+                </h4>
+                <ul className="space-y-2 text-xs text-[#1A1918]/70 list-none p-0 m-0">
+                  <li><a href="#collection" className="hover:text-[#1A1918] transition-colors">Outerwear</a></li>
+                  <li><a href="#collection" className="hover:text-[#1A1918] transition-colors">Knitwear</a></li>
+                  <li><a href="#collection" className="hover:text-[#1A1918] transition-colors">Trousers</a></li>
+                  <li><a href="#collection" className="hover:text-[#1A1918] transition-colors">Leather Goods</a></li>
+                  <li><a href="#lookbook" className="hover:text-[#1A1918] transition-colors">Lookbook Vol. 04</a></li>
+                </ul>
+              </div>
+
+              {/* Client Concierge (3 col) */}
+              <div className="lg:col-span-3 space-y-3">
+                <h4 className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#1A1918]">
+                  CLIENT SERVICES
+                </h4>
+                <ul className="space-y-2 text-xs text-[#1A1918]/70 list-none p-0 m-0">
+                  <li><a href={waLink} target="_blank" rel="noopener noreferrer" className="hover:text-[#1A1918] transition-colors">Personal Stylist Consultation</a></li>
+                  <li><a href={waLink} target="_blank" rel="noopener noreferrer" className="hover:text-[#1A1918] transition-colors">Bespoke Fitting & Tailoring</a></li>
+                  <li><a href={waLink} target="_blank" rel="noopener noreferrer" className="hover:text-[#1A1918] transition-colors">Complimentary Express Delivery</a></li>
+                  <li><a href={waLink} target="_blank" rel="noopener noreferrer" className="hover:text-[#1A1918] transition-colors">Size & Measurement Guide</a></li>
+                  <li><a href={waLink} target="_blank" rel="noopener noreferrer" className="hover:text-[#1A1918] transition-colors">Care Instructions & Fabric Guide</a></li>
+                </ul>
+              </div>
+
+              {/* Atelier Address & Hours (3 col) */}
+              <div className="lg:col-span-3 space-y-3">
+                <h4 className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#1A1918]">
+                  ATELIER BOUTIQUE
+                </h4>
+                <div className="space-y-2 text-xs text-[#1A1918]/70">
+                  <div className="flex items-start gap-2">
+                    <MapPin className="w-3.5 h-3.5 shrink-0 mt-0.5" style={{ color: "var(--mode-primary, #B38B6D)" }} />
+                    <p><InlineText id={componentId} propName="atelierAddress" value={atelierAddress} tag="span" multiline /></p>
+                  </div>
+                  <div className="flex items-center gap-2 pt-1">
+                    <Phone className="w-3.5 h-3.5 shrink-0" style={{ color: "var(--mode-primary, #B38B6D)" }} />
+                    <a href={waLink} target="_blank" rel="noopener noreferrer" className="hover:text-[#1A1918] transition-colors font-medium">
+                      <InlineText id={componentId} propName="whatsappNumber" value={whatsappNumber} tag="span" />
+                    </a>
+                  </div>
+                  <p className="text-[11px] pt-1 text-[#1A1918]/50">
+                    <InlineText id={componentId} propName="operatingHours" value={operatingHours} tag="span" />
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Bottom Copyright Bar */}
+            <div
+              className="pt-8 border-t flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#1A1918]/50"
+              style={{ borderColor: "var(--mode-border, rgba(26,25,24,0.08))" }}
+            >
+              <p>
+                <InlineText id={componentId} propName="copyrightText" value={copyrightText} tag="span" />
+              </p>
+              <div className="flex items-center gap-6 text-[11px] uppercase tracking-wider">
+                <a href="#privacy" className="hover:text-[#1A1918] transition-colors">Privacy Policy</a>
+                <a href="#terms" className="hover:text-[#1A1918] transition-colors">Terms of Service</a>
+                <a href="#home" className="hover:text-[#1A1918] transition-colors font-bold flex items-center gap-1">
+                  Back to Top ↑
+                </a>
+              </div>
+            </div>
+          </div>
+        </footer>
+      );
+    },
+  },
+};

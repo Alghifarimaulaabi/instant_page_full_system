@@ -47,17 +47,20 @@ export default function WizardTemplatePreview({
   // - "v1" & "klinik-gigi" -> Klinik Gigi Promo
   // - "v2" & "klinik-gigi" -> SmileCare Dental Premium
   // - "kuliner-v1" & "kuliner" -> Lumière Café & Resto
-  const isKulinerLumiere = businessType === "kuliner";
-  const isKlinikGigi = businessType === "klinik-gigi";
+  const isFashionMode = businessType === "fashion" || templateVersionId === "fashion-v1";
+  const isKulinerLumiere = businessType === "kuliner" && !isFashionMode;
+  const isKlinikGigi = businessType === "klinik-gigi" && !isFashionMode;
   const isSmilecareV2 = isKlinikGigi && templateVersionId === "v2";
   const isKlinikGigiV1 = isKlinikGigi && !isSmilecareV2;
-  const isVetcareV2 = businessType === "klinik-hewan" && templateVersionId === "v2";
-  const isAnabulV3 = businessType === "klinik-hewan" && templateVersionId === "v3";
-  const isPetcareV1 = !isKulinerLumiere && !isKlinikGigi && !isVetcareV2 && !isAnabulV3;
+  const isVetcareV2 = businessType === "klinik-hewan" && templateVersionId === "v2" && !isFashionMode;
+  const isAnabulV3 = businessType === "klinik-hewan" && templateVersionId === "v3" && !isFashionMode;
+  const isPetcareV1 = !isKulinerLumiere && !isKlinikGigi && !isVetcareV2 && !isAnabulV3 && !isFashionMode;
 
   const displayTitle =
     siteTitle?.trim() ||
-    (isKulinerLumiere
+    (isFashionMode
+      ? "MODE. Atelier"
+      : isKulinerLumiere
       ? "Lumière Café & Resto"
       : isSmilecareV2
       ? "SmileCare Dental Clinic"
@@ -73,8 +76,8 @@ export default function WizardTemplatePreview({
   const secondaryTint = `${secondaryColor}18`;
   const secondaryBorder = `${secondaryColor}35`;
 
-  // Dynamic colors for Kuliner Lumière to react to user-selected color palettes
-  const effectiveBg = backgroundColor || (isKulinerLumiere ? "#0B1424" : "#FFFFFF");
+  // Dynamic colors for Kuliner Lumière & Fashion Mode to react to user-selected color palettes
+  const effectiveBg = backgroundColor || (isFashionMode ? "#F6F4F0" : isKulinerLumiere ? "#0B1424" : "#FFFFFF");
   const isDarkBg = isDarkColor(effectiveBg);
   const kulinerText = isDarkBg ? "#F2EBDD" : "#111827";
   const kulinerTextMuted = isDarkBg ? "rgba(242,235,221,0.72)" : "#475569";
@@ -116,7 +119,16 @@ export default function WizardTemplatePreview({
       <div className="px-4 sm:px-6 py-3 border-b border-black/10 flex items-center justify-between gap-2">
         {/* Brand Logo */}
         <div className="flex items-center gap-2">
-          {isKulinerLumiere ? (
+          {isFashionMode ? (
+            <div className="flex items-center gap-1.5">
+              <span
+                className="text-xs sm:text-sm font-bold tracking-[0.08em] uppercase"
+                style={{ color: isDarkBg ? "#FFFFFF" : "#1A1918", fontFamily: "'Playfair Display', Georgia, serif" }}
+              >
+                {displayTitle}
+              </span>
+            </div>
+          ) : isKulinerLumiere ? (
             <div className="flex items-center gap-1.5">
               <span className="text-lg">☕</span>
               <span
@@ -158,25 +170,31 @@ export default function WizardTemplatePreview({
         {/* Nav Links (Simulation) */}
         <div
           className="hidden md:flex items-center gap-4 text-[10px] font-bold"
-          style={{ color: isKulinerLumiere ? kulinerTextMuted : "#475569" }}
+          style={{ color: isKulinerLumiere ? kulinerTextMuted : isFashionMode ? (isDarkBg ? "#E6E2D9" : "#475569") : "#475569" }}
         >
           <span className="hover:text-black cursor-pointer">Home</span>
           <span className="hover:text-black cursor-pointer">
-            {isKulinerLumiere ? "Menu" : isKlinikGigi ? "Layanan Gigi" : "Services"}
+            {isFashionMode ? "Collection" : isKulinerLumiere ? "Menu" : isKlinikGigi ? "Layanan Gigi" : "Services"}
           </span>
           <span className="hover:text-black cursor-pointer">
-            {isKulinerLumiere ? "About" : isKlinikGigi ? "Dokter Spesialis" : "Doctors"}
+            {isFashionMode ? "Shop" : isKulinerLumiere ? "About" : isKlinikGigi ? "Dokter Spesialis" : "Doctors"}
           </span>
           <span className="hover:text-black cursor-pointer">
-            {isKulinerLumiere ? "Gallery" : "Reviews"}
+            {isFashionMode ? "Lookbook" : isKulinerLumiere ? "Gallery" : "Reviews"}
           </span>
           <span className="hover:text-black cursor-pointer">
-            {isKulinerLumiere ? "Reservation" : "Kontak"}
+            {isFashionMode ? "About" : isKulinerLumiere ? "Reservation" : "Kontak"}
           </span>
         </div>
 
         {/* Action Button */}
-        {isKulinerLumiere ? (
+        {isFashionMode ? (
+          <div className="flex items-center gap-2.5">
+            <span className="text-[10px] font-extrabold tracking-wider uppercase" style={{ color: primaryColor }}>
+              BAG (2)
+            </span>
+          </div>
+        ) : isKulinerLumiere ? (
           <button
             type="button"
             className="px-3.5 py-1.5 rounded-full text-[10px] sm:text-xs font-bold shadow-xs transition transform active:scale-95"
@@ -253,6 +271,7 @@ export default function WizardTemplatePreview({
                 }
               >
                 <Sparkles className="w-3 h-3" />
+                {isFashionMode && "★ NEW COLLECTION — TIMELESS STYLE"}
                 {isKulinerLumiere && "★ Good Food, Good Mood"}
                 {isSmilecareV2 && "★ Premium Dental Care & Aesthetics"}
                 {isKlinikGigiV1 && "★ Klinik Gigi Terpercaya & Higienis"}
@@ -265,8 +284,23 @@ export default function WizardTemplatePreview({
             {/* Main Headline */}
             <h3
               className="text-lg sm:text-2xl md:text-3xl font-black leading-tight"
-              style={{ color: isKulinerLumiere ? kulinerText : "#0f172a" }}
+              style={{ color: isKulinerLumiere ? kulinerText : isFashionMode ? (isDarkBg ? "#F6F4F0" : "#1A1918") : "#0f172a" }}
             >
+              {isFashionMode && (
+                <>
+                  Elevate Your{" "}
+                  <span
+                    style={{
+                      color: primaryColor,
+                      fontFamily: "'Playfair Display', Georgia, serif",
+                      fontStyle: "italic",
+                      fontWeight: 400,
+                    }}
+                  >
+                    Every Moment
+                  </span>
+                </>
+              )}
               {isKulinerLumiere && (
                 <>
                   Coffee, Cuisine{" "}
@@ -318,8 +352,10 @@ export default function WizardTemplatePreview({
               className={`text-[11px] sm:text-xs leading-relaxed max-w-md ${
                 layoutAlignment === "center" ? "mx-auto text-center" : ""
               }`}
-              style={{ color: isKulinerLumiere ? kulinerTextMuted : "#475569" }}
+              style={{ color: isKulinerLumiere ? kulinerTextMuted : isFashionMode ? (isDarkBg ? "#E6E2D9" : "#475569") : "#475569" }}
             >
+              {isFashionMode &&
+                "Timeless style crafted for confidence, designed for every you."}
               {isKulinerLumiere &&
                 "Nikmati perpaduan rasa, tekstur, dan pilihan hidangan inovatif, dalam suasana yang hangat dan bersahabat."}
               {isSmilecareV2 &&
@@ -340,6 +376,26 @@ export default function WizardTemplatePreview({
                 layoutAlignment === "center" ? "justify-center" : ""
               }`}
             >
+              {isFashionMode && (
+                <>
+                  <button
+                    type="button"
+                    className="px-4 py-2 rounded-xs text-[10px] sm:text-xs font-bold shadow-md transition"
+                    style={{
+                      backgroundColor: secondaryColor,
+                      color: "#FFFFFF",
+                    }}
+                  >
+                    SHOP NOW ↗
+                  </button>
+                  <span
+                    className="text-[10px] sm:text-xs font-bold border-b cursor-pointer pb-0.5"
+                    style={{ borderColor: primaryColor, color: primaryColor }}
+                  >
+                    EXPLORE COLLECTION
+                  </span>
+                </>
+              )}
               {isKulinerLumiere && (
                 <>
                   <button
@@ -443,7 +499,9 @@ export default function WizardTemplatePreview({
             <div className="relative rounded-2xl overflow-hidden shadow-lg border border-black/10 aspect-16/10 bg-slate-950">
               <img
                 src={
-                  isKulinerLumiere
+                  isFashionMode
+                    ? "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85"
+                    : isKulinerLumiere
                     ? "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80"
                     : isSmilecareV2
                     ? "https://lh3.googleusercontent.com/aida-public/AB6AXuAOuOD0JANJfiw44yHqG-j4NH1NmLYSJ5ha35lOGl99_JodgNwbusxKzEED5dDM9lRrBUQsG9W3LHAB-XyxDdD8DJoEGyrZbfesLI8JqCNBAvFIRtGToJIfe8vupb0XA5bYYDOFqd0cXJS42m-Gbyp3trRKLMWr-A6-suShRekGkE7XsHa3pLsLGDXMcMQedVzj_QDAww9ugD2oOVrZYhQkVQcw_kSLG5E-XbyrlrXseA-5jSKuSXbn"
@@ -464,6 +522,11 @@ export default function WizardTemplatePreview({
               />
 
               {/* Inset Badge or Video Overlay */}
+              {isFashionMode && (
+                <div className="absolute top-2.5 right-2.5 z-10 w-11 h-11 rounded-full border border-black/20 bg-white/95 backdrop-blur-xs flex items-center justify-center text-[7px] font-bold uppercase text-center leading-none text-black/80 shadow-xs">
+                  TIMELESS<br />STYLE
+                </div>
+              )}
               {isSmilecareV2 && (
                 <div className="absolute bottom-2.5 left-2.5 z-10 px-2.5 py-1 rounded-lg text-[9px] font-extrabold bg-white/95 text-slate-900 shadow-md flex items-center gap-1">
                   <Star className="w-3 h-3 text-amber-400 fill-amber-400" />
@@ -510,6 +573,64 @@ export default function WizardTemplatePreview({
         {/* 4. TEMPLATE-SPECIFIC MINI SECTION PREVIEW                    */}
         {/* ───────────────────────────────────────────────────────────── */}
         <div className="mt-5 pt-4 border-t border-black/10">
+          {/* FASHION MODE: PRODUCT COLLECTION MINI GRID */}
+          {isFashionMode && (
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] font-black uppercase tracking-wider text-slate-500">
+                  Koleksi Pilihan (New Drops)
+                </span>
+                <span className="text-[10px] font-bold" style={{ color: primaryColor }}>
+                  Lookbook Vol. 04 →
+                </span>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                {[
+                  {
+                    name: "Camel Wool Blazer",
+                    category: "Tailored",
+                    price: "Rp 1.299.000",
+                    img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
+                  },
+                  {
+                    name: "Ivory Pleated Trousers",
+                    category: "Pants",
+                    price: "Rp 849.000",
+                    img: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=400&q=80",
+                  },
+                  {
+                    name: "Ribbed Silk-Cotton Knit",
+                    category: "Knitwear",
+                    price: "Rp 599.000",
+                    img: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=400&q=80",
+                  },
+                  {
+                    name: "Structured Calfskin Tote",
+                    category: "Leather",
+                    price: "Rp 1.650.000",
+                    img: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=400&q=80",
+                  },
+                ].map((item, idx) => (
+                  <div
+                    key={idx}
+                    className="p-2 rounded-xl border border-black/10 overflow-hidden space-y-1.5"
+                    style={{ backgroundColor: isDarkBg ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.7)" }}
+                  >
+                    <div className="w-full aspect-4/5 rounded-lg overflow-hidden bg-slate-200">
+                      <img src={item.img} alt={item.name} className="w-full h-full object-cover" />
+                    </div>
+                    <div className="text-[9px] font-bold truncate" style={{ color: isDarkBg ? "#F6F4F0" : "#1A1918" }}>
+                      {item.name}
+                    </div>
+                    <div className="text-[8px] font-semibold" style={{ color: primaryColor }}>
+                      {item.price}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* PETCARE V1: SERVICES & DOCTOR MINI ROW */}
           {isPetcareV1 && (
             <div className="space-y-3">

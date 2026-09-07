@@ -31,6 +31,7 @@ export function useEditorTheme() {
       "/themes/vetcare-theme.css",
       "/themes/smilecare-theme.css",
       "/themes/lumiere-theme.css",
+      "/themes/mode-theme.css",
     ];
     const addedLinks: HTMLLinkElement[] = [];
     cssFiles.forEach((href) => {

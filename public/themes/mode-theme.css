@@ -1,0 +1,178 @@
+/* ==========================================================================
+   MODE. — Editorial Luxury Fashion & Brand Promo Design System
+   Theme: Warm Ivory, Charcoal Noir, Tailored Camel & Golden Bronze
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root,
+.mode-theme,
+.puck-site-render,
+.public-page {
+  /* Core Palette */
+  --mode-bg: #F6F4F0;
+  --mode-surface: #FFFFFF;
+  --mode-surface-soft: #EFECE6;
+  --mode-surface-muted: #E6E2D9;
+  --mode-text: #1A1918;
+  --mode-text-muted: rgba(26, 25, 24, 0.65);
+  --mode-text-subtle: rgba(26, 25, 24, 0.45);
+  --mode-border: rgba(26, 25, 24, 0.10);
+  --mode-border-strong: rgba(26, 25, 24, 0.25);
+  --mode-accent: #B38B6D;
+  --mode-accent-dark: #966F52;
+  --mode-accent-light: #DFCEBE;
+  --mode-accent-15: rgba(179, 139, 109, 0.15);
+  --mode-accent-25: rgba(179, 139, 109, 0.25);
+
+  /* Theme Override Aliases */
+  --mode-primary: #B38B6D;
+  --mode-secondary: #1A1918;
+
+  /* Typography */
+  --mode-font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --mode-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Transitions */
+  --mode-transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Base Scoped Styles */
+.mode-theme,
+.puck-site-render,
+.public-page {
+  font-family: var(--mode-font-sans);
+  color: var(--mode-text);
+  background-color: var(--mode-bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography Utilities */
+.mode-serif {
+  font-family: var(--mode-font-serif);
+}
+
+.mode-italic {
+  font-style: italic;
+}
+
+/* Stamp Badge Spin Keyframes */
+@keyframes mode-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.mode-stamp-rotate {
+  animation: mode-spin-slow 24s linear infinite;
+}
+
+.mode-stamp-rotate:hover {
+  animation-play-state: paused;
+}
+
+/* Marquee Infinite Scroll Animation */
+@keyframes mode-marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.mode-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: mode-marquee-scroll 28s linear infinite;
+}
+
+.mode-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Button & Link Styles */
+.mode-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--mode-secondary, #1A1918);
+  color: #FFFFFF !important;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 0.95rem 2rem;
+  border: 1px solid var(--mode-secondary, #1A1918);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: var(--mode-transition);
+  text-decoration: none;
+}
+
+.mode-btn-primary:hover {
+  background-color: var(--mode-primary, #B38B6D);
+  border-color: var(--mode-primary, #B38B6D);
+  color: #FFFFFF !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.mode-btn-underline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: transparent;
+  color: var(--mode-text);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 0.5rem 0;
+  border-bottom: 1.5px solid var(--mode-text);
+  cursor: pointer;
+  transition: var(--mode-transition);
+  text-decoration: none;
+}
+
+.mode-btn-underline:hover {
+  color: var(--mode-primary, #B38B6D);
+  border-bottom-color: var(--mode-primary, #B38B6D);
+  letter-spacing: 0.2em;
+}
+
+/* Image Zoom Effect */
+.mode-img-zoom {
+  overflow: hidden;
+}
+
+.mode-img-zoom img {
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mode-img-zoom:hover img {
+  transform: scale(1.06);
+}
+
+/* Layout Utilities */
+.mode-container {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .mode-container {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}

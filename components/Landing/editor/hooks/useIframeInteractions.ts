@@ -76,6 +76,7 @@ export function useIframeInteractions({
       `${origin}/themes/${activeLayout}-theme.css`,
       `${origin}/themes/smilecare-theme.css`,
       `${origin}/themes/lumiere-theme.css`,
+      `${origin}/themes/mode-theme.css`,
     ];
     cssFiles.forEach((href) => {
       if (!iframeDoc.querySelector(`link[href="${href}"]`)) {
@@ -110,7 +111,7 @@ export function useIframeInteractions({
     let css = "";
     if (primary) {
       css += `
-        :root, .puck-site-render, .public-page, .petcare-theme, .classic-theme, .vetcare-theme, .anabul-theme, .smilecare-theme, .lumiere-theme {
+        :root, .puck-site-render, .public-page, .petcare-theme, .classic-theme, .vetcare-theme, .anabul-theme, .smilecare-theme, .lumiere-theme, .mode-theme {
           --color-sage: ${primary} !important;
           --primary-gold: ${primary} !important;
           --primary-orange: ${primary} !important;
@@ -126,6 +127,9 @@ export function useIframeInteractions({
           --lm-gold-22: color-mix(in srgb, ${primary} 22%, transparent) !important;
           --lm-gold-32: color-mix(in srgb, ${primary} 32%, transparent) !important;
           --lm-gold-50: color-mix(in srgb, ${primary} 50%, transparent) !important;
+          --mode-primary: ${primary} !important;
+          --mode-accent: ${primary} !important;
+          --mode-accent-dark: color-mix(in srgb, ${primary} 80%, #000) !important;
         }
         .btn-primary, .btn-hero-cta, .btn-book-consult, .btn-contact-us, .btn-hero-primary, .btn-view-all, .sc-btn-primary {
           background-color: ${primary} !important;
@@ -145,7 +149,7 @@ export function useIframeInteractions({
     }
     if (secondary) {
       css += `
-        :root, .puck-site-render, .public-page, .petcare-theme, .classic-theme, .vetcare-theme, .anabul-theme, .smilecare-theme, .lumiere-theme {
+        :root, .puck-site-render, .public-page, .petcare-theme, .classic-theme, .vetcare-theme, .anabul-theme, .smilecare-theme, .lumiere-theme, .mode-theme {
           --color-terracotta: ${secondary} !important;
           --primary-gold-light: ${secondary} !important;
           --primary-orange-light: ${secondary} !important;
@@ -155,6 +159,7 @@ export function useIframeInteractions({
           --sc-secondary: ${secondary} !important;
           --sc-secondary-light: ${secondary}26 !important;
           --lm-secondary: ${secondary} !important;
+          --mode-secondary: ${secondary} !important;
         }
         .btn-secondary, .btn-hero-secondary, .sc-btn-secondary {
           border-color: ${secondary} !important;
@@ -163,7 +168,7 @@ export function useIframeInteractions({
     }
     if (background) {
       css += `
-        :root, .puck-site-render, .public-page, .petcare-theme, .classic-theme, .vetcare-theme, .anabul-theme, .smilecare-theme, .lumiere-theme, body {
+        :root, .puck-site-render, .public-page, .petcare-theme, .classic-theme, .vetcare-theme, .anabul-theme, .smilecare-theme, .lumiere-theme, .mode-theme, body {
           --color-bg: ${background} !important;
           --bg-cream: ${background} !important;
           --gray-bg: ${background} !important;
@@ -175,13 +180,15 @@ export function useIframeInteractions({
           --lm-bg: ${background} !important;
           --lm-surface: color-mix(in srgb, ${background} 88%, #000) !important;
           --lm-card: color-mix(in srgb, ${background} 78%, #000) !important;
+          --mode-bg: ${background} !important;
+          --mode-surface-soft: color-mix(in srgb, ${background} 94%, #1A1918) !important;
           background-color: ${background} !important;
         }
       `;
     }
     if (textColor) {
       css += `
-        :root, .puck-site-render, .public-page, .petcare-theme, .classic-theme, .vetcare-theme, .anabul-theme, .smilecare-theme, .lumiere-theme {
+        :root, .puck-site-render, .public-page, .petcare-theme, .classic-theme, .vetcare-theme, .anabul-theme, .smilecare-theme, .lumiere-theme, .mode-theme {
           --color-dark: ${textColor} !important;
           --text-dark: ${textColor} !important;
           --deep-espresso: ${textColor} !important;
@@ -192,6 +199,8 @@ export function useIframeInteractions({
           --sc-text-variant: ${textColor} !important;
           --lm-text: ${textColor} !important;
           --lm-cream: ${textColor} !important;
+          --mode-text: ${textColor} !important;
+          --mode-text-muted: color-mix(in srgb, ${textColor} 65%, transparent) !important;
           --lm-cream-muted: color-mix(in srgb, ${textColor} 72%, transparent) !important;
           --lm-cream-62: color-mix(in srgb, ${textColor} 62%, transparent) !important;
           --lm-cream-60: color-mix(in srgb, ${textColor} 60%, transparent) !important;

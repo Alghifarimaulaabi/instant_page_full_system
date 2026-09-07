@@ -122,7 +122,7 @@
       "klinik-hewan": { "name": "Klinik Hewan & Pet Care", "badge": "3 Versi Template", "description": "Untuk klinik hewan, dokter hewan, pet shop, salon grooming, dan rawat inap anabul." },
       "klinik-gigi": { "name": "Klinik Gigi & Dental Care", "badge": "1 Versi Template", "description": "Untuk klinik gigi spesialis, ortodonti, scaling, penambalan, dan perawatan estetik gigi." },
       "kuliner": { "name": "Restoran & Artisan Cafe", "badge": "1 Versi Template", "description": "Katalog menu hidangan estetik dan pemesanan meja WhatsApp." },
-      "fashion": { "name": "Fashion & Lifestyle Boutique", "badge": "Segera Hadir", "description": "Lookbook outfit modern dan katalog busana terkini." },
+      "fashion": { "name": "Fashion & Lifestyle Boutique", "badge": "1 Versi Template", "description": "Lookbook outfit modern, katalog New Drops, dan order WhatsApp." },
       "ebook": { "name": "Produk Digital & Ebook", "badge": "Segera Hadir", "description": "Halaman konversi tinggi untuk promosi buku dan materi digital." },
       "webinar": { "name": "Webinar & Kelas Online", "badge": "Segera Hadir", "description": "Pendaftaran bootcamp, workshop, dan kelas online." }
     },
@@ -130,9 +130,11 @@
       "v1": { "name": "Versi 1: Petcare Modern", "badge": "Ceria & Ramah", "description": "Desain hangat dan playful untuk petshop, salon grooming, dan praktik dokter hewan harian." },
       "v2": { "name": "Versi 2: Vetcare Pro", "badge": "Medis & Elegan", "description": "Desain profesional dan kredibel untuk klinik spesialis dokter hewan dan rumah sakit hewan terpadu." },
       "v3": { "name": "Versi 3: Anabul Clinic & Hospital", "badge": "Layanan 24 Jam", "description": "Desain komprehensif fokus pada unit darurat 24 jam, rawat inap, paket vaksinasi & operasi, serta reservasi WhatsApp cepat." },
-      "kuliner-v1": { "name": "Versi 1: Lumière Café & Resto", "badge": "Elegan & Cozy", "description": "Desain dark-elegant bergaya artisan cafe dengan hero foto imersif, menu signature, galeri suasana, dan reservasi meja WhatsApp." }
+      "kuliner-v1": { "name": "Versi 1: Lumière Café & Resto", "badge": "Elegan & Cozy", "description": "Desain dark-elegant bergaya artisan cafe dengan hero foto imersif, menu signature, galeri suasana, dan reservasi meja WhatsApp." },
+      "fashion-v1": { "name": "Versi 1: MODE. Atelier & Lookbook", "badge": "Editorial Luxury", "description": "Desain editorial fashion mewah dengan hero model portrait, circular badge, katalog produk New Drop, lookbook majalah, dan order WhatsApp." }
     },
     "colors": {
+      "editorial-camel": { "name": "Editorial Camel", "badge": "Fashion & Boutique" },
       "artisan-gold": { "name": "Artisan Gold", "badge": "Café & Kuliner" },
       "emerald-fresh": { "name": "Emerald Fresh", "badge": "Klinik & Medis" },
       "warm-terracotta": { "name": "Warm Terracotta", "badge": "Pet Care & Warmth" },

@@ -1,0 +1,282 @@
+{
+  "root": {
+    "props": {
+      "title": "MODE. Atelier — Timeless Editorial Luxury & Modern Tailoring",
+      "primaryColor": "#B38B6D",
+      "secondaryColor": "#1A1918",
+      "bgColor": "#F6F4F0",
+      "textColor": "#1A1918"
+    }
+  },
+  "content": [
+    {
+      "type": "Mode_Navbar",
+      "props": {
+        "id": "Mode_Navbar-1",
+        "logoText": "MODE.",
+        "navLinks": [
+          { "label": "HOME", "href": "#home" },
+          { "label": "COLLECTION", "href": "#collection" },
+          { "label": "SHOP", "href": "#shop" },
+          { "label": "ABOUT", "href": "#about" },
+          { "label": "LOOKBOOK", "href": "#lookbook" }
+        ],
+        "cartCount": 2,
+        "cartBadgeLabel": "Shopping Bag (2 Items)",
+        "whatsappNumber": "6281234567890",
+        "whatsappPrefillText": "Halo MODE., saya ingin bertanya ketersediaan koleksi terbaru."
+      }
+    },
+    {
+      "type": "Mode_Hero",
+      "props": {
+        "id": "Mode_Hero-1",
+        "layoutAlignment": "right",
+        "eyebrow": "NEW COLLECTION",
+        "headingLine1": "Elevate Your",
+        "headingLine2": "Every Moment",
+        "description": "Timeless style crafted for confidence, designed for every you.",
+        "primaryCtaLabel": "SHOP NOW",
+        "primaryCtaHref": "#shop",
+        "secondaryCtaLabel": "EXPLORE COLLECTION",
+        "secondaryCtaHref": "#collection",
+        "scrollHintText": "SCROLL TO DISCOVER",
+        "scrollHintHref": "#marquee",
+        "imageUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=85",
+        "imageAlt": "Editorial fashion model in tailored camel blazer",
+        "stampTextTop": "TIMELESS STYLE",
+        "stampTextBottom": "MODERN ESSENCE",
+        "instagramUrl": "https://instagram.com",
+        "pinterestUrl": "https://pinterest.com",
+        "tiktokUrl": "https://tiktok.com"
+      }
+    },
+    {
+      "type": "Mode_Marquee",
+      "props": {
+        "id": "Mode_Marquee-1",
+        "items": [
+          { "text": "NEW SEASON ARRIVALS" },
+          { "text": "COMPLIMENTARY EXPRESS SHIPPING" },
+          { "text": "ARTISANAL TAILORING" },
+          { "text": "100% ETHICAL FABRICS" },
+          { "text": "EXCLUSIVE ATELIER EDITIONS" },
+          { "text": "WORLDWIDE CONCIERGE" }
+        ],
+        "speedSeconds": 26
+      }
+    },
+    {
+      "type": "Mode_Categories",
+      "props": {
+        "id": "Mode_Categories-1",
+        "eyebrow": "CURATED SERIES",
+        "heading": "Explore By Category",
+        "description": "Dari jas potongan presisi hingga aksesori kulit pilihan, temukan busana yang melengkapi karakter elegan Anda.",
+        "categories": [
+          {
+            "title": "Tailored Outerwear",
+            "subtitle": "Wool Blazers & Trench Coats",
+            "itemCount": "16 Pieces",
+            "imageUrl": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80",
+            "href": "#shop"
+          },
+          {
+            "title": "Minimalist Essentials",
+            "subtitle": "Organic Silk-Cotton & Knitwear",
+            "itemCount": "24 Pieces",
+            "imageUrl": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80",
+            "href": "#shop"
+          },
+          {
+            "title": "Silhouettes & Trousers",
+            "subtitle": "Pleated Trousers & Midis",
+            "itemCount": "18 Pieces",
+            "imageUrl": "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80",
+            "href": "#shop"
+          },
+          {
+            "title": "Leather & Accents",
+            "subtitle": "Structured Totes & Gold Hoops",
+            "itemCount": "12 Pieces",
+            "imageUrl": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=80",
+            "href": "#shop"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Mode_Products",
+      "props": {
+        "id": "Mode_Products-1",
+        "eyebrow": "NEW SEASON RELEASES",
+        "heading": "The Autumn Edition",
+        "description": "Setiap helai dirancang dalam jumlah terbatas untuk menjaga eksklusivitas dan keanggunan siluet Anda.",
+        "whatsappNumber": "6281234567890",
+        "products": [
+          {
+            "name": "Oversized Camel Wool Blazer",
+            "category": "Tailored Outerwear",
+            "price": "Rp 1.299.000",
+            "badge": "NEW DROP",
+            "imageUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=85",
+            "colors": ["#C29B7F", "#1A1918", "#F6F4F0"]
+          },
+          {
+            "name": "Ivory Pleated High-Waist Trousers",
+            "category": "Trousers & Pants",
+            "price": "Rp 849.000",
+            "badge": "BEST SELLER",
+            "imageUrl": "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=85",
+            "colors": ["#F6F4F0", "#1A1918"]
+          },
+          {
+            "name": "Ribbed Silk-Cotton Knit Top",
+            "category": "Knitwear & Tops",
+            "price": "Rp 599.000",
+            "badge": "ESSENTIAL",
+            "imageUrl": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=85",
+            "colors": ["#EFECE6", "#B38B6D", "#1A1918"]
+          },
+          {
+            "name": "Structured Calfskin Leather Tote",
+            "category": "Bags & Leather",
+            "price": "Rp 1.650.000",
+            "badge": "LIMITED 15 PCS",
+            "imageUrl": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=85",
+            "colors": ["#2C1A0E", "#8C532E"]
+          },
+          {
+            "name": "Double-Breasted Trench Coat",
+            "category": "Tailored Outerwear",
+            "price": "Rp 1.890.000",
+            "badge": "ICONIC",
+            "imageUrl": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=85",
+            "colors": ["#C29B7F", "#1A1918"]
+          },
+          {
+            "name": "Sculptural Gold Hoop Earrings",
+            "category": "Jewelry Accents",
+            "price": "Rp 379.000",
+            "badge": "ACCESSORY",
+            "imageUrl": "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=85",
+            "colors": ["#D4AF37", "#C0C0C0"]
+          }
+        ]
+      }
+    },
+    {
+      "type": "Mode_Lookbook",
+      "props": {
+        "id": "Mode_Lookbook-1",
+        "eyebrow": "VOLUME 04 / LOOKBOOK",
+        "heading": "Art of Understated Luxury",
+        "quote": "Fashion is the armor to survive the reality of everyday life. Simplicity is the keynote of all true elegance.",
+        "quoteAuthor": "— Coco Chanel & MODE. Atelier",
+        "look1Title": "Look 01 — Architectural Silhouette",
+        "look1Image": "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1000&q=85",
+        "look2Title": "Look 02 — Minimalist Fluidity",
+        "look2Image": "https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=800&q=85",
+        "look3Title": "Look 03 — Modern Tailored Essentials",
+        "look3Image": "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=85",
+        "ctaLabel": "EXPLORE COMPLETE LOOKBOOK",
+        "ctaHref": "#shop"
+      }
+    },
+    {
+      "type": "Mode_BrandStory",
+      "props": {
+        "id": "Mode_BrandStory-1",
+        "eyebrow": "THE ATELIER PHILOSOPHY",
+        "heading": "Crafted with Intention, Worn with Quiet Confidence",
+        "paragraph1": "MODE. didirikan atas dasar penolakan terhadap tren musiman yang lekas memudar. Kami percaya sebuah pakaian terbaik lahir dari pertemuan antara garis arsitektural yang tegas, bahan alami pilihan, serta kenyamanan saat dikenakan sehari-hari.",
+        "paragraph2": "Setiap helai dijahit oleh perajin garmen berpengalaman dengan detail jahitan yang presisi. Kami hanya memproduksi dalam jumlah terbatas (small batches) untuk meminimalisasi limbah tekstil dan menjaga keistimewaan setiap pemiliknya.",
+        "signatureName": "Aura & The MODE. Collective",
+        "signatureRole": "Creative Director & Lead Tailor",
+        "imageUrl": "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1000&q=85",
+        "stat1Number": "100%",
+        "stat1Label": "Ethical Fibers & Natural Linen",
+        "stat2Number": "50 Pcs",
+        "stat2Label": "Maximum Run Per Silhouette",
+        "stat3Number": "2019",
+        "stat3Label": "Independent Atelier Founded"
+      }
+    },
+    {
+      "type": "Mode_PromoBanner",
+      "props": {
+        "id": "Mode_PromoBanner-1",
+        "eyebrow": "EXCLUSIVE ATELIER DROP",
+        "heading": "Autumn / Winter VIP Private Access",
+        "subtext": "Dapatkan potongan 15% untuk seluruh pesanan New Collection pertama Anda dengan kode eksklusif di bawah ini.",
+        "promoCode": "MODE15",
+        "promoDiscountText": "SPECIAL 15% PRIVILEGE",
+        "ctaLabel": "KLAIM DISKON VIA WHATSAPP",
+        "whatsappNumber": "6281234567890",
+        "daysRemaining": 3
+      }
+    },
+    {
+      "type": "Mode_Reviews",
+      "props": {
+        "id": "Mode_Reviews-1",
+        "eyebrow": "ACCLAIM & TESTIMONIALS",
+        "heading": "Celebrated by Connoisseurs",
+        "pressQuote1": "“The ultimate archetype of understated Indonesian luxury tailoring.”",
+        "pressName1": "VOGUE EDITORIAL",
+        "pressQuote2": "“Breathable natural fibers executed with architectural sharpness.”",
+        "pressName2": "ELLE STYLE",
+        "pressQuote3": "“A wardrobe investment that refuses to submit to temporary micro-trends.”",
+        "pressName3": "HARPER'S BAZAAR",
+        "reviews": [
+          {
+            "author": "Nadira S.",
+            "itemPurchased": "Oversized Camel Wool Blazer",
+            "rating": 5,
+            "content": "Jatuh kainnya sangat mewah dan tidak kaku sama sekali. Saat dipakai meeting formal maupun kasual, siluetnya membuat postur tubuh terlihat jauh lebih tegap dan percaya diri.",
+            "location": "Jakarta Selatan"
+          },
+          {
+            "author": "Valerie P.",
+            "itemPurchased": "Ivory Pleated Trousers",
+            "rating": 5,
+            "content": "Celana pleat paling pas yang pernah saya beli. Pinggangnya fleksibel tapi tetap terstruktur rapi. Pengiriman sangat cepat dengan kemasan kotak linen yang harum.",
+            "location": "Surabaya"
+          },
+          {
+            "author": "Cynthia M.",
+            "itemPurchased": "Structured Calfskin Tote",
+            "rating": 5,
+            "content": "Kulit aslinya tebal dan wanginya khas. Jahitan sudut tas sangat rapi. Customer care WhatsApp juga sangat membantu saat konsultasi detail ukuran.",
+            "location": "Bandung"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Mode_Footer",
+      "props": {
+        "id": "Mode_Footer-1",
+        "brandName": "MODE.",
+        "tagline": "Timeless style crafted for confidence, designed for every you.",
+        "atelierAddress": "Jl. Senopati No. 42, Kebayoran Baru, Jakarta Selatan",
+        "whatsappNumber": "6281234567890",
+        "emailAddress": "concierge@mode-atelier.com",
+        "operatingHours": "Senin – Minggu: 10:00 – 21:00 WIB",
+        "copyrightText": "© 2026 MODE. All rights reserved. Crafted for elegance.",
+        "newsletterHeading": "Join the Atelier Private Society",
+        "newsletterSubtext": "Dapatkan undangan eksklusif private viewing, rilis katalog rahasia, dan diskon drop perdana langsung ke inbox Anda."
+      }
+    },
+    {
+      "type": "Mode_FloatingWhatsApp",
+      "props": {
+        "id": "Mode_FloatingWhatsApp-1",
+        "whatsappNumber": "6281234567890",
+        "badgeLabel": "Tanya Stylist Kami",
+        "prefillText": "Halo MODE., saya ingin konsultasi ukuran & ketersediaan koleksi terbaru.",
+        "enableBadge": true
+      }
+    }
+  ]
+}

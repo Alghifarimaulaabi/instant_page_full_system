@@ -6,6 +6,7 @@ import klinikGigiData from "@/lib/puckeditor/components/klinik-gigi/data.json";
 import vetcareData from "@/lib/puckeditor/components/vetcare/data.json";
 import smilecareData from "@/lib/puckeditor/components/klinik-gigi/smilecare/data.json";
 import lumiereData from "@/lib/puckeditor/components/kuliner/lumiere/data.json";
+import modeData from "@/lib/puckeditor/components/fashion/mode/data.json";
 
 function normalizeAssetUrls<T>(obj: T): T {
   if (!obj) return obj;
@@ -65,6 +66,13 @@ export function buildInitialPuckData(params: {
     baseData = normalizeAssetUrls(JSON.parse(JSON.stringify(smilecareData)));
   } else if (params.layoutId === "lumiere" || (params.businessTypeId === "kuliner" && params.layoutId === "v1")) {
     baseData = normalizeAssetUrls(JSON.parse(JSON.stringify(lumiereData)));
+  } else if (
+    params.layoutId === "mode" ||
+    params.layoutId === "fashion" ||
+    (params.businessTypeId === "fashion" &&
+      (params.layoutId === "v1" || params.layoutId === "fashion-v1" || params.layoutId === "mode"))
+  ) {
+    baseData = normalizeAssetUrls(JSON.parse(JSON.stringify(modeData)));
   } else if (params.businessTypeId === "klinik-gigi" || params.layoutId === "classic" || params.layoutId === "klinik-gigi") {
     baseData = normalizeAssetUrls(JSON.parse(JSON.stringify(klinikGigiData)));
   }
@@ -95,7 +103,8 @@ export function buildInitialPuckData(params: {
           item.type === "HeroSplit" ||
           item.type === "HeroSlider" ||
           item.type === "Vetcare_HeroSection" ||
-          item.type === "Lumiere_Hero"
+          item.type === "Lumiere_Hero" ||
+          item.type === "Mode_Hero"
         ) {
           return {
             ...item,
