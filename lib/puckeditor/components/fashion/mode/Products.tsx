@@ -212,11 +212,15 @@ export const productsComponents: Config["components"] = {
 
                     {/* Meta Card Info */}
                     <div className="p-6 space-y-4 flex flex-col justify-between flex-1">
-                      <div className="space-y-2">
+                      <div className="space-y-2.5">
                         <div className="flex items-center justify-between">
                           <span
-                            className="text-[10px] font-bold uppercase tracking-[0.2em]"
-                            style={{ color: "var(--mode-primary, #B38B6D)" }}
+                            className="text-[9.5px] font-bold uppercase tracking-[0.2em] px-2.5 py-0.5 rounded-full border"
+                            style={{
+                              color: "var(--mode-primary, #B38B6D)",
+                              borderColor: "var(--mode-border-strong, rgba(179,139,109,0.3))",
+                              backgroundColor: "rgba(179,139,109,0.06)",
+                            }}
                           >
                             {item.category}
                           </span>
@@ -234,7 +238,7 @@ export const productsComponents: Config["components"] = {
                         </div>
 
                         <h3
-                          className="mode-serif text-lg sm:text-xl font-normal leading-snug line-clamp-1"
+                          className="mode-serif text-lg sm:text-xl font-medium leading-snug line-clamp-1"
                           style={{
                             fontFamily: "var(--mode-font-serif, 'Playfair Display', serif)",
                             color: "var(--mode-text, #1A1918)",
@@ -247,13 +251,16 @@ export const productsComponents: Config["components"] = {
                       <div className="pt-3.5 border-t flex items-center justify-between gap-3" style={{ borderColor: "var(--mode-border, rgba(26,25,24,0.10))" }}>
                         <div className="flex items-baseline gap-2">
                           <span
-                            className="text-base font-bold tracking-tight"
-                            style={{ color: "var(--mode-text, #1A1918)" }}
+                            className="mode-serif text-base sm:text-lg font-bold tracking-tight"
+                            style={{
+                              fontFamily: "var(--mode-font-serif, 'Playfair Display', serif)",
+                              color: "var(--mode-text, #1A1918)",
+                            }}
                           >
                             {item.price}
                           </span>
                           {item.originalPrice && (
-                            <span className="text-xs line-through text-black/40">
+                            <span className="text-xs line-through text-black/40 font-sans">
                               {item.originalPrice}
                             </span>
                           )}

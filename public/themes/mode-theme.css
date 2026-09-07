@@ -15,7 +15,7 @@
   --mode-surface-soft: #EFECE6;
   --mode-surface-muted: #E6E2D9;
   --mode-text: #1A1918;
-  --mode-text-muted: rgba(26, 25, 24, 0.65);
+  --mode-text-muted: rgba(26, 25, 24, 0.70);
   --mode-text-subtle: rgba(26, 25, 24, 0.45);
   --mode-border: rgba(26, 25, 24, 0.10);
   --mode-border-strong: rgba(26, 25, 24, 0.25);
@@ -44,9 +44,42 @@
   font-family: var(--mode-font-sans);
   color: var(--mode-text);
   background-color: var(--mode-bg);
-  line-height: 1.6;
+  line-height: 1.65;
+  scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.mode-theme *,
+.mode-theme *::before,
+.mode-theme *::after {
+  box-sizing: border-box;
+}
+
+.mode-theme h1,
+.mode-theme h2,
+.mode-theme h3,
+.mode-theme h4,
+.puck-site-render h1,
+.puck-site-render h2,
+.puck-site-render h3,
+.puck-site-render h4,
+.public-page h1,
+.public-page h2,
+.public-page h3,
+.public-page h4 {
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.mode-theme a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.mode-theme img {
+  max-width: 100%;
+  display: block;
 }
 
 /* Typography Utilities */
@@ -165,7 +198,7 @@
 /* Layout Utilities */
 .mode-container {
   width: 100%;
-  max-width: 1280px;
+  max-width: 1240px;
   margin-left: auto;
   margin-right: auto;
   padding-left: 1.5rem;
@@ -176,5 +209,35 @@
   .mode-container {
     padding-left: 2.5rem;
     padding-right: 2.5rem;
+  }
+}
+
+/* Responsive Overrides */
+@media (max-width: 960px) {
+  .mode-about-grid {
+    grid-template-columns: 1fr !important;
+    gap: 2.5rem !important;
+  }
+
+  .mode-products-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  .mode-categories-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .mode-products-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .mode-categories-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .mode-hero-cta {
+    gap: 1.2rem !important;
   }
 }
