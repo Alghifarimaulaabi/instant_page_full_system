@@ -150,6 +150,8 @@ export function InlineText({
   };
 
   const handleClick = (e: React.MouseEvent<HTMLElement>) => {
+    // Prevent default navigation when editing text inside <a> links or buttons
+    e.preventDefault();
     e.stopPropagation();
     if (elementRef.current && document.activeElement !== elementRef.current) {
       elementRef.current.focus();

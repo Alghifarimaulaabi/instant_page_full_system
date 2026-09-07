@@ -480,7 +480,7 @@ export function useIframeInteractions({
   }, [iframeDoc]);
 
   // Intercept all interactive elements (links, buttons, form submissions) inside the editor iframe
-  // to prevent canvas loop recursion, page reloads, and unintended action triggers while editing.
+  // to completely prevent canvas loop recursion, page reloads, and "confirm leave site" prompts while editing.
   useEffect(() => {
     if (!iframeDoc) return;
 
@@ -488,7 +488,21 @@ export function useIframeInteractions({
       const target = e.target as HTMLElement;
       if (!target) return;
 
-      // Allow inline text editing and inline image uploading to work normally
+      // 1. ALWAYS prevent navigation for any click on or inside an anchor tag
+      const anchor = target.closest("a");
+      if (anchor) {
+        e.preventDefault();
+      }
+
+      // 2. ALWAYS prevent button actions
+      const interactiveBtn = target.closest(
+        'button, [role="button"], input[type="submit"], input[type="button"], .btn, .open-booking-modal'
+      );
+      if (interactiveBtn) {
+        e.preventDefault();
+      }
+
+      // 3. Allow inline editing and input focusing to work without navigation
       if (
         target.closest('[contenteditable="true"]') ||
         target.closest(".inline-image-overlay") ||
@@ -496,15 +510,6 @@ export function useIframeInteractions({
         target.tagName === "TEXTAREA"
       ) {
         return;
-      }
-
-      // Prevent ALL link navigations, button triggers, and CTA actions in editor canvas
-      const interactiveEl = target.closest(
-        'a, button, [role="button"], input[type="submit"], input[type="button"], .btn, .open-booking-modal'
-      );
-      if (interactiveEl) {
-        e.preventDefault();
-        // Prevent browser navigation, modal popup, or external link opening inside editor canvas
       }
     };
 
@@ -527,22 +532,42 @@ export function useIframeInteractions({
     iframeDoc.addEventListener("auxclick", handleIframeAuxClick, true);
     iframeDoc.addEventListener("submit", handleIframeSubmit, true);
 
-    // Prevent programmatic window navigation inside editor iframe
-    const iframeWin = iframeDoc.defaultView;
-    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
-      e.preventDefault();
-      e.returnValue = "";
+    // Actively neutralize all <a> tags so browser native link navigation never fires
+    const neutralizeLinks = () => {
+      iframeDoc.querySelectorAll("a").forEach((link) => {
+        if (!link.dataset.puckLinkHandled) {
+          link.dataset.puckLinkHandled = "true";
+          link.setAttribute("draggable", "false");
+          link.onclick = (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+          };
+        }
+      });
     };
+
+    neutralizeLinks();
+    let linkObserver: MutationObserver | null = null;
+    if (iframeDoc.body) {
+      linkObserver = new MutationObserver(() => neutralizeLinks());
+      linkObserver.observe(iframeDoc.body, { childList: true, subtree: true });
+    }
+
+    // Neutralize window.open inside iframe
+    const iframeWin = iframeDoc.defaultView;
     if (iframeWin) {
-      iframeWin.addEventListener("beforeunload", handleBeforeUnload);
+      try {
+        iframeWin.open = () => null;
+      } catch (err) {}
     }
 
     return () => {
       iframeDoc.removeEventListener("click", handleIframeClick, true);
       iframeDoc.removeEventListener("auxclick", handleIframeAuxClick, true);
       iframeDoc.removeEventListener("submit", handleIframeSubmit, true);
-      if (iframeWin) {
-        iframeWin.removeEventListener("beforeunload", handleBeforeUnload);
+      if (linkObserver) {
+        linkObserver.disconnect();
       }
     };
   }, [iframeDoc]);
