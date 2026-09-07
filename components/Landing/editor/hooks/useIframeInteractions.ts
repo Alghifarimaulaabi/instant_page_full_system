@@ -2,6 +2,8 @@
 
 import { useEffect } from "react";
 
+import { getThemeHref, THEME_GOOGLE_FONTS_URL, FONT_AWESOME_CSS_URL } from "@/lib/puckeditor/theme-utils";
+
 interface UseIframeInteractionsParams {
   iframeDoc?: Document;
   layoutId?: string;
@@ -13,21 +15,21 @@ export function useIframeInteractions({
   layoutId,
   themeOverrides,
 }: UseIframeInteractionsParams) {
-  // Preconnect and inject Google fonts & active theme stylesheets & sync parent Tailwind CSS
+  // Preconnect and inject Google fonts & the single active theme stylesheet & sync parent Tailwind CSS
   useEffect(() => {
-    if (!iframeDoc) return;
+    if (!iframeDoc || !iframeDoc.head) return;
     const origin = typeof window !== "undefined" ? window.location.origin : "";
-    const activeLayout = layoutId || "smilecare";
+    const activeThemePath = getThemeHref(layoutId);
 
     const syncHeadStyles = () => {
       if (typeof window === "undefined" || !window.document || !iframeDoc.head) return;
       const parentHead = window.document.head;
       if (!parentHead) return;
 
-      // Copy link rel="stylesheet"
+      // Copy link rel="stylesheet" (excluding extraneous parent theme links)
       parentHead.querySelectorAll('link[rel="stylesheet"]').forEach((link) => {
         const href = link.getAttribute("href");
-        if (href && !iframeDoc.querySelector(`link[href="${href}"]`)) {
+        if (href && !href.includes("/themes/") && !iframeDoc.querySelector(`link[href="${href}"]`)) {
           const clonedLink = iframeDoc.createElement("link");
           clonedLink.rel = "stylesheet";
           clonedLink.href = href;
@@ -38,11 +40,14 @@ export function useIframeInteractions({
       // Copy style tags (compiled Tailwind CSS in dev / production)
       parentHead.querySelectorAll("style").forEach((styleEl, index) => {
         const styleId = styleEl.id || `parent-head-style-${index}`;
-        if (!iframeDoc.getElementById(styleId) && styleEl.textContent) {
-          const clonedStyle = iframeDoc.createElement("style");
+        let clonedStyle = iframeDoc.getElementById(styleId) as HTMLStyleElement | null;
+        if (!clonedStyle) {
+          clonedStyle = iframeDoc.createElement("style");
           clonedStyle.id = styleId;
-          clonedStyle.textContent = styleEl.textContent;
           iframeDoc.head.appendChild(clonedStyle);
+        }
+        if (styleEl.textContent && clonedStyle.textContent !== styleEl.textContent) {
+          clonedStyle.textContent = styleEl.textContent;
         }
       });
     };
@@ -70,15 +75,8 @@ export function useIframeInteractions({
       }
     });
 
-    const cssFiles = [
-      "https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Fredoka:wght@300..700&family=Plus+Jakarta+Sans:wght@300..900&display=swap",
-      "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css",
-      `${origin}/themes/${activeLayout}-theme.css`,
-      `${origin}/themes/smilecare-theme.css`,
-      `${origin}/themes/lumiere-theme.css`,
-      `${origin}/themes/mode-theme.css`,
-    ];
-    cssFiles.forEach((href) => {
+    // 1. Google Fonts and Font Awesome
+    [THEME_GOOGLE_FONTS_URL, FONT_AWESOME_CSS_URL].forEach((href) => {
       if (!iframeDoc.querySelector(`link[href="${href}"]`)) {
         const link = iframeDoc.createElement("link");
         link.rel = "stylesheet";
@@ -86,6 +84,28 @@ export function useIframeInteractions({
         iframeDoc.head.appendChild(link);
       }
     });
+
+    // 2. Remove any other theme stylesheets that do not belong to the active template
+    iframeDoc.querySelectorAll('link[rel="stylesheet"]').forEach((link) => {
+      const href = link.getAttribute("href") || "";
+      if (href.includes("/themes/") && !href.includes(activeThemePath)) {
+        link.remove();
+      }
+    });
+
+    // 3. Inject ONLY the single active theme stylesheet
+    const activeThemeUrl = `${origin}${activeThemePath}`;
+    const themeLinkId = "puck-active-theme-link";
+    let themeLink = iframeDoc.getElementById(themeLinkId) as HTMLLinkElement | null;
+    if (!themeLink) {
+      themeLink = iframeDoc.createElement("link");
+      themeLink.id = themeLinkId;
+      themeLink.rel = "stylesheet";
+      iframeDoc.head.appendChild(themeLink);
+    }
+    if (themeLink.href !== activeThemeUrl) {
+      themeLink.href = activeThemeUrl;
+    }
 
     return () => {
       if (observer) observer.disconnect();
@@ -278,14 +298,14 @@ export function useIframeInteractions({
     }
     style.textContent = `
       /* Global Editor Reset */
-      body {
-        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
-        background-color: var(--lm-bg, var(--sc-bg, #f8fafc)) !important;
-        color: var(--lm-cream, var(--sc-text, #0f172a)) !important;
+      *, *::before, *::after {
+        box-sizing: border-box;
+      }
+      html, body {
         margin: 0;
         padding: 0;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
       }
 
       /* Details / summary marker reset */
@@ -345,123 +365,125 @@ export function useIframeInteractions({
         margin-left: auto !important;
         margin-right: auto !important;
       }
-      .puck-site-render .sc-hero-grid,
-      .public-page .sc-hero-grid {
-        display: grid !important;
-        grid-template-columns: 1.2fr 0.8fr !important;
-        gap: 2.5rem !important;
-        align-items: center !important;
-      }
-      .puck-site-render .sc-bento-grid,
-      .public-page .sc-bento-grid {
-        display: grid !important;
-        grid-template-columns: repeat(3, 1fr) !important;
-        gap: 1.25rem !important;
-      }
-      .puck-site-render .sc-bento-card-large,
-      .public-page .sc-bento-card-large {
-        grid-column: span 2 !important;
-      }
-      .puck-site-render .sc-services-grid,
-      .public-page .sc-services-grid {
-        display: grid !important;
-        grid-template-columns: repeat(3, 1fr) !important;
-        gap: 1.25rem !important;
-      }
-      .puck-site-render .sc-doctors-grid,
-      .public-page .sc-doctors-grid {
-        display: grid !important;
-        grid-template-columns: repeat(3, 1fr) !important;
-        gap: 1.5rem !important;
-      }
-      .puck-site-render .sc-gallery-grid,
-      .public-page .sc-gallery-grid {
-        display: grid !important;
-        grid-template-columns: repeat(4, 1fr) !important;
-        gap: 1rem !important;
-      }
-      .puck-site-render .sc-testi-grid,
-      .public-page .sc-testi-grid {
-        display: grid !important;
-        grid-template-columns: repeat(3, 1fr) !important;
-        gap: 1.25rem !important;
-      }
-      .puck-site-render .sc-footer-grid,
-      .public-page .sc-footer-grid {
-        display: grid !important;
-        grid-template-columns: 1.3fr 1fr 0.9fr 1.1fr !important;
-        gap: 2rem !important;
-      }
-      .puck-site-render .sc-navbar nav,
-      .public-page .sc-navbar nav {
-        display: flex !important;
-      }
-      .puck-site-render .sc-navbar .open-booking-modal,
-      .public-page .sc-navbar .open-booking-modal {
-        display: inline-flex !important;
-      }
-      .puck-site-render .sc-navbar button[aria-label="Toggle mobile menu"],
-      .public-page .sc-navbar button[aria-label="Toggle mobile menu"] {
-        display: none !important;
-      }
+      @media (min-width: 768px) {
+        .puck-site-render .sc-hero-grid,
+        .public-page .sc-hero-grid {
+          display: grid !important;
+          grid-template-columns: 1.2fr 0.8fr !important;
+          gap: 2.5rem !important;
+          align-items: center !important;
+        }
+        .puck-site-render .sc-bento-grid,
+        .public-page .sc-bento-grid {
+          display: grid !important;
+          grid-template-columns: repeat(3, 1fr) !important;
+          gap: 1.25rem !important;
+        }
+        .puck-site-render .sc-bento-card-large,
+        .public-page .sc-bento-card-large {
+          grid-column: span 2 !important;
+        }
+        .puck-site-render .sc-services-grid,
+        .public-page .sc-services-grid {
+          display: grid !important;
+          grid-template-columns: repeat(3, 1fr) !important;
+          gap: 1.25rem !important;
+        }
+        .puck-site-render .sc-doctors-grid,
+        .public-page .sc-doctors-grid {
+          display: grid !important;
+          grid-template-columns: repeat(3, 1fr) !important;
+          gap: 1.5rem !important;
+        }
+        .puck-site-render .sc-gallery-grid,
+        .public-page .sc-gallery-grid {
+          display: grid !important;
+          grid-template-columns: repeat(4, 1fr) !important;
+          gap: 1rem !important;
+        }
+        .puck-site-render .sc-testi-grid,
+        .public-page .sc-testi-grid {
+          display: grid !important;
+          grid-template-columns: repeat(3, 1fr) !important;
+          gap: 1.25rem !important;
+        }
+        .puck-site-render .sc-footer-grid,
+        .public-page .sc-footer-grid {
+          display: grid !important;
+          grid-template-columns: 1.3fr 1fr 0.9fr 1.1fr !important;
+          gap: 2rem !important;
+        }
+        .puck-site-render .sc-navbar nav,
+        .public-page .sc-navbar nav {
+          display: flex !important;
+        }
+        .puck-site-render .sc-navbar .open-booking-modal,
+        .public-page .sc-navbar .open-booking-modal {
+          display: inline-flex !important;
+        }
+        .puck-site-render .sc-navbar button[aria-label="Toggle mobile menu"],
+        .public-page .sc-navbar button[aria-label="Toggle mobile menu"] {
+          display: none !important;
+        }
 
-      /* Lumière Layout Editor Canvas desktop preservation */
-      .puck-site-render .lm-about-grid,
-      .public-page .lm-about-grid {
-        display: grid !important;
-        grid-template-columns: 0.95fr 1.05fr !important;
-        gap: 4.5rem !important;
-        align-items: center !important;
-      }
-      .puck-site-render .lm-about-stats,
-      .public-page .lm-about-stats {
-        display: grid !important;
-        grid-template-columns: repeat(3, 1fr) !important;
-        gap: 1.5rem !important;
-      }
-      .puck-site-render .lm-menu-grid,
-      .public-page .lm-menu-grid {
-        display: grid !important;
-        grid-template-columns: repeat(3, 1fr) !important;
-        gap: 1.6rem !important;
-      }
-      .puck-site-render .lm-gallery-grid,
-      .public-page .lm-gallery-grid {
-        display: grid !important;
-        grid-template-columns: repeat(3, 1fr) !important;
-        gap: 1.2rem !important;
-      }
-      .puck-site-render .lm-testi-grid,
-      .public-page .lm-testi-grid {
-        display: grid !important;
-        grid-template-columns: repeat(3, 1fr) !important;
-        gap: 1.6rem !important;
-      }
-      .puck-site-render .lm-reservation-info-grid,
-      .public-page .lm-reservation-info-grid {
-        display: grid !important;
-        grid-template-columns: repeat(3, 1fr) !important;
-        gap: 1.6rem !important;
-      }
-      .puck-site-render .lm-footer-grid,
-      .public-page .lm-footer-grid {
-        display: grid !important;
-        grid-template-columns: 1.4fr 0.8fr 1fr !important;
-        gap: 3rem !important;
-      }
-      .puck-site-render .lm-nav-links,
-      .public-page .lm-nav-links {
-        display: flex !important;
-        position: static !important;
-        flex-direction: row !important;
-      }
-      .puck-site-render .lm-navbar .open-booking-modal,
-      .public-page .lm-navbar .open-booking-modal {
-        display: inline-flex !important;
-      }
-      .puck-site-render .lm-navbar button[aria-label="Toggle mobile menu"],
-      .public-page .lm-navbar button[aria-label="Toggle mobile menu"] {
-        display: none !important;
+        /* Lumière Layout Editor Canvas desktop preservation */
+        .puck-site-render .lm-about-grid,
+        .public-page .lm-about-grid {
+          display: grid !important;
+          grid-template-columns: 0.95fr 1.05fr !important;
+          gap: 4.5rem !important;
+          align-items: center !important;
+        }
+        .puck-site-render .lm-about-stats,
+        .public-page .lm-about-stats {
+          display: grid !important;
+          grid-template-columns: repeat(3, 1fr) !important;
+          gap: 1.5rem !important;
+        }
+        .puck-site-render .lm-menu-grid,
+        .public-page .lm-menu-grid {
+          display: grid !important;
+          grid-template-columns: repeat(3, 1fr) !important;
+          gap: 1.6rem !important;
+        }
+        .puck-site-render .lm-gallery-grid,
+        .public-page .lm-gallery-grid {
+          display: grid !important;
+          grid-template-columns: repeat(3, 1fr) !important;
+          gap: 1.2rem !important;
+        }
+        .puck-site-render .lm-testi-grid,
+        .public-page .lm-testi-grid {
+          display: grid !important;
+          grid-template-columns: repeat(3, 1fr) !important;
+          gap: 1.6rem !important;
+        }
+        .puck-site-render .lm-reservation-info-grid,
+        .public-page .lm-reservation-info-grid {
+          display: grid !important;
+          grid-template-columns: repeat(3, 1fr) !important;
+          gap: 1.6rem !important;
+        }
+        .puck-site-render .lm-footer-grid,
+        .public-page .lm-footer-grid {
+          display: grid !important;
+          grid-template-columns: 1.4fr 0.8fr 1fr !important;
+          gap: 3rem !important;
+        }
+        .puck-site-render .lm-nav-links,
+        .public-page .lm-nav-links {
+          display: flex !important;
+          position: static !important;
+          flex-direction: row !important;
+        }
+        .puck-site-render .lm-navbar .open-booking-modal,
+        .public-page .lm-navbar .open-booking-modal {
+          display: inline-flex !important;
+        }
+        .puck-site-render .lm-navbar button[aria-label="Toggle mobile menu"],
+        .public-page .lm-navbar button[aria-label="Toggle mobile menu"] {
+          display: none !important;
+        }
       }
 
       /* In editor canvas: set default cursor on interactive buttons & links while keeping inline editing */

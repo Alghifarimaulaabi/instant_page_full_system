@@ -7,6 +7,7 @@ import PuckRenderClient from "@/components/public/PuckRenderClient";
 import SiteSuspendedTakedown from "@/components/public/SiteSuspendedTakedown";
 import GlobalLeadModal from "@/components/public/GlobalLeadModal";
 import SiteAnalyticsTracker from "@/components/public/SiteAnalyticsTracker";
+import { getThemeHref, THEME_GOOGLE_FONTS_URL, FONT_AWESOME_CSS_URL } from "@/lib/puckeditor/theme-utils";
 
 interface PublicPageProps {
   params: Promise<{ slug: string }>;
@@ -182,11 +183,12 @@ export default async function PublicSlugPage({ params }: PublicPageProps) {
   const publishedData = site.publishedData as unknown as Data;
 
   const layoutId = site.layoutId || "petcare";
-
-  const themeCssHref = `/themes/${layoutId}-theme.css`;
+  const themeCssHref = getThemeHref(layoutId);
 
   return (
     <>
+      <link rel="stylesheet" href={THEME_GOOGLE_FONTS_URL} precedence="high" />
+      <link rel="stylesheet" href={FONT_AWESOME_CSS_URL} precedence="high" />
       <link rel="stylesheet" href={themeCssHref} precedence="high" />
       <PuckRenderClient data={publishedData} layoutId={layoutId} themeOverrides={site.themeOverrides} />
       <GlobalLeadModal siteId={site.id} />

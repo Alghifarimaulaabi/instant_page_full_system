@@ -2,6 +2,7 @@
 
 import React from "react";
 import { useIframeInteractions } from "./hooks/useIframeInteractions";
+import { getThemeWrapperClasses } from "@/lib/puckeditor/theme-utils";
 
 interface PuckIframeWrapperProps {
   children: React.ReactNode;
@@ -27,7 +28,7 @@ export function PuckIframeWrapper({
     themeOverrides,
   });
 
-  const activeThemeClass = layoutId ? `${layoutId}-theme` : "smilecare-theme";
+  const activeThemeClass = getThemeWrapperClasses(layoutId);
 
   return (
     <div

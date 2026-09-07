@@ -23,28 +23,6 @@ export function useEditorTheme() {
     };
   }, []);
 
-  // Inject template CSS stylesheets dynamically
-  useEffect(() => {
-    const cssFiles = [
-      "/themes/classic-theme.css",
-      "/themes/petcare-theme.css",
-      "/themes/vetcare-theme.css",
-      "/themes/smilecare-theme.css",
-      "/themes/lumiere-theme.css",
-      "/themes/mode-theme.css",
-    ];
-    const addedLinks: HTMLLinkElement[] = [];
-    cssFiles.forEach((href) => {
-      if (!document.querySelector(`link[href="${href}"]`)) {
-        const link = document.createElement("link");
-        link.rel = "stylesheet";
-        link.href = href;
-        document.head.appendChild(link);
-        addedLinks.push(link);
-      }
-    });
-    return () => {
-      addedLinks.forEach((link) => link.remove());
-    };
-  }, []);
+  // Only manage light/dark theme attribute on the editor shell.
+  // Template stylesheets are strictly isolated inside the Puck iframe canvas.
 }

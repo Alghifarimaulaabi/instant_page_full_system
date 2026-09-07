@@ -5,8 +5,8 @@
 
 :root,
 .smilecare-theme,
-.puck-site-render,
-.public-page {
+.puck-site-render.smilecare-theme,
+.public-page.smilecare-theme {
   --sc-primary: #00685f;
   --sc-primary-hover: #00524b;
   --sc-primary-active: #003d37;
@@ -44,8 +44,8 @@
 
 /* Base Reset & Typography */
 .smilecare-theme,
-.puck-site-render,
-.public-page {
+.puck-site-render.smilecare-theme,
+.public-page.smilecare-theme {
   font-family: var(--sc-font);
   background-color: var(--sc-bg);
   color: var(--sc-text);
@@ -63,13 +63,13 @@
 
 /* Details / Summary Reset for FAQ */
 .smilecare-theme details > summary,
-.puck-site-render details > summary,
-.public-page details > summary {
+.puck-site-render.smilecare-theme details > summary,
+.public-page.smilecare-theme details > summary {
   list-style: none;
 }
 .smilecare-theme details > summary::-webkit-details-marker,
-.puck-site-render details > summary::-webkit-details-marker,
-.public-page details > summary::-webkit-details-marker {
+.puck-site-render.smilecare-theme details > summary::-webkit-details-marker,
+.public-page.smilecare-theme details > summary::-webkit-details-marker {
   display: none;
 }
 

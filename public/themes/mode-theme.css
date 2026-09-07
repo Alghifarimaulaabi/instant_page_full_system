@@ -7,8 +7,9 @@
 
 :root,
 .mode-theme,
-.puck-site-render,
-.public-page {
+.fashion-theme,
+.puck-site-render.mode-theme,
+.public-page.mode-theme {
   /* Core Palette */
   --mode-bg: #F6F4F0;
   --mode-surface: #FFFFFF;
@@ -39,8 +40,9 @@
 
 /* Base Scoped Styles */
 .mode-theme,
-.puck-site-render,
-.public-page {
+.fashion-theme,
+.puck-site-render.mode-theme,
+.public-page.mode-theme {
   font-family: var(--mode-font-sans);
   color: var(--mode-text);
   background-color: var(--mode-bg);
@@ -60,14 +62,18 @@
 .mode-theme h2,
 .mode-theme h3,
 .mode-theme h4,
-.puck-site-render h1,
-.puck-site-render h2,
-.puck-site-render h3,
-.puck-site-render h4,
-.public-page h1,
-.public-page h2,
-.public-page h3,
-.public-page h4 {
+.fashion-theme h1,
+.fashion-theme h2,
+.fashion-theme h3,
+.fashion-theme h4,
+.puck-site-render.mode-theme h1,
+.puck-site-render.mode-theme h2,
+.puck-site-render.mode-theme h3,
+.puck-site-render.mode-theme h4,
+.public-page.mode-theme h1,
+.public-page.mode-theme h2,
+.public-page.mode-theme h3,
+.public-page.mode-theme h4 {
   overflow-wrap: break-word;
   word-break: break-word;
 }

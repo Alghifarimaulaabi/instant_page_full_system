@@ -7,8 +7,8 @@
 
 :root,
 .lumiere-theme,
-.puck-site-render,
-.public-page {
+.puck-site-render.lumiere-theme,
+.public-page.lumiere-theme {
   /* Palette */
   --lm-bg: #0B1424;
   --lm-surface: #101B2D;
@@ -56,8 +56,8 @@
    Base & Typography (scoped to avoid leaking into Puck Editor UI)
    -------------------------------------------------------------------------- */
 .lumiere-theme,
-.puck-site-render,
-.public-page {
+.puck-site-render.lumiere-theme,
+.public-page.lumiere-theme {
   font-family: var(--lm-font-sans);
   background-color: var(--lm-bg);
   color: var(--lm-cream);
@@ -77,14 +77,14 @@
 .lumiere-theme h2,
 .lumiere-theme h3,
 .lumiere-theme h4,
-.puck-site-render h1,
-.puck-site-render h2,
-.puck-site-render h3,
-.puck-site-render h4,
-.public-page h1,
-.public-page h2,
-.public-page h3,
-.public-page h4 {
+.puck-site-render.lumiere-theme h1,
+.puck-site-render.lumiere-theme h2,
+.puck-site-render.lumiere-theme h3,
+.puck-site-render.lumiere-theme h4,
+.public-page.lumiere-theme h1,
+.public-page.lumiere-theme h2,
+.public-page.lumiere-theme h3,
+.public-page.lumiere-theme h4 {
   overflow-wrap: break-word;
   word-break: break-word;
 }

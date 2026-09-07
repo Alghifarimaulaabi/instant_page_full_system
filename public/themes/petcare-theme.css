@@ -5,7 +5,11 @@
 /* --------------------------------------------------------------------------
    1. Design System & Custom Properties
    -------------------------------------------------------------------------- */
-:root {
+:root,
+.petcare-theme,
+.anabul-theme,
+.puck-site-render.petcare-theme,
+.public-page.petcare-theme {
     /* Color Palette */
     --color-bg: #FAF8F5;              /* Off-white background */
     --color-sage: #8BA88E;            /* Main Theme Green */
@@ -28,25 +32,26 @@
 /* --------------------------------------------------------------------------
    2. Base Reset & Typography
    -------------------------------------------------------------------------- */
-.puck-site-render *,
-.puck-site-render *::before,
-.puck-site-render *::after,
-.public-page *,
-.public-page *::before,
-.public-page *::after,
-[class*="Puck-preview"] *,
-[class*="Puck-preview"] *::before,
-[class*="Puck-preview"] *::after,
-.hero *, .about-section *, .services-section *, .why-section *, .testimonials-section *, .faq-section *, .cta-section *, .footer-section * {
+.petcare-theme *,
+.petcare-theme *::before,
+.petcare-theme *::after,
+.anabul-theme *,
+.anabul-theme *::before,
+.anabul-theme *::after,
+.puck-site-render.petcare-theme *,
+.puck-site-render.petcare-theme *::before,
+.puck-site-render.petcare-theme *::after,
+.public-page.petcare-theme *,
+.public-page.petcare-theme *::before,
+.public-page.petcare-theme *::after {
     box-sizing: border-box;
-    margin: 0;
-    padding: 0;
 }
 
 /* Scoped Base Reset to avoid leaking into Puck Editor UI */
-.puck-site-render,
-.public-page,
-[class*="Puck-preview"] {
+.petcare-theme,
+.anabul-theme,
+.puck-site-render.petcare-theme,
+.public-page.petcare-theme {
     scroll-behavior: smooth;
     font-size: 16px;
     background-color: var(--color-bg);

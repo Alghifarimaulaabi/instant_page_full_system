@@ -12,6 +12,7 @@ import { ColorPickerField } from "./ColorPickerField";
 import { ImageUploadField } from "./ImageUploadField";
 import { PuckIframeWrapper } from "./PuckIframeWrapper";
 import { MobilePuckInitializer } from "./MobilePuckInitializer";
+import { PUCK_VIEWPORTS } from "@/lib/puckeditor/theme-utils";
 
 import { useEditorTheme } from "./hooks/useEditorTheme";
 import { useEditorSave } from "./hooks/useEditorSave";
@@ -198,6 +199,17 @@ export default function PuckEditorClient({
             config={puckConfig}
             data={data}
             onChange={handlePuckChange}
+            viewports={PUCK_VIEWPORTS}
+            ui={{
+              viewports: {
+                current: {
+                  width: 1280,
+                  height: "auto",
+                },
+                controlsVisible: true,
+                options: PUCK_VIEWPORTS,
+              },
+            }}
             overrides={{
               header: () => <MobilePuckInitializer />,
               iframe: ({ children, document }) => (

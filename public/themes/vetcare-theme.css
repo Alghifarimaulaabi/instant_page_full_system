@@ -3,7 +3,10 @@
    Theme: Warm Earth Tone (Warm Orange & Deep Espresso)
    ========================================================================== */
 
-:root {
+:root,
+.vetcare-theme,
+.puck-site-render.vetcare-theme,
+.public-page.vetcare-theme {
     /* Color Palette */
     --primary-orange: #E5983B;
     --primary-orange-dark: #D48B38;
@@ -35,15 +38,17 @@
 }
 
 /* Reset & Base */
-.puck-canvas *, .puck-canvas *::before, .puck-canvas *::after,
 .vetcare-theme *, .vetcare-theme *::before, .vetcare-theme *::after,
+.puck-site-render.vetcare-theme *, .puck-site-render.vetcare-theme *::before, .puck-site-render.vetcare-theme *::after,
+.public-page.vetcare-theme *, .public-page.vetcare-theme *::before, .public-page.vetcare-theme *::after,
 .rendered-site *, .rendered-site *::before, .rendered-site *::after {
     box-sizing: border-box;
-    margin: 0;
-    padding: 0;
 }
 
-.puck-canvas, .vetcare-theme, .rendered-site {
+.vetcare-theme,
+.puck-site-render.vetcare-theme,
+.public-page.vetcare-theme,
+.rendered-site {
     scroll-behavior: smooth;
     font-family: var(--font-main);
     color: var(--text-dark);

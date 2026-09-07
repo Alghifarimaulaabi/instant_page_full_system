@@ -6,6 +6,7 @@ import { Render } from "@puckeditor/core";
 import type { Data } from "@puckeditor/core";
 import { getConfig } from "@/lib/puckeditor/config";
 import "@puckeditor/core/dist/index.css";
+import { getThemeHref, getThemeWrapperClasses, THEME_GOOGLE_FONTS_URL, FONT_AWESOME_CSS_URL } from "@/lib/puckeditor/theme-utils";
 interface PuckRenderClientProps {
   data: Data;
   layoutId?: string;
@@ -66,19 +67,9 @@ export default function PuckRenderClient({ data, layoutId, themeOverrides }: Puc
 
   return (
     <>
-      <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-      />
-      {layoutId === "smilecare" && (
-        <link rel="stylesheet" href="/themes/smilecare-theme.css" />
-      )}
-      {layoutId === "lumiere" && (
-        <link rel="stylesheet" href="/themes/lumiere-theme.css" />
-      )}
-      {(layoutId === "mode" || layoutId === "fashion") && (
-        <link rel="stylesheet" href="/themes/mode-theme.css" />
-      )}
+      <link rel="stylesheet" href={THEME_GOOGLE_FONTS_URL} />
+      <link rel="stylesheet" href={FONT_AWESOME_CSS_URL} />
+      <link rel="stylesheet" href={getThemeHref(layoutId)} />
       <style>{`
         /* Protect theme styles from globals.css overrides on published pages — only for VetCare */
         .public-page.vetcare-theme .navbar {
@@ -272,7 +263,7 @@ export default function PuckRenderClient({ data, layoutId, themeOverrides }: Puc
           }
         ` : ""}
       `}</style>
-      <div className={`puck-site-render public-page min-h-screen bg-white ${layoutId}-theme`}>
+      <div className={`puck-site-render public-page min-h-screen bg-white ${getThemeWrapperClasses(layoutId)}`}>
         <Render config={config} data={hydratedData} />
       </div>
     </>

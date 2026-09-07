@@ -5,7 +5,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,700&family=Dancing+Script:wght@700&display=swap');
 
 
-:root {
+:root,
+.classic-theme,
+.puck-site-render.classic-theme,
+.public-page.classic-theme {
   --bg-cream: #FAF7F2;
   --bg-cream-darker: #F3ECE1;
   --bg-card: #FFFFFF;
@@ -31,10 +34,11 @@
 
 /* Base reset & typography */
 .puck-canvas *, .puck-canvas *::before, .puck-canvas *::after,
+.classic-theme *, .classic-theme *::before, .classic-theme *::after,
+.puck-site-render.classic-theme *, .puck-site-render.classic-theme *::before, .puck-site-render.classic-theme *::after,
+.public-page.classic-theme *, .public-page.classic-theme *::before, .public-page.classic-theme *::after,
 .rendered-site *, .rendered-site *::before, .rendered-site *::after {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
 html {
@@ -42,12 +46,14 @@ html {
   font-size: 16px;
 }
 
-body {
+body,
+.classic-theme,
+.puck-site-render.classic-theme,
+.public-page.classic-theme {
   font-family: var(--font-family);
   background-color: var(--bg-cream);
   color: var(--text-dark);
   line-height: 1.6;
-  overflow-x: hidden;
 }
 
 a {
