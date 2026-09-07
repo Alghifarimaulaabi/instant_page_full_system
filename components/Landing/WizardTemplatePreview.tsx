@@ -169,31 +169,53 @@ export default function WizardTemplatePreview({
 
         {/* Nav Links (Simulation) */}
         <div
-          className="hidden md:flex items-center gap-4 text-[10px] font-bold"
-          style={{ color: isKulinerLumiere ? kulinerTextMuted : isFashionMode ? (isDarkBg ? "#E6E2D9" : "#475569") : "#475569" }}
+          className="hidden md:flex items-center gap-5 text-[10px] font-bold tracking-[0.14em] uppercase"
+          style={{ color: isKulinerLumiere ? kulinerTextMuted : isFashionMode ? (isDarkBg ? "#E6E2D9" : "rgba(26,25,24,0.7)") : "#475569" }}
         >
-          <span className="hover:text-black cursor-pointer">Home</span>
-          <span className="hover:text-black cursor-pointer">
-            {isFashionMode ? "Collection" : isKulinerLumiere ? "Menu" : isKlinikGigi ? "Layanan Gigi" : "Services"}
-          </span>
-          <span className="hover:text-black cursor-pointer">
-            {isFashionMode ? "Shop" : isKulinerLumiere ? "About" : isKlinikGigi ? "Dokter Spesialis" : "Doctors"}
-          </span>
-          <span className="hover:text-black cursor-pointer">
-            {isFashionMode ? "Lookbook" : isKulinerLumiere ? "Gallery" : "Reviews"}
-          </span>
-          <span className="hover:text-black cursor-pointer">
-            {isFashionMode ? "About" : isKulinerLumiere ? "Reservation" : "Kontak"}
-          </span>
+          {isFashionMode ? (
+            <>
+              <span className="relative text-[#1A1918] cursor-pointer pb-1 border-b-[1.5px] border-[#1A1918]">HOME</span>
+              <span className="hover:text-black cursor-pointer">COLLECTION</span>
+              <span className="hover:text-black cursor-pointer">SHOP</span>
+              <span className="hover:text-black cursor-pointer">ABOUT</span>
+              <span className="hover:text-black cursor-pointer">JOURNAL</span>
+            </>
+          ) : (
+            <>
+              <span className="hover:text-black cursor-pointer">Home</span>
+              <span className="hover:text-black cursor-pointer">
+                {isKulinerLumiere ? "Menu" : isKlinikGigi ? "Layanan Gigi" : "Services"}
+              </span>
+              <span className="hover:text-black cursor-pointer">
+                {isKulinerLumiere ? "About" : isKlinikGigi ? "Dokter Spesialis" : "Doctors"}
+              </span>
+              <span className="hover:text-black cursor-pointer">
+                {isKulinerLumiere ? "Gallery" : "Reviews"}
+              </span>
+              <span className="hover:text-black cursor-pointer">
+                {isKulinerLumiere ? "Reservation" : "Kontak"}
+              </span>
+            </>
+          )}
         </div>
 
         {/* Action Button */}
         {isFashionMode ? (
-          <div className="flex items-center gap-2.5 text-[#1A1918]">
-            <span className="text-[11px] hover:opacity-70 cursor-pointer">🔍</span>
-            <span className="text-[11px] hover:opacity-70 cursor-pointer">👤</span>
-            <div className="relative cursor-pointer">
-              <span className="text-[11px]">🛍️</span>
+          <div className="flex items-center gap-3 text-[#1A1918]">
+            <svg className="w-3.5 h-3.5 stroke-[1.8] cursor-pointer hover:opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <svg className="w-3.5 h-3.5 stroke-[1.8] cursor-pointer hover:opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            <div className="relative cursor-pointer hover:opacity-70">
+              <svg className="w-3.5 h-3.5 stroke-[1.8]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+                <path d="M3 6h18" />
+                <path d="M16 10a4 4 0 0 1-8 0" />
+              </svg>
               <span className="absolute -top-1 -right-1.5 w-3.5 h-3.5 rounded-full bg-[#1A1918] text-white text-[7px] font-bold flex items-center justify-center">
                 2
               </span>
@@ -251,45 +273,60 @@ export default function WizardTemplatePreview({
                 : "order-1"
             }`}
           >
-            {/* Badge pill */}
+            {/* Badge pill / Eyebrow */}
             <div
-              className={`flex items-center gap-1.5 ${
+              className={`flex items-center gap-2 ${
                 layoutAlignment === "center" ? "justify-center" : ""
               }`}
             >
-              <span
-                className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-extrabold px-3 py-1 rounded-full"
-                style={
-                  isKulinerLumiere
-                    ? {
-                        backgroundColor: secondaryTint,
-                        color: secondaryColor,
-                        border: `1px solid ${secondaryBorder}`,
-                        letterSpacing: "0.18em",
-                        textTransform: "uppercase",
-                      }
-                    : {
-                        backgroundColor: secondaryTint,
-                        color: secondaryColor,
-                        border: `1px solid ${secondaryBorder}`,
-                      }
-                }
-              >
-                <Sparkles className="w-3 h-3" />
-                {isFashionMode && "★ NEW COLLECTION — TIMELESS STYLE"}
-                {isKulinerLumiere && "★ Good Food, Good Mood"}
-                {isSmilecareV2 && "★ Premium Dental Care & Aesthetics"}
-                {isKlinikGigiV1 && "★ Klinik Gigi Terpercaya & Higienis"}
-                {isVetcareV2 && "★ [ About Us ] Premium Pet Health & Surgery"}
-                {isAnabulV3 && "★ Unit Gawat Darurat & Rawat Inap 24 Jam"}
-                {isPetcareV1 && "★ Succesfully treating your friends since 2001"}
-              </span>
+              {isFashionMode ? (
+                <div className="flex items-center gap-2.5">
+                  <span
+                    className="text-[9px] sm:text-[10px] font-bold tracking-[0.22em] uppercase text-[#1A1918]"
+                  >
+                    NEW COLLECTION
+                  </span>
+                  <span className="w-8 h-[1px] bg-black/30" />
+                </div>
+              ) : (
+                <span
+                  className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-extrabold px-3 py-1 rounded-full"
+                  style={
+                    isKulinerLumiere
+                      ? {
+                          backgroundColor: secondaryTint,
+                          color: secondaryColor,
+                          border: `1px solid ${secondaryBorder}`,
+                          letterSpacing: "0.18em",
+                          textTransform: "uppercase",
+                        }
+                      : {
+                          backgroundColor: secondaryTint,
+                          color: secondaryColor,
+                          border: `1px solid ${secondaryBorder}`,
+                        }
+                  }
+                >
+                  <Sparkles className="w-3 h-3" />
+                  {isKulinerLumiere && "★ Good Food, Good Mood"}
+                  {isSmilecareV2 && "★ Premium Dental Care & Aesthetics"}
+                  {isKlinikGigiV1 && "★ Klinik Gigi Terpercaya & Higienis"}
+                  {isVetcareV2 && "★ [ About Us ] Premium Pet Health & Surgery"}
+                  {isAnabulV3 && "★ Unit Gawat Darurat & Rawat Inap 24 Jam"}
+                  {isPetcareV1 && "★ Succesfully treating your friends since 2001"}
+                </span>
+              )}
             </div>
 
             {/* Main Headline */}
             <h3
-              className="text-lg sm:text-2xl md:text-3xl font-black leading-tight"
-              style={{ color: isKulinerLumiere ? kulinerText : isFashionMode ? (isDarkBg ? "#F6F4F0" : "#1A1918") : "#0f172a" }}
+              className="text-lg sm:text-2xl md:text-3xl leading-tight"
+              style={{
+                color: isKulinerLumiere ? kulinerText : isFashionMode ? (isDarkBg ? "#F6F4F0" : "#1A1918") : "#0f172a",
+                fontFamily: isFashionMode ? "'Playfair Display', Georgia, serif" : undefined,
+                fontWeight: isFashionMode ? 400 : 900,
+                letterSpacing: isFashionMode ? "-0.01em" : undefined,
+              }}
             >
               {isFashionMode && (
                 <>
@@ -357,7 +394,7 @@ export default function WizardTemplatePreview({
               className={`text-[11px] sm:text-xs leading-relaxed max-w-md ${
                 layoutAlignment === "center" ? "mx-auto text-center" : ""
               }`}
-              style={{ color: isKulinerLumiere ? kulinerTextMuted : isFashionMode ? (isDarkBg ? "#E6E2D9" : "#475569") : "#475569" }}
+              style={{ color: isKulinerLumiere ? kulinerTextMuted : isFashionMode ? (isDarkBg ? "#E6E2D9" : "rgba(26,25,24,0.60)") : "#475569" }}
             >
               {isFashionMode &&
                 "Timeless style crafted for confidence, designed for every you."}
@@ -430,7 +467,7 @@ export default function WizardTemplatePreview({
                   </button>
                 </>
               )}
-              {!isKulinerLumiere && (
+              {!isKulinerLumiere && !isFashionMode && (
                 <>
                   <button
                     type="button"
@@ -465,6 +502,28 @@ export default function WizardTemplatePreview({
                 </>
               )}
             </div>
+
+            {/* Fashion Mode: Editorial Social Icons & Scroll Meta */}
+            {isFashionMode && (
+              <div
+                className={`pt-2 flex items-center gap-3 text-[9px] tracking-[0.18em] uppercase ${
+                  layoutAlignment === "center" ? "justify-center" : ""
+                }`}
+                style={{ color: "rgba(26,25,24,0.65)" }}
+              >
+                <div className="flex items-center gap-2 font-bold">
+                  <span className="hover:text-black cursor-pointer">IG</span>
+                  <span>·</span>
+                  <span className="hover:text-black cursor-pointer">PIN</span>
+                  <span>·</span>
+                  <span className="hover:text-black cursor-pointer">TT</span>
+                </div>
+                <span className="w-[1px] h-3 bg-black/25" />
+                <span className="font-bold flex items-center gap-1 cursor-pointer hover:text-black">
+                  SCROLL TO DISCOVER ↓
+                </span>
+              </div>
+            )}
 
             {/* Extra Tag Pills for Vetcare */}
             {isVetcareV2 && (
@@ -634,10 +693,10 @@ export default function WizardTemplatePreview({
                 ].map((item, idx) => (
                   <div
                     key={idx}
-                    className="p-2 rounded-xl border border-black/10 overflow-hidden space-y-1.5"
-                    style={{ backgroundColor: isDarkBg ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.7)" }}
+                    className="p-2 rounded-none border border-black/10 overflow-hidden space-y-1.5"
+                    style={{ backgroundColor: isDarkBg ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.8)" }}
                   >
-                    <div className="w-full aspect-4/5 rounded-lg overflow-hidden bg-slate-200">
+                    <div className="w-full aspect-4/5 overflow-hidden bg-stone-100">
                       <img src={item.img} alt={item.name} className="w-full h-full object-cover" />
                     </div>
                     <div className="text-[9px] font-bold truncate" style={{ color: isDarkBg ? "#F6F4F0" : "#1A1918" }}>
