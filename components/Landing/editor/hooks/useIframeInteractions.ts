@@ -151,6 +151,13 @@ export function useIframeInteractions({
         .sc-cta-box {
           background-color: ${primary} !important;
         }
+        .sc-cta-box h2, .sc-cta-box p, .sc-cta-box span:not(.sc-cta-btn-white *) {
+          color: #ffffff !important;
+        }
+        .sc-cta-btn-white, .sc-cta-btn-white *, .sc-cta-btn-white span {
+          background-color: #ffffff !important;
+          color: ${primary} !important;
+        }
       `;
     }
     if (secondary) {
@@ -239,10 +246,20 @@ export function useIframeInteractions({
           --mode-border: color-mix(in srgb, ${textColor} 12%, transparent) !important;
           --mode-border-strong: color-mix(in srgb, ${textColor} 28%, transparent) !important;
         }
-        .puck-site-render h1, .puck-site-render h2, .puck-site-render h3, .puck-site-render h4,
-        .public-page h1, .public-page h2, .public-page h3, .public-page h4,
-        .section-title, .sc-section-title, .lm-section-title, .lm-hero-title, .section-heading, .hero-title-pet, .hero-title-health {
+        :where(.puck-site-render, .public-page) :where(h1, h2, h3, h4):not(footer *, .sc-footer *, .lm-footer *, .mode-footer *, .sc-cta-box *, .cta-box *, .bg-primary *, .bg-slate-900 *, [class*="bg-black"] *, [class*="bg-slate-900"] *, [class*="from-black"] *) {
           color: ${textColor} !important;
+        }
+        .sc-section-title, .lm-section-title, .lm-hero-title, .section-heading, .hero-title-pet, .hero-title-health {
+          color: ${textColor} !important;
+        }
+        .sc-footer h4, .sc-footer strong, .sc-footer .font-bold.text-white, .sc-footer span.text-white {
+          color: #f8fafc !important;
+        }
+        .sc-footer p, .sc-footer li, .sc-footer a {
+          color: #94a3b8 !important;
+        }
+        .sc-footer a:hover {
+          color: #ffffff !important;
         }
       `;
     }

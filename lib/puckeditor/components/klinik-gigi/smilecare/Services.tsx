@@ -151,7 +151,7 @@ export const servicesComponents: Config["components"] = {
           className="py-14 md:py-20"
           style={{
             fontFamily: "'Plus Jakarta Sans', sans-serif",
-            backgroundColor: "#ffffff",
+            backgroundColor: "var(--sc-card-bg, #ffffff)",
             borderBottom: "1px solid var(--sc-border, #e2e8f0)",
           }}
         >

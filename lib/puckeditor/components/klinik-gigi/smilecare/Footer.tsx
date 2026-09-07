@@ -122,18 +122,21 @@ export const footerComponents: Config["components"] = {
 
               {/* Column 2: Clinic Location & Hours */}
               <div className="space-y-3">
-                <h4 className="font-bold text-xs text-white uppercase tracking-wider">
+                <h4
+                  className="font-bold text-xs uppercase tracking-wider"
+                  style={{ color: "#ffffff", fontWeight: 700, margin: "0 0 0.5rem 0" }}
+                >
                   Lokasi & Jam Praktik
                 </h4>
-                <div className="space-y-2 text-slate-300 text-[11px]">
+                <div className="space-y-2 text-slate-300 text-[11px]" style={{ color: "#cbd5e1" }}>
                   <div className="flex items-start gap-2">
                     <MapPin className="w-3.5 h-3.5 shrink-0 mt-0.5" style={{ color: "var(--sc-primary, #00685f)" }} />
-                    <InlineText id={componentId} propName="address" value={address} tag="span" />
+                    <InlineText id={componentId} propName="address" value={address} tag="span" style={{ color: "#cbd5e1" }} />
                   </div>
                   <div className="flex items-start gap-2">
                     <Clock className="w-3.5 h-3.5 shrink-0 mt-0.5" style={{ color: "var(--sc-primary, #00685f)" }} />
-                    <div className="whitespace-pre-line leading-relaxed text-slate-400">
-                      <InlineText id={componentId} propName="operatingHours" value={operatingHours} tag="span" multiline />
+                    <div className="whitespace-pre-line leading-relaxed text-slate-400" style={{ color: "#94a3b8" }}>
+                      <InlineText id={componentId} propName="operatingHours" value={operatingHours} tag="span" multiline style={{ color: "#94a3b8" }} />
                     </div>
                   </div>
                 </div>
@@ -141,13 +144,16 @@ export const footerComponents: Config["components"] = {
 
               {/* Column 3: Quick Navigation */}
               <div className="space-y-3">
-                <h4 className="font-bold text-xs text-white uppercase tracking-wider">
+                <h4
+                  className="font-bold text-xs uppercase tracking-wider"
+                  style={{ color: "#ffffff", fontWeight: 700, margin: "0 0 0.5rem 0" }}
+                >
                   Navigasi Cepat
                 </h4>
                 <ul className="space-y-1.5 text-[11px] list-none p-0 m-0">
                   {quickLinks.map((link: FooterLink, idx: number) => (
                     <li key={idx}>
-                      <a href={link.href} className="text-slate-400 hover:text-white transition-colors" style={{ textDecoration: "none" }}>
+                      <a href={link.href} className="text-slate-400 hover:text-white transition-colors" style={{ textDecoration: "none", color: "#94a3b8" }}>
                         {link.label}
                       </a>
                     </li>
@@ -157,7 +163,10 @@ export const footerComponents: Config["components"] = {
 
               {/* Column 4: Customer Care & Payment */}
               <div className="space-y-3">
-                <h4 className="font-bold text-xs text-white uppercase tracking-wider">
+                <h4
+                  className="font-bold text-xs uppercase tracking-wider"
+                  style={{ color: "#ffffff", fontWeight: 700, margin: "0 0 0.5rem 0" }}
+                >
                   Hubungi Layanan Pasien
                 </h4>
                 <div className="space-y-2 text-[11px]">
@@ -166,21 +175,21 @@ export const footerComponents: Config["components"] = {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#25D366]/20 text-[#25D366] font-semibold hover:bg-[#25D366]/30 transition"
-                    style={{ textDecoration: "none" }}
+                    style={{ textDecoration: "none", color: "#25D366" }}
                   >
-                    <MessageSquare className="w-3.5 h-3.5" />
-                    <InlineText id={componentId} propName="whatsappText" value={whatsappText} tag="span" />
+                    <MessageSquare className="w-3.5 h-3.5" style={{ color: "#25D366" }} />
+                    <InlineText id={componentId} propName="whatsappText" value={whatsappText} tag="span" style={{ color: "#25D366" }} />
                   </a>
                   {phoneText && (
-                    <div className="flex items-center gap-2 text-slate-400">
+                    <div className="flex items-center gap-2 text-slate-400" style={{ color: "#94a3b8" }}>
                       <Phone className="w-3.5 h-3.5 text-slate-500" />
-                      <span>Telp: <InlineText id={componentId} propName="phoneText" value={phoneText} tag="span" /></span>
+                      <span>Telp: <InlineText id={componentId} propName="phoneText" value={phoneText} tag="span" style={{ color: "#94a3b8" }} /></span>
                     </div>
                   )}
                   {emailText && (
-                    <div className="flex items-center gap-2 text-slate-400">
+                    <div className="flex items-center gap-2 text-slate-400" style={{ color: "#94a3b8" }}>
                       <Mail className="w-3.5 h-3.5 text-slate-500" />
-                      <span>Email: <InlineText id={componentId} propName="emailText" value={emailText} tag="span" /></span>
+                      <span>Email: <InlineText id={componentId} propName="emailText" value={emailText} tag="span" style={{ color: "#94a3b8" }} /></span>
                     </div>
                   )}
                 </div>

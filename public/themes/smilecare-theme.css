@@ -158,11 +158,19 @@
   border: 1px solid transparent;
 }
 
+.sc-cta-btn-white * {
+  color: var(--sc-primary, #00685f) !important;
+}
+
 .sc-cta-btn-white:hover {
   background-color: #f8fafc !important;
   color: var(--sc-primary-hover, #00524b) !important;
   transform: translateY(-2px);
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+}
+
+.sc-cta-btn-white:hover * {
+  color: var(--sc-primary-hover, #00524b) !important;
 }
 
 /* Badge Tags & Micro-pills */
@@ -435,8 +443,9 @@
 }
 
 .sc-cta-box h2,
-.sc-cta-box p {
-  color: #ffffff;
+.sc-cta-box p,
+.sc-cta-box span:not(.sc-cta-btn-white *) {
+  color: #ffffff !important;
 }
 
 /* Footer Grid */
@@ -465,6 +474,18 @@
 }
 
 .sc-footer h4,
-.sc-footer strong {
-  color: #f8fafc;
+.sc-footer strong,
+.sc-footer .font-bold.text-white,
+.sc-footer span.text-white {
+  color: #f8fafc !important;
+}
+
+.sc-footer p,
+.sc-footer li,
+.sc-footer a {
+  color: #94a3b8 !important;
+}
+
+.sc-footer a:hover {
+  color: #ffffff !important;
 }

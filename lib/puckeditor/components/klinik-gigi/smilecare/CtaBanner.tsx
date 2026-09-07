@@ -148,9 +148,23 @@ export const ctaBannerComponents: Config["components"] = {
                   <a
                     href={ctaHref || "#appointment"}
                     className="sc-cta-btn-white open-booking-modal"
+                    style={{
+                      backgroundColor: "#ffffff",
+                      color: "var(--sc-primary, #00685f)",
+                      textDecoration: "none",
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: "0.5rem",
+                    }}
                   >
-                    <Calendar className="w-4 h-4" />
-                    <InlineText id={componentId} propName="ctaLabel" value={ctaLabel} tag="span" />
+                    <Calendar className="w-4 h-4" style={{ color: "var(--sc-primary, #00685f)" }} />
+                    <InlineText
+                      id={componentId}
+                      propName="ctaLabel"
+                      value={ctaLabel}
+                      tag="span"
+                      style={{ color: "var(--sc-primary, #00685f)", fontWeight: 800 }}
+                    />
                   </a>
 
                   {secondaryLabel && (
@@ -159,10 +173,10 @@ export const ctaBannerComponents: Config["components"] = {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs sm:text-sm font-bold text-white border border-white/30 hover:bg-white/10 transition"
-                      style={{ textDecoration: "none" }}
+                      style={{ textDecoration: "none", color: "#ffffff" }}
                     >
-                      <PhoneCall className="w-4 h-4" />
-                      <InlineText id={componentId} propName="secondaryLabel" value={secondaryLabel} tag="span" />
+                      <PhoneCall className="w-4 h-4" style={{ color: "#ffffff" }} />
+                      <InlineText id={componentId} propName="secondaryLabel" value={secondaryLabel} tag="span" style={{ color: "#ffffff" }} />
                     </a>
                   )}
                 </div>
