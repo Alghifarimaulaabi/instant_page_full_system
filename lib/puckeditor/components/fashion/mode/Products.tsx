@@ -125,25 +125,25 @@ export const productsComponents: Config["components"] = {
       return (
         <section
           id="shop"
-          className="py-16 sm:py-24 border-b"
+          className="py-20 sm:py-28 border-b"
           style={{
             backgroundColor: "var(--mode-bg, #F6F4F0)",
             borderColor: "var(--mode-border, rgba(26,25,24,0.08))",
             color: "var(--mode-text, #1A1918)",
           }}
         >
-          <div className="mode-container space-y-10 sm:space-y-14">
+          <div className="mode-container space-y-12 sm:space-y-16">
             {/* Header */}
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-              <div className="space-y-3 max-w-xl">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 sm:gap-10">
+              <div className="space-y-3.5 max-w-xl">
                 <span
-                  className="text-[11px] font-semibold tracking-[0.24em] uppercase"
+                  className="text-[11px] sm:text-xs font-semibold tracking-[0.26em] uppercase"
                   style={{ color: "var(--mode-primary, #B38B6D)" }}
                 >
                   <InlineText id={componentId} propName="eyebrow" value={eyebrow} tag="span" />
                 </span>
                 <h2
-                  className="mode-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight"
+                  className="mode-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight leading-tight"
                   style={{ fontFamily: "var(--mode-font-serif, 'Playfair Display', serif)" }}
                 >
                   <InlineText id={componentId} propName="heading" value={heading} tag="span" />
@@ -151,15 +151,15 @@ export const productsComponents: Config["components"] = {
               </div>
 
               <p
-                className="text-xs sm:text-sm max-w-md font-normal leading-relaxed"
-                style={{ color: "var(--mode-text-muted, rgba(26,25,24,0.7))" }}
+                className="text-xs sm:text-sm md:text-base max-w-md font-normal leading-relaxed"
+                style={{ color: "var(--mode-text-muted, rgba(26,25,24,0.75))" }}
               >
                 <InlineText id={componentId} propName="description" value={description} tag="span" multiline />
               </p>
             </div>
 
             {/* Products Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
               {products.map((item: ProductItem, idx: number) => {
                 const prefilledMsg = `Halo MODE., saya tertarik memesan produk "${item.name}" (${item.price}). Apakah stok masih tersedia?`;
                 const orderWaLink = `https://wa.me/${cleanWa}?text=${encodeURIComponent(prefilledMsg)}`;
@@ -167,10 +167,10 @@ export const productsComponents: Config["components"] = {
                 return (
                   <div
                     key={idx}
-                    className="group flex flex-col justify-between rounded-2xl overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300"
+                    className="group flex flex-col justify-between rounded-xl overflow-hidden shadow-xs hover:shadow-2xl transition-all duration-300"
                     style={{
                       backgroundColor: "var(--mode-surface, #FFFFFF)",
-                      border: "1px solid var(--mode-border, rgba(26,25,24,0.1))",
+                      border: "1px solid var(--mode-border, rgba(26,25,24,0.12))",
                     }}
                   >
                     {/* Visual Card Photo with Zoom & Badge */}
@@ -187,9 +187,9 @@ export const productsComponents: Config["components"] = {
 
                       {/* Status Badge */}
                       {item.badge && (
-                        <div className="absolute top-3.5 left-3.5 z-10">
+                        <div className="absolute top-4 left-4 z-10">
                           <span
-                            className="text-[9px] font-bold tracking-[0.18em] uppercase px-3 py-1 rounded-full bg-white/95 text-[#1A1918] shadow-xs backdrop-blur-xs"
+                            className="text-[9px] sm:text-[10px] font-bold tracking-[0.2em] uppercase px-3.5 py-1.5 rounded-none bg-white/95 text-[#1A1918] shadow-xs backdrop-blur-xs"
                           >
                             {item.badge}
                           </span>
@@ -202,7 +202,7 @@ export const productsComponents: Config["components"] = {
                           href={orderWaLink}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="px-4 py-2.5 rounded-full bg-white text-[#1A1918] font-bold text-xs shadow-lg tracking-wider flex items-center gap-2 hover:bg-[#1A1918] hover:text-white transition-colors"
+                          className="px-5 py-3 rounded-none bg-white text-[#1A1918] font-bold text-xs shadow-lg tracking-[0.16em] uppercase flex items-center gap-2 hover:bg-[#1A1918] hover:text-white transition-colors"
                         >
                           <ShoppingBag className="w-3.5 h-3.5" />
                           <span>ORDER VIA WA</span>
@@ -211,41 +211,43 @@ export const productsComponents: Config["components"] = {
                     </div>
 
                     {/* Meta Card Info */}
-                    <div className="p-5 space-y-3">
-                      <div className="flex items-center justify-between">
-                        <span
-                          className="text-[10px] font-semibold uppercase tracking-[0.16em]"
-                          style={{ color: "var(--mode-text-muted, rgba(26,25,24,0.6))" }}
+                    <div className="p-6 space-y-4 flex flex-col justify-between flex-1">
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between">
+                          <span
+                            className="text-[10px] font-bold uppercase tracking-[0.2em]"
+                            style={{ color: "var(--mode-primary, #B38B6D)" }}
+                          >
+                            {item.category}
+                          </span>
+                          {item.colors && (
+                            <div className="flex items-center gap-1.5">
+                              {item.colors.map((c, cIdx) => (
+                                <span
+                                  key={cIdx}
+                                  className="w-3 h-3 rounded-full border border-black/20"
+                                  style={{ backgroundColor: c }}
+                                />
+                              ))}
+                            </div>
+                          )}
+                        </div>
+
+                        <h3
+                          className="mode-serif text-lg sm:text-xl font-normal leading-snug line-clamp-1"
+                          style={{
+                            fontFamily: "var(--mode-font-serif, 'Playfair Display', serif)",
+                            color: "var(--mode-text, #1A1918)",
+                          }}
                         >
-                          {item.category}
-                        </span>
-                        {item.colors && (
-                          <div className="flex items-center gap-1.5">
-                            {item.colors.map((c, cIdx) => (
-                              <span
-                                key={cIdx}
-                                className="w-2.5 h-2.5 rounded-full border border-black/20"
-                                style={{ backgroundColor: c }}
-                              />
-                            ))}
-                          </div>
-                        )}
+                          {item.name}
+                        </h3>
                       </div>
 
-                      <h3
-                        className="mode-serif text-lg font-normal leading-snug line-clamp-1"
-                        style={{
-                          fontFamily: "var(--mode-font-serif, 'Playfair Display', serif)",
-                          color: "var(--mode-text, #1A1918)",
-                        }}
-                      >
-                        {item.name}
-                      </h3>
-
-                      <div className="pt-2 border-t flex items-center justify-between" style={{ borderColor: "var(--mode-border, rgba(26,25,24,0.08))" }}>
+                      <div className="pt-3.5 border-t flex items-center justify-between gap-3" style={{ borderColor: "var(--mode-border, rgba(26,25,24,0.10))" }}>
                         <div className="flex items-baseline gap-2">
                           <span
-                            className="text-sm font-bold tracking-tight"
+                            className="text-base font-bold tracking-tight"
                             style={{ color: "var(--mode-text, #1A1918)" }}
                           >
                             {item.price}
@@ -261,9 +263,9 @@ export const productsComponents: Config["components"] = {
                           href={orderWaLink}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-[11px] font-bold tracking-[0.12em] uppercase flex items-center gap-1 text-inherit hover:opacity-75 transition-opacity"
+                          className="px-4 py-2 text-[10px] sm:text-[11px] font-bold tracking-[0.16em] uppercase flex items-center gap-1.5 bg-[#1A1918] text-white hover:bg-[#B38B6D] transition-colors rounded-none shadow-xs shrink-0 no-underline"
                         >
-                          <span>Beli</span>
+                          <span>BELI</span>
                           <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.5]" />
                         </a>
                       </div>

@@ -76,44 +76,44 @@ export const lookbookComponents: Config["components"] = {
       return (
         <section
           id="lookbook"
-          className="py-16 sm:py-24 border-b"
+          className="py-20 sm:py-28 border-b"
           style={{
             backgroundColor: "var(--mode-bg, #F6F4F0)",
             borderColor: "var(--mode-border, rgba(26,25,24,0.08))",
             color: "var(--mode-text, #1A1918)",
           }}
         >
-          <div className="mode-container space-y-12 sm:space-y-16">
+          <div className="mode-container space-y-14 sm:space-y-20">
             {/* Header & Editorial Quote */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-              <div className="lg:col-span-6 space-y-3">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
+              <div className="lg:col-span-6 space-y-3.5">
                 <span
-                  className="text-[11px] font-semibold tracking-[0.24em] uppercase"
+                  className="text-[11px] sm:text-xs font-semibold tracking-[0.26em] uppercase"
                   style={{ color: "var(--mode-primary, #B38B6D)" }}
                 >
                   <InlineText id={componentId} propName="eyebrow" value={eyebrow} tag="span" />
                 </span>
                 <h2
-                  className="mode-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight"
+                  className="mode-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight leading-tight"
                   style={{ fontFamily: "var(--mode-font-serif, 'Playfair Display', serif)" }}
                 >
                   <InlineText id={componentId} propName="heading" value={heading} tag="span" />
                 </h2>
               </div>
 
-              <div className="lg:col-span-6 space-y-2 border-l-2 pl-6 sm:pl-8" style={{ borderColor: "var(--mode-primary, #B38B6D)" }}>
+              <div className="lg:col-span-6 space-y-2.5 border-l-2 pl-6 sm:pl-8" style={{ borderColor: "var(--mode-primary, #B38B6D)" }}>
                 <p
                   className="mode-serif text-base sm:text-lg italic font-normal leading-relaxed"
                   style={{
                     fontFamily: "var(--mode-font-serif, 'Playfair Display', serif)",
-                    color: "var(--mode-text-muted, rgba(26,25,24,0.8))",
+                    color: "var(--mode-text-muted, rgba(26,25,24,0.85))",
                   }}
                 >
                   “
                   <InlineText id={componentId} propName="quote" value={quote} tag="span" multiline />
                   ”
                 </p>
-                <p className="text-[10px] font-bold tracking-[0.2em] uppercase" style={{ color: "var(--mode-primary, #B38B6D)" }}>
+                <p className="text-[10px] font-bold tracking-[0.22em] uppercase" style={{ color: "var(--mode-primary, #B38B6D)" }}>
                   <InlineText id={componentId} propName="quoteAuthor" value={quoteAuthor} tag="span" />
                 </p>
               </div>
@@ -122,9 +122,9 @@ export const lookbookComponents: Config["components"] = {
             {/* Asymmetrical Editorial Grid (Spread) */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
               {/* Left Large Look */}
-              <div className="lg:col-span-7">
+              <div className="lg:col-span-7 flex">
                 <div
-                  className="mode-img-zoom relative rounded-2xl overflow-hidden aspect-4/5 shadow-md group h-full"
+                  className="mode-img-zoom relative rounded-2xl overflow-hidden aspect-4/5 lg:aspect-auto shadow-md group w-full h-full min-h-[440px] lg:min-h-[520px]"
                   style={{ backgroundColor: "var(--mode-surface-soft, #EFECE6)" }}
                 >
                   <img
@@ -132,10 +132,10 @@ export const lookbookComponents: Config["components"] = {
                     alt={look1Title}
                     className="w-full h-full object-cover object-center filter contrast-[1.02]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
-                  <div className="absolute bottom-6 left-6 right-6 z-10 flex items-center justify-between text-white">
-                    <div>
-                      <span className="text-[9px] font-bold tracking-[0.2em] uppercase text-white/70 block mb-1">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
+                  <div className="absolute bottom-6 sm:bottom-8 left-6 sm:left-8 right-6 sm:right-8 z-10 flex items-center justify-between gap-4 text-white">
+                    <div className="space-y-1">
+                      <span className="text-[9px] sm:text-[10px] font-bold tracking-[0.22em] uppercase text-white/70 block">
                         EDITORIAL SPREAD
                       </span>
                       <h3
@@ -147,7 +147,7 @@ export const lookbookComponents: Config["components"] = {
                     </div>
                     <a
                       href={ctaHref || "#shop"}
-                      className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-white hover:text-[#1A1918] transition-colors shrink-0"
+                      className="w-11 h-11 rounded-none bg-white/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-white hover:text-[#1A1918] transition-colors shrink-0"
                     >
                       <ArrowUpRight className="w-5 h-5" />
                     </a>
@@ -159,7 +159,7 @@ export const lookbookComponents: Config["components"] = {
               <div className="lg:col-span-5 flex flex-col justify-between gap-6">
                 {/* Look 2 */}
                 <div
-                  className="mode-img-zoom relative rounded-2xl overflow-hidden aspect-16/10 shadow-md group"
+                  className="mode-img-zoom relative rounded-2xl overflow-hidden aspect-16/10 shadow-md group h-full"
                   style={{ backgroundColor: "var(--mode-surface-soft, #EFECE6)" }}
                 >
                   <img
@@ -167,9 +167,9 @@ export const lookbookComponents: Config["components"] = {
                     alt={look2Title}
                     className="w-full h-full object-cover object-center filter contrast-[1.02]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-75" />
-                  <div className="absolute bottom-4 left-5 right-5 z-10 text-white">
-                    <span className="text-[9px] font-bold tracking-[0.2em] uppercase text-white/70 block">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
+                  <div className="absolute bottom-5 left-6 right-6 z-10 text-white space-y-1">
+                    <span className="text-[9px] font-bold tracking-[0.22em] uppercase text-white/70 block">
                       LOOK 02
                     </span>
                     <h4
@@ -183,7 +183,7 @@ export const lookbookComponents: Config["components"] = {
 
                 {/* Look 3 */}
                 <div
-                  className="mode-img-zoom relative rounded-2xl overflow-hidden aspect-16/10 shadow-md group"
+                  className="mode-img-zoom relative rounded-2xl overflow-hidden aspect-16/10 shadow-md group h-full"
                   style={{ backgroundColor: "var(--mode-surface-soft, #EFECE6)" }}
                 >
                   <img
@@ -191,9 +191,9 @@ export const lookbookComponents: Config["components"] = {
                     alt={look3Title}
                     className="w-full h-full object-cover object-center filter contrast-[1.02]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-75" />
-                  <div className="absolute bottom-4 left-5 right-5 z-10 text-white">
-                    <span className="text-[9px] font-bold tracking-[0.2em] uppercase text-white/70 block">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
+                  <div className="absolute bottom-5 left-6 right-6 z-10 text-white space-y-1">
+                    <span className="text-[9px] font-bold tracking-[0.22em] uppercase text-white/70 block">
                       LOOK 03
                     </span>
                     <h4
@@ -208,7 +208,7 @@ export const lookbookComponents: Config["components"] = {
             </div>
 
             {/* Bottom Explore Link */}
-            <div className="text-center pt-4">
+            <div className="text-center pt-6">
               <a href={ctaHref || "#shop"} className="mode-btn-underline">
                 <InlineText id={componentId} propName="ctaLabel" value={ctaLabel} tag="span" />
               </a>

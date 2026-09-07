@@ -66,13 +66,13 @@ export const floatingWhatsAppComponents: Config["components"] = {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Hubungi Personal Stylist di WhatsApp"
-            className="w-13 h-13 sm:w-14 sm:h-14 rounded-full flex items-center justify-center text-white shadow-2xl transition-all duration-300 hover:scale-110 active:scale-95"
+            className="w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center text-white shadow-2xl transition-all duration-300 hover:scale-110 active:scale-95"
             style={{
               backgroundColor: "var(--mode-secondary, #1A1918)",
               border: "1.5px solid rgba(255, 255, 255, 0.2)",
             }}
           >
-            <MessageCircle className="w-6 h-6 fill-current" />
+            <MessageCircle className="w-5 h-5 sm:w-6 sm:h-6 fill-current" />
           </a>
         </aside>
       );

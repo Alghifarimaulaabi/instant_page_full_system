@@ -80,7 +80,7 @@ export const brandStoryComponents: Config["components"] = {
       return (
         <section
           id="about"
-          className="py-16 sm:py-24 border-b"
+          className="py-20 sm:py-28 border-b"
           style={{
             backgroundColor: "var(--mode-bg, #F6F4F0)",
             borderColor: "var(--mode-border, rgba(26,25,24,0.08))",
@@ -88,11 +88,11 @@ export const brandStoryComponents: Config["components"] = {
           }}
         >
           <div className="mode-container">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
               {/* Left Column: Workshop Image with floating badge */}
-              <div className="lg:col-span-6 relative">
+              <div className="lg:col-span-6 relative w-full">
                 <div
-                  className="rounded-2xl sm:rounded-3xl overflow-hidden aspect-4/5 shadow-xl w-full"
+                  className="rounded-3xl overflow-hidden aspect-4/5 shadow-2xl w-full"
                   style={{ backgroundColor: "var(--mode-surface-soft, #EFECE6)" }}
                 >
                   <img
@@ -108,10 +108,10 @@ export const brandStoryComponents: Config["components"] = {
 
                 {/* Floating Atelier Badge */}
                 <div
-                  className="absolute -bottom-5 -right-3 sm:-bottom-6 sm:-right-4 p-4 sm:p-5 rounded-2xl shadow-xl backdrop-blur-md max-w-xs space-y-1"
+                  className="hidden sm:block absolute -bottom-6 -right-4 p-5 sm:p-6 rounded-2xl shadow-2xl backdrop-blur-md max-w-xs space-y-1.5"
                   style={{
-                    backgroundColor: "rgba(255, 255, 255, 0.95)",
-                    border: "1px solid var(--mode-border, rgba(26,25,24,0.1))",
+                    backgroundColor: "rgba(255, 255, 255, 0.98)",
+                    border: "1px solid var(--mode-border, rgba(26,25,24,0.12))",
                   }}
                 >
                   <div className="flex items-center gap-2" style={{ color: "var(--mode-primary, #B38B6D)" }}>
@@ -120,17 +120,17 @@ export const brandStoryComponents: Config["components"] = {
                       HANDMADE PRECISION
                     </span>
                   </div>
-                  <p className="text-xs text-[#1A1918]/80 font-medium leading-snug">
+                  <p className="text-xs text-[#1A1918]/80 font-medium leading-relaxed">
                     Dipotong dan diselesaikan secara individual dengan jahitan tangan standar haute couture.
                   </p>
                 </div>
               </div>
 
               {/* Right Column: Story & Principles */}
-              <div className="lg:col-span-6 space-y-6 sm:space-y-8">
-                <div className="space-y-3">
+              <div className="lg:col-span-6 space-y-7 sm:space-y-9">
+                <div className="space-y-3.5">
                   <span
-                    className="text-[11px] font-semibold tracking-[0.24em] uppercase"
+                    className="text-[11px] sm:text-xs font-semibold tracking-[0.26em] uppercase"
                     style={{ color: "var(--mode-primary, #B38B6D)" }}
                   >
                     <InlineText id={componentId} propName="eyebrow" value={eyebrow} tag="span" />
@@ -143,7 +143,7 @@ export const brandStoryComponents: Config["components"] = {
                   </h2>
                 </div>
 
-                <div className="space-y-4 text-xs sm:text-sm font-normal leading-relaxed text-[#1A1918]/75">
+                <div className="space-y-4 text-xs sm:text-sm md:text-base font-normal leading-relaxed text-[#1A1918]/75">
                   <p>
                     <InlineText id={componentId} propName="paragraph1" value={paragraph1} tag="span" multiline />
                   </p>
@@ -154,32 +154,32 @@ export const brandStoryComponents: Config["components"] = {
 
                 {/* 3 Pillars / Stats Row */}
                 <div
-                  className="grid grid-cols-3 gap-4 pt-4 border-t"
-                  style={{ borderColor: "var(--mode-border, rgba(26,25,24,0.1))" }}
+                  className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t"
+                  style={{ borderColor: "var(--mode-border, rgba(26,25,24,0.12))" }}
                 >
                   <div className="space-y-1">
-                    <span className="mode-serif text-xl sm:text-2xl font-normal block" style={{ color: "var(--mode-primary, #B38B6D)" }}>
+                    <span className="mode-serif text-2xl sm:text-3xl font-normal block" style={{ color: "var(--mode-primary, #B38B6D)" }}>
                       <InlineText id={componentId} propName="stat1Number" value={stat1Number} tag="span" />
                     </span>
-                    <span className="text-[10px] uppercase font-bold tracking-wider text-[#1A1918]/60 block leading-tight">
+                    <span className="text-[10px] uppercase font-bold tracking-wider text-[#1A1918]/60 block leading-snug">
                       <InlineText id={componentId} propName="stat1Label" value={stat1Label} tag="span" />
                     </span>
                   </div>
 
                   <div className="space-y-1">
-                    <span className="mode-serif text-xl sm:text-2xl font-normal block" style={{ color: "var(--mode-primary, #B38B6D)" }}>
+                    <span className="mode-serif text-2xl sm:text-3xl font-normal block" style={{ color: "var(--mode-primary, #B38B6D)" }}>
                       <InlineText id={componentId} propName="stat2Number" value={stat2Number} tag="span" />
                     </span>
-                    <span className="text-[10px] uppercase font-bold tracking-wider text-[#1A1918]/60 block leading-tight">
+                    <span className="text-[10px] uppercase font-bold tracking-wider text-[#1A1918]/60 block leading-snug">
                       <InlineText id={componentId} propName="stat2Label" value={stat2Label} tag="span" />
                     </span>
                   </div>
 
                   <div className="space-y-1">
-                    <span className="mode-serif text-xl sm:text-2xl font-normal block" style={{ color: "var(--mode-primary, #B38B6D)" }}>
+                    <span className="mode-serif text-2xl sm:text-3xl font-normal block" style={{ color: "var(--mode-primary, #B38B6D)" }}>
                       <InlineText id={componentId} propName="stat3Number" value={stat3Number} tag="span" />
                     </span>
-                    <span className="text-[10px] uppercase font-bold tracking-wider text-[#1A1918]/60 block leading-tight">
+                    <span className="text-[10px] uppercase font-bold tracking-wider text-[#1A1918]/60 block leading-snug">
                       <InlineText id={componentId} propName="stat3Label" value={stat3Label} tag="span" />
                     </span>
                   </div>
@@ -189,7 +189,7 @@ export const brandStoryComponents: Config["components"] = {
                 <div className="pt-2 flex items-center gap-4">
                   <div>
                     <span
-                      className="mode-serif text-lg italic block"
+                      className="mode-serif text-xl italic block"
                       style={{
                         fontFamily: "var(--mode-font-serif, 'Playfair Display', serif)",
                         color: "var(--mode-text, #1A1918)",

@@ -111,24 +111,24 @@ export const reviewsComponents: Config["components"] = {
       return (
         <section
           id="reviews"
-          className="py-16 sm:py-24 border-b"
+          className="py-20 sm:py-28 border-b"
           style={{
             backgroundColor: "var(--mode-bg, #F6F4F0)",
             borderColor: "var(--mode-border, rgba(26,25,24,0.08))",
             color: "var(--mode-text, #1A1918)",
           }}
         >
-          <div className="mode-container space-y-14 sm:space-y-18">
+          <div className="mode-container space-y-16 sm:space-y-20">
             {/* Header */}
-            <div className="text-center space-y-3 max-w-2xl mx-auto">
+            <div className="text-center space-y-3.5 max-w-2xl mx-auto">
               <span
-                className="text-[11px] font-semibold tracking-[0.24em] uppercase"
+                className="text-[11px] sm:text-xs font-semibold tracking-[0.26em] uppercase"
                 style={{ color: "var(--mode-primary, #B38B6D)" }}
               >
                 <InlineText id={componentId} propName="eyebrow" value={eyebrow} tag="span" />
               </span>
               <h2
-                className="mode-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight"
+                className="mode-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight leading-tight"
                 style={{ fontFamily: "var(--mode-font-serif, 'Playfair Display', serif)" }}
               >
                 <InlineText id={componentId} propName="heading" value={heading} tag="span" />

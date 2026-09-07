@@ -101,19 +101,20 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: 0.6rem;
   background-color: var(--mode-secondary, #1A1918);
   color: #FFFFFF !important;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  padding: 0.95rem 2rem;
+  padding: 0.95rem 2.2rem;
   border: 1px solid var(--mode-secondary, #1A1918);
   border-radius: 0px;
   cursor: pointer;
   transition: var(--mode-transition);
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .mode-btn-primary:hover {
@@ -121,30 +122,31 @@
   border-color: var(--mode-primary, #B38B6D);
   color: #FFFFFF !important;
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
 }
 
 .mode-btn-underline {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.5rem;
   background: transparent;
   color: var(--mode-text);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  padding: 0.5rem 0;
+  padding: 0.6rem 0;
   border-bottom: 1.5px solid var(--mode-text);
   cursor: pointer;
   transition: var(--mode-transition);
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .mode-btn-underline:hover {
   color: var(--mode-primary, #B38B6D);
   border-bottom-color: var(--mode-primary, #B38B6D);
-  letter-spacing: 0.2em;
+  letter-spacing: 0.22em;
 }
 
 /* Image Zoom Effect */

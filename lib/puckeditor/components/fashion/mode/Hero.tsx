@@ -144,7 +144,7 @@ export const heroComponents: Config["components"] = {
       return (
         <section
           id="home"
-          className="mode-hero relative overflow-hidden pt-4 pb-12 sm:pt-8 sm:pb-16 lg:pt-12 lg:pb-24"
+          className="mode-hero relative overflow-hidden py-14 sm:py-20 lg:py-28"
           style={{
             backgroundColor: "var(--mode-bg, #F6F4F0)",
             color: "var(--mode-text, #1A1918)",
@@ -152,7 +152,7 @@ export const heroComponents: Config["components"] = {
         >
           <div className="mode-container relative z-10">
             <div
-              className={`grid gap-8 lg:gap-12 items-center ${
+              className={`grid gap-10 lg:gap-16 items-center ${
                 isCenter
                   ? "grid-cols-1 text-center max-w-4xl mx-auto"
                   : "grid-cols-1 lg:grid-cols-12"
@@ -162,7 +162,7 @@ export const heroComponents: Config["components"] = {
               {/* 1. TEXT COLUMN                                           */}
               {/* ======================================================== */}
               <div
-                className={`space-y-6 sm:space-y-8 ${
+                className={`space-y-7 sm:space-y-9 ${
                   isCenter
                     ? "order-1 flex flex-col items-center"
                     : isLeft
@@ -172,33 +172,33 @@ export const heroComponents: Config["components"] = {
               >
                 {/* Eyebrow Tagline with elegant horizontal bar */}
                 <div
-                  className={`flex items-center gap-3 ${
+                  className={`flex items-center gap-3.5 ${
                     isCenter ? "justify-center" : ""
                   }`}
                 >
                   <span
-                    className="text-[11px] sm:text-xs font-semibold tracking-[0.24em] uppercase"
+                    className="text-[11px] sm:text-xs font-semibold tracking-[0.26em] uppercase"
                     style={{ color: "var(--mode-text, #1A1918)" }}
                   >
                     <InlineText id={componentId} propName="eyebrow" value={eyebrow} tag="span" />
                   </span>
                   <span
-                    className="w-10 sm:w-14 h-[1px]"
+                    className="w-12 sm:w-16 h-[1px]"
                     style={{ backgroundColor: "var(--mode-border-strong, rgba(26,25,24,0.3))" }}
                   />
                 </div>
 
                 {/* Main Headline (Line 1 Display Serif, Line 2 Italic Serif Accent) */}
                 <h1
-                  className="mode-serif tracking-[-0.01em] leading-[1.06]"
+                  className="mode-serif tracking-[-0.01em] leading-[1.10]"
                   style={{
                     fontFamily: "var(--mode-font-serif, 'Playfair Display', serif)",
-                    fontSize: "clamp(2.8rem, 6.2vw, 5.4rem)",
+                    fontSize: "clamp(2.6rem, 5.8vw, 5.2rem)",
                     fontWeight: 400,
                   }}
                 >
                   <span
-                    className="block text-[#1A1918]"
+                    className="block text-[#1A1918] mb-1 sm:mb-2"
                     style={{ color: "var(--mode-text, #1A1918)" }}
                   >
                     <InlineText id={componentId} propName="headingLine1" value={headingLine1} tag="span" />
@@ -216,8 +216,8 @@ export const heroComponents: Config["components"] = {
 
                 {/* Subtitle Description */}
                 <p
-                  className="text-xs sm:text-sm md:text-base leading-relaxed max-w-md font-normal"
-                  style={{ color: "var(--mode-text-muted, rgba(26,25,24,0.72))" }}
+                  className="text-sm sm:text-base leading-relaxed max-w-lg font-normal"
+                  style={{ color: "var(--mode-text-muted, rgba(26,25,24,0.75))" }}
                 >
                   <InlineText
                     id={componentId}
@@ -230,13 +230,13 @@ export const heroComponents: Config["components"] = {
 
                 {/* CTA Buttons Row */}
                 <div
-                  className={`flex items-center gap-6 pt-2 ${
+                  className={`flex items-center gap-6 sm:gap-8 pt-3 ${
                     isCenter ? "justify-center flex-wrap" : "flex-wrap"
                   }`}
                 >
                   <a
                     href={primaryCtaHref || "#shop"}
-                    className="mode-btn-primary"
+                    className="mode-btn-primary shadow-lg"
                     style={{
                       backgroundColor: "var(--mode-secondary, #1A1918)",
                     }}

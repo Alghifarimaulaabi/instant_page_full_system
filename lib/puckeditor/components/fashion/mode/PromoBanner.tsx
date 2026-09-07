@@ -125,20 +125,20 @@ export const promoBannerComponents: Config["components"] = {
               {/* Right Column: Countdown Box & CTA */}
               <div className="z-10 flex flex-col items-center lg:items-end space-y-6 shrink-0 w-full sm:w-auto">
                 {/* 4 Block Countdown */}
-                <div className="flex items-center gap-3">
-                  <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-2xl bg-white/10 backdrop-blur-md border border-white/10 flex flex-col items-center justify-center">
+                <div className="grid grid-cols-4 gap-2.5 sm:gap-3.5 w-full sm:w-auto">
+                  <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-none bg-white/10 backdrop-blur-md border border-white/15 flex flex-col items-center justify-center">
                     <span className="mode-serif text-xl sm:text-2xl font-bold">0{daysRemaining}</span>
                     <span className="text-[9px] uppercase font-bold tracking-wider text-white/60">Days</span>
                   </div>
-                  <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-2xl bg-white/10 backdrop-blur-md border border-white/10 flex flex-col items-center justify-center">
+                  <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-none bg-white/10 backdrop-blur-md border border-white/15 flex flex-col items-center justify-center">
                     <span className="mode-serif text-xl sm:text-2xl font-bold">14</span>
                     <span className="text-[9px] uppercase font-bold tracking-wider text-white/60">Hours</span>
                   </div>
-                  <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-2xl bg-white/10 backdrop-blur-md border border-white/10 flex flex-col items-center justify-center">
+                  <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-none bg-white/10 backdrop-blur-md border border-white/15 flex flex-col items-center justify-center">
                     <span className="mode-serif text-xl sm:text-2xl font-bold">36</span>
                     <span className="text-[9px] uppercase font-bold tracking-wider text-white/60">Mins</span>
                   </div>
-                  <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-2xl bg-white/10 backdrop-blur-md border border-white/10 flex flex-col items-center justify-center">
+                  <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-none bg-white/10 backdrop-blur-md border border-white/15 flex flex-col items-center justify-center">
                     <span className="mode-serif text-xl sm:text-2xl font-bold">48</span>
                     <span className="text-[9px] uppercase font-bold tracking-wider text-white/60">Secs</span>
                   </div>
@@ -148,7 +148,7 @@ export const promoBannerComponents: Config["components"] = {
                   href={waLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto px-8 py-4 rounded-xl font-bold text-xs tracking-[0.16em] uppercase flex items-center justify-center gap-2 shadow-xl hover:scale-102 active:scale-98 transition-all"
+                  className="w-full sm:w-auto px-9 py-4 font-bold text-xs tracking-[0.18em] uppercase flex items-center justify-center gap-2 shadow-2xl transition-all rounded-none hover:bg-white hover:text-[#1A1918]"
                   style={{
                     backgroundColor: "var(--mode-primary, #B38B6D)",
                     color: "#FFFFFF",

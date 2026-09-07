@@ -124,16 +124,16 @@ export const footerComponents: Config["components"] = {
                 <input
                   type="email"
                   placeholder="Masukkan email Anda..."
-                  className="w-full sm:w-72 px-4 py-3 text-xs rounded-xl border outline-hidden transition focus:border-black"
+                  className="w-full sm:w-80 px-5 py-3.5 text-xs rounded-none border outline-hidden transition focus:border-black"
                   style={{
                     backgroundColor: "var(--mode-bg, #F6F4F0)",
-                    borderColor: "var(--mode-border, rgba(26,25,24,0.15))",
+                    borderColor: "var(--mode-border, rgba(26,25,24,0.2))",
                     color: "var(--mode-text, #1A1918)",
                   }}
                 />
                 <button
                   type="button"
-                  className="mode-btn-primary w-full sm:w-auto shrink-0"
+                  className="mode-btn-primary w-full sm:w-auto shrink-0 shadow-md"
                 >
                   SUBSCRIBE
                 </button>
