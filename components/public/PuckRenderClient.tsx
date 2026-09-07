@@ -129,15 +129,20 @@ export default function PuckRenderClient({ data, layoutId, themeOverrides }: Puc
           :root, .puck-site-render, .public-page, .petcare-theme, .classic-theme, .vetcare-theme, .anabul-theme, .smilecare-theme, .lumiere-theme, .mode-theme {
             --color-sage: ${primary} !important;
             --primary-gold: ${primary} !important;
+            --primary-gold-hover: color-mix(in srgb, ${primary} 85%, #000) !important;
             --primary-orange: ${primary} !important;
+            --primary-orange-dark: color-mix(in srgb, ${primary} 85%, #000) !important;
             --ip-primary: ${primary} !important;
             --color-primary: ${primary} !important;
             --sc-primary: ${primary} !important;
-            --sc-primary-hover: ${primary} !important;
-            --sc-primary-light: ${primary}18 !important;
-            --sc-primary-tint: ${primary}14 !important;
+            --sc-primary-hover: color-mix(in srgb, ${primary} 85%, #000) !important;
+            --sc-primary-active: color-mix(in srgb, ${primary} 70%, #000) !important;
+            --sc-primary-light: color-mix(in srgb, ${primary} 12%, transparent) !important;
+            --sc-primary-tint: color-mix(in srgb, ${primary} 8%, transparent) !important;
+            --sc-border-brand: color-mix(in srgb, ${primary} 20%, transparent) !important;
             --lm-primary: ${primary} !important;
             --lm-gold: ${primary} !important;
+            --lm-gold-dark: color-mix(in srgb, ${primary} 85%, #000) !important;
             --lm-gold-12: color-mix(in srgb, ${primary} 12%, transparent) !important;
             --lm-gold-22: color-mix(in srgb, ${primary} 22%, transparent) !important;
             --lm-gold-32: color-mix(in srgb, ${primary} 32%, transparent) !important;
@@ -145,54 +150,61 @@ export default function PuckRenderClient({ data, layoutId, themeOverrides }: Puc
             --mode-primary: ${primary} !important;
             --mode-accent: ${primary} !important;
             --mode-accent-dark: color-mix(in srgb, ${primary} 80%, #000) !important;
+            --mode-accent-15: color-mix(in srgb, ${primary} 15%, transparent) !important;
+            --mode-accent-25: color-mix(in srgb, ${primary} 25%, transparent) !important;
           }
-          .btn-primary, .btn-hero-cta, .btn-book-consult, .btn-contact-us, .btn-hero-primary, .btn-view-all, .sc-btn-primary {
+          .btn-primary, .btn-hero-cta, .btn-book-consult, .btn-contact-us, .btn-hero-primary, .btn-view-all, .sc-btn-primary, .lm-btn-gold, .mode-btn-primary, .btn-terracotta, .btn-primary-orange, .zip-submit-btn, .experience-badge, .logo-paw {
             background-color: ${primary} !important;
             border-color: ${primary} !important;
           }
-          .sc-badge {
+          .sc-badge, .section-badge, .section-subtitle, .logo-highlight, .lm-eyebrow, .phone-link:hover, .stars {
             color: ${primary} !important;
-            background-color: ${primary}18 !important;
+          }
+          .sc-badge {
+            background-color: color-mix(in srgb, ${primary} 12%, transparent) !important;
           }
           .sc-cta-box {
-            background-color: ${primary} !important;
-          }
-          .lm-btn-gold {
             background-color: ${primary} !important;
           }
         ` : ""}
         ${secondary ? `
           :root, .puck-site-render, .public-page, .petcare-theme, .classic-theme, .vetcare-theme, .anabul-theme, .smilecare-theme, .lumiere-theme, .mode-theme {
             --color-terracotta: ${secondary} !important;
-            --primary-gold-light: ${secondary} !important;
-            --primary-orange-light: ${secondary} !important;
-            --color-sage-light: ${secondary} !important;
+            --color-terracotta-dark: color-mix(in srgb, ${secondary} 85%, #000) !important;
+            --primary-gold-light: color-mix(in srgb, ${secondary} 20%, #fff) !important;
+            --primary-orange-light: color-mix(in srgb, ${secondary} 25%, #fff) !important;
+            --color-sage-light: color-mix(in srgb, ${secondary} 30%, #fff) !important;
             --ip-secondary: ${secondary} !important;
             --color-secondary: ${secondary} !important;
             --sc-secondary: ${secondary} !important;
-            --sc-secondary-light: ${secondary}26 !important;
+            --sc-secondary-light: color-mix(in srgb, ${secondary} 15%, #fff) !important;
             --lm-secondary: ${secondary} !important;
             --mode-secondary: ${secondary} !important;
           }
-          .btn-secondary, .btn-hero-secondary, .sc-btn-secondary {
+          .btn-secondary, .btn-hero-secondary, .sc-btn-secondary, .lm-btn-outline, .mode-btn-outline, .btn-outline {
             border-color: ${secondary} !important;
+            color: ${secondary} !important;
           }
         ` : ""}
         ${background ? `
           :root, .puck-site-render, .public-page, .petcare-theme, .classic-theme, .vetcare-theme, .anabul-theme, .smilecare-theme, .lumiere-theme, .mode-theme, body {
             --color-bg: ${background} !important;
             --bg-cream: ${background} !important;
+            --bg-cream-darker: color-mix(in srgb, ${background} 92%, #000) !important;
             --gray-bg: ${background} !important;
             --ip-background: ${background} !important;
             --color-background: ${background} !important;
             --sc-bg: ${background} !important;
-            --sc-bg-alt: ${background} !important;
-            --sc-bg-low: ${background} !important;
+            --sc-bg-alt: color-mix(in srgb, ${background} 94%, #000) !important;
+            --sc-bg-low: color-mix(in srgb, ${background} 94%, #000) !important;
+            --sc-bg-high: color-mix(in srgb, ${background} 88%, #000) !important;
+            --sc-card-bg: color-mix(in srgb, ${background} 98%, #fff) !important;
             --lm-bg: ${background} !important;
-            --lm-surface: color-mix(in srgb, ${background} 88%, #000) !important;
-            --lm-card: color-mix(in srgb, ${background} 78%, #000) !important;
+            --lm-surface: color-mix(in srgb, ${background} 88%, #fff) !important;
+            --lm-card: color-mix(in srgb, ${background} 78%, #fff) !important;
             --mode-bg: ${background} !important;
             --mode-surface-soft: color-mix(in srgb, ${background} 94%, #1A1918) !important;
+            --mode-surface-muted: color-mix(in srgb, ${background} 88%, #1A1918) !important;
             background-color: ${background} !important;
           }
         ` : ""}
@@ -204,12 +216,14 @@ export default function PuckRenderClient({ data, layoutId, themeOverrides }: Puc
             --dark-brown: ${textColor} !important;
             --ip-foreground: ${textColor} !important;
             --color-text: ${textColor} !important;
+            --color-muted: color-mix(in srgb, ${textColor} 65%, transparent) !important;
+            --text-muted: color-mix(in srgb, ${textColor} 65%, transparent) !important;
+            --text-light-muted: color-mix(in srgb, ${textColor} 50%, transparent) !important;
             --sc-text: ${textColor} !important;
-            --sc-text-variant: ${textColor} !important;
+            --sc-text-variant: color-mix(in srgb, ${textColor} 82%, #000) !important;
+            --sc-text-muted: color-mix(in srgb, ${textColor} 60%, transparent) !important;
             --lm-text: ${textColor} !important;
             --lm-cream: ${textColor} !important;
-            --mode-text: ${textColor} !important;
-            --mode-text-muted: color-mix(in srgb, ${textColor} 65%, transparent) !important;
             --lm-cream-muted: color-mix(in srgb, ${textColor} 72%, transparent) !important;
             --lm-cream-62: color-mix(in srgb, ${textColor} 62%, transparent) !important;
             --lm-cream-60: color-mix(in srgb, ${textColor} 60%, transparent) !important;
@@ -226,12 +240,17 @@ export default function PuckRenderClient({ data, layoutId, themeOverrides }: Puc
             --lm-cream-08: color-mix(in srgb, ${textColor} 8%, transparent) !important;
             --lm-cream-06: color-mix(in srgb, ${textColor} 6%, transparent) !important;
             --lm-cream-04: color-mix(in srgb, ${textColor} 4%, transparent) !important;
-            --lm-border: color-mix(in srgb, ${textColor} 12%, transparent) !important;
+            --lm-border: color-mix(in srgb, ${textColor} 14%, transparent) !important;
             --lm-border-strong: color-mix(in srgb, ${textColor} 40%, transparent) !important;
+            --mode-text: ${textColor} !important;
+            --mode-text-muted: color-mix(in srgb, ${textColor} 70%, transparent) !important;
+            --mode-text-subtle: color-mix(in srgb, ${textColor} 45%, transparent) !important;
+            --mode-border: color-mix(in srgb, ${textColor} 12%, transparent) !important;
+            --mode-border-strong: color-mix(in srgb, ${textColor} 28%, transparent) !important;
           }
           .puck-site-render h1, .puck-site-render h2, .puck-site-render h3, .puck-site-render h4,
           .public-page h1, .public-page h2, .public-page h3, .public-page h4,
-          .sc-section-title, .lm-section-title, .lm-hero-title {
+          .section-title, .sc-section-title, .lm-section-title, .lm-hero-title, .section-heading, .hero-title-pet, .hero-title-health {
             color: ${textColor} !important;
           }
         ` : ""}

@@ -120,7 +120,7 @@ export const brandStoryComponents: Config["components"] = {
                       HANDMADE PRECISION
                     </span>
                   </div>
-                  <p className="text-[11px] text-[#1A1918]/75 font-medium leading-relaxed">
+                  <p className="text-[11px] font-medium leading-relaxed" style={{ color: "var(--mode-text-muted, rgba(26,25,24,0.75))" }}>
                     Dipotong dan diselesaikan secara individual dengan jahitan tangan standar haute couture.
                   </p>
                 </div>
@@ -143,7 +143,7 @@ export const brandStoryComponents: Config["components"] = {
                   </h2>
                 </div>
 
-                <div className="space-y-4 text-xs sm:text-sm md:text-base font-normal leading-relaxed text-[#1A1918]/75">
+                <div className="space-y-4 text-xs sm:text-sm md:text-base font-normal leading-relaxed" style={{ color: "var(--mode-text-muted, rgba(26,25,24,0.75))" }}>
                   <p>
                     <InlineText id={componentId} propName="paragraph1" value={paragraph1} tag="span" multiline />
                   </p>
@@ -161,7 +161,7 @@ export const brandStoryComponents: Config["components"] = {
                     <span className="mode-serif text-2xl sm:text-3xl font-normal block" style={{ color: "var(--mode-primary, #B38B6D)" }}>
                       <InlineText id={componentId} propName="stat1Number" value={stat1Number} tag="span" />
                     </span>
-                    <span className="text-[10px] uppercase font-bold tracking-wider text-[#1A1918]/60 block leading-snug">
+                    <span className="text-[10px] uppercase font-bold tracking-wider block leading-snug" style={{ color: "var(--mode-text-subtle, rgba(26,25,24,0.60))" }}>
                       <InlineText id={componentId} propName="stat1Label" value={stat1Label} tag="span" />
                     </span>
                   </div>
@@ -170,7 +170,7 @@ export const brandStoryComponents: Config["components"] = {
                     <span className="mode-serif text-2xl sm:text-3xl font-normal block" style={{ color: "var(--mode-primary, #B38B6D)" }}>
                       <InlineText id={componentId} propName="stat2Number" value={stat2Number} tag="span" />
                     </span>
-                    <span className="text-[10px] uppercase font-bold tracking-wider text-[#1A1918]/60 block leading-snug">
+                    <span className="text-[10px] uppercase font-bold tracking-wider block leading-snug" style={{ color: "var(--mode-text-subtle, rgba(26,25,24,0.60))" }}>
                       <InlineText id={componentId} propName="stat2Label" value={stat2Label} tag="span" />
                     </span>
                   </div>
@@ -179,7 +179,7 @@ export const brandStoryComponents: Config["components"] = {
                     <span className="mode-serif text-2xl sm:text-3xl font-normal block" style={{ color: "var(--mode-primary, #B38B6D)" }}>
                       <InlineText id={componentId} propName="stat3Number" value={stat3Number} tag="span" />
                     </span>
-                    <span className="text-[10px] uppercase font-bold tracking-wider text-[#1A1918]/60 block leading-snug">
+                    <span className="text-[10px] uppercase font-bold tracking-wider block leading-snug" style={{ color: "var(--mode-text-subtle, rgba(26,25,24,0.60))" }}>
                       <InlineText id={componentId} propName="stat3Label" value={stat3Label} tag="span" />
                     </span>
                   </div>
@@ -197,7 +197,7 @@ export const brandStoryComponents: Config["components"] = {
                     >
                       <InlineText id={componentId} propName="signatureName" value={signatureName} tag="span" />
                     </span>
-                    <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#1A1918]/50 block">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.16em] block" style={{ color: "var(--mode-text-subtle, rgba(26,25,24,0.50))" }}>
                       <InlineText id={componentId} propName="signatureRole" value={signatureRole} tag="span" />
                     </span>
                   </div>

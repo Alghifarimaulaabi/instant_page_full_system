@@ -175,7 +175,7 @@ export const productsComponents: Config["components"] = {
                     }}
                   >
                     {/* Visual Card Photo with Zoom & Badge */}
-                    <div className="mode-img-zoom relative w-full aspect-3/4 overflow-hidden bg-[#EFECE6]">
+                    <div className="mode-img-zoom relative w-full aspect-3/4 overflow-hidden" style={{ backgroundColor: "var(--mode-surface-soft, #EFECE6)" }}>
                       <img
                         src={item.imageUrl}
                         alt={item.name}
@@ -190,7 +190,8 @@ export const productsComponents: Config["components"] = {
                       {item.badge && (
                         <div className="absolute top-4 left-4 z-10">
                           <span
-                            className="text-[9px] sm:text-[10px] font-bold tracking-[0.2em] uppercase px-3.5 py-1.5 rounded-none bg-white/95 text-[#1A1918] shadow-xs backdrop-blur-xs"
+                            className="text-[9px] sm:text-[10px] font-bold tracking-[0.2em] uppercase px-3.5 py-1.5 rounded-none bg-white/95 shadow-xs backdrop-blur-xs"
+                            style={{ color: "var(--mode-text, #1A1918)" }}
                           >
                             {item.badge}
                           </span>
@@ -203,7 +204,8 @@ export const productsComponents: Config["components"] = {
                           href={orderWaLink}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="px-5 py-3 rounded-none bg-white text-[#1A1918] font-bold text-xs shadow-lg tracking-[0.16em] uppercase flex items-center gap-2 hover:bg-[#1A1918] hover:text-white transition-colors"
+                          className="px-5 py-3 rounded-none bg-white font-bold text-xs shadow-lg tracking-[0.16em] uppercase flex items-center gap-2 transition-colors"
+                          style={{ color: "var(--mode-text, #1A1918)" }}
                         >
                           <ShoppingBag className="w-3.5 h-3.5" />
                           <span>ORDER VIA WA</span>
@@ -271,7 +273,11 @@ export const productsComponents: Config["components"] = {
                   href={orderWaLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-3.5 py-2 text-[10px] sm:text-[11px] font-bold tracking-[0.14em] uppercase flex items-center gap-1.5 bg-[#1A1918] text-white hover:bg-[#B38B6D] transition-colors rounded-none shadow-xs shrink-0 no-underline"
+                  className="px-3.5 py-2 text-[10px] sm:text-[11px] font-bold tracking-[0.14em] uppercase flex items-center gap-1.5 transition-colors rounded-none shadow-xs shrink-0 no-underline"
+                  style={{
+                    backgroundColor: "var(--mode-secondary, #1A1918)",
+                    color: "#ffffff",
+                  }}
                 >
                   <span>BELI</span>
                   <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.5]" />

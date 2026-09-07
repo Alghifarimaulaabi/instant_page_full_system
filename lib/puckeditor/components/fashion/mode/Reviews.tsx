@@ -141,7 +141,7 @@ export const reviewsComponents: Config["components"] = {
                 <span className="text-[10px] font-bold tracking-[0.28em] uppercase block" style={{ color: "var(--mode-primary, #B38B6D)" }}>
                   <InlineText id={componentId} propName="pressName1" value={pressName1} tag="span" />
                 </span>
-                <p className="mode-serif text-sm sm:text-base italic leading-relaxed text-[#1A1918]/80">
+                <p className="mode-serif text-sm sm:text-base italic leading-relaxed" style={{ color: "var(--mode-text-muted, rgba(26,25,24,0.80))" }}>
                   <InlineText id={componentId} propName="pressQuote1" value={pressQuote1} tag="span" />
                 </p>
               </div>
@@ -150,7 +150,7 @@ export const reviewsComponents: Config["components"] = {
                 <span className="text-[10px] font-bold tracking-[0.28em] uppercase block" style={{ color: "var(--mode-primary, #B38B6D)" }}>
                   <InlineText id={componentId} propName="pressName2" value={pressName2} tag="span" />
                 </span>
-                <p className="mode-serif text-sm sm:text-base italic leading-relaxed text-[#1A1918]/80">
+                <p className="mode-serif text-sm sm:text-base italic leading-relaxed" style={{ color: "var(--mode-text-muted, rgba(26,25,24,0.80))" }}>
                   <InlineText id={componentId} propName="pressQuote2" value={pressQuote2} tag="span" />
                 </p>
               </div>
@@ -159,7 +159,7 @@ export const reviewsComponents: Config["components"] = {
                 <span className="text-[10px] font-bold tracking-[0.28em] uppercase block" style={{ color: "var(--mode-primary, #B38B6D)" }}>
                   <InlineText id={componentId} propName="pressName3" value={pressName3} tag="span" />
                 </span>
-                <p className="mode-serif text-sm sm:text-base italic leading-relaxed text-[#1A1918]/80">
+                <p className="mode-serif text-sm sm:text-base italic leading-relaxed" style={{ color: "var(--mode-text-muted, rgba(26,25,24,0.80))" }}>
                   <InlineText id={componentId} propName="pressQuote3" value={pressQuote3} tag="span" />
                 </p>
               </div>
@@ -184,15 +184,15 @@ export const reviewsComponents: Config["components"] = {
                       ))}
                     </div>
 
-                    <p className="text-xs sm:text-sm text-[#1A1918]/80 leading-relaxed font-normal">
+                    <p className="text-xs sm:text-sm leading-relaxed font-normal" style={{ color: "var(--mode-text-muted, rgba(26,25,24,0.80))" }}>
                       “{rev.content}”
                     </p>
                   </div>
 
                   <div className="pt-4 border-t space-y-1" style={{ borderColor: "var(--mode-border, rgba(26,25,24,0.08))" }}>
                     <div className="flex items-center justify-between">
-                      <h4 className="text-xs font-bold text-[#1A1918]">{rev.author}</h4>
-                      <span className="text-[10px] text-[#1A1918]/50">{rev.location}</span>
+                      <h4 className="text-xs font-bold" style={{ color: "var(--mode-text, #1A1918)" }}>{rev.author}</h4>
+                      <span className="text-[10px]" style={{ color: "var(--mode-text-subtle, rgba(26,25,24,0.50))" }}>{rev.location}</span>
                     </div>
                     <div className="flex items-center gap-1.5 text-[10px] text-emerald-700 font-semibold">
                       <CheckCircle className="w-3 h-3 text-emerald-600" />

@@ -108,7 +108,7 @@ export const doctorsComponents: Config["components"] = {
             {/* Header */}
             <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14 space-y-2.5">
               <div className="sc-badge">
-                <Stethoscope className="w-3.5 h-3.5 text-[#00685f]" />
+                <Stethoscope className="w-3.5 h-3.5" style={{ color: "var(--sc-primary, #00685f)" }} />
                 <InlineText id={componentId} propName="badge" value={badge} tag="span" />
               </div>
               <h2
@@ -118,7 +118,8 @@ export const doctorsComponents: Config["components"] = {
                 <InlineText id={componentId} propName="heading" value={heading} tag="span" />
               </h2>
               <p
-                className="sc-section-subtitle text-sm sm:text-base leading-relaxed text-slate-600"
+                className="sc-section-subtitle text-sm sm:text-base leading-relaxed"
+                style={{ color: "var(--sc-text-variant, #334155)" }}
               >
                 <InlineText
                   id={componentId}
@@ -137,7 +138,7 @@ export const doctorsComponents: Config["components"] = {
                   key={idx}
                   className="sc-doctor-card flex flex-col justify-between"
                 >
-                  <div className="aspect-4/3 sm:aspect-1/1 overflow-hidden relative bg-slate-100" style={{ height: "250px" }}>
+                  <div className="aspect-4/3 sm:aspect-1/1 overflow-hidden relative" style={{ height: "250px", backgroundColor: "var(--sc-bg-alt, #f1f5f9)" }}>
                     <img
                       src={doc.imageUrl}
                       alt={doc.name}
@@ -155,25 +156,31 @@ export const doctorsComponents: Config["components"] = {
                   <div className="p-5 text-left space-y-3">
                     <div>
                       <h3
-                        className="text-base sm:text-lg font-bold text-slate-900"
-                        style={{ margin: 0 }}
+                        className="text-base sm:text-lg font-bold"
+                        style={{ color: "var(--sc-text, #0f172a)", margin: 0 }}
                       >
                         {doc.name}
                       </h3>
                       <p
-                        className="text-xs font-semibold text-[#00685f] mt-0.5"
-                        style={{ margin: 0 }}
+                        className="text-xs font-semibold mt-0.5"
+                        style={{ color: "var(--sc-primary, #00685f)", margin: 0 }}
                       >
                         {doc.role}
                       </p>
                     </div>
 
-                    <div className="space-y-1.5 text-[11px] text-slate-600 border-t border-slate-100 pt-3">
+                    <div
+                      className="space-y-1.5 text-[11px] border-t pt-3"
+                      style={{
+                        color: "var(--sc-text-variant, #334155)",
+                        borderColor: "var(--sc-border, #e2e8f0)",
+                      }}
+                    >
                       <div className="flex items-center gap-1.5">
-                        <GraduationCap className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                        <GraduationCap className="w-3.5 h-3.5 shrink-0" style={{ color: "var(--sc-text-muted, #64748b)" }} />
                         <span>{doc.alumni}</span>
                       </div>
-                      <div className="flex items-center gap-1.5 text-emerald-700 font-medium">
+                      <div className="flex items-center gap-1.5 font-medium" style={{ color: "var(--sc-primary, #00685f)" }}>
                         <Clock className="w-3.5 h-3.5 shrink-0" />
                         <span>{doc.schedule}</span>
                       </div>
@@ -182,8 +189,12 @@ export const doctorsComponents: Config["components"] = {
                     <div className="pt-2">
                       <a
                         href="#appointment"
-                        className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg text-xs font-bold text-[#00685f] bg-[#e6f6f4] hover:bg-[#d5f0ec] transition"
-                        style={{ textDecoration: "none" }}
+                        className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg text-xs font-bold transition"
+                        style={{
+                          backgroundColor: "var(--sc-primary-light, #e6f6f4)",
+                          color: "var(--sc-primary, #00685f)",
+                          textDecoration: "none",
+                        }}
                       >
                         <Calendar className="w-3.5 h-3.5" />
                         <span>Pilih Jadwal Dokter Ini</span>

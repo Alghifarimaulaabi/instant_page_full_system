@@ -147,7 +147,7 @@ export const lookbookComponents: Config["components"] = {
                     </div>
                     <a
                       href={ctaHref || "#shop"}
-                      className="w-11 h-11 rounded-none bg-white/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-white hover:text-[#1A1918] transition-colors shrink-0"
+                      className="w-11 h-11 rounded-none bg-white/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-white hover:text-black transition-colors shrink-0"
                     >
                       <ArrowUpRight className="w-5 h-5" />
                     </a>

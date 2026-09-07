@@ -176,23 +176,23 @@ export function getDefaultColors(layoutId?: string | null): LayoutColors {
     case "smilecare":
       return {
         primary: "#00685F",
-        secondary: "#89F5E7",
-        background: "#F8F9FF",
-        text: "#0B1C30",
+        secondary: "#0D9488",
+        background: "#F8FAFC",
+        text: "#0F172A",
       };
     case "classic":
       return {
         primary: "#DF9B2D",
-        secondary: "#F9EED9",
+        secondary: "#3D2A24",
         background: "#FAF7F2",
         text: "#3D2A24",
       };
     case "vetcare":
       return {
         primary: "#E5983B",
-        secondary: "#F7AE52",
-        background: "#F5F5F5",
-        text: "#111111",
+        secondary: "#2C1A0E",
+        background: "#FBF9F6",
+        text: "#1E120A",
       };
     case "petcare":
     case "anabul":

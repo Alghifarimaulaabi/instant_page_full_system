@@ -100,7 +100,7 @@ export const whyUsComponents: Config["components"] = {
             {/* Section Heading */}
             <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14 space-y-2.5">
               <div className="sc-badge">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#00685f]" />
+                <ShieldCheck className="w-3.5 h-3.5" style={{ color: "var(--sc-primary, #00685f)" }} />
                 <InlineText id={componentId} propName="badge" value={badge} tag="span" />
               </div>
               <h2
@@ -110,7 +110,8 @@ export const whyUsComponents: Config["components"] = {
                 <InlineText id={componentId} propName="heading" value={heading} tag="span" />
               </h2>
               <p
-                className="sc-section-subtitle text-sm sm:text-base leading-relaxed text-slate-600"
+                className="sc-section-subtitle text-sm sm:text-base leading-relaxed"
+                style={{ color: "var(--sc-text-variant, #334155)" }}
               >
                 <InlineText
                   id={componentId}
@@ -137,19 +138,26 @@ export const whyUsComponents: Config["components"] = {
                     >
                       <Cpu className="w-5 h-5" />
                     </div>
-                    <span className="text-[11px] font-bold px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 border border-slate-200">
+                    <span
+                      className="text-[11px] font-bold px-2.5 py-1 rounded-md border"
+                      style={{
+                        backgroundColor: "var(--sc-bg-alt, #f1f5f9)",
+                        color: "var(--sc-text-variant, #334155)",
+                        borderColor: "var(--sc-border, #e2e8f0)",
+                      }}
+                    >
                       <InlineText id={componentId} propName="card1Tag" value={card1Tag} tag="span" />
                     </span>
                   </div>
                   <h3
-                    className="text-lg sm:text-xl font-bold text-slate-900"
-                    style={{ margin: 0 }}
+                    className="text-lg sm:text-xl font-bold"
+                    style={{ color: "var(--sc-text, #0f172a)", margin: 0 }}
                   >
                     <InlineText id={componentId} propName="card1Title" value={card1Title} tag="span" />
                   </h3>
                   <p
-                    className="text-sm leading-relaxed text-slate-600"
-                    style={{ margin: 0 }}
+                    className="text-sm leading-relaxed"
+                    style={{ color: "var(--sc-text-variant, #334155)", margin: 0 }}
                   >
                     <InlineText
                       id={componentId}
@@ -175,19 +183,26 @@ export const whyUsComponents: Config["components"] = {
                     >
                       <Stethoscope className="w-5 h-5" />
                     </div>
-                    <span className="text-[11px] font-bold px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 border border-slate-200">
+                    <span
+                      className="text-[11px] font-bold px-2.5 py-1 rounded-md border"
+                      style={{
+                        backgroundColor: "var(--sc-bg-alt, #f1f5f9)",
+                        color: "var(--sc-text-variant, #334155)",
+                        borderColor: "var(--sc-border, #e2e8f0)",
+                      }}
+                    >
                       <InlineText id={componentId} propName="card2Tag" value={card2Tag} tag="span" />
                     </span>
                   </div>
                   <h3
-                    className="text-base sm:text-lg font-bold text-slate-900"
-                    style={{ margin: 0 }}
+                    className="text-base sm:text-lg font-bold"
+                    style={{ color: "var(--sc-text, #0f172a)", margin: 0 }}
                   >
                     <InlineText id={componentId} propName="card2Title" value={card2Title} tag="span" />
                   </h3>
                   <p
-                    className="text-xs sm:text-sm leading-relaxed text-slate-600"
-                    style={{ margin: 0 }}
+                    className="text-xs sm:text-sm leading-relaxed"
+                    style={{ color: "var(--sc-text-variant, #334155)", margin: 0 }}
                   >
                     <InlineText
                       id={componentId}
@@ -213,19 +228,26 @@ export const whyUsComponents: Config["components"] = {
                     >
                       <ShieldCheck className="w-5 h-5" />
                     </div>
-                    <span className="text-[11px] font-bold px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 border border-slate-200">
+                    <span
+                      className="text-[11px] font-bold px-2.5 py-1 rounded-md border"
+                      style={{
+                        backgroundColor: "var(--sc-bg-alt, #f1f5f9)",
+                        color: "var(--sc-text-variant, #334155)",
+                        borderColor: "var(--sc-border, #e2e8f0)",
+                      }}
+                    >
                       <InlineText id={componentId} propName="card3Tag" value={card3Tag} tag="span" />
                     </span>
                   </div>
                   <h3
-                    className="text-base sm:text-lg font-bold text-slate-900"
-                    style={{ margin: 0 }}
+                    className="text-base sm:text-lg font-bold"
+                    style={{ color: "var(--sc-text, #0f172a)", margin: 0 }}
                   >
                     <InlineText id={componentId} propName="card3Title" value={card3Title} tag="span" />
                   </h3>
                   <p
-                    className="text-xs sm:text-sm leading-relaxed text-slate-600"
-                    style={{ margin: 0 }}
+                    className="text-xs sm:text-sm leading-relaxed"
+                    style={{ color: "var(--sc-text-variant, #334155)", margin: 0 }}
                   >
                     <InlineText
                       id={componentId}
@@ -251,19 +273,26 @@ export const whyUsComponents: Config["components"] = {
                     >
                       <FileCheck className="w-5 h-5" />
                     </div>
-                    <span className="text-[11px] font-bold px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 border border-slate-200">
+                    <span
+                      className="text-[11px] font-bold px-2.5 py-1 rounded-md border"
+                      style={{
+                        backgroundColor: "var(--sc-bg-alt, #f1f5f9)",
+                        color: "var(--sc-text-variant, #334155)",
+                        borderColor: "var(--sc-border, #e2e8f0)",
+                      }}
+                    >
                       <InlineText id={componentId} propName="card4Tag" value={card4Tag} tag="span" />
                     </span>
                   </div>
                   <h3
-                    className="text-lg sm:text-xl font-bold text-slate-900"
-                    style={{ margin: 0 }}
+                    className="text-lg sm:text-xl font-bold"
+                    style={{ color: "var(--sc-text, #0f172a)", margin: 0 }}
                   >
                     <InlineText id={componentId} propName="card4Title" value={card4Title} tag="span" />
                   </h3>
                   <p
-                    className="text-sm leading-relaxed text-slate-600"
-                    style={{ margin: 0 }}
+                    className="text-sm leading-relaxed"
+                    style={{ color: "var(--sc-text-variant, #334155)", margin: 0 }}
                   >
                     <InlineText
                       id={componentId}

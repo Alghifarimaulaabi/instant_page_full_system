@@ -99,7 +99,10 @@ export const footerComponents: Config["components"] = {
               {/* Column 1: Brand Profile */}
               <div className="md:col-span-1 space-y-3.5">
                 <div className="flex items-center gap-2">
-                  <div className="w-7 h-7 rounded-lg flex items-center justify-center bg-[#00685f] text-white">
+                  <div
+                    className="w-7 h-7 rounded-lg flex items-center justify-center text-white"
+                    style={{ backgroundColor: "var(--sc-primary, #00685f)" }}
+                  >
                     <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                       <path d="M12 2C8.5 2 6 4.5 6 8c0 3 1.5 6 2.5 9 .7 2.1 1.8 4 3.5 4s2.8-1.9 3.5-4c1-3 2.5-6 2.5-9 0-3.5-2.5-6-6-6z" />
                     </svg>
@@ -124,11 +127,11 @@ export const footerComponents: Config["components"] = {
                 </h4>
                 <div className="space-y-2 text-slate-300 text-[11px]">
                   <div className="flex items-start gap-2">
-                    <MapPin className="w-3.5 h-3.5 text-[#00685f] shrink-0 mt-0.5" />
+                    <MapPin className="w-3.5 h-3.5 shrink-0 mt-0.5" style={{ color: "var(--sc-primary, #00685f)" }} />
                     <InlineText id={componentId} propName="address" value={address} tag="span" />
                   </div>
                   <div className="flex items-start gap-2">
-                    <Clock className="w-3.5 h-3.5 text-[#00685f] shrink-0 mt-0.5" />
+                    <Clock className="w-3.5 h-3.5 shrink-0 mt-0.5" style={{ color: "var(--sc-primary, #00685f)" }} />
                     <div className="whitespace-pre-line leading-relaxed text-slate-400">
                       <InlineText id={componentId} propName="operatingHours" value={operatingHours} tag="span" multiline />
                     </div>

@@ -199,7 +199,7 @@ export const heroComponents: Config["components"] = {
                   }}
                 >
                   <span
-                    className="block text-[#1A1918] mb-1 sm:mb-2"
+                    className="block mb-1 sm:mb-2"
                     style={{ color: "var(--mode-text, #1A1918)" }}
                   >
                     <InlineText id={componentId} propName="headingLine1" value={headingLine1} tag="span" />
@@ -267,7 +267,7 @@ export const heroComponents: Config["components"] = {
                       href={instagramUrl || "#"}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-1 hover:text-[#1A1918] transition-colors"
+                      className="p-1 transition-opacity hover:opacity-75"
                       aria-label="Instagram"
                     >
                       <InstagramIcon className="w-3.5 h-3.5 stroke-[1.75]" />
@@ -276,7 +276,7 @@ export const heroComponents: Config["components"] = {
                       href={pinterestUrl || "#"}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-1 hover:text-[#1A1918] transition-colors flex items-center justify-center"
+                      className="p-1 transition-opacity hover:opacity-75 flex items-center justify-center"
                       aria-label="Pinterest"
                     >
                       <PinterestIcon className="w-3.5 h-3.5" />
@@ -285,7 +285,7 @@ export const heroComponents: Config["components"] = {
                       href={tiktokUrl || "#"}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-1 hover:text-[#1A1918] transition-colors flex items-center justify-center"
+                      className="p-1 transition-opacity hover:opacity-75 flex items-center justify-center"
                       aria-label="TikTok"
                     >
                       <TikTokIcon className="w-3.5 h-3.5" />
@@ -301,7 +301,7 @@ export const heroComponents: Config["components"] = {
                   {/* Scroll Down Hint */}
                   <a
                     href={scrollHintHref || "#marquee"}
-                    className="flex items-center gap-1.5 font-bold hover:text-[#1A1918] transition-colors no-underline text-inherit cursor-pointer"
+                    className="flex items-center gap-1.5 font-bold hover:underline transition-colors no-underline text-inherit cursor-pointer"
                   >
                     <span>{scrollHintText || "SCROLL TO DISCOVER"}</span>
                     <ArrowDown className="w-3 h-3 stroke-[2.2] animate-bounce" />

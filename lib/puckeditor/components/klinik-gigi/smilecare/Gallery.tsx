@@ -89,7 +89,7 @@ export const galleryComponents: Config["components"] = {
           className="py-14 md:py-20"
           style={{
             fontFamily: "'Plus Jakarta Sans', sans-serif",
-            backgroundColor: "#ffffff",
+            backgroundColor: "var(--sc-card-bg, #ffffff)",
             borderBottom: "1px solid var(--sc-border, #e2e8f0)",
           }}
         >
@@ -97,7 +97,7 @@ export const galleryComponents: Config["components"] = {
             {/* Header */}
             <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14 space-y-2.5">
               <div className="sc-badge">
-                <Camera className="w-3.5 h-3.5 text-[#00685f]" />
+                <Camera className="w-3.5 h-3.5" style={{ color: "var(--sc-primary, #00685f)" }} />
                 <InlineText id={componentId} propName="badge" value={badge} tag="span" />
               </div>
               <h2
@@ -107,7 +107,8 @@ export const galleryComponents: Config["components"] = {
                 <InlineText id={componentId} propName="heading" value={heading} tag="span" />
               </h2>
               <p
-                className="sc-section-subtitle text-sm sm:text-base leading-relaxed text-slate-600"
+                className="sc-section-subtitle text-sm sm:text-base leading-relaxed"
+                style={{ color: "var(--sc-text-variant, #334155)" }}
               >
                 <InlineText
                   id={componentId}
@@ -124,7 +125,8 @@ export const galleryComponents: Config["components"] = {
               {images.map((item: GalleryItem, idx: number) => (
                 <div
                   key={idx}
-                  className="group relative rounded-2xl overflow-hidden shadow-card border border-slate-200 aspect-4/3 sm:aspect-1/1 min-h-[220px] bg-slate-900"
+                  className="group relative rounded-2xl overflow-hidden shadow-card border aspect-4/3 sm:aspect-1/1 min-h-[220px] bg-slate-900"
+                  style={{ borderColor: "var(--sc-border, #e2e8f0)" }}
                 >
                   <img
                     src={item.imageUrl}

@@ -51,9 +51,9 @@ export const floatingWhatsAppComponents: Config["components"] = {
             <div
               className="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-full shadow-xl text-xs font-bold tracking-wider uppercase backdrop-blur-md transition-all group-hover:scale-105"
               style={{
-                backgroundColor: "rgba(255, 255, 255, 0.95)",
-                color: "#1A1918",
-                border: "1px solid rgba(26, 25, 24, 0.1)",
+                backgroundColor: "var(--mode-surface, rgba(255, 255, 255, 0.95))",
+                color: "var(--mode-text, #1A1918)",
+                border: "1px solid var(--mode-border, rgba(26, 25, 24, 0.1))",
               }}
             >
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />

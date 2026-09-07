@@ -115,7 +115,7 @@ export const heroComponents: Config["components"] = {
                 {/* Live Clinic Badge */}
                 <div className="flex flex-wrap items-center gap-2">
                   <div className="sc-badge">
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#00685f]" />
+                    <ShieldCheck className="w-3.5 h-3.5" style={{ color: "var(--sc-primary, #00685f)" }} />
                     <InlineText id={componentId} propName="badge" value={badge} tag="span" />
                   </div>
                   <span className="sc-chip-live">
@@ -164,7 +164,7 @@ export const heroComponents: Config["components"] = {
                 </p>
 
                 {/* Trust Points Mini List */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-semibold text-slate-700 pt-1">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-semibold pt-1" style={{ color: "var(--sc-text-variant, #334155)" }}>
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                     <span>Konsultasi & Rontgen Digital 3D</span>
@@ -226,7 +226,7 @@ export const heroComponents: Config["components"] = {
                     >
                       <InlineText id={componentId} propName="stat1Number" value={stat1Number} tag="span" />
                     </div>
-                    <div className="text-[11px] font-medium text-slate-500 leading-tight">
+                    <div className="text-[11px] font-medium leading-tight" style={{ color: "var(--sc-text-muted, #64748b)" }}>
                       <InlineText id={componentId} propName="stat1Label" value={stat1Label} tag="span" />
                     </div>
                   </div>
@@ -238,7 +238,7 @@ export const heroComponents: Config["components"] = {
                     >
                       <InlineText id={componentId} propName="stat2Number" value={stat2Number} tag="span" />
                     </div>
-                    <div className="text-[11px] font-medium text-slate-500 leading-tight">
+                    <div className="text-[11px] font-medium leading-tight" style={{ color: "var(--sc-text-muted, #64748b)" }}>
                       <InlineText id={componentId} propName="stat2Label" value={stat2Label} tag="span" />
                     </div>
                   </div>
@@ -250,7 +250,7 @@ export const heroComponents: Config["components"] = {
                     >
                       <InlineText id={componentId} propName="stat3Number" value={stat3Number} tag="span" />
                     </div>
-                    <div className="text-[11px] font-medium text-slate-500 leading-tight">
+                    <div className="text-[11px] font-medium leading-tight" style={{ color: "var(--sc-text-muted, #64748b)" }}>
                       <InlineText id={componentId} propName="stat3Label" value={stat3Label} tag="span" />
                     </div>
                   </div>
@@ -260,14 +260,18 @@ export const heroComponents: Config["components"] = {
               {/* Right Column: Imagery & Live On-Duty Badge */}
               <div className="relative">
                 <div
-                  className="relative rounded-2xl overflow-hidden shadow-card border-4 border-white bg-slate-100 aspect-4/3 sm:aspect-5/4 max-h-[460px]"
+                  className="relative rounded-2xl overflow-hidden shadow-card border-4"
+                  style={{
+                    borderColor: "var(--sc-card-bg, #ffffff)",
+                    backgroundColor: "var(--sc-bg-alt, #f1f5f9)",
+                  }}
                 >
                   <InlineImage
                     id={componentId}
                     propName="imageUrl"
                     src={imageUrl}
                     alt={imageAlt || "SmileCare Clinic Room"}
-                    className="w-full h-full object-cover object-center"
+                    className="w-full h-full object-cover object-center aspect-4/3 sm:aspect-5/4 max-h-[460px]"
                     style={{ width: "100%", height: "100%", objectFit: "cover" }}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
@@ -275,7 +279,11 @@ export const heroComponents: Config["components"] = {
 
                 {/* Doctor On-Duty Interactive Micro-Card */}
                 <div
-                  className="absolute -bottom-4 -left-2 sm:-left-4 p-3 sm:p-3.5 rounded-xl shadow-lg flex items-center gap-3 bg-white/95 backdrop-blur-md border border-slate-200/80 max-w-[280px]"
+                  className="absolute -bottom-4 -left-2 sm:-left-4 p-3 sm:p-3.5 rounded-xl shadow-lg flex items-center gap-3 backdrop-blur-md border max-w-[280px]"
+                  style={{
+                    backgroundColor: "var(--sc-card-bg, rgba(255, 255, 255, 0.95))",
+                    borderColor: "var(--sc-border, #e2e8f0)",
+                  }}
                 >
                   <div
                     className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
@@ -287,7 +295,7 @@ export const heroComponents: Config["components"] = {
                     <UserCheck className="w-5 h-5" />
                   </div>
                   <div className="text-left min-w-0">
-                    <div className="text-xs font-bold text-slate-900 truncate">
+                    <div className="text-xs font-bold truncate" style={{ color: "var(--sc-text, #0f172a)" }}>
                       <InlineText
                         id={componentId}
                         propName="doctorOnDutyName"

@@ -95,15 +95,15 @@ export const navbarComponents: Config["components"] = {
             <div className="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between">
               <div className="flex items-center gap-4">
                 <div className="flex items-center gap-1.5 font-medium">
-                  <MapPin className="w-3.5 h-3.5 text-[#00685f]" />
+                  <MapPin className="w-3.5 h-3.5" style={{ color: "var(--sc-primary, #00685f)" }} />
                   <InlineText id={componentId} propName="topbarText" value={topbarText} tag="span" />
                 </div>
               </div>
               <div className="flex items-center gap-3">
                 <a
                   href={`tel:${(emergencyPhone || "081234567890").replace(/\D/g, "")}`}
-                  className="flex items-center gap-1.5 font-semibold text-[#00685f] hover:underline"
-                  style={{ textDecoration: "none" }}
+                  className="flex items-center gap-1.5 font-semibold hover:underline"
+                  style={{ color: "var(--sc-primary, #00685f)", textDecoration: "none" }}
                 >
                   <PhoneCall className="w-3 h-3" />
                   <span>Hotline: <InlineText id={componentId} propName="emergencyPhone" value={emergencyPhone} tag="span" /></span>
@@ -116,7 +116,7 @@ export const navbarComponents: Config["components"] = {
           <div
             className="sc-navbar transition-all duration-300"
             style={{
-              backgroundColor: "rgba(255, 255, 255, 0.96)",
+              backgroundColor: "var(--sc-card-bg, rgba(255, 255, 255, 0.96))",
               backdropFilter: "blur(12px)",
               borderBottom: "1px solid var(--sc-border, #e2e8f0)",
               paddingTop: scrolled ? "0.625rem" : "0.875rem",
@@ -168,7 +168,7 @@ export const navbarComponents: Config["components"] = {
                   <a
                     key={index}
                     href={link.href}
-                    className="transition-colors hover:text-[#00685f] py-1"
+                    className="transition-colors py-1"
                     style={{
                       color: "var(--sc-text-variant, #334155)",
                       textDecoration: "none",
@@ -213,7 +213,7 @@ export const navbarComponents: Config["components"] = {
                 className="md:hidden px-4 pt-3 pb-5 mt-2 border-t space-y-3 shadow-lg"
                 style={{
                   borderColor: "var(--sc-border, #e2e8f0)",
-                  backgroundColor: "#ffffff",
+                  backgroundColor: "var(--sc-card-bg, #ffffff)",
                 }}
               >
                 <div className="flex flex-col space-y-1">
@@ -222,7 +222,7 @@ export const navbarComponents: Config["components"] = {
                       key={index}
                       href={link.href}
                       onClick={() => setMobileOpen(false)}
-                      className="px-3 py-2 rounded-lg text-sm font-semibold transition hover:bg-slate-50"
+                      className="px-3 py-2 rounded-lg text-sm font-semibold transition"
                       style={{
                         color: "var(--sc-text, #0f172a)",
                         textDecoration: "none",

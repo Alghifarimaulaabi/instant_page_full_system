@@ -89,8 +89,11 @@ export const footerComponents: Config["components"] = {
         >
           {/* Subtle giant typographic watermark background */}
           <div
-            className="absolute bottom-6 left-1/2 -translate-x-1/2 select-none pointer-events-none opacity-[0.035] mode-serif text-[18vw] font-black leading-none uppercase tracking-widest text-[#1A1918]"
-            style={{ fontFamily: "var(--mode-font-serif, 'Playfair Display', serif)" }}
+            className="absolute bottom-6 left-1/2 -translate-x-1/2 select-none pointer-events-none opacity-[0.035] mode-serif text-[18vw] font-black leading-none uppercase tracking-widest"
+            style={{
+              fontFamily: "var(--mode-font-serif, 'Playfair Display', serif)",
+              color: "var(--mode-text, #1A1918)",
+            }}
           >
             {brandName}
           </div>
@@ -114,7 +117,7 @@ export const footerComponents: Config["components"] = {
                 >
                   <InlineText id={componentId} propName="newsletterHeading" value={newsletterHeading} tag="span" />
                 </h3>
-                <p className="text-xs text-[#1A1918]/70 leading-relaxed">
+                <p className="text-xs leading-relaxed" style={{ color: "var(--mode-text-muted, rgba(26,25,24,0.70))" }}>
                   <InlineText id={componentId} propName="newsletterSubtext" value={newsletterSubtext} tag="span" />
                 </p>
               </div>
@@ -124,7 +127,7 @@ export const footerComponents: Config["components"] = {
                 <input
                   type="email"
                   placeholder="Masukkan email Anda..."
-                  className="w-full sm:w-80 px-5 py-3.5 text-xs rounded-none border outline-hidden transition focus:border-black"
+                  className="w-full sm:w-80 px-5 py-3.5 text-xs rounded-none border outline-hidden transition"
                   style={{
                     backgroundColor: "var(--mode-bg, #F6F4F0)",
                     borderColor: "var(--mode-border, rgba(26,25,24,0.2))",
@@ -151,7 +154,7 @@ export const footerComponents: Config["components"] = {
                 >
                   <InlineText id={componentId} propName="brandName" value={brandName} tag="span" />
                 </a>
-                <p className="text-xs text-[#1A1918]/70 leading-relaxed max-w-sm">
+                <p className="text-xs leading-relaxed max-w-sm" style={{ color: "var(--mode-text-muted, rgba(26,25,24,0.70))" }}>
                   <InlineText id={componentId} propName="tagline" value={tagline} tag="span" multiline />
                 </p>
                 <div className="pt-2 flex items-center gap-3">
@@ -159,8 +162,11 @@ export const footerComponents: Config["components"] = {
                     href="https://instagram.com"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-9 h-9 rounded-full border flex items-center justify-center hover:bg-[#1A1918] hover:text-white transition-colors"
-                    style={{ borderColor: "var(--mode-border, rgba(26,25,24,0.15))" }}
+                    className="w-9 h-9 rounded-full border flex items-center justify-center transition-opacity hover:opacity-80"
+                    style={{
+                      borderColor: "var(--mode-border, rgba(26,25,24,0.15))",
+                      color: "var(--mode-text, #1A1918)",
+                    }}
                     aria-label="Instagram"
                   >
                     <InstagramIcon className="w-4 h-4" />
@@ -169,16 +175,22 @@ export const footerComponents: Config["components"] = {
                     href={waLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-9 h-9 rounded-full border flex items-center justify-center hover:bg-[#1A1918] hover:text-white transition-colors"
-                    style={{ borderColor: "var(--mode-border, rgba(26,25,24,0.15))" }}
+                    className="w-9 h-9 rounded-full border flex items-center justify-center transition-opacity hover:opacity-80"
+                    style={{
+                      borderColor: "var(--mode-border, rgba(26,25,24,0.15))",
+                      color: "var(--mode-text, #1A1918)",
+                    }}
                     aria-label="WhatsApp"
                   >
                     <Phone className="w-4 h-4" />
                   </a>
                   <a
                     href={`mailto:${emailAddress}`}
-                    className="w-9 h-9 rounded-full border flex items-center justify-center hover:bg-[#1A1918] hover:text-white transition-colors"
-                    style={{ borderColor: "var(--mode-border, rgba(26,25,24,0.15))" }}
+                    className="w-9 h-9 rounded-full border flex items-center justify-center transition-opacity hover:opacity-80"
+                    style={{
+                      borderColor: "var(--mode-border, rgba(26,25,24,0.15))",
+                      color: "var(--mode-text, #1A1918)",
+                    }}
                     aria-label="Email"
                   >
                     <Mail className="w-4 h-4" />
@@ -188,49 +200,49 @@ export const footerComponents: Config["components"] = {
 
               {/* Navigation Links (2 col) */}
               <div className="lg:col-span-2 space-y-3">
-                <h4 className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#1A1918]">
+                <h4 className="text-[11px] font-bold tracking-[0.2em] uppercase" style={{ color: "var(--mode-text, #1A1918)" }}>
                   COLLECTION
                 </h4>
-                <ul className="space-y-2 text-xs text-[#1A1918]/70 list-none p-0 m-0">
-                  <li><a href="#collection" className="hover:text-[#1A1918] transition-colors">Outerwear</a></li>
-                  <li><a href="#collection" className="hover:text-[#1A1918] transition-colors">Knitwear</a></li>
-                  <li><a href="#collection" className="hover:text-[#1A1918] transition-colors">Trousers</a></li>
-                  <li><a href="#collection" className="hover:text-[#1A1918] transition-colors">Leather Goods</a></li>
-                  <li><a href="#lookbook" className="hover:text-[#1A1918] transition-colors">Lookbook Vol. 04</a></li>
+                <ul className="space-y-2 text-xs list-none p-0 m-0" style={{ color: "var(--mode-text-muted, rgba(26,25,24,0.70))" }}>
+                  <li><a href="#collection" className="hover:underline">Outerwear</a></li>
+                  <li><a href="#collection" className="hover:underline">Knitwear</a></li>
+                  <li><a href="#collection" className="hover:underline">Trousers</a></li>
+                  <li><a href="#collection" className="hover:underline">Leather Goods</a></li>
+                  <li><a href="#lookbook" className="hover:underline">Lookbook Vol. 04</a></li>
                 </ul>
               </div>
 
               {/* Client Concierge (3 col) */}
               <div className="lg:col-span-3 space-y-3">
-                <h4 className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#1A1918]">
+                <h4 className="text-[11px] font-bold tracking-[0.2em] uppercase" style={{ color: "var(--mode-text, #1A1918)" }}>
                   CLIENT SERVICES
                 </h4>
-                <ul className="space-y-2 text-xs text-[#1A1918]/70 list-none p-0 m-0">
-                  <li><a href={waLink} target="_blank" rel="noopener noreferrer" className="hover:text-[#1A1918] transition-colors">Personal Stylist Consultation</a></li>
-                  <li><a href={waLink} target="_blank" rel="noopener noreferrer" className="hover:text-[#1A1918] transition-colors">Bespoke Fitting & Tailoring</a></li>
-                  <li><a href={waLink} target="_blank" rel="noopener noreferrer" className="hover:text-[#1A1918] transition-colors">Complimentary Express Delivery</a></li>
-                  <li><a href={waLink} target="_blank" rel="noopener noreferrer" className="hover:text-[#1A1918] transition-colors">Size & Measurement Guide</a></li>
-                  <li><a href={waLink} target="_blank" rel="noopener noreferrer" className="hover:text-[#1A1918] transition-colors">Care Instructions & Fabric Guide</a></li>
+                <ul className="space-y-2 text-xs list-none p-0 m-0" style={{ color: "var(--mode-text-muted, rgba(26,25,24,0.70))" }}>
+                  <li><a href={waLink} target="_blank" rel="noopener noreferrer" className="hover:underline">Personal Stylist Consultation</a></li>
+                  <li><a href={waLink} target="_blank" rel="noopener noreferrer" className="hover:underline">Bespoke Fitting & Tailoring</a></li>
+                  <li><a href={waLink} target="_blank" rel="noopener noreferrer" className="hover:underline">Complimentary Express Delivery</a></li>
+                  <li><a href={waLink} target="_blank" rel="noopener noreferrer" className="hover:underline">Size & Measurement Guide</a></li>
+                  <li><a href={waLink} target="_blank" rel="noopener noreferrer" className="hover:underline">Care Instructions & Fabric Guide</a></li>
                 </ul>
               </div>
 
               {/* Atelier Address & Hours (3 col) */}
               <div className="lg:col-span-3 space-y-3">
-                <h4 className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#1A1918]">
+                <h4 className="text-[11px] font-bold tracking-[0.2em] uppercase" style={{ color: "var(--mode-text, #1A1918)" }}>
                   ATELIER BOUTIQUE
                 </h4>
-                <div className="space-y-2 text-xs text-[#1A1918]/70">
+                <div className="space-y-2 text-xs" style={{ color: "var(--mode-text-muted, rgba(26,25,24,0.70))" }}>
                   <div className="flex items-start gap-2">
                     <MapPin className="w-3.5 h-3.5 shrink-0 mt-0.5" style={{ color: "var(--mode-primary, #B38B6D)" }} />
                     <p><InlineText id={componentId} propName="atelierAddress" value={atelierAddress} tag="span" multiline /></p>
                   </div>
                   <div className="flex items-center gap-2 pt-1">
                     <Phone className="w-3.5 h-3.5 shrink-0" style={{ color: "var(--mode-primary, #B38B6D)" }} />
-                    <a href={waLink} target="_blank" rel="noopener noreferrer" className="hover:text-[#1A1918] transition-colors font-medium">
+                    <a href={waLink} target="_blank" rel="noopener noreferrer" className="font-medium hover:underline">
                       <InlineText id={componentId} propName="whatsappNumber" value={whatsappNumber} tag="span" />
                     </a>
                   </div>
-                  <p className="text-[11px] pt-1 text-[#1A1918]/50">
+                  <p className="text-[11px] pt-1" style={{ color: "var(--mode-text-subtle, rgba(26,25,24,0.50))" }}>
                     <InlineText id={componentId} propName="operatingHours" value={operatingHours} tag="span" />
                   </p>
                 </div>
@@ -239,16 +251,19 @@ export const footerComponents: Config["components"] = {
 
             {/* Bottom Copyright Bar */}
             <div
-              className="pt-8 border-t flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#1A1918]/50"
-              style={{ borderColor: "var(--mode-border, rgba(26,25,24,0.08))" }}
+              className="pt-8 border-t flex flex-col sm:flex-row items-center justify-between gap-4 text-xs"
+              style={{
+                borderColor: "var(--mode-border, rgba(26,25,24,0.08))",
+                color: "var(--mode-text-subtle, rgba(26,25,24,0.50))",
+              }}
             >
               <p>
                 <InlineText id={componentId} propName="copyrightText" value={copyrightText} tag="span" />
               </p>
               <div className="flex items-center gap-6 text-[11px] uppercase tracking-wider">
-                <a href="#privacy" className="hover:text-[#1A1918] transition-colors">Privacy Policy</a>
-                <a href="#terms" className="hover:text-[#1A1918] transition-colors">Terms of Service</a>
-                <a href="#home" className="hover:text-[#1A1918] transition-colors font-bold flex items-center gap-1">
+                <a href="#privacy" className="hover:underline">Privacy Policy</a>
+                <a href="#terms" className="hover:underline">Terms of Service</a>
+                <a href="#home" className="hover:underline font-bold flex items-center gap-1" style={{ color: "var(--mode-text, #1A1918)" }}>
                   Back to Top ↑
                 </a>
               </div>

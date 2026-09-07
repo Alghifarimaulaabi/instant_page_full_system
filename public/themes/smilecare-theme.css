@@ -215,14 +215,14 @@
   z-index: 50;
   width: 100%;
   transition: var(--sc-transition);
-  background-color: rgba(255, 255, 255, 0.95);
+  background-color: var(--sc-card-bg, rgba(255, 255, 255, 0.95));
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--sc-border);
 }
 
 /* Hero Section */
 .sc-hero-bg {
-  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 60%, #f1f5f9 100%);
+  background: linear-gradient(180deg, var(--sc-card-bg, #ffffff) 0%, var(--sc-bg, #f8fafc) 60%, var(--sc-bg-alt, #f1f5f9) 100%);
   position: relative;
   overflow: hidden;
 }
@@ -404,7 +404,7 @@
 
 /* CTA Banner */
 .sc-cta-box {
-  background: linear-gradient(135deg, #005049 0%, #00685f 60%, #0d9488 100%);
+  background: linear-gradient(135deg, var(--sc-primary-hover, #005049) 0%, var(--sc-primary, #00685f) 60%, var(--sc-secondary, #0d9488) 100%);
   color: #ffffff;
   border-radius: var(--sc-radius-xl);
   padding: 3.5rem 2rem;
@@ -422,9 +422,9 @@
 
 /* Footer Grid */
 .sc-footer {
-  background-color: var(--sc-footer-bg);
-  color: #94a3b8;
-  border-top: 1px solid #1e293b;
+  background-color: var(--sc-footer-bg, #0f172a);
+  color: var(--sc-text-muted, #94a3b8);
+  border-top: 1px solid var(--sc-border, #1e293b);
 }
 
 .sc-footer-grid {

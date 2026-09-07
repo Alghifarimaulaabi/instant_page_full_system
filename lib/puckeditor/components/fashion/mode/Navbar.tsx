@@ -81,12 +81,13 @@ export const navbarComponents: Config["components"] = {
         <header
           className={`mode-navbar sticky top-0 z-50 transition-all duration-300 ${
             scrolled
-              ? "bg-[#F6F4F0]/95 backdrop-blur-md shadow-xs border-b border-[rgba(26,25,24,0.08)] py-3"
-              : "bg-[#F6F4F0] py-4.5"
+              ? "backdrop-blur-md shadow-xs border-b py-3"
+              : "py-4.5"
           }`}
           style={{
             backgroundColor: "var(--mode-bg, #F6F4F0)",
             color: "var(--mode-text, #1A1918)",
+            borderColor: "var(--mode-border, rgba(26,25,24,0.08))",
           }}
         >
           <div className="mode-container flex items-center justify-between gap-4">

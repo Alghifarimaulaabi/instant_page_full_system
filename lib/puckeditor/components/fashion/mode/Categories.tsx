@@ -163,10 +163,13 @@ export const categoriesComponents: Config["components"] = {
 
                   {/* Top Badge (Item count) */}
                   <div className="relative z-10 p-6 flex items-center justify-between">
-                    <span className="text-[9px] sm:text-[10px] font-bold tracking-[0.18em] uppercase px-3.5 py-1.5 rounded-none bg-white/95 text-[#1A1918] backdrop-blur-md shadow-xs">
+                    <span
+                      className="text-[9px] sm:text-[10px] font-bold tracking-[0.18em] uppercase px-3.5 py-1.5 rounded-none bg-white/95 backdrop-blur-md shadow-xs"
+                      style={{ color: "var(--mode-text, #1A1918)" }}
+                    >
                       {cat.itemCount}
                     </span>
-                    <div className="w-8 h-8 rounded-none bg-white/20 backdrop-blur-md flex items-center justify-center text-white group-hover:bg-white group-hover:text-[#1A1918] transition-colors">
+                    <div className="w-8 h-8 rounded-none bg-white/20 backdrop-blur-md flex items-center justify-center text-white group-hover:bg-white group-hover:text-black transition-colors">
                       <ArrowUpRight className="w-4 h-4" />
                     </div>
                   </div>

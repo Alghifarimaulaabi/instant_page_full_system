@@ -159,7 +159,7 @@ export const servicesComponents: Config["components"] = {
             {/* Section Header */}
             <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14 space-y-2.5">
               <div className="sc-badge">
-                <Sparkles className="w-3.5 h-3.5 text-[#00685f]" />
+                <Sparkles className="w-3.5 h-3.5" style={{ color: "var(--sc-primary, #00685f)" }} />
                 <InlineText id={componentId} propName="badge" value={badge} tag="span" />
               </div>
               <h2
@@ -169,7 +169,8 @@ export const servicesComponents: Config["components"] = {
                 <InlineText id={componentId} propName="heading" value={heading} tag="span" />
               </h2>
               <p
-                className="sc-section-subtitle text-sm sm:text-base leading-relaxed text-slate-600"
+                className="sc-section-subtitle text-sm sm:text-base leading-relaxed"
+                style={{ color: "var(--sc-text-variant, #334155)" }}
               >
                 <InlineText
                   id={componentId}
@@ -195,7 +196,7 @@ export const servicesComponents: Config["components"] = {
                     <div className="space-y-3">
                       {/* Category & Badge Header */}
                       <div className="flex items-center justify-between gap-2 flex-wrap">
-                        <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                        <span className="text-[11px] font-bold uppercase tracking-wider" style={{ color: "var(--sc-text-muted, #64748b)" }}>
                           {item.category || "Perawatan Medis"}
                         </span>
                         {item.badge && (
@@ -206,29 +207,29 @@ export const servicesComponents: Config["components"] = {
                       </div>
 
                       <h3
-                        className="text-base sm:text-lg font-bold text-slate-900 leading-snug"
-                        style={{ margin: 0 }}
+                        className="text-base sm:text-lg font-bold leading-snug"
+                        style={{ color: "var(--sc-text, #0f172a)", margin: 0 }}
                       >
                         {item.title}
                       </h3>
 
                       <p
-                        className="text-xs sm:text-sm leading-relaxed text-slate-600"
-                        style={{ margin: 0 }}
+                        className="text-xs sm:text-sm leading-relaxed"
+                        style={{ color: "var(--sc-text-variant, #334155)", margin: 0 }}
                       >
                         {item.description}
                       </p>
 
                       {/* Pricing & Duration Indicators */}
-                      <div className="flex items-center gap-3 pt-2 text-xs font-semibold text-slate-700">
+                      <div className="flex items-center gap-3 pt-2 text-xs font-semibold" style={{ color: "var(--sc-text-variant, #334155)" }}>
                         {item.price && (
-                          <div className="flex items-center gap-1 text-[#00685f]">
+                          <div className="flex items-center gap-1" style={{ color: "var(--sc-primary, #00685f)" }}>
                             <Tag className="w-3.5 h-3.5" />
                             <span>{item.price}</span>
                           </div>
                         )}
                         {item.duration && (
-                          <div className="flex items-center gap-1 text-slate-500">
+                          <div className="flex items-center gap-1" style={{ color: "var(--sc-text-muted, #64748b)" }}>
                             <Clock className="w-3.5 h-3.5" />
                             <span>{item.duration}</span>
                           </div>
@@ -237,11 +238,11 @@ export const servicesComponents: Config["components"] = {
                     </div>
 
                     {/* Booking Action Link */}
-                    <div className="pt-4 mt-2 sm:mt-0 border-t border-slate-100 flex items-center justify-between">
+                    <div className="pt-4 mt-2 sm:mt-0 border-t flex items-center justify-between" style={{ borderColor: "var(--sc-border, #e2e8f0)" }}>
                       <a
                         href={item.linkHref || "#appointment"}
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#00685f] hover:underline"
-                        style={{ textDecoration: "none" }}
+                        className="inline-flex items-center gap-1.5 text-xs font-bold hover:underline"
+                        style={{ color: "var(--sc-primary, #00685f)", textDecoration: "none" }}
                       >
                         <span>{item.linkLabel || "Konsultasi Jadwal →"}</span>
                       </a>

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import type { Config } from "@puckeditor/core";
 import { useState } from "react";
@@ -69,20 +69,42 @@ export const formSections: Config["components"] = {
       };
 
       return (
-        <section className="py-16 px-4 md:px-8 bg-white" id="contact-form">
+        <section
+          className="py-16 px-4 md:px-8"
+          id="contact-form"
+          style={{
+            backgroundColor: "var(--color-bg, var(--sc-bg, var(--mode-bg, var(--lm-bg, var(--bg-cream, #ffffff)))))",
+            color: "var(--color-text, var(--sc-text, var(--mode-text, var(--lm-cream, var(--dark-brown, #111827)))))",
+          }}
+        >
           <div className="max-w-2xl mx-auto text-center mb-10">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">
+            <h2
+              className="text-3xl font-bold mb-4"
+              style={{
+                color: "var(--color-text, var(--sc-text, var(--mode-text, var(--lm-cream, var(--dark-brown, #111827)))))",
+              }}
+            >
               <InlineText id={componentId} propName="title" value={title} tag="span" />
             </h2>
-            <p className="text-gray-600">
+            <p
+              style={{
+                color: "var(--color-muted, var(--sc-text-variant, var(--mode-text-muted, var(--lm-cream-muted, #4b5563))))",
+              }}
+            >
               <InlineText id={componentId} propName="description" value={description} tag="span" multiline />
             </p>
           </div>
           
-          <div className="max-w-xl mx-auto bg-gray-50 p-8 rounded-2xl shadow-sm border border-gray-100">
+          <div
+            className="max-w-xl mx-auto p-8 rounded-2xl shadow-sm border"
+            style={{
+              backgroundColor: "var(--color-card-bg, var(--sc-card-bg, var(--mode-surface, var(--lm-surface, #ffffff))))",
+              borderColor: "var(--color-border, var(--sc-border, var(--mode-border, var(--lm-border, #e5e7eb))))",
+            }}
+          >
             {status === "success" ? (
               <div className="bg-emerald-50 text-emerald-700 p-6 rounded-xl text-center border border-emerald-100">
-                <div className="text-4xl mb-4">âœ¨</div>
+                <div className="text-4xl mb-4">✨</div>
                 <h3 className="font-bold text-lg mb-2">Berhasil!</h3>
                 <p>{successMessage}</p>
                 <button 
@@ -95,16 +117,75 @@ export const formSections: Config["components"] = {
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">Nama Lengkap *</label>
-                  <input type="text" id="name" name="name" required className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-shadow" placeholder="Masukkan nama Anda" />
+                  <label
+                    htmlFor="name"
+                    className="block text-sm font-medium mb-1"
+                    style={{
+                      color: "var(--color-text, var(--sc-text, var(--mode-text, var(--lm-cream, #374151))))",
+                    }}
+                  >
+                    Nama Lengkap *
+                  </label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    required
+                    className="w-full px-4 py-2 border rounded-lg outline-none transition-shadow"
+                    style={{
+                      backgroundColor: "var(--color-bg, var(--sc-bg-alt, var(--mode-bg, #ffffff)))",
+                      borderColor: "var(--color-border, var(--sc-border, var(--mode-border, #d1d5db)))",
+                      color: "var(--color-text, var(--sc-text, var(--mode-text, #111827)))",
+                    }}
+                    placeholder="Masukkan nama Anda"
+                  />
                 </div>
                 <div>
-                  <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-1">Nomor WhatsApp *</label>
-                  <input type="tel" id="phone" name="phone" required className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-shadow" placeholder="Contoh: 08123456789" />
+                  <label
+                    htmlFor="phone"
+                    className="block text-sm font-medium mb-1"
+                    style={{
+                      color: "var(--color-text, var(--sc-text, var(--mode-text, var(--lm-cream, #374151))))",
+                    }}
+                  >
+                    Nomor WhatsApp *
+                  </label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    required
+                    className="w-full px-4 py-2 border rounded-lg outline-none transition-shadow"
+                    style={{
+                      backgroundColor: "var(--color-bg, var(--sc-bg-alt, var(--mode-bg, #ffffff)))",
+                      borderColor: "var(--color-border, var(--sc-border, var(--mode-border, #d1d5db)))",
+                      color: "var(--color-text, var(--sc-text, var(--mode-text, #111827)))",
+                    }}
+                    placeholder="Contoh: 08123456789"
+                  />
                 </div>
                 <div>
-                  <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-1">Pesan (Opsional)</label>
-                  <textarea id="message" name="message" rows={4} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-shadow" placeholder="Ada yang bisa kami bantu?"></textarea>
+                  <label
+                    htmlFor="message"
+                    className="block text-sm font-medium mb-1"
+                    style={{
+                      color: "var(--color-text, var(--sc-text, var(--mode-text, var(--lm-cream, #374151))))",
+                    }}
+                  >
+                    Pesan (Opsional)
+                  </label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows={4}
+                    className="w-full px-4 py-2 border rounded-lg outline-none transition-shadow"
+                    style={{
+                      backgroundColor: "var(--color-bg, var(--sc-bg-alt, var(--mode-bg, #ffffff)))",
+                      borderColor: "var(--color-border, var(--sc-border, var(--mode-border, #d1d5db)))",
+                      color: "var(--color-text, var(--sc-text, var(--mode-text, #111827)))",
+                    }}
+                    placeholder="Ada yang bisa kami bantu?"
+                  />
                 </div>
                 
                 {status === "error" && (
@@ -116,7 +197,11 @@ export const formSections: Config["components"] = {
                 <button 
                   type="submit" 
                   disabled={status === "loading"}
-                  className="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg shadow transition-colors disabled:opacity-50"
+                  className="w-full py-3 font-semibold rounded-lg shadow transition-opacity hover:opacity-90 disabled:opacity-50 cursor-pointer"
+                  style={{
+                    backgroundColor: "var(--color-primary, var(--sc-primary, var(--mode-primary, var(--lm-gold, var(--primary-gold, var(--primary-orange, var(--color-sage, #10b981)))))))",
+                    color: "var(--color-button-text, #ffffff)",
+                  }}
                 >
                   {status === "loading" ? "Mengirim..." : (
                     <InlineText id={componentId} propName="buttonText" value={buttonText} tag="span" />
