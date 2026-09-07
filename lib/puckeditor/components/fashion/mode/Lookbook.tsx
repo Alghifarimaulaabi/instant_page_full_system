@@ -132,7 +132,7 @@ export const lookbookComponents: Config["components"] = {
                     alt={look1Title}
                     className="w-full h-full object-cover object-center filter contrast-[1.02]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-80" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
                   <div className="absolute bottom-6 left-6 right-6 z-10 flex items-center justify-between text-white">
                     <div>
                       <span className="text-[9px] font-bold tracking-[0.2em] uppercase text-white/70 block mb-1">

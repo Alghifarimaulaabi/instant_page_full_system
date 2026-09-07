@@ -63,8 +63,7 @@ export const productsComponents: Config["components"] = {
           category: "Tailored Outerwear",
           price: "Rp 1.299.000",
           badge: "NEW DROP",
-          imageUrl:
-            "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=85",
+          imageUrl: "/assets/mode-product-blazer.jpg",
           colors: ["#C29B7F", "#1A1918", "#F6F4F0"],
         },
         {
@@ -72,8 +71,7 @@ export const productsComponents: Config["components"] = {
           category: "Trousers & Pants",
           price: "Rp 849.000",
           badge: "BEST SELLER",
-          imageUrl:
-            "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=85",
+          imageUrl: "/assets/mode-product-trousers.jpg",
           colors: ["#F6F4F0", "#1A1918"],
         },
         {
@@ -81,8 +79,7 @@ export const productsComponents: Config["components"] = {
           category: "Knitwear & Tops",
           price: "Rp 599.000",
           badge: "ESSENTIAL",
-          imageUrl:
-            "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=85",
+          imageUrl: "/assets/mode-product-knit.jpg",
           colors: ["#EFECE6", "#B38B6D", "#1A1918"],
         },
         {
@@ -90,8 +87,7 @@ export const productsComponents: Config["components"] = {
           category: "Bags & Leather",
           price: "Rp 1.650.000",
           badge: "LIMITED 15 PCS",
-          imageUrl:
-            "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=85",
+          imageUrl: "/assets/mode-product-bag.jpg",
           colors: ["#2C1A0E", "#8C532E"],
         },
         {
@@ -100,7 +96,7 @@ export const productsComponents: Config["components"] = {
           price: "Rp 1.890.000",
           badge: "ICONIC",
           imageUrl:
-            "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=85",
+            "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=85",
           colors: ["#C29B7F", "#1A1918"],
         },
         {

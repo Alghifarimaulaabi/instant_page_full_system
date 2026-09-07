@@ -50,7 +50,7 @@ export const brandStoryComponents: Config["components"] = {
       signatureName: "Aura & The MODE. Collective",
       signatureRole: "Creative Director & Lead Tailor",
       imageUrl:
-        "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1000&q=85",
+        "https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=1000&q=85",
       stat1Number: "100%",
       stat1Label: "Ethical Fibers & Natural Linen",
       stat2Number: "50 Pcs",
@@ -65,7 +65,7 @@ export const brandStoryComponents: Config["components"] = {
       paragraph2 = "Setiap helai dijahit...",
       signatureName = "Aura & The MODE. Collective",
       signatureRole = "Creative Director",
-      imageUrl = "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1000&q=85",
+      imageUrl = "https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=1000&q=85",
       stat1Number = "100%",
       stat1Label = "Ethical Fibers",
       stat2Number = "50 Pcs",
@@ -92,7 +92,7 @@ export const brandStoryComponents: Config["components"] = {
               {/* Left Column: Workshop Image with floating badge */}
               <div className="lg:col-span-6 relative">
                 <div
-                  className="rounded-2xl sm:rounded-3xl overflow-hidden aspect-4/5 shadow-xl"
+                  className="rounded-2xl sm:rounded-3xl overflow-hidden aspect-4/5 shadow-xl w-full"
                   style={{ backgroundColor: "var(--mode-surface-soft, #EFECE6)" }}
                 >
                   <img
@@ -101,7 +101,7 @@ export const brandStoryComponents: Config["components"] = {
                     className="w-full h-full object-cover object-center filter contrast-[1.02]"
                     onError={(e) => {
                       (e.target as HTMLImageElement).src =
-                        "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1000&q=85";
+                        "https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=1000&q=85";
                     }}
                   />
                 </div>

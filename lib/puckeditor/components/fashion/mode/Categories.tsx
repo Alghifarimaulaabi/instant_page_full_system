@@ -57,32 +57,28 @@ export const categoriesComponents: Config["components"] = {
           title: "Tailored Outerwear",
           subtitle: "Wool Blazers & Trench Coats",
           itemCount: "16 Pieces",
-          imageUrl:
-            "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80",
+          imageUrl: "/assets/mode-product-blazer.jpg",
           href: "#shop",
         },
         {
           title: "Minimalist Essentials",
           subtitle: "Organic Silk-Cotton & Knitwear",
           itemCount: "24 Pieces",
-          imageUrl:
-            "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80",
+          imageUrl: "/assets/mode-product-knit.jpg",
           href: "#shop",
         },
         {
           title: "Silhouettes & Trousers",
           subtitle: "Pleated Trousers & Midis",
           itemCount: "18 Pieces",
-          imageUrl:
-            "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80",
+          imageUrl: "/assets/mode-product-trousers.jpg",
           href: "#shop",
         },
         {
           title: "Leather & Accents",
           subtitle: "Structured Totes & Gold Hoops",
           itemCount: "12 Pieces",
-          imageUrl:
-            "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=80",
+          imageUrl: "/assets/mode-product-bag.jpg",
           href: "#shop",
         },
       ],
@@ -158,10 +154,10 @@ export const categoriesComponents: Config["components"] = {
 
                   {/* Gradient Shadow Overlay */}
                   <div
-                    className="absolute inset-0 transition-opacity duration-300 group-hover:opacity-90"
+                    className="absolute inset-0 transition-opacity duration-300 group-hover:opacity-95"
                     style={{
                       background:
-                        "linear-gradient(180deg, rgba(26,25,24,0.15) 0%, rgba(26,25,24,0.1) 40%, rgba(26,25,24,0.85) 100%)",
+                        "linear-gradient(180deg, rgba(26,25,24,0.12) 0%, rgba(26,25,24,0.05) 35%, rgba(26,25,24,0.88) 100%)",
                     }}
                   />
 

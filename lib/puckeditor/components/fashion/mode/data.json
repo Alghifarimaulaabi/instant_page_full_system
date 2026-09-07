@@ -78,28 +78,28 @@
             "title": "Tailored Outerwear",
             "subtitle": "Wool Blazers & Trench Coats",
             "itemCount": "16 Pieces",
-            "imageUrl": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80",
+            "imageUrl": "/assets/mode-product-blazer.jpg",
             "href": "#shop"
           },
           {
             "title": "Minimalist Essentials",
             "subtitle": "Organic Silk-Cotton & Knitwear",
             "itemCount": "24 Pieces",
-            "imageUrl": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80",
+            "imageUrl": "/assets/mode-product-knit.jpg",
             "href": "#shop"
           },
           {
             "title": "Silhouettes & Trousers",
             "subtitle": "Pleated Trousers & Midis",
             "itemCount": "18 Pieces",
-            "imageUrl": "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80",
+            "imageUrl": "/assets/mode-product-trousers.jpg",
             "href": "#shop"
           },
           {
             "title": "Leather & Accents",
             "subtitle": "Structured Totes & Gold Hoops",
             "itemCount": "12 Pieces",
-            "imageUrl": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=80",
+            "imageUrl": "/assets/mode-product-bag.jpg",
             "href": "#shop"
           }
         ]
@@ -119,7 +119,7 @@
             "category": "Tailored Outerwear",
             "price": "Rp 1.299.000",
             "badge": "NEW DROP",
-            "imageUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=85",
+            "imageUrl": "/assets/mode-product-blazer.jpg",
             "colors": ["#C29B7F", "#1A1918", "#F6F4F0"]
           },
           {
@@ -127,7 +127,7 @@
             "category": "Trousers & Pants",
             "price": "Rp 849.000",
             "badge": "BEST SELLER",
-            "imageUrl": "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=85",
+            "imageUrl": "/assets/mode-product-trousers.jpg",
             "colors": ["#F6F4F0", "#1A1918"]
           },
           {
@@ -135,7 +135,7 @@
             "category": "Knitwear & Tops",
             "price": "Rp 599.000",
             "badge": "ESSENTIAL",
-            "imageUrl": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=85",
+            "imageUrl": "/assets/mode-product-knit.jpg",
             "colors": ["#EFECE6", "#B38B6D", "#1A1918"]
           },
           {
@@ -143,7 +143,7 @@
             "category": "Bags & Leather",
             "price": "Rp 1.650.000",
             "badge": "LIMITED 15 PCS",
-            "imageUrl": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=85",
+            "imageUrl": "/assets/mode-product-bag.jpg",
             "colors": ["#2C1A0E", "#8C532E"]
           },
           {
@@ -151,7 +151,7 @@
             "category": "Tailored Outerwear",
             "price": "Rp 1.890.000",
             "badge": "ICONIC",
-            "imageUrl": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=85",
+            "imageUrl": "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=85",
             "colors": ["#C29B7F", "#1A1918"]
           },
           {
@@ -174,7 +174,7 @@
         "quote": "Fashion is the armor to survive the reality of everyday life. Simplicity is the keynote of all true elegance.",
         "quoteAuthor": "— Coco Chanel & MODE. Atelier",
         "look1Title": "Look 01 — Architectural Silhouette",
-        "look1Image": "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1000&q=85",
+        "look1Image": "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=85",
         "look2Title": "Look 02 — Minimalist Fluidity",
         "look2Image": "https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=800&q=85",
         "look3Title": "Look 03 — Modern Tailored Essentials",
@@ -193,7 +193,7 @@
         "paragraph2": "Setiap helai dijahit oleh perajin garmen berpengalaman dengan detail jahitan yang presisi. Kami hanya memproduksi dalam jumlah terbatas (small batches) untuk meminimalisasi limbah tekstil dan menjaga keistimewaan setiap pemiliknya.",
         "signatureName": "Aura & The MODE. Collective",
         "signatureRole": "Creative Director & Lead Tailor",
-        "imageUrl": "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1000&q=85",
+        "imageUrl": "https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=1000&q=85",
         "stat1Number": "100%",
         "stat1Label": "Ethical Fibers & Natural Linen",
         "stat2Number": "50 Pcs",

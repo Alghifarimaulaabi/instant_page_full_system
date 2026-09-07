@@ -670,25 +670,25 @@ export default function WizardTemplatePreview({
                     name: "Camel Wool Blazer",
                     category: "Tailored",
                     price: "Rp 1.299.000",
-                    img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
+                    img: "/assets/mode-product-blazer.jpg",
                   },
                   {
                     name: "Ivory Pleated Trousers",
                     category: "Pants",
                     price: "Rp 849.000",
-                    img: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=400&q=80",
+                    img: "/assets/mode-product-trousers.jpg",
                   },
                   {
                     name: "Ribbed Silk-Cotton Knit",
                     category: "Knitwear",
                     price: "Rp 599.000",
-                    img: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=400&q=80",
+                    img: "/assets/mode-product-knit.jpg",
                   },
                   {
                     name: "Structured Calfskin Tote",
                     category: "Leather",
                     price: "Rp 1.650.000",
-                    img: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=400&q=80",
+                    img: "/assets/mode-product-bag.jpg",
                   },
                 ].map((item, idx) => (
                   <div
