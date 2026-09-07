@@ -189,10 +189,15 @@ export default function WizardTemplatePreview({
 
         {/* Action Button */}
         {isFashionMode ? (
-          <div className="flex items-center gap-2.5">
-            <span className="text-[10px] font-extrabold tracking-wider uppercase" style={{ color: primaryColor }}>
-              BAG (2)
-            </span>
+          <div className="flex items-center gap-2.5 text-[#1A1918]">
+            <span className="text-[11px] hover:opacity-70 cursor-pointer">🔍</span>
+            <span className="text-[11px] hover:opacity-70 cursor-pointer">👤</span>
+            <div className="relative cursor-pointer">
+              <span className="text-[11px]">🛍️</span>
+              <span className="absolute -top-1 -right-1.5 w-3.5 h-3.5 rounded-full bg-[#1A1918] text-white text-[7px] font-bold flex items-center justify-center">
+                2
+              </span>
+            </div>
           </div>
         ) : isKulinerLumiere ? (
           <button
@@ -496,11 +501,11 @@ export default function WizardTemplatePreview({
             }`}
           >
             {/* Visual Card Wrapper */}
-            <div className="relative rounded-2xl overflow-hidden shadow-lg border border-black/10 aspect-16/10 bg-slate-950">
+            <div className={`relative rounded-2xl overflow-hidden shadow-lg border border-black/10 bg-slate-950 ${isFashionMode ? "aspect-3/4 sm:aspect-4/5 max-w-sm mx-auto" : "aspect-16/10"}`}>
               <img
                 src={
                   isFashionMode
-                    ? "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85"
+                    ? "/assets/mode-editorial-hero.jpg"
                     : isKulinerLumiere
                     ? "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80"
                     : isSmilecareV2
@@ -517,14 +522,30 @@ export default function WizardTemplatePreview({
                 className="w-full h-full object-cover object-top"
                 onError={(e) => {
                   (e.target as HTMLImageElement).src =
-                    "/assets/themes_thumbs/tema-klinik-gigi-thumbs.jpg";
+                    isFashionMode
+                      ? "/assets/themes_thumbs/tema-fashion-thumbs.jpg"
+                      : "/assets/themes_thumbs/tema-klinik-gigi-thumbs.jpg";
                 }}
               />
 
-              {/* Inset Badge or Video Overlay */}
+              {/* Circular Rotating Stamp Badge in Preview */}
               {isFashionMode && (
-                <div className="absolute top-2.5 right-2.5 z-10 w-11 h-11 rounded-full border border-black/20 bg-white/95 backdrop-blur-xs flex items-center justify-center text-[7px] font-bold uppercase text-center leading-none text-black/80 shadow-xs">
-                  TIMELESS<br />STYLE
+                <div className="absolute top-2 right-2 z-10 w-16 h-16 pointer-events-none select-none flex items-center justify-center">
+                  <svg viewBox="0 0 100 100" className="w-full h-full animate-[spin_24s_linear_infinite]" style={{ overflow: "visible" }}>
+                    <path
+                      id="previewCirclePath"
+                      d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0"
+                      fill="transparent"
+                    />
+                    <text className="text-[9px] uppercase font-bold tracking-[0.24em]" fill="rgba(26,25,24,0.75)">
+                      <textPath href="#previewCirclePath" startOffset="50%" textAnchor="middle">
+                        TIMELESS STYLE • MODERN ESSENCE •
+                      </textPath>
+                    </text>
+                  </svg>
+                  <div className="absolute w-6 h-6 rounded-full bg-[#F6F4F0]/90 border border-black/15 flex items-center justify-center text-[5.5px] font-black tracking-widest text-[#1A1918]">
+                    STYLE
+                  </div>
                 </div>
               )}
               {isSmilecareV2 && (
