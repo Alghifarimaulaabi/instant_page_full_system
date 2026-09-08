@@ -1,0 +1,296 @@
+/* ==========================================================================
+   Readly — Ebook & Digital Promo Design System
+   Theme: Modern Editorial SaaS / Premium Digital Product
+   Primary: Indigo (#4F46E5), Secondary: Lavender/Violet (#6366F1), Text: Deep Slate/Navy (#0F172A)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root,
+.readly-theme,
+.puck-site-render.readly-theme,
+.public-page.readly-theme {
+  /* Core Palette */
+  --rd-bg: #FFFFFF;
+  --rd-surface: #F8FAFC;
+  --rd-surface-soft: #F1F5F9;
+  --rd-surface-muted: #E2E8F0;
+  
+  --rd-primary: #4F46E5;
+  --rd-primary-hover: #4338CA;
+  --rd-primary-active: #3730A3;
+  --rd-primary-light: rgba(79, 70, 229, 0.08);
+  --rd-primary-glow: rgba(79, 70, 229, 0.22);
+  --rd-primary-border: rgba(79, 70, 229, 0.20);
+
+  --rd-secondary: #6366F1;
+  --rd-secondary-light: #EEF2FF;
+  --rd-lavender-badge: #EEF2FF;
+  --rd-lavender-text: #4F46E5;
+
+  --rd-text: #0F172A;
+  --rd-text-muted: #64748B;
+  --rd-text-subtle: #94A3B8;
+
+  --rd-border: #E2E8F0;
+  --rd-border-subtle: rgba(15, 23, 42, 0.06);
+
+  --rd-card: #FFFFFF;
+  --rd-card-hover-border: rgba(79, 70, 229, 0.25);
+
+  /* Shadows */
+  --rd-shadow-sm: 0 1px 3px 0 rgba(15, 23, 42, 0.05);
+  --rd-shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.07), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
+  --rd-shadow-lg: 0 12px 24px -4px rgba(15, 23, 42, 0.08), 0 4px 8px -3px rgba(15, 23, 42, 0.04);
+  --rd-shadow-xl: 0 24px 38px -6px rgba(15, 23, 42, 0.09), 0 8px 16px -6px rgba(15, 23, 42, 0.04);
+  --rd-shadow-book: 14px 18px 36px -4px rgba(15, 23, 42, 0.28), 6px 8px 16px -2px rgba(79, 70, 229, 0.16);
+  --rd-shadow-pedestal: 0 24px 48px -8px rgba(79, 70, 229, 0.18), 0 8px 16px -4px rgba(15, 23, 42, 0.08);
+
+  /* Typography */
+  --rd-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Transitions */
+  --rd-transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Base Scoped Styles */
+.readly-theme,
+.puck-site-render.readly-theme,
+.public-page.readly-theme {
+  font-family: var(--rd-font-sans);
+  color: var(--rd-text);
+  background-color: var(--rd-bg);
+  line-height: 1.6;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.readly-theme *,
+.readly-theme *::before,
+.readly-theme *::after {
+  box-sizing: border-box;
+}
+
+.readly-theme h1,
+.readly-theme h2,
+.readly-theme h3,
+.readly-theme h4,
+.puck-site-render.readly-theme h1,
+.puck-site-render.readly-theme h2,
+.puck-site-render.readly-theme h3,
+.puck-site-render.readly-theme h4,
+.public-page.readly-theme h1,
+.public-page.readly-theme h2,
+.public-page.readly-theme h3,
+.public-page.readly-theme h4 {
+  overflow-wrap: break-word;
+  word-break: break-word;
+  letter-spacing: -0.02em;
+}
+
+.readly-theme a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.readly-theme img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Container */
+.rd-container {
+  width: 100%;
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .rd-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .rd-container {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+
+/* Common Section Spacing */
+.rd-section {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+  position: relative;
+}
+
+@media (min-width: 768px) {
+  .rd-section {
+    padding-top: 6.5rem;
+    padding-bottom: 6.5rem;
+  }
+}
+
+/* Badge Pill */
+.rd-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.95rem;
+  border-radius: 9999px;
+  background-color: var(--rd-lavender-badge);
+  color: var(--rd-lavender-text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border: 1px solid rgba(79, 70, 229, 0.15);
+  transition: var(--rd-transition);
+}
+
+/* Gradient Text Accent */
+.rd-gradient-text {
+  background: linear-gradient(135deg, var(--rd-primary) 0%, var(--rd-secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Primary Button */
+.rd-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  background-color: var(--rd-primary);
+  color: #FFFFFF !important;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  padding: 0.75rem 1.6rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 14px 0 var(--rd-primary-glow);
+  transition: var(--rd-transition);
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.rd-btn-primary:hover {
+  background-color: var(--rd-primary-hover);
+  box-shadow: 0 6px 20px 0 rgba(79, 70, 229, 0.35);
+  transform: translateY(-1px);
+}
+
+/* Secondary Button */
+.rd-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: #FFFFFF;
+  color: var(--rd-text) !important;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--rd-border);
+  box-shadow: var(--rd-shadow-sm);
+  transition: var(--rd-transition);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.rd-btn-secondary:hover {
+  background-color: var(--rd-surface);
+  border-color: var(--rd-primary-border);
+  color: var(--rd-primary) !important;
+  transform: translateY(-1px);
+}
+
+/* 3D Ebook Visual Presentation */
+.rd-ebook-scene {
+  perspective: 1200px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.rd-ebook-3d {
+  position: relative;
+  transform: rotateY(-14deg) rotateX(4deg);
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rd-ebook-scene:hover .rd-ebook-3d {
+  transform: rotateY(-10deg) rotateX(2deg) translateY(-4px);
+}
+
+/* Ebook Spine and Page Edges */
+.rd-ebook-pages-edge {
+  position: absolute;
+  top: 4px;
+  right: -10px;
+  bottom: 4px;
+  width: 12px;
+  background: repeating-linear-gradient(
+    to bottom,
+    #FFFFFF 0px,
+    #FFFFFF 2px,
+    #E2E8F0 3px,
+    #F1F5F9 4px
+  );
+  border-radius: 0 3px 3px 0;
+  box-shadow: inset 2px 0 3px rgba(0,0,0,0.12);
+  transform: rotateY(90deg) translateZ(-6px);
+  transform-origin: left;
+}
+
+/* Ebook Pedestal Base */
+.rd-pedestal {
+  position: absolute;
+  bottom: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 320px;
+  height: 60px;
+  background: radial-gradient(ellipse at center, #E0E7FF 0%, #EEF2FF 50%, #F8FAFC 80%);
+  border-radius: 50%;
+  box-shadow: var(--rd-shadow-pedestal);
+  z-index: 0;
+}
+
+@media (min-width: 640px) {
+  .rd-pedestal {
+    width: 380px;
+    height: 70px;
+    bottom: -35px;
+  }
+}
+
+/* Floating Card */
+.rd-floating-card {
+  background-color: #FFFFFF;
+  border-radius: 1rem;
+  padding: 0.85rem 1.15rem;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  box-shadow: 0 12px 28px -4px rgba(15, 23, 42, 0.12);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  backdrop-filter: blur(12px);
+  animation: rdFloat 4s ease-in-out infinite alternate;
+}
+
+@keyframes rdFloat {
+  0% {
+    transform: translateY(0px);
+  }
+  100% {
+    transform: translateY(-6px);
+  }
+}

@@ -21,6 +21,15 @@ export async function POST(req: NextRequest) {
       return errorResponse("UNAUTHORIZED", "Sesi tidak valid", 401);
     }
 
+    // Verifikasi user benar-benar ada di DB (mencegah FK violation jika JWT stale)
+    const dbUser = await prisma.user.findUnique({
+      where: { id: session.user.id },
+      select: { id: true },
+    });
+    if (!dbUser) {
+      return errorResponse("UNAUTHORIZED", "Akun tidak ditemukan. Silakan login ulang.", 401);
+    }
+
     const body = await req.json().catch(() => ({}));
     const parsed = checkoutSchema.safeParse(body);
 

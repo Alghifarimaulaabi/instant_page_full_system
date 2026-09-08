@@ -1,0 +1,316 @@
+{
+  "root": {
+    "props": {
+      "title": "Readly — Mindset Produktif: Panduan Hidup Lebih Fokus & Bermakna",
+      "primaryColor": "#4F46E5",
+      "secondaryColor": "#6366F1",
+      "bgColor": "#FFFFFF",
+      "textColor": "#0F172A"
+    }
+  },
+  "content": [
+    {
+      "type": "Readly_Navbar",
+      "props": {
+        "id": "Readly_Navbar-1",
+        "logoText": "Readly",
+        "logoSubtext": "EBOOKS",
+        "navLinks": [
+          { "label": "Beranda", "href": "#home" },
+          { "label": "Tentang", "href": "#problem-solution" },
+          { "label": "Daftar Isi", "href": "#whats-inside" },
+          { "label": "Preview", "href": "#preview" },
+          { "label": "Penulis", "href": "#author" },
+          { "label": "Testimoni", "href": "#testimonials" },
+          { "label": "Harga", "href": "#pricing" }
+        ],
+        "ctaLabel": "Dapatkan Ebook",
+        "ctaHref": "#pricing"
+      }
+    },
+    {
+      "type": "Readly_Hero",
+      "props": {
+        "id": "Readly_Hero-1",
+        "layoutAlignment": "right",
+        "badgeText": "Ebook Berkualitas untuk Hidup Lebih Baik",
+        "headlinePart1": "Pengetahuan Baru,",
+        "headlinePart2": "Hidup",
+        "headlineHighlight": "Lebih Bermakna",
+        "description": "Temukan insight berharga, tingkatkan skill, dan wujudkan versi terbaik dirimu dengan koleksi ebook pilihan kami.",
+        "benefit1Title": "Koleksi Lengkap",
+        "benefit1Desc": "Berbagai topik berkualitas",
+        "benefit2Title": "Akses Instan",
+        "benefit2Desc": "Download & baca kapan saja",
+        "benefit3Title": "Konten Terpercaya",
+        "benefit3Desc": "Ditulis oleh ahli di bidangnya",
+        "primaryCtaLabel": "Dapatkan Sekarang",
+        "primaryCtaHref": "#pricing",
+        "secondaryCtaLabel": "Lihat Preview",
+        "secondaryCtaHref": "#preview",
+        "socialProofRating": "4.9/5",
+        "socialProofText": "dari 2.500+ pembaca",
+        "bookBadge": "EBOOK",
+        "bookTitleSmall": "Mindset",
+        "bookTitleLarge": "Produktif",
+        "bookSubtitle": "Cara sederhana untuk hidup lebih fokus dan bermakna",
+        "bookAuthor": "Readly Books",
+        "floatingCardTitle": "120+ Halaman",
+        "floatingCardSubtitle": "Insight praktis dan aplikatif"
+      }
+    },
+    {
+      "type": "Readly_TrustSocialProof",
+      "props": {
+        "id": "Readly_TrustSocialProof-1",
+        "heading": "Dipercaya oleh ribuan pembaca dari berbagai institusi dan perusahaan terkemuka",
+        "stat1Number": "15.000+",
+        "stat1Label": "Eksemplar Terbaca",
+        "stat2Number": "98.4%",
+        "stat2Label": "Tingkat Kepuasan",
+        "stat3Number": "4.9/5",
+        "stat3Label": "Rating Ulasan"
+      }
+    },
+    {
+      "type": "Readly_ProblemSolution",
+      "props": {
+        "id": "Readly_ProblemSolution-1",
+        "eyebrow": "MENGAPA BANYAK ORANG TERJEBAK",
+        "title": "Apakah Hari Anda Terasa Penuh Kesibukan, Namun Minim Hasil Nyata?",
+        "subtitle": "Sebagian besar profesional bukan kekurangan waktu, melainkan kehabisan energi akibat sistem kerja yang reaktif dan tanpa arah yang jelas.",
+        "problemHeading": "Realita yang Kerap Menghambat",
+        "problem1Title": "Kelelahan Mental Akibat Notifikasi & Distraksi",
+        "problem1Desc": "Fokus terpecah setiap 10 menit oleh pesan dan email, membuat otak terus berpindah konteks dan kehilangan daya pikir mendalam.",
+        "problem2Title": "Daftar To-Do Panjang Tanpa Prioritas Terarah",
+        "problem2Desc": "Sibuk mengerjakan hal-hal mendesak orang lain sepanjang hari, sementara proyek strategis masa depan terus tertunda.",
+        "problem3Title": "Prokrastinasi & Rasa Bersalah di Akhir Hari",
+        "problem3Desc": "Menutup laptop dengan perasaan cemas karena target utama belum terselesaikan secara tuntas dan konsisten.",
+        "solutionHeading": "Cara Baru yang Diajarkan Ebook Ini",
+        "solution1Title": "Kerangka Kerja Fokus 90-Menit Terstruktur",
+        "solution1Desc": "Kuasai seni deep work dengan ritme sirkadian tubuh agar tugas krusial tuntas sebelum jam makan siang tanpa rasa terbebani.",
+        "solution2Title": "Matriks Eliminasi & Proteksi Energi Harian",
+        "solution2Desc": "Pelajari cara berkata 'tidak' secara elegan dan mengeliminasi 80% hal sepele yang menguras kapasitas fokus Anda.",
+        "solution3Title": "Sistem Eksekusi Otomatis Berbasis Habit Loop",
+        "solution3Desc": "Bangun rutinitas kerja harian yang berjalan mulus tanpa mengandalkan willpower atau motivasi sesaat yang mudah habis."
+      }
+    },
+    {
+      "type": "Readly_WhatsInside",
+      "props": {
+        "id": "Readly_WhatsInside-1",
+        "eyebrow": "STRUKTUR SILABUS SISTEMATIS",
+        "title": "Apa Saja yang Akan Anda Pelajari di Dalamnya?",
+        "subtitle": "Panduan 5 modul terstruktur dari fondasi psikologis hingga lembar kerja eksekusi harian yang siap pakai.",
+        "chapters": [
+          {
+            "number": "01",
+            "title": "Fondasi Mental & Dekonstruksi Kesibukan Palsu",
+            "duration": "20 Menit Baca",
+            "summary": "Memahami jebakan dopamine trap, ilusi multitasking, dan cara mereset cara pandang terhadap produktivitas esensial.",
+            "takeaway": "Output: Mindset audit & identifikasi 3 penguras energi terbesar Anda."
+          },
+          {
+            "number": "02",
+            "title": "Arsitektur Waktu: Seni Time-Blocking & Deep Work",
+            "duration": "30 Menit Baca",
+            "summary": "Metodologi membagi hari ke dalam blok waktu tak tergoyahkan, menciptakan benteng fokus tanpa terdistraksi notifikasi.",
+            "takeaway": "Output: Cetak biru jadwal ideal mingguan bebas rasa cemas."
+          },
+          {
+            "number": "03",
+            "title": "Energi Manajemen: Ritme Kerja dan Istirahat Produktif",
+            "duration": "25 Menit Baca",
+            "summary": "Bukan waktu yang kita kelola, melainkan energi biologis. Panduan menjaga stamina pikiran agar tetap prima hingga sore.",
+            "takeaway": "Output: Protokol pemulihan energi mikro 5-menit di sela pekerjaan."
+          },
+          {
+            "number": "04",
+            "title": "Sistem Otomasi Habit Tanpa Bergantung pada Motivasi",
+            "duration": "25 Menit Baca",
+            "summary": "Membangun rutinitas yang berjalan dengan 'autopilot' menggunakan sistem identity-based habit and cue triggering.",
+            "takeaway": "Output: Habit tracker 14-hari siap diaplikasikan."
+          },
+          {
+            "number": "05",
+            "title": "Evaluasi Mingguan & Toolkit Lembar Kerja Notion",
+            "duration": "20 Menit Baca",
+            "summary": "Cara melakukan review mingguan dalam 15 menit agar tidak ada target yang terlewat, lengkap dengan panduan template digital.",
+            "takeaway": "Output: Akses langsung ke dashboard template Notion siap duplikasi."
+          }
+        ]
+      }
+    },
+    {
+      "type": "Readly_ProductPreview",
+      "props": {
+        "id": "Readly_ProductPreview-1",
+        "eyebrow": "DESAIN EDITORIAL PREMIUM",
+        "title": "Intip Halaman Pilihan Sebelum Membeli",
+        "subtitle": "Diformat secara presisi agar nyaman dibaca di layar iPad, laptop, Kindle, maupun smartphone dengan kontras tipografi standar internasional.",
+        "sampleDownloadLabel": "Unduh Sampel Bab 1 (Gratis PDF)",
+        "sampleDownloadHref": "#pricing"
+      }
+    },
+    {
+      "type": "Readly_KeyBenefits",
+      "props": {
+        "id": "Readly_KeyBenefits-1",
+        "eyebrow": "NILAI LEBIH UNTUK ANDA",
+        "title": "Mengapa Ebook Ini Berbeda dari Buku Produktivitas Lainnya?",
+        "subtitle": "Bukan sekadar kutipan motivasi yang terlupakan dalam seminggu, melainkan sistem operasional harian yang teruji dan dapat diukur kemajuannya.",
+        "benefit1Title": "Kerangka Kerja Aplikatif 24 Jam",
+        "benefit1Desc": "Setiap bab ditutup dengan panduan tindakan spesifik yang langsung dapat Anda eksekusi dalam waktu kurang dari 24 jam.",
+        "benefit2Title": "Hemat 100+ Jam Riset Literatur",
+        "benefit2Desc": "Intisari dari puluhan buku psikologi kognitif dan produktivitas dunia disaring ke dalam konsep padat yang mudah dicerna.",
+        "benefit3Title": "Disertai 5 Template Notion Siap Pakai",
+        "benefit3Desc": "Tinggal duplikasi dashboard habit tracker, agenda harian, dan matriks prioritas ke ruang kerja digital Anda tanpa repot.",
+        "benefit4Title": "Akses Seumur Hidup & Update Gratis",
+        "benefit4Desc": "Dapatkan akses tanpa batas waktu. Setiap ada pembaruan studi kasus atau materi tambahan, Anda akan menerimanya secara cuma-cuma."
+      }
+    },
+    {
+      "type": "Readly_Author",
+      "props": {
+        "id": "Readly_Author-1",
+        "eyebrow": "MENGENAL PENULIS",
+        "authorName": "Raditya Pratama",
+        "authorRole": "Praktisi Produktivitas & Konsultan Alur Kerja",
+        "bioParagraph1": "Selama lebih dari satu dekade, Raditya telah mendampingi lebih dari 50.000 profesional, founder startup, dan kreator konten merancang sistem kerja yang berkelanjutan tanpa mengorbankan kesehatan mental.",
+        "bioParagraph2": "Melalui ebook ini, ia merangkum seluruh pengalaman lapangan dan studi kognitif ke dalam formula sederhana yang langsung dapat diterapkan oleh siapa saja yang ingin keluar dari jerat kesibukan tanpa arah.",
+        "metric1Number": "12+",
+        "metric1Label": "Tahun Pengalaman Riset",
+        "metric2Number": "50.000+",
+        "metric2Label": "Alumni & Pembaca Aktif",
+        "metric3Number": "4.9/5",
+        "metric3Label": "Rata-rata Rating Kepuasan",
+        "quoteText": "Produktivitas sejati bukanlah tentang melakukan sebanyak mungkin hal dalam sehari, melainkan tentang memastikan hal yang paling bernilai tuntas dengan kualitas terbaik.",
+        "imageUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
+        "imageAlt": "Raditya Pratama - Penulis Ebook"
+      }
+    },
+    {
+      "type": "Readly_Testimonials",
+      "props": {
+        "id": "Readly_Testimonials-1",
+        "eyebrow": "KISAH SUKSES PEMBACA",
+        "title": "Apa Kata Mereka yang Telah Mempraktikkannya?",
+        "subtitle": "Testimoni nyata dari para founder, manajer, dan profesional yang bertransformasi menjadi lebih produktif.",
+        "testimonials": [
+          {
+            "name": "Sarah Amanda",
+            "role": "Product Lead di SaaS Tech",
+            "avatarUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&h=200&q=80",
+            "quote": "Ebook ini mengubah cara saya menyusun prioritas harian secara fundamental. Dulu saya selalu pulang kantor dengan rasa bersalah karena to-do list tidak pernah selesai. Sekarang prioritas utama saya beres sebelum jam makan siang.",
+            "tag": "Pembaca Terverifikasi"
+          },
+          {
+            "name": "Dimas Wicaksono",
+            "role": "Senior UI/UX Designer & Freelancer",
+            "avatarUrl": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&h=200&q=80",
+            "quote": "Sangat to-the-point dan tidak ada kata-kata basa-basi. Nilai dari 5 Template Notion-nya saja sudah melampaui harga yang dibayarkan. Wajib dibaca oleh siapa saja yang sering kewalahan dengan banyak proyek sekaligus.",
+            "tag": "Pembaca Terverifikasi"
+          },
+          {
+            "name": "Nadya Putri",
+            "role": "Content Creator & Entrepreneur",
+            "avatarUrl": "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&h=200&q=80",
+            "quote": "Bab tentang proteksi energi dan ritme kerja 90 menit benar-benar membuka mata saya. Saya bisa memproduksi 2x lipat konten tanpa merasa burnout atau cemas di akhir pekan. Sungguh investasi terbaik tahun ini.",
+            "tag": "Pembaca Terverifikasi"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Readly_Pricing",
+      "props": {
+        "id": "Readly_Pricing-1",
+        "eyebrow": "INVESTASI TERBAIK UNTUK DIRI ANDA",
+        "title": "Dapatkan Akses Lengkap Hari Ini dengan Penawaran Spesial",
+        "subtitle": "Beli sekali, miliki selamanya beserta seluruh pembaruan materi dan toolkit produktivitas di masa depan.",
+        "badgeOffer": "DISKON 60% — PENAWARAN TERBATAS",
+        "planName": "Paket Lengkap Mindset Produktif",
+        "planDescription": "Semua materi ebook, template digital, lembar kerja, dan bonus eksklusif.",
+        "originalPrice": "Rp 249.000",
+        "promoPrice": "Rp 99.000",
+        "priceNote": "Sekali bayar • Tanpa langganan bulanan",
+        "feature1": "File Ebook Lengkap format PDF (Desktop/Tablet) & ePub (Smartphone/Kindle)",
+        "feature2": "5 Template Notion Produktivitas siap import (Habit Tracker, Daily Agenda)",
+        "feature3": "14-Day Focus Challenge Tracker (Lembar kerja cetak & digital)",
+        "feature4": "Audio Summary Eksklusif 30 Menit dibacakan langsung oleh penulis",
+        "feature5": "Free Lifetime Updates untuk setiap edisi dan revisi bab berikutnya",
+        "feature6": "Akses grup diskusi pembaca terverifikasi via Telegram",
+        "ctaPrimaryLabel": "Beli Sekarang & Download Instan",
+        "ctaPrimaryHref": "#pricing",
+        "whatsappLabel": "Pesan via WhatsApp Langsung",
+        "whatsappNumber": "6281234567890",
+        "whatsappMessage": "Halo Readly Books, saya ingin memesan Ebook Mindset Produktif dengan promo Rp 99.000.",
+        "guaranteeHeading": "Garansi 100% Uang Kembali dalam 30 Hari",
+        "guaranteeDesc": "Jika dalam 30 hari Anda merasa materi ini tidak membawa perubahan positif pada fokus dan rutinitas kerja Anda, kirimkan satu email dan uang Anda akan kami kembalikan 100% tanpa pertanyaan berbelit."
+      }
+    },
+    {
+      "type": "Readly_Faq",
+      "props": {
+        "id": "Readly_Faq-1",
+        "eyebrow": "PERTANYAAN UMUM",
+        "title": "Kerap Ditanyakan Seputar Ebook Ini",
+        "subtitle": "Jawaban ringkas untuk membantu Anda memahami format dan mekanisme pembelian materi.",
+        "faqs": [
+          {
+            "question": "Bagaimana cara mengakses materi setelah pembayaran selesai?",
+            "answer": "Akses download instan beserta link duplikasi template Notion akan otomatis dikirimkan ke alamat email yang Anda masukkan dalam waktu kurang dari 2 menit setelah verifikasi pembayaran berhasil."
+          },
+          {
+            "question": "Format file apa saja yang akan saya terima?",
+            "answer": "Anda mendapatkan 2 format utama: PDF beresolusi tinggi (ideal untuk laptop, iPad, dan tablet) serta file format ePub (ideal untuk aplikasi pembaca buku di smartphone seperti Apple Books, Google Play Books, atau Kindle)."
+          },
+          {
+            "question": "Apakah materi ini cocok untuk pemula yang belum pernah belajar manajemen waktu?",
+            "answer": "Sangat cocok. Ebook ini ditulis dengan bahasa yang lugas, terstruktur, dan menghindari jargon ilmiah yang rumit. Anda akan dipandu langkah demi langkah mulai dari membenahi kebiasaan mikro hingga membangun ritme kerja yang stabil."
+          },
+          {
+            "question": "Apakah template Notion-nya bisa digunakan di akun Notion gratis?",
+            "answer": "Ya, 100% kompatibel dengan akun Notion gratis (Free Plan). Anda cukup mengklik tombol 'Duplicate' di pojok kanan atas template, dan template tersebut langsung tersimpan di ruang kerja Notion pribadi Anda."
+          },
+          {
+            "question": "Bagaimana mekanisme klaim garansi 30 hari uang kembali?",
+            "answer": "Jika dalam 30 hari Anda merasa panduan ini sama sekali tidak bermanfaat, cukup balas email bukti pembelian atau hubungi customer support kami via WhatsApp. Tim kami akan mengembalikan dana Anda penuh 100% tanpa syarat rumit."
+          }
+        ]
+      }
+    },
+    {
+      "type": "Readly_FinalCta",
+      "props": {
+        "id": "Readly_FinalCta-1",
+        "eyebrow": "MULAI TRANSFORMASI ANDA HARI INI",
+        "title": "Investasi Terbaik untuk Pikiran dan Produktivitas Masa Depan Anda",
+        "subtitle": "Bergabunglah bersama 2.500+ profesional yang telah keluar dari jebakan kesibukan semu dan membangun fokus kerja yang bermakna.",
+        "ctaLabel": "Dapatkan Ebook Sekarang — Hanya Rp 99.000",
+        "ctaHref": "#pricing",
+        "reassurance1": "Akses download instan dikirim otomatis ke email Anda",
+        "reassurance2": "100% Garansi kepuasan 30 hari tanpa risiko"
+      }
+    },
+    {
+      "type": "Readly_Footer",
+      "props": {
+        "id": "Readly_Footer-1",
+        "brandName": "Readly Books",
+        "brandTagline": "Menerbitkan literatur dan panduan digital praktis untuk membantu profesional hidup lebih produktif, sadar, dan bermakna.",
+        "copyrightText": "© 2026 Readly Books. Hak cipta dilindungi undang-undang.",
+        "supportEmail": "halo@readlybooks.id"
+      }
+    },
+    {
+      "type": "Readly_FloatingWhatsApp",
+      "props": {
+        "id": "Readly_FloatingWhatsApp-1",
+        "phoneNumber": "6281234567890",
+        "defaultMessage": "Halo Readly Books, saya ingin tanya seputar materi Ebook Mindset Produktif.",
+        "tooltipText": "Tanya seputar ebook ini?"
+      }
+    }
+  ]
+}

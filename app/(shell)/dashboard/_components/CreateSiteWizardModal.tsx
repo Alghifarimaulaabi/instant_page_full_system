@@ -41,6 +41,15 @@ export interface ColorPreset {
 
 export const COLOR_PRESETS: ColorPreset[] = [
   {
+    id: "modern-indigo",
+    name: "Modern Indigo",
+    badge: "Ebook & Digital",
+    primary: "#4F46E5",
+    secondary: "#6366F1",
+    background: "#FFFFFF",
+    text: "#0F172A",
+  },
+  {
     id: "editorial-camel",
     name: "Editorial Camel",
     badge: "Fashion & Boutique",
@@ -288,11 +297,28 @@ export const BUSINESS_TYPE_OPTIONS = [
     id: "ebook",
     name: "Produk Digital & Ebook",
     icon: "📖",
-    badge: "Segera Hadir",
-    description: "Halaman konversi tinggi untuk promosi buku & materi digital.",
-    versionsCount: 0,
-    available: false,
-    versions: [],
+    badge: "1 Versi Template",
+    description: "Halaman konversi tinggi untuk promosi buku, panduan PDF, & materi digital.",
+    versionsCount: 1,
+    available: true,
+    versions: [
+      {
+        versionId: "ebook-v1",
+        layoutId: "readly",
+        name: "Versi 1: Readly Ebook & Digital Promo",
+        badge: "Modern Editorial",
+        description:
+          "Desain modern editorial dengan hero 3D ebook mockup, silabus bab terstruktur, preview halaman, profil penulis, dan checkout WhatsApp.",
+        previewImage: "/assets/themes_thumbs/tema-ebook-thumbs.jpg",
+        tags: ["Ebook Mockup 3D", "Silabus Bab", "WhatsApp Order", "Modern Editorial"],
+        features: [
+          "Hero mockup 3D buku berdimensi realistis & pedestal platform",
+          "Silabus bab terstruktur & estimasi waktu baca",
+          "Preview komposisi layout halaman buku berformat PDF & ePub",
+          "Box penawaran harga promo focal point & garansi 30 hari",
+        ],
+      },
+    ] as TemplateVersionOption[],
   },
   {
     id: "webinar",
@@ -421,22 +447,37 @@ export default function CreateSiteWizardModal({
   const handleSelectBusinessType = (bizId: string) => {
     setBusinessType(bizId);
     setSelectedVersionId(
-      bizId === "kuliner" ? "kuliner-v1" : bizId === "fashion" ? "fashion-v1" : "v1"
+      bizId === "kuliner"
+        ? "kuliner-v1"
+        : bizId === "fashion"
+        ? "fashion-v1"
+        : bizId === "ebook"
+        ? "ebook-v1"
+        : "v1"
     );
     if (bizId === "kuliner") {
       setSelectedPresetId("artisan-gold");
     } else if (bizId === "fashion") {
       setSelectedPresetId("editorial-camel");
+    } else if (bizId === "ebook") {
+      setSelectedPresetId("modern-indigo");
     } else if (bizId === "klinik-gigi") {
       setSelectedPresetId("emerald-fresh");
     } else {
       setSelectedPresetId("warm-terracotta");
     }
-    if (!siteTitle || siteTitle.startsWith("Klinik") || siteTitle.startsWith("Lumière") || siteTitle.startsWith("MODE.")) {
+    if (
+      !siteTitle ||
+      siteTitle.startsWith("Klinik") ||
+      siteTitle.startsWith("Lumière") ||
+      siteTitle.startsWith("MODE.") ||
+      siteTitle.startsWith("Readly")
+    ) {
       if (bizId === "klinik-hewan") setSiteTitle("Klinik Hewan Sahabat");
       else if (bizId === "klinik-gigi") setSiteTitle("Klinik Gigi Sehat");
       else if (bizId === "kuliner") setSiteTitle("Lumière Café & Resto");
       else if (bizId === "fashion") setSiteTitle("MODE. Atelier Boutique");
+      else if (bizId === "ebook") setSiteTitle("Readly Ebooks");
     }
   };
 
@@ -455,6 +496,8 @@ export default function CreateSiteWizardModal({
         ? "Lumière Café & Resto"
         : businessType === "fashion"
         ? "MODE. Atelier Boutique"
+        : businessType === "ebook"
+        ? "Readly Ebooks"
         : "Situs Saya");
 
     const layoutIdToUse = currentVersionObj.layoutId || "petcare";

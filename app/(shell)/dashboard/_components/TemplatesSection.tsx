@@ -106,19 +106,19 @@ function getTemplates(locale: string): TemplateItem[] {
     },
     {
       id: "ebook",
-      name: isEn ? "Digital Products & Ebook" : "Produk Digital & Ebook",
+      name: isEn ? "Readly — Ebook & Digital Promo" : "Readly — Ebook & Digital Promo",
       category: "Digital",
       categoryLabel: "Digital",
-      badge: isEn ? "Coming Soon" : "Segera Hadir",
+      badge: isEn ? "1 Template Version" : "1 Versi Template",
       desc: isEn
-        ? "High-converting pages for books and digital materials."
-        : "Halaman konversi tinggi untuk promosi buku dan materi digital.",
+        ? "Modern editorial layout with 3D ebook mockup, chapter outlines, page preview, and WhatsApp checkout."
+        : "Template modern editorial dengan hero 3D ebook mockup, silabus bab, preview halaman, dan checkout WhatsApp.",
       imageSrc: "/assets/themes_thumbs/tema-ebook-thumbs.jpg",
-      icon: <BookOpen className="w-4 h-4 text-blue-500" />,
+      icon: <BookOpen className="w-4 h-4 text-indigo-500" />,
       features: isEn
-        ? ["Chapter Preview Outline", "Download Sample", "WhatsApp Checkout"]
-        : ["Preview Outlines", "Download Sample", "Form Checkout WA"],
-      available: false,
+        ? ["3D Ebook Mockup", "Chapter Syllabus", "PDF & ePub Preview", "WhatsApp Checkout"]
+        : ["Hero 3D Mockup", "Silabus Bab Editorial", "Preview PDF & ePub", "Checkout Instan WA"],
+      available: true,
     },
     {
       id: "webinar",

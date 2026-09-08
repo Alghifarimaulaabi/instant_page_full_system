@@ -75,7 +75,7 @@ export const heroComponents: Config["components"] = {
       secondaryCtaHref: "#about",
       scrollHintLabel: "SCROLL DOWN",
       imageUrl:
-        "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1920&q=80",
+        "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1920&q=80",
       imageAlt: "Suasana interior Lumière Café & Resto",
       overlayOpacity: 0.55,
     },

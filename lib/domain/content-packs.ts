@@ -7,6 +7,7 @@ import vetcareData from "@/lib/puckeditor/components/vetcare/data.json";
 import smilecareData from "@/lib/puckeditor/components/klinik-gigi/smilecare/data.json";
 import lumiereData from "@/lib/puckeditor/components/kuliner/lumiere/data.json";
 import modeData from "@/lib/puckeditor/components/fashion/mode/data.json";
+import readlyData from "@/lib/puckeditor/components/ebook/readly/data.json";
 
 function normalizeAssetUrls<T>(obj: T): T {
   if (!obj) return obj;
@@ -73,6 +74,14 @@ export function buildInitialPuckData(params: {
       (params.layoutId === "v1" || params.layoutId === "fashion-v1" || params.layoutId === "mode"))
   ) {
     baseData = normalizeAssetUrls(JSON.parse(JSON.stringify(modeData)));
+  } else if (
+    params.layoutId === "readly" ||
+    params.layoutId === "ebook" ||
+    params.layoutId === "ebook-promo" ||
+    (params.businessTypeId === "ebook" &&
+      (params.layoutId === "v1" || params.layoutId === "ebook-v1" || params.layoutId === "readly"))
+  ) {
+    baseData = normalizeAssetUrls(JSON.parse(JSON.stringify(readlyData)));
   } else if (params.businessTypeId === "klinik-gigi" || params.layoutId === "classic" || params.layoutId === "klinik-gigi") {
     baseData = normalizeAssetUrls(JSON.parse(JSON.stringify(klinikGigiData)));
   }

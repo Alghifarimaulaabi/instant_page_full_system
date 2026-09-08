@@ -47,18 +47,21 @@ export default function WizardTemplatePreview({
   // - "v1" & "klinik-gigi" -> Klinik Gigi Promo
   // - "v2" & "klinik-gigi" -> SmileCare Dental Premium
   // - "kuliner-v1" & "kuliner" -> Lumière Café & Resto
-  const isFashionMode = businessType === "fashion" || templateVersionId === "fashion-v1";
-  const isKulinerLumiere = businessType === "kuliner" && !isFashionMode;
-  const isKlinikGigi = businessType === "klinik-gigi" && !isFashionMode;
+  const isEbookReadly = businessType === "ebook" || templateVersionId === "ebook-v1";
+  const isFashionMode = (businessType === "fashion" || templateVersionId === "fashion-v1") && !isEbookReadly;
+  const isKulinerLumiere = businessType === "kuliner" && !isFashionMode && !isEbookReadly;
+  const isKlinikGigi = businessType === "klinik-gigi" && !isFashionMode && !isEbookReadly;
   const isSmilecareV2 = isKlinikGigi && templateVersionId === "v2";
   const isKlinikGigiV1 = isKlinikGigi && !isSmilecareV2;
-  const isVetcareV2 = businessType === "klinik-hewan" && templateVersionId === "v2" && !isFashionMode;
-  const isAnabulV3 = businessType === "klinik-hewan" && templateVersionId === "v3" && !isFashionMode;
-  const isPetcareV1 = !isKulinerLumiere && !isKlinikGigi && !isVetcareV2 && !isAnabulV3 && !isFashionMode;
+  const isVetcareV2 = businessType === "klinik-hewan" && templateVersionId === "v2" && !isFashionMode && !isEbookReadly;
+  const isAnabulV3 = businessType === "klinik-hewan" && templateVersionId === "v3" && !isFashionMode && !isEbookReadly;
+  const isPetcareV1 = !isKulinerLumiere && !isKlinikGigi && !isVetcareV2 && !isAnabulV3 && !isFashionMode && !isEbookReadly;
 
   const displayTitle =
     siteTitle?.trim() ||
-    (isFashionMode
+    (isEbookReadly
+      ? "Readly Ebooks"
+      : isFashionMode
       ? "MODE. Atelier"
       : isKulinerLumiere
       ? "Lumière Café & Resto"
@@ -94,7 +97,7 @@ export default function WizardTemplatePreview({
       }}
     >
       {/* ───────────────────────────────────────────────────────────── */}
-      {/* 1. ANABUL V3: EMERGENCY TOP BANNER                            */}
+      {/* 1. TOP BANNER (Anabul Emergency / Ebook Promo)                  */}
       {/* ───────────────────────────────────────────────────────────── */}
       {isAnabulV3 && (
         <div
@@ -109,6 +112,38 @@ export default function WizardTemplatePreview({
           </div>
           <span className="hidden sm:inline text-[10px] bg-black/25 px-2 py-0.5 rounded-full font-bold">
             Hotline: +62 812-3456-7890
+          </span>
+        </div>
+      )}
+
+      {isEbookReadly && (
+        <div
+          className="px-4 py-2 text-[10px] sm:text-[11px] font-bold text-white flex items-center justify-center gap-2 text-center overflow-hidden relative"
+          style={{
+            background: "linear-gradient(90deg, #3730A3 0%, #4F46E5 45%, #7C3AED 100%)",
+          }}
+        >
+          {/* shimmer */}
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background: "linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.10) 50%, transparent 70%)",
+            }}
+          />
+          <span
+            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-extrabold tracking-widest uppercase shrink-0"
+            style={{ background: "rgba(255,255,255,0.20)", color: "#FEF9C3" }}
+          >
+            🔥 PROMO
+          </span>
+          <span className="text-white/95">
+            Diskon 60% terbatas hari ini — Hanya Rp 99.000
+          </span>
+          <span
+            className="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[9px] font-bold shrink-0"
+            style={{ background: "rgba(255,255,255,0.15)", color: "#FEF9C3", border: "1px solid rgba(255,255,255,0.25)" }}
+          >
+            Ambil →
           </span>
         </div>
       )}
@@ -136,6 +171,13 @@ export default function WizardTemplatePreview({
                 style={{ color: kulinerText, fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 {displayTitle}
+              </span>
+            </div>
+          ) : isEbookReadly ? (
+            <div className="flex items-center gap-1.5">
+              <span className="text-base">📖</span>
+              <span className="text-xs sm:text-sm font-black tracking-tight text-slate-900">
+                Readly<span style={{ color: primaryColor }}>.</span>
               </span>
             </div>
           ) : isKlinikGigi ? (
@@ -180,6 +222,14 @@ export default function WizardTemplatePreview({
               <span className="hover:text-black cursor-pointer">ABOUT</span>
               <span className="hover:text-black cursor-pointer">JOURNAL</span>
             </>
+          ) : isEbookReadly ? (
+            <>
+              <span className="hover:text-black cursor-pointer">Beranda</span>
+              <span className="hover:text-black cursor-pointer">Silabus</span>
+              <span className="hover:text-black cursor-pointer">Preview</span>
+              <span className="hover:text-black cursor-pointer">Penulis</span>
+              <span className="hover:text-black cursor-pointer">Harga</span>
+            </>
           ) : (
             <>
               <span className="hover:text-black cursor-pointer">Home</span>
@@ -221,6 +271,14 @@ export default function WizardTemplatePreview({
               </span>
             </div>
           </div>
+        ) : isEbookReadly ? (
+          <button
+            type="button"
+            className="px-3.5 py-1.5 rounded-full text-[10px] sm:text-xs font-bold text-white shadow-xs transition transform active:scale-95 cursor-pointer"
+            style={{ backgroundColor: primaryColor }}
+          >
+            Dapatkan Ebook
+          </button>
         ) : isKulinerLumiere ? (
           <button
             type="button"
@@ -288,6 +346,20 @@ export default function WizardTemplatePreview({
                   </span>
                   <span className="w-8 h-[1px] bg-black/30" />
                 </div>
+              ) : isEbookReadly ? (
+                <div className="flex items-center gap-2.5">
+                  <span
+                    className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-extrabold px-3 py-1 rounded-full"
+                    style={{
+                      backgroundColor: `${primaryColor}18`,
+                      color: primaryColor,
+                      border: `1px solid ${primaryColor}35`,
+                    }}
+                  >
+                    <Star className="w-3 h-3 fill-current" />
+                    Ebook Berkualitas untuk Hidup Lebih Baik
+                  </span>
+                </div>
               ) : (
                 <span
                   className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-extrabold px-3 py-1 rounded-full"
@@ -343,6 +415,14 @@ export default function WizardTemplatePreview({
                   </span>
                 </>
               )}
+              {isEbookReadly && (
+                <>
+                  Pengetahuan Baru,{" "}
+                  <br className="hidden sm:block" />
+                  Hidup{" "}
+                  <span style={{ color: primaryColor }}>Lebih Bermakna</span>
+                </>
+              )}
               {isKulinerLumiere && (
                 <>
                   Coffee, Cuisine{" "}
@@ -378,7 +458,7 @@ export default function WizardTemplatePreview({
               {isAnabulV3 && (
                 <>
                   Perawatan Medis Lengkap{" "}
-                  <span style={{ color: primaryColor }}>& Rawat Inap Anabul</span>
+                  <span style={{ color: primaryColor }}>&amp; Rawat Inap Anabul</span>
                 </>
               )}
               {isPetcareV1 && (
@@ -398,6 +478,8 @@ export default function WizardTemplatePreview({
             >
               {isFashionMode &&
                 "Timeless style crafted for confidence, designed for every you."}
+              {isEbookReadly &&
+                "Temukan insight berharga, tingkatkan skill, dan wujudkan versi terbaik dirimu dengan koleksi ebook pilihan kami."}
               {isKulinerLumiere &&
                 "Nikmati perpaduan rasa, tekstur, dan pilihan hidangan inovatif, dalam suasana yang hangat dan bersahabat."}
               {isSmilecareV2 &&
@@ -467,7 +549,24 @@ export default function WizardTemplatePreview({
                   </button>
                 </>
               )}
-              {!isKulinerLumiere && !isFashionMode && (
+              {isEbookReadly && (
+                <>
+                  <button
+                    type="button"
+                    className="px-4 py-2 rounded-xl text-xs font-bold text-white shadow-md transition transform active:scale-95"
+                    style={{ backgroundColor: primaryColor }}
+                  >
+                    Dapatkan Sekarang
+                  </button>
+                  <button
+                    type="button"
+                    className="px-3.5 py-2 rounded-xl text-xs font-bold border border-black/15 bg-white/80 text-slate-800 shadow-xs"
+                  >
+                    Lihat Preview
+                  </button>
+                </>
+              )}
+              {!isKulinerLumiere && !isFashionMode && !isEbookReadly && (
                 <>
                   <button
                     type="button"
@@ -525,6 +624,36 @@ export default function WizardTemplatePreview({
               </div>
             )}
 
+            {/* Ebook Social Proof Row */}
+            {isEbookReadly && (
+              <div
+                className={`flex items-center gap-3 pt-2 ${
+                  layoutAlignment === "center" ? "justify-center" : ""
+                }`}
+              >
+                {/* Mini avatar cluster */}
+                <div className="flex -space-x-1.5">
+                  {["photo-1534528741775-53994a69daeb", "photo-1507003211169-0a1dd7228f2d", "photo-1517841905240-472988babdf9"].map((id, i) => (
+                    <img
+                      key={i}
+                      className="w-6 h-6 rounded-full ring-1 ring-white object-cover"
+                      src={`https://images.unsplash.com/${id}?auto=format&fit=crop&w=60&h=60&q=70`}
+                      alt=""
+                    />
+                  ))}
+                </div>
+                {/* Stars */}
+                <div className="flex items-center gap-1">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-2.5 h-2.5 fill-amber-400 stroke-amber-400" />
+                  ))}
+                </div>
+                <span className="text-[10px] text-slate-600 font-semibold">
+                  <strong className="text-slate-900">4.9/5</strong> dari 2.500+ pembaca
+                </span>
+              </div>
+            )}
+
             {/* Extra Tag Pills for Vetcare */}
             {isVetcareV2 && (
               <div
@@ -560,32 +689,140 @@ export default function WizardTemplatePreview({
             }`}
           >
             {/* Visual Card Wrapper */}
-            <div className={`relative rounded-2xl overflow-hidden shadow-lg border border-black/10 bg-slate-950 ${isFashionMode ? "aspect-3/4 sm:aspect-4/5 max-w-sm mx-auto" : "aspect-16/10"}`}>
-              <img
-                src={
-                  isFashionMode
-                    ? "/assets/mode-editorial-hero.jpg"
-                    : isKulinerLumiere
-                    ? "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80"
-                    : isSmilecareV2
-                    ? "https://lh3.googleusercontent.com/aida-public/AB6AXuAOuOD0JANJfiw44yHqG-j4NH1NmLYSJ5ha35lOGl99_JodgNwbusxKzEED5dDM9lRrBUQsG9W3LHAB-XyxDdD8DJoEGyrZbfesLI8JqCNBAvFIRtGToJIfe8vupb0XA5bYYDOFqd0cXJS42m-Gbyp3trRKLMWr-A6-suShRekGkE7XsHa3pLsLGDXMcMQedVzj_QDAww9ugD2oOVrZYhQkVQcw_kSLG5E-XbyrlrXseA-5jSKuSXbn"
-                    : isKlinikGigi
-                    ? "/assets/themes_thumbs/tema-klinik-gigi-thumbs.jpg"
-                    : isVetcareV2
-                    ? "/assets/template_v3_preview.png"
-                    : isAnabulV3
-                    ? "/assets/template_v2_preview.png"
-                    : "/assets/template_v1_preview.png"
-                }
-                alt="Template Visual"
-                className="w-full h-full object-cover object-top"
-                onError={(e) => {
-                  (e.target as HTMLImageElement).src =
+            <div className={`relative rounded-2xl overflow-hidden shadow-lg border border-black/10 ${isEbookReadly ? "bg-gradient-to-br from-indigo-50/70 via-white to-slate-100 aspect-16/10 flex items-center justify-center p-4" : `bg-slate-950 ${isFashionMode ? "aspect-3/4 sm:aspect-4/5 max-w-sm mx-auto" : "aspect-16/10"}`}`}>
+              {isEbookReadly ? (
+                /* High-Quality 3D Ebook Mockup Scene for Wizard Preview */
+                <>
+                  {/* Subtle Ambient Radial Glow */}
+                  <div
+                    className="absolute w-44 h-44 rounded-full pointer-events-none opacity-60 blur-xl"
+                    style={{
+                      background: "radial-gradient(circle, rgba(99, 102, 241, 0.35) 0%, transparent 70%)",
+                    }}
+                  />
+
+                  {/* 3D Book Container */}
+                  <div className="relative z-10 w-[145px] sm:w-[165px] aspect-[1/1.42] rounded-lg shadow-2xl overflow-hidden flex flex-col justify-between text-white border-l border-white/20 transform -rotate-3 hover:rotate-0 transition-transform duration-300">
+                    {/* Vector dusk landscape art */}
+                    <div className="absolute inset-0 z-0 overflow-hidden">
+                      <div
+                        className="absolute inset-0"
+                        style={{
+                          background:
+                            "linear-gradient(180deg, #0e172a 0%, #1e293b 45%, #334155 70%, #475569 100%)",
+                        }}
+                      />
+                      <div
+                        className="absolute bottom-16 left-1/2 -translate-x-1/2 w-14 h-14 rounded-full"
+                        style={{
+                          background:
+                            "radial-gradient(circle, rgba(254, 215, 170, 0.95) 0%, rgba(251, 146, 60, 0.45) 40%, transparent 70%)",
+                        }}
+                      />
+                      <svg
+                        viewBox="0 0 300 200"
+                        preserveAspectRatio="none"
+                        className="absolute bottom-0 inset-x-0 w-full h-24 text-slate-900"
+                      >
+                        <path
+                          d="M0,200 L0,120 Q60,70 140,110 T300,90 L300,200 Z"
+                          fill="#1e293b"
+                          opacity="0.85"
+                        />
+                        <path
+                          d="M0,200 L0,140 Q80,100 170,140 T300,120 L300,200 Z"
+                          fill="#0f172a"
+                        />
+                        <path
+                          d="M150,110 Q145,150 160,170 T130,200"
+                          stroke="#fed7aa"
+                          strokeWidth="3"
+                          fill="none"
+                          opacity="0.6"
+                        />
+                      </svg>
+                      {/* Spine highlight sheen */}
+                      <div
+                        className="absolute inset-0"
+                        style={{
+                          background:
+                            "linear-gradient(90deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.03) 12%, transparent 60%, rgba(0,0,0,0.3) 100%)",
+                        }}
+                      />
+                    </div>
+
+                    {/* Top Badge */}
+                    <div className="relative z-10 text-center pt-3 px-2">
+                      <span className="text-[7.5px] font-black tracking-[0.2em] text-indigo-300 uppercase">
+                        EBOOK
+                      </span>
+                    </div>
+
+                    {/* Center Titles */}
+                    <div className="relative z-10 text-center px-2 py-2">
+                      <div className="text-xs sm:text-sm font-extrabold text-white/95 leading-tight">
+                        Mindset
+                      </div>
+                      <div className="text-sm sm:text-base font-black text-white leading-none mt-0.5">
+                        Produktif
+                      </div>
+                      <div className="w-5 h-0.5 bg-indigo-300/60 mx-auto my-1.5" />
+                      <p className="text-[7.5px] text-slate-200/90 leading-tight">
+                        Panduan Fokus &amp; Hasil
+                      </p>
+                    </div>
+
+                    {/* Bottom Publisher */}
+                    <div className="relative z-10 text-center pb-2.5 px-2">
+                      <span className="text-[7px] font-bold tracking-wider text-slate-300 uppercase">
+                        Readly Books
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Pedestal shadow */}
+                  <div className="absolute bottom-2 left-1/2 -translate-x-1/2 w-36 h-4 bg-indigo-200/50 rounded-full blur-xs" />
+
+                  {/* Floating pill badge on preview */}
+                  <div className="absolute bottom-2.5 right-2.5 z-20 px-2.5 py-1.5 rounded-xl text-[9px] font-extrabold bg-white/95 text-slate-900 shadow-md flex items-center gap-1.5 border border-slate-100">
+                    <div className="w-4 h-4 rounded bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
+                      📄
+                    </div>
+                    <div className="flex flex-col text-left">
+                      <span className="font-black leading-none">120+ Halaman</span>
+                      <span className="text-[7.5px] text-slate-500 font-normal">Insight Praktis</span>
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <img
+                  src={
                     isFashionMode
-                      ? "/assets/themes_thumbs/tema-fashion-thumbs.jpg"
-                      : "/assets/themes_thumbs/tema-klinik-gigi-thumbs.jpg";
-                }}
-              />
+                      ? "/assets/mode-editorial-hero.jpg"
+                      : isKulinerLumiere
+                      ? "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1200&q=80"
+                      : isSmilecareV2
+                      ? "https://lh3.googleusercontent.com/aida-public/AB6AXuAOuOD0JANJfiw44yHqG-j4NH1NmLYSJ5ha35lOGl99_JodgNwbusxKzEED5dDM9lRrBUQsG9W3LHAB-XyxDdD8DJoEGyrZbfesLI8JqCNBAvFIRtGToJIfe8vupb0XA5bYYDOFqd0cXJS42m-Gbyp3trRKLMWr-A6-suShRekGkE7XsHa3pLsLGDXMcMQedVzj_QDAww9ugD2oOVrZYhQkVQcw_kSLG5E-XbyrlrXseA-5jSKuSXbn"
+                      : isKlinikGigi
+                      ? "/assets/themes_thumbs/tema-klinik-gigi-thumbs.jpg"
+                      : isVetcareV2
+                      ? "/assets/template_v3_preview.png"
+                      : isAnabulV3
+                      ? "/assets/template_v2_preview.png"
+                      : "/assets/template_v1_preview.png"
+                  }
+                  alt="Template Visual"
+                  className="w-full h-full object-cover object-center"
+                  onError={(e) => {
+                    (e.target as HTMLImageElement).src =
+                      isFashionMode
+                        ? "/assets/mode-editorial-hero.jpg"
+                        : isKulinerLumiere
+                        ? "/assets/themes_thumbs/tema-cafe-thumbs.jpg"
+                        : "/assets/themes_thumbs/tema-klinik-gigi-thumbs.jpg";
+                  }}
+                />
+              )}
 
               {/* Circular Rotating Stamp Badge in Preview */}
               {isFashionMode && (
@@ -851,6 +1088,30 @@ export default function WizardTemplatePreview({
                     >
                       {m.price}
                     </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* EBOOK READLY: 3 BENEFITS ROW */}
+          {isEbookReadly && (
+            <div className="space-y-3">
+              <div className="grid grid-cols-3 gap-2">
+                {[
+                  { label: "Koleksi Lengkap", desc: "Berbagai topik pilihan" },
+                  { label: "Akses Instan", desc: "Download & baca langsung" },
+                  { label: "Terpercaya", desc: "Ditulis praktisi ahli" },
+                ].map((item) => (
+                  <div
+                    key={item.label}
+                    className="p-2 rounded-xl border border-black/8 bg-white/90 shadow-2xs space-y-0.5 text-left"
+                  >
+                    <div className="text-[9.5px] font-black text-slate-900 flex items-center gap-1">
+                      <CheckCircle2 className="w-3 h-3 text-indigo-600 shrink-0" />
+                      <span className="truncate">{item.label}</span>
+                    </div>
+                    <div className="text-[8.5px] text-slate-500 pl-4 truncate">{item.desc}</div>
                   </div>
                 ))}
               </div>

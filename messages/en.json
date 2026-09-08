@@ -153,7 +153,7 @@
       "klinik-gigi": { "name": "Dental Clinic & Dental Care", "badge": "1 Template Version", "description": "For dental clinics, orthodontics, scaling, fillings, and cosmetic dental care." },
       "kuliner": { "name": "Restaurant & Artisan Cafe", "badge": "1 Template Version", "description": "Aesthetic food menu catalog and WhatsApp table reservations." },
       "fashion": { "name": "Fashion & Lifestyle Boutique", "badge": "1 Template Version", "description": "Modern outfit lookbook, New Drops catalog, and WhatsApp orders." },
-      "ebook": { "name": "Digital Products & Ebook", "badge": "Coming Soon", "description": "High-converting pages for books and digital materials." },
+      "ebook": { "name": "Digital Products & Ebook", "badge": "1 Template Version", "description": "High-converting templates for books, PDF guides, and digital materials." },
       "webinar": { "name": "Webinar & Online Class", "badge": "Coming Soon", "description": "Registration for bootcamps, workshops, and online classes." }
     },
     "versions": {
@@ -161,9 +161,11 @@
       "v2": { "name": "Version 2: Pro Vetcare", "badge": "Medical & Elegant", "description": "A professional and credible design for specialist veterinary clinics and integrated animal hospitals." },
       "v3": { "name": "Version 3: Anabul Clinic & Hospital", "badge": "24h Emergency", "description": "A comprehensive design focusing on 24-hour emergency units, pet boarding, vaccination & surgery packages, and instant WhatsApp booking." },
       "kuliner-v1": { "name": "Version 1: Lumière Café & Resto", "badge": "Elegant & Cozy", "description": "A dark-elegant artisan café design with an immersive photo hero, signature menu, ambiance gallery, and WhatsApp table reservations." },
-      "fashion-v1": { "name": "Version 1: MODE. Atelier & Lookbook", "badge": "Editorial Luxury", "description": "A luxury editorial fashion design with a model portrait hero, rotating circular badge, New Drop product catalog, magazine lookbook spread, and WhatsApp order." }
+      "fashion-v1": { "name": "Version 1: MODE. Atelier & Lookbook", "badge": "Editorial Luxury", "description": "A luxury editorial fashion design with a model portrait hero, rotating circular badge, New Drop product catalog, magazine lookbook spread, and WhatsApp order." },
+      "ebook-v1": { "name": "Version 1: Readly Ebook & Promo", "badge": "Modern Editorial", "description": "A modern editorial layout featuring a 3D ebook mockup hero, structured chapter outline, page previews, author bio, and WhatsApp checkout." }
     },
     "colors": {
+      "modern-indigo": { "name": "Modern Indigo", "badge": "Ebook & Digital" },
       "editorial-camel": { "name": "Editorial Camel", "badge": "Fashion & Boutique" },
       "artisan-gold": { "name": "Artisan Gold", "badge": "Café & Culinary" },
       "emerald-fresh": { "name": "Emerald Fresh", "badge": "Clinic & Medical" },
@@ -927,6 +929,8 @@
       "back": "Back",
       "cancelConfirm": "Yes, Cancel Order",
       "cancelling": "Cancelling...",
+      "processing": "Processing...",
+      "selectPlan": "Select {name} Plan",
       "loadingData": "Loading billing & subscription data..."
     },
     "logs": {

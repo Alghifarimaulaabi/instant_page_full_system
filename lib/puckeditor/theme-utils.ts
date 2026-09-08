@@ -42,6 +42,10 @@ export function getCanonicalTheme(layoutId?: string | null): string {
       return "vetcare";
     case "smilecare":
       return "smilecare";
+    case "readly":
+    case "ebook":
+    case "ebook-promo":
+      return "readly";
     case "anabul":
     case "petcare":
     default:

@@ -117,7 +117,7 @@ export default function PuckRenderClient({ data, layoutId, themeOverrides }: Puc
           color: var(--text-dark) !important;
         }
         ${primary ? `
-          :root, .puck-site-render, .public-page, .petcare-theme, .classic-theme, .vetcare-theme, .anabul-theme, .smilecare-theme, .lumiere-theme, .mode-theme {
+          :root, .puck-site-render, .public-page, .petcare-theme, .classic-theme, .vetcare-theme, .anabul-theme, .smilecare-theme, .lumiere-theme, .mode-theme, .readly-theme {
             --color-sage: ${primary} !important;
             --primary-gold: ${primary} !important;
             --primary-gold-hover: color-mix(in srgb, ${primary} 85%, #000) !important;
@@ -143,8 +143,14 @@ export default function PuckRenderClient({ data, layoutId, themeOverrides }: Puc
             --mode-accent-dark: color-mix(in srgb, ${primary} 80%, #000) !important;
             --mode-accent-15: color-mix(in srgb, ${primary} 15%, transparent) !important;
             --mode-accent-25: color-mix(in srgb, ${primary} 25%, transparent) !important;
+            --rd-primary: ${primary} !important;
+            --rd-primary-hover: color-mix(in srgb, ${primary} 85%, #000) !important;
+            --rd-primary-active: color-mix(in srgb, ${primary} 70%, #000) !important;
+            --rd-primary-light: color-mix(in srgb, ${primary} 8%, transparent) !important;
+            --rd-primary-glow: color-mix(in srgb, ${primary} 22%, transparent) !important;
+            --rd-primary-border: color-mix(in srgb, ${primary} 20%, transparent) !important;
           }
-          .btn-primary, .btn-hero-cta, .btn-book-consult, .btn-contact-us, .btn-hero-primary, .btn-view-all, .sc-btn-primary, .lm-btn-gold, .mode-btn-primary, .btn-terracotta, .btn-primary-orange, .zip-submit-btn, .experience-badge, .logo-paw {
+          .btn-primary, .btn-hero-cta, .btn-book-consult, .btn-contact-us, .btn-hero-primary, .btn-view-all, .sc-btn-primary, .lm-btn-gold, .mode-btn-primary, .rd-btn-primary, .btn-terracotta, .btn-primary-orange, .zip-submit-btn, .experience-badge, .logo-paw {
             background-color: ${primary} !important;
             border-color: ${primary} !important;
           }
@@ -166,7 +172,7 @@ export default function PuckRenderClient({ data, layoutId, themeOverrides }: Puc
           }
         ` : ""}
         ${secondary ? `
-          :root, .puck-site-render, .public-page, .petcare-theme, .classic-theme, .vetcare-theme, .anabul-theme, .smilecare-theme, .lumiere-theme, .mode-theme {
+          :root, .puck-site-render, .public-page, .petcare-theme, .classic-theme, .vetcare-theme, .anabul-theme, .smilecare-theme, .lumiere-theme, .mode-theme, .readly-theme {
             --color-terracotta: ${secondary} !important;
             --color-terracotta-dark: color-mix(in srgb, ${secondary} 85%, #000) !important;
             --primary-gold-light: color-mix(in srgb, ${secondary} 20%, #fff) !important;
@@ -178,14 +184,16 @@ export default function PuckRenderClient({ data, layoutId, themeOverrides }: Puc
             --sc-secondary-light: color-mix(in srgb, ${secondary} 15%, #fff) !important;
             --lm-secondary: ${secondary} !important;
             --mode-secondary: ${secondary} !important;
+            --rd-secondary: ${secondary} !important;
+            --rd-secondary-light: color-mix(in srgb, ${secondary} 12%, #fff) !important;
           }
-          .btn-secondary, .btn-hero-secondary, .sc-btn-secondary, .lm-btn-outline, .mode-btn-outline, .btn-outline {
+          .btn-secondary, .btn-hero-secondary, .sc-btn-secondary, .lm-btn-outline, .mode-btn-outline, .rd-btn-secondary, .btn-outline {
             border-color: ${secondary} !important;
             color: ${secondary} !important;
           }
         ` : ""}
         ${background ? `
-          :root, .puck-site-render, .public-page, .petcare-theme, .classic-theme, .vetcare-theme, .anabul-theme, .smilecare-theme, .lumiere-theme, .mode-theme, body {
+          :root, .puck-site-render, .public-page, .petcare-theme, .classic-theme, .vetcare-theme, .anabul-theme, .smilecare-theme, .lumiere-theme, .mode-theme, .readly-theme, body {
             --color-bg: ${background} !important;
             --bg-cream: ${background} !important;
             --bg-cream-darker: color-mix(in srgb, ${background} 92%, #000) !important;
@@ -203,11 +211,14 @@ export default function PuckRenderClient({ data, layoutId, themeOverrides }: Puc
             --mode-bg: ${background} !important;
             --mode-surface-soft: color-mix(in srgb, ${background} 94%, #1A1918) !important;
             --mode-surface-muted: color-mix(in srgb, ${background} 88%, #1A1918) !important;
+            --rd-bg: ${background} !important;
+            --rd-surface: color-mix(in srgb, ${background} 96%, #4F46E5) !important;
+            --rd-surface-soft: color-mix(in srgb, ${background} 92%, #4F46E5) !important;
             background-color: ${background} !important;
           }
         ` : ""}
         ${textColor ? `
-          :root, .puck-site-render, .public-page, .petcare-theme, .classic-theme, .vetcare-theme, .anabul-theme, .smilecare-theme, .lumiere-theme, .mode-theme {
+          :root, .puck-site-render, .public-page, .petcare-theme, .classic-theme, .vetcare-theme, .anabul-theme, .smilecare-theme, .lumiere-theme, .mode-theme, .readly-theme {
             --color-dark: ${textColor} !important;
             --text-dark: ${textColor} !important;
             --deep-espresso: ${textColor} !important;
@@ -245,6 +256,10 @@ export default function PuckRenderClient({ data, layoutId, themeOverrides }: Puc
             --mode-text-subtle: color-mix(in srgb, ${textColor} 45%, transparent) !important;
             --mode-border: color-mix(in srgb, ${textColor} 12%, transparent) !important;
             --mode-border-strong: color-mix(in srgb, ${textColor} 28%, transparent) !important;
+            --rd-text: ${textColor} !important;
+            --rd-text-muted: color-mix(in srgb, ${textColor} 65%, transparent) !important;
+            --rd-text-subtle: color-mix(in srgb, ${textColor} 45%, transparent) !important;
+            --rd-border: color-mix(in srgb, ${textColor} 14%, transparent) !important;
           }
           :where(.puck-site-render, .public-page) :where(h1, h2, h3, h4):not(footer *, .sc-footer *, .lm-footer *, .mode-footer *, .sc-cta-box *, .cta-box *, .bg-primary *, .bg-slate-900 *, [class*="bg-black"] *, [class*="bg-slate-900"] *, [class*="from-black"] *) {
             color: ${textColor} !important;

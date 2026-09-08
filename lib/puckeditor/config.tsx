@@ -25,6 +25,10 @@ import { lumiereCategories } from "./components/kuliner/lumiere/config";
 import { modeComponents } from "./components/fashion/mode";
 import { modeCategories } from "./components/fashion/mode/config";
 
+// ── Template: Readly Ebook & Digital Promo 📖 ──────────────────────────────────
+import { readlyComponents } from "./components/ebook/readly";
+import { readlyCategories } from "./components/ebook/readly/config";
+
 // =============================================================================
 // Kategori Shared (section generik tanpa prefix)
 // =============================================================================
@@ -145,6 +149,18 @@ const TEMPLATE_MAP: Record<string, TemplateBundle> = {
     components: modeComponents,
     categories: modeCategories,
   },
+  readly: {
+    components: readlyComponents,
+    categories: readlyCategories,
+  },
+  ebook: {
+    components: readlyComponents,
+    categories: readlyCategories,
+  },
+  "ebook-promo": {
+    components: readlyComponents,
+    categories: readlyCategories,
+  },
 };
 
 import { colorField } from "./fields";
@@ -158,6 +174,15 @@ export interface LayoutColors {
 
 export function getDefaultColors(layoutId?: string | null): LayoutColors {
   switch (layoutId) {
+    case "readly":
+    case "ebook":
+    case "ebook-promo":
+      return {
+        primary: "#4F46E5",
+        secondary: "#6366F1",
+        background: "#FFFFFF",
+        text: "#0F172A",
+      };
     case "mode":
     case "fashion":
       return {
