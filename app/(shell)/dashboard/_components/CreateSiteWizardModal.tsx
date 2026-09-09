@@ -324,11 +324,28 @@ export const BUSINESS_TYPE_OPTIONS = [
     id: "webinar",
     name: "Webinar & Kelas Online",
     icon: "🎓",
-    badge: "Segera Hadir",
-    description: "Pendaftaran peserta bootcamp, workshop, & kelas online.",
-    versionsCount: 0,
-    available: false,
-    versions: [],
+    badge: "1 Versi Template",
+    description: "Halaman konversi tinggi untuk live masterclass, bootcamp, & webinar interaktif.",
+    versionsCount: 1,
+    available: true,
+    versions: [
+      {
+        versionId: "webinar-v1",
+        layoutId: "webitalk",
+        name: "Versi 1: WebiTalk — Live Webinar & Kelas Online",
+        badge: "High Conversion",
+        description:
+          "Desain modern edukasi dengan hero grup pembicara, live badge, silabus 6 modul, rundown acara, bundle benefit, dan registrasi Early Bird.",
+        previewImage: "/assets/themes_thumbs/tema-webinar-thumbs.jpg",
+        tags: ["Live Zoom", "Grup Pembicara", "Silabus 6 Modul", "Early Bird Pass"],
+        features: [
+          "Hero komposisi 3 instruktur profesional dengan live badge & floating depth cards",
+          "Silabus materi 6 modul terstruktur lengkap durasi & key takeaway",
+          "Timeline agenda rundown acara interaktif & profil instruktur terverifikasi",
+          "Box penawaran tiket Early Bird focal point & garansi 100% kepuasan",
+        ],
+      },
+    ] as TemplateVersionOption[],
   },
 ];
 
@@ -471,13 +488,15 @@ export default function CreateSiteWizardModal({
       siteTitle.startsWith("Klinik") ||
       siteTitle.startsWith("Lumière") ||
       siteTitle.startsWith("MODE.") ||
-      siteTitle.startsWith("Readly")
+      siteTitle.startsWith("Readly") ||
+      siteTitle.startsWith("WebiTalk")
     ) {
       if (bizId === "klinik-hewan") setSiteTitle("Klinik Hewan Sahabat");
       else if (bizId === "klinik-gigi") setSiteTitle("Klinik Gigi Sehat");
       else if (bizId === "kuliner") setSiteTitle("Lumière Café & Resto");
       else if (bizId === "fashion") setSiteTitle("MODE. Atelier Boutique");
       else if (bizId === "ebook") setSiteTitle("Readly Ebooks");
+      else if (bizId === "webinar") setSiteTitle("WebiTalk Masterclass");
     }
   };
 
@@ -498,6 +517,8 @@ export default function CreateSiteWizardModal({
         ? "MODE. Atelier Boutique"
         : businessType === "ebook"
         ? "Readly Ebooks"
+        : businessType === "webinar"
+        ? "WebiTalk Masterclass"
         : "Situs Saya");
 
     const layoutIdToUse = currentVersionObj.layoutId || "petcare";

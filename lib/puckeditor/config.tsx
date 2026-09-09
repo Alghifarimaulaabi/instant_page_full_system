@@ -29,6 +29,10 @@ import { modeCategories } from "./components/fashion/mode/config";
 import { readlyComponents } from "./components/ebook/readly";
 import { readlyCategories } from "./components/ebook/readly/config";
 
+// ── Template: WebiTalk Webinar & Kelas Online 🎓 ──────────────────────────────
+import { webitalkComponents } from "./components/webinar/webitalk";
+import { webitalkCategories } from "./components/webinar/webitalk/config";
+
 // =============================================================================
 // Kategori Shared (section generik tanpa prefix)
 // =============================================================================
@@ -161,6 +165,22 @@ const TEMPLATE_MAP: Record<string, TemplateBundle> = {
     components: readlyComponents,
     categories: readlyCategories,
   },
+  webitalk: {
+    components: webitalkComponents,
+    categories: webitalkCategories,
+  },
+  webinar: {
+    components: webitalkComponents,
+    categories: webitalkCategories,
+  },
+  "webinar-v1": {
+    components: webitalkComponents,
+    categories: webitalkCategories,
+  },
+  "webinar-conversion": {
+    components: webitalkComponents,
+    categories: webitalkCategories,
+  },
 };
 
 import { colorField } from "./fields";
@@ -174,6 +194,16 @@ export interface LayoutColors {
 
 export function getDefaultColors(layoutId?: string | null): LayoutColors {
   switch (layoutId) {
+    case "webitalk":
+    case "webinar":
+    case "webinar-v1":
+    case "webinar-conversion":
+      return {
+        primary: "#0B4FD8",
+        secondary: "#38BDF8",
+        background: "#FFFFFF",
+        text: "#0A1128",
+      };
     case "readly":
     case "ebook":
     case "ebook-promo":

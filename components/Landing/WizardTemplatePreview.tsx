@@ -7,6 +7,7 @@ import {
   Star,
   Play,
   Phone,
+  Video,
 } from "lucide-react";
 
 interface WizardTemplatePreviewProps {
@@ -47,19 +48,22 @@ export default function WizardTemplatePreview({
   // - "v1" & "klinik-gigi" -> Klinik Gigi Promo
   // - "v2" & "klinik-gigi" -> SmileCare Dental Premium
   // - "kuliner-v1" & "kuliner" -> Lumière Café & Resto
-  const isEbookReadly = businessType === "ebook" || templateVersionId === "ebook-v1";
-  const isFashionMode = (businessType === "fashion" || templateVersionId === "fashion-v1") && !isEbookReadly;
-  const isKulinerLumiere = businessType === "kuliner" && !isFashionMode && !isEbookReadly;
-  const isKlinikGigi = businessType === "klinik-gigi" && !isFashionMode && !isEbookReadly;
+  const isWebinarWebitalk = businessType === "webinar" || templateVersionId === "webinar-v1" || templateVersionId === "webitalk";
+  const isEbookReadly = (businessType === "ebook" || templateVersionId === "ebook-v1") && !isWebinarWebitalk;
+  const isFashionMode = (businessType === "fashion" || templateVersionId === "fashion-v1") && !isEbookReadly && !isWebinarWebitalk;
+  const isKulinerLumiere = businessType === "kuliner" && !isFashionMode && !isEbookReadly && !isWebinarWebitalk;
+  const isKlinikGigi = businessType === "klinik-gigi" && !isFashionMode && !isEbookReadly && !isWebinarWebitalk;
   const isSmilecareV2 = isKlinikGigi && templateVersionId === "v2";
   const isKlinikGigiV1 = isKlinikGigi && !isSmilecareV2;
-  const isVetcareV2 = businessType === "klinik-hewan" && templateVersionId === "v2" && !isFashionMode && !isEbookReadly;
-  const isAnabulV3 = businessType === "klinik-hewan" && templateVersionId === "v3" && !isFashionMode && !isEbookReadly;
-  const isPetcareV1 = !isKulinerLumiere && !isKlinikGigi && !isVetcareV2 && !isAnabulV3 && !isFashionMode && !isEbookReadly;
+  const isVetcareV2 = businessType === "klinik-hewan" && templateVersionId === "v2" && !isFashionMode && !isEbookReadly && !isWebinarWebitalk;
+  const isAnabulV3 = businessType === "klinik-hewan" && templateVersionId === "v3" && !isFashionMode && !isEbookReadly && !isWebinarWebitalk;
+  const isPetcareV1 = !isKulinerLumiere && !isKlinikGigi && !isVetcareV2 && !isAnabulV3 && !isFashionMode && !isEbookReadly && !isWebinarWebitalk;
 
   const displayTitle =
     siteTitle?.trim() ||
-    (isEbookReadly
+    (isWebinarWebitalk
+      ? "WebiTalk"
+      : isEbookReadly
       ? "Readly Ebooks"
       : isFashionMode
       ? "MODE. Atelier"
@@ -154,7 +158,16 @@ export default function WizardTemplatePreview({
       <div className="px-4 sm:px-6 py-3 border-b border-black/10 flex items-center justify-between gap-2">
         {/* Brand Logo */}
         <div className="flex items-center gap-2">
-          {isFashionMode ? (
+          {isWebinarWebitalk ? (
+            <div className="flex items-center gap-2">
+              <div className="w-7 h-7 rounded-xl text-white flex items-center justify-center shadow-xs" style={{ backgroundColor: primaryColor }}>
+                <Video className="w-3.5 h-3.5 fill-white/20 stroke-[2.2]" />
+              </div>
+              <span className="text-xs sm:text-sm font-black tracking-tight text-slate-900">
+                Webi<span style={{ color: primaryColor }}>Talk</span>
+              </span>
+            </div>
+          ) : isFashionMode ? (
             <div className="flex items-center gap-1.5">
               <span
                 className="text-xs sm:text-sm font-bold tracking-[0.08em] uppercase"
@@ -214,7 +227,16 @@ export default function WizardTemplatePreview({
           className="hidden md:flex items-center gap-5 text-[10px] font-bold tracking-[0.14em] uppercase"
           style={{ color: isKulinerLumiere ? kulinerTextMuted : isFashionMode ? (isDarkBg ? "#E6E2D9" : "rgba(26,25,24,0.7)") : "#475569" }}
         >
-          {isFashionMode ? (
+          {isWebinarWebitalk ? (
+            <>
+              <span className="cursor-pointer font-extrabold" style={{ color: primaryColor }}>Beranda</span>
+              <span className="hover:text-black cursor-pointer">Tentang</span>
+              <span className="hover:text-black cursor-pointer">Materi</span>
+              <span className="hover:text-black cursor-pointer">Pembicara</span>
+              <span className="hover:text-black cursor-pointer">Agenda</span>
+              <span className="hover:text-black cursor-pointer">FAQ</span>
+            </>
+          ) : isFashionMode ? (
             <>
               <span className="relative text-[#1A1918] cursor-pointer pb-1 border-b-[1.5px] border-[#1A1918]">HOME</span>
               <span className="hover:text-black cursor-pointer">COLLECTION</span>
@@ -390,7 +412,7 @@ export default function WizardTemplatePreview({
               )}
             </div>
 
-            {/* Main Headline */}
+             {/* Main Headline */}
             <h3
               className="text-lg sm:text-2xl md:text-3xl leading-tight"
               style={{
@@ -400,6 +422,15 @@ export default function WizardTemplatePreview({
                 letterSpacing: isFashionMode ? "-0.01em" : undefined,
               }}
             >
+              {isWebinarWebitalk && (
+                <>
+                  Kembangkan Diri,{" "}
+                  <br className="hidden sm:block" />
+                  Tingkatkan Karier,{" "}
+                  <br className="hidden sm:block" />
+                  <span style={{ color: primaryColor }}>Raih Masa Depan!</span>
+                </>
+              )}
               {isFashionMode && (
                 <>
                   Elevate Your{" "}
@@ -476,6 +507,8 @@ export default function WizardTemplatePreview({
               }`}
               style={{ color: isKulinerLumiere ? kulinerTextMuted : isFashionMode ? (isDarkBg ? "#E6E2D9" : "rgba(26,25,24,0.60)") : "#475569" }}
             >
+              {isWebinarWebitalk &&
+                "Bergabung dalam webinar inspiratif bersama para ahli dan praktisi untuk membahas strategi, insight, dan solusi nyata."}
               {isFashionMode &&
                 "Timeless style crafted for confidence, designed for every you."}
               {isEbookReadly &&
@@ -566,41 +599,139 @@ export default function WizardTemplatePreview({
                   </button>
                 </>
               )}
-              {!isKulinerLumiere && !isFashionMode && !isEbookReadly && (
+              {isWebinarWebitalk && (
                 <>
                   <button
                     type="button"
                     className="px-4 py-2 rounded-xl text-xs font-bold text-white shadow-md transition transform active:scale-95"
                     style={{ backgroundColor: primaryColor }}
                   >
-                    {isSmilecareV2
-                      ? "Book Appointment"
-                      : isKlinikGigi
-                      ? "Buat Janji Sekarang"
-                      : isAnabulV3
-                      ? "Hubungi Hotline WA"
-                      : isVetcareV2
-                      ? "Book Consult Now"
-                      : "Book Appointment"}
+                    Daftar Sekarang
                   </button>
 
                   <button
                     type="button"
                     className="px-3.5 py-2 rounded-xl text-xs font-bold border border-black/15 bg-white/80 text-slate-800 shadow-xs"
                   >
-                    {isSmilecareV2
-                      ? "Our Services"
-                      : isKlinikGigi
-                      ? "Lihat Layanan"
-                      : isAnabulV3
-                      ? "Paket Rawat Inap"
-                      : isVetcareV2
-                      ? "Tour Fasilitas"
-                      : "Our Services"}
+                    Tonton Trailer
+                  </button>
+                </>
+              )}
+              {isSmilecareV2 && (
+                <>
+                  <button
+                    type="button"
+                    className="px-4 py-2 rounded-xl text-xs font-bold text-white shadow-md transition transform active:scale-95"
+                    style={{ backgroundColor: primaryColor }}
+                  >
+                    Book Appointment
+                  </button>
+
+                  <button
+                    type="button"
+                    className="px-3.5 py-2 rounded-xl text-xs font-bold border border-black/15 bg-white/80 text-slate-800 shadow-xs"
+                  >
+                    Our Services
+                  </button>
+                </>
+              )}
+              {isKlinikGigi && (
+                <>
+                  <button
+                    type="button"
+                    className="px-4 py-2 rounded-xl text-xs font-bold text-white shadow-md transition transform active:scale-95"
+                    style={{ backgroundColor: primaryColor }}
+                  >
+                    Buat Janji Sekarang
+                  </button>
+
+                  <button
+                    type="button"
+                    className="px-3.5 py-2 rounded-xl text-xs font-bold border border-black/15 bg-white/80 text-slate-800 shadow-xs"
+                  >
+                    Lihat Layanan
+                  </button>
+                </>
+              )}
+              {isAnabulV3 && (
+                <>
+                  <button
+                    type="button"
+                    className="px-4 py-2 rounded-xl text-xs font-bold text-white shadow-md transition transform active:scale-95"
+                    style={{ backgroundColor: primaryColor }}
+                  >
+                    Hubungi Hotline WA
+                  </button>
+
+                  <button
+                    type="button"
+                    className="px-3.5 py-2 rounded-xl text-xs font-bold border border-black/15 bg-white/80 text-slate-800 shadow-xs"
+                  >
+                    Paket Rawat Inap
+                  </button>
+                </>
+              )}
+              {isVetcareV2 && (
+                <>
+                  <button
+                    type="button"
+                    className="px-4 py-2 rounded-xl text-xs font-bold text-white shadow-md transition transform active:scale-95"
+                    style={{ backgroundColor: primaryColor }}
+                  >
+                    Book Consult Now
+                  </button>
+
+                  <button
+                    type="button"
+                    className="px-3.5 py-2 rounded-xl text-xs font-bold border border-black/15 bg-white/80 text-slate-800 shadow-xs"
+                  >
+                    Tour Fasilitas
+                  </button>
+                </>
+              )}
+              {!isWebinarWebitalk && !isSmilecareV2 && !isKlinikGigi && !isAnabulV3 && !isVetcareV2 && (
+                <>
+                  <button
+                    type="button"
+                    className="px-4 py-2 rounded-xl text-xs font-bold text-white shadow-md transition transform active:scale-95"
+                    style={{ backgroundColor: primaryColor }}
+                  >
+                    Book Appointment
+                  </button>
+
+                  <button
+                    type="button"
+                    className="px-3.5 py-2 rounded-xl text-xs font-bold border border-black/15 bg-white/80 text-slate-800 shadow-xs"
+                  >
+                    Our Services
                   </button>
                 </>
               )}
             </div>
+
+            {/* Webinar Social Proof Row */}
+            {isWebinarWebitalk && (
+              <div className={`flex items-center gap-3 pt-2 ${layoutAlignment === "center" ? "justify-center" : ""}`}>
+                <div className="flex -space-x-1.5">
+                  {["photo-1534528741775-53994a69daeb", "photo-1507003211169-0a1dd7228f2d", "photo-1517841905240-472988babdf9"].map((id, i) => (
+                    <img
+                      key={i}
+                      className="w-6 h-6 rounded-full ring-1 ring-white object-cover"
+                      src={`https://images.unsplash.com/${id}?auto=format&fit=crop&w=60&h=60&q=70`}
+                      alt=""
+                    />
+                  ))}
+                </div>
+                <div className="flex items-center gap-1">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-2.5 h-2.5 fill-amber-400 stroke-amber-400" />
+                  ))}
+                </div>
+                <span className="text-[10px] text-slate-600 font-semibold">
+                  <strong className="text-slate-900">2.500+</strong> telah mendaftar
+                </span>
+              </div>
+            )}
 
             {/* Fashion Mode: Editorial Social Icons & Scroll Meta */}
             {isFashionMode && (
@@ -797,7 +928,9 @@ export default function WizardTemplatePreview({
               ) : (
                 <img
                   src={
-                    isFashionMode
+                    isWebinarWebitalk
+                      ? "https://images.unsplash.com/photo-1544531586-fde5298cdd40?auto=format&fit=crop&w=1200&q=80"
+                      : isFashionMode
                       ? "/assets/mode-editorial-hero.jpg"
                       : isKulinerLumiere
                       ? "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1200&q=80"
@@ -815,7 +948,9 @@ export default function WizardTemplatePreview({
                   className="w-full h-full object-cover object-center"
                   onError={(e) => {
                     (e.target as HTMLImageElement).src =
-                      isFashionMode
+                      isWebinarWebitalk
+                        ? "https://images.unsplash.com/photo-1544531586-fde5298cdd40?auto=format&fit=crop&w=1200&q=80"
+                        : isFashionMode
                         ? "/assets/mode-editorial-hero.jpg"
                         : isKulinerLumiere
                         ? "/assets/themes_thumbs/tema-cafe-thumbs.jpg"

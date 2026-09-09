@@ -1,0 +1,415 @@
+{
+  "content": [
+    {
+      "type": "Webitalk_Navbar",
+      "props": {
+        "logoText": "Webi",
+        "logoHighlight": "Talk",
+        "navLinks": [
+          { "label": "Beranda", "href": "#home" },
+          { "label": "Tentang Webinar", "href": "#about" },
+          { "label": "Materi", "href": "#syllabus" },
+          { "label": "Pembicara", "href": "#speakers" },
+          { "label": "Agenda", "href": "#agenda" },
+          { "label": "Benefit", "href": "#benefits" },
+          { "label": "FAQ", "href": "#faq" }
+        ],
+        "ctaLabel": "Daftar Sekarang",
+        "ctaHref": "#pricing",
+        "id": "Webitalk_Navbar-0"
+      }
+    },
+    {
+      "type": "Webitalk_Hero",
+      "props": {
+        "layoutAlignment": "right",
+        "liveBadgeText": "LIVE WEBINAR",
+        "headlinePart1": "Kembangkan Diri,",
+        "headlinePart2": "Tingkatkan Karier,",
+        "headlineHighlight": "Raih Masa Depan!",
+        "description": "Bergabunglah dalam webinar inspiratif bersama para ahli dan praktisi untuk membahas strategi, insight, dan solusi nyata yang bisa langsung kamu terapkan.",
+        "dateLabel": "Tanggal",
+        "dateValue": "24 Mei 2026",
+        "timeLabel": "Waktu",
+        "timeValue": "19.00 - 21.00 WIB",
+        "platformLabel": "Platform",
+        "platformValue": "Zoom Webinar",
+        "primaryCtaLabel": "Daftar Sekarang",
+        "primaryCtaHref": "#pricing",
+        "secondaryCtaLabel": "Tonton Trailer",
+        "secondaryCtaHref": "#about",
+        "socialProofCount": "2.500+",
+        "socialProofSubtext": "Telah mendaftar",
+        "card1Title": "Materi Eksklusif",
+        "card1Subtitle": "E-book & Template Premium",
+        "card2Title": "Bersama Pembicara Ahli",
+        "card2Subtitle": "Praktisi berpengalaman di bidangnya",
+        "card3Title": "Live Q&A",
+        "card3Subtitle": "Sesi tanya jawab langsung",
+        "speaker1Image": "https://images.unsplash.com/photo-1762968274962-20c12e6e8ecd?auto=format&fit=crop&w=800&q=80",
+        "speaker2Image": "https://images.unsplash.com/photo-1769839271768-aee5469799ee?auto=format&fit=crop&w=600&q=80",
+        "speaker3Image": "https://images.unsplash.com/photo-1762968280286-0bfcc4afd0ea?auto=format&fit=crop&w=600&q=80",
+        "id": "Webitalk_Hero-1"
+      }
+    },
+    {
+      "type": "Webitalk_Stats",
+      "props": {
+        "stat1Number": "2.500+",
+        "stat1Label": "Peserta Telah Bergabung",
+        "stat2Number": "50+",
+        "stat2Label": "Batch Kelas & Workshop",
+        "stat3Number": "4.9/5",
+        "stat3Label": "Rating Ulasan Peserta",
+        "stat4Number": "98.4%",
+        "stat4Label": "Tingkat Rekomendasi",
+        "partnerHeading": "Dipercaya oleh profesional dan talenta dari perusahaan teknologi terkemuka",
+        "id": "Webitalk_Stats-2"
+      }
+    },
+    {
+      "type": "Webitalk_About",
+      "props": {
+        "eyebrow": "TENTANG WEBINAR INI",
+        "title": "Jembatan Antara Potensi Diri dan Kesuksesan Karier Nyata di Era Digital",
+        "paragraph1": "Industri saat ini bergerak sangat cepat. Banyak talenta berbakat merasa terjebak pada rutinitas tanpa perkembangan karier yang signifikan karena belum memiliki peta jalan strategi yang tepat.",
+        "paragraph2": "Webinar intensif ini dirancang khusus oleh praktisi berpengalaman untuk memberikan wawasan aplikatif, membongkar rahasia akselerasi karier, dan membekali Anda dengan framework kerja yang langsung dapat dipraktikkan.",
+        "pillar1Title": "Siapa yang Wajib Mengikuti?",
+        "pillar1Desc": "Fresh graduate, profesional muda, tech talent, content creator, maupun siapa saja yang ingin melipatgandakan nilai jual dan kredibilitas profesional.",
+        "pillar2Title": "Metode Belajar Aplikatif",
+        "pillar2Desc": "100% berbasis studi kasus riil industri modern, bukan sekadar teori tekstual yang sulit diaplikasikan ke dunia kerja sehari-hari.",
+        "pillar3Title": "Hasil Nyata & Terukur",
+        "pillar3Desc": "Pulang dengan portofolio terarah, strategi negosiasi gaji teruji, serta koneksi jaringan profesional berharga.",
+        "quoteText": "Investasi terbaik bukanlah pada tren sesaat, melainkan pada kapasitas pikiran dan keahlian bernilai tinggi yang tidak bisa tergantikan.",
+        "quoteAuthor": "WebiTalk Instructor Council",
+        "id": "Webitalk_About-3"
+      }
+    },
+    {
+      "type": "Webitalk_WhatYouLearn",
+      "props": {
+        "eyebrow": "SILABUS MATERI TERSTRUKTUR",
+        "title": "Apa Saja yang Akan Anda Pelajari Secara Mendalam?",
+        "subtitle": "Kurikulum komprehensif dirancang agar Anda dapat langsung mengimplementasikan strategi dalam waktu kurang dari 24 jam setelah sesi selesai.",
+        "topics": [
+          {
+            "number": "01",
+            "title": "Strategi Personal Growth & Mindset Eksekusi",
+            "duration": "20 Menit",
+            "description": "Mendekonstruksi ilusi kesibukan tanpa arah, mengatasi imposter syndrome, dan membangun fondasi mental profesional berkinerja tinggi.",
+            "takeaway": "Output: Peta audit kebiasaan & template evaluasi energi harian."
+          },
+          {
+            "number": "02",
+            "title": "High-Income Skills yang Dibutuhkan Industri Modern",
+            "duration": "30 Menit",
+            "description": "Memetakan keahlian spesifik yang dicari para tech company dan korporasi global, mulai dari data literacy, AI leveraging, hingga creative problem solving.",
+            "takeaway": "Output: Matriks pengembangan skill 6-bulan ke depan."
+          },
+          {
+            "number": "03",
+            "title": "Membangun Personal Brand & Portofolio Magnetis",
+            "duration": "25 Menit",
+            "description": "Cara mengoptimalkan LinkedIn, GitHub, atau portfolio web pribadi agar dilirik oleh para hiring manager tanpa harus melamar secara agresif.",
+            "takeaway": "Output: Formula hook bio LinkedIn & struktur case study portofolio."
+          },
+          {
+            "number": "04",
+            "title": "Career Breakthrough Strategy & Negosiasi Gaji",
+            "duration": "25 Menit",
+            "description": "Strategi mendapatkan promosi jabatan, berpindah karier (career pivoting), dan teknik negosiasi kompensasi berbasis nilai kontribusi nyata.",
+            "takeaway": "Output: Script percakapan negosiasi penawaran gaji teruji."
+          },
+          {
+            "number": "05",
+            "title": "High-Value Networking & Membangun Koneksi Profesional",
+            "duration": "20 Menit",
+            "description": "Seni membangun relasi autentik dengan mentor, peers, dan stakeholder kunci tanpa merasa canggung atau transaksional semata.",
+            "takeaway": "Output: Template outreach pesan perkenalan cold-DM dengan respons 80%."
+          },
+          {
+            "number": "06",
+            "title": "Action Plan 30 Hari Siap Eksekusi",
+            "duration": "15 Menit",
+            "description": "Menyusun rencana tindakan harian dan mingguan yang jelas, lengkap dengan milestone terukur agar pembelajaran tidak berhenti di catatan semata.",
+            "takeaway": "Output: Dashboard Notion Action Tracker terintegrasi."
+          }
+        ],
+        "id": "Webitalk_WhatYouLearn-4"
+      }
+    },
+    {
+      "type": "Webitalk_Speakers",
+      "props": {
+        "eyebrow": "PEMBICARA & PRAKTISI UTAMA",
+        "title": "Belajar Langsung dari Para Ahli Teruji di Bidangnya",
+        "subtitle": "Bukan sekadar akademisi teoritis, melainkan para praktisi yang berkecimpung langsung di industri teknologi dan korporasi terkemuka.",
+        "speakers": [
+          {
+            "name": "Rangga Pratama",
+            "role": "Head of Product Strategy",
+            "company": "Ex-Tech Unicorn",
+            "credentials": "12+ tahun pengalaman membangun produk berskala 10M+ pengguna dan membimbing ratusan talenta bertransisi ke karier high-income.",
+            "topicTitle": "Materi: High-Income Skills & Growth Framework",
+             "imageUrl": "https://images.unsplash.com/photo-1762968274962-20c12e6e8ecd?auto=format&fit=crop&w=600&q=80"
+          },
+          {
+            "name": "Nadia Sarah, MBA",
+            "role": "Career Coach & Talent Partner",
+            "company": "TalentForge Global",
+            "credentials": "Telah membantu lebih dari 1.500 profesional muda menembus interview perusahaan multinasional dan melipatgandakan gaji.",
+            "topicTitle": "Materi: Personal Branding & Gaji Negosiasi",
+             "imageUrl": "https://images.unsplash.com/photo-1769839271768-aee5469799ee?auto=format&fit=crop&w=600&q=80"
+          },
+          {
+            "name": "Dimas Wicaksono",
+            "role": "VP of Strategic Growth",
+            "company": "Nexus Ventures",
+            "credentials": "Praktisi venture capital dan konsultan strategi bisnis untuk perusahaan rintisan di Asia Tenggara.",
+            "topicTitle": "Materi: High-Value Networking & Action Plan",
+             "imageUrl": "https://images.unsplash.com/photo-1762968280286-0bfcc4afd0ea?auto=format&fit=crop&w=600&q=80"
+          }
+        ],
+        "id": "Webitalk_Speakers-5"
+      }
+    },
+    {
+      "type": "Webitalk_Agenda",
+      "props": {
+        "eyebrow": "RUNDOWN & JADWAL SESI",
+        "title": "Alur Kegiatan Terstruktur & Efisien",
+        "subtitle": "Dirancang padat wawasan tanpa membuang waktu Anda. Setiap menit difokuskan pada pembelajaran bernilai tinggi.",
+        "dateBadge": "Sabtu, 24 Mei 2026 • Live via Zoom",
+        "agendaList": [
+          {
+            "time": "19:00 - 19:15 WIB",
+            "sessionType": "Opening & Welcome",
+            "title": "Pembukaan & Setting Ekspektasi Belajar",
+            "description": "Perkenalan instruktur, pengenalan platform tools, dan panduan mengikuti sesi interaktif dengan maksimal.",
+            "speakerName": "Host & Moderator"
+          },
+          {
+            "time": "19:15 - 20:00 WIB",
+            "sessionType": "Main Keynote",
+            "title": "Deep Dive: High-Income Skills & Growth Framework",
+            "description": "Pemaparan inti seputar riset pasar kerja modern, strategi monetisasi skill, dan formula personal branding.",
+            "speakerName": "Rangga Pratama & Nadia Sarah"
+          },
+          {
+            "time": "20:00 - 20:30 WIB",
+            "sessionType": "Interactive Workshop",
+            "title": "Live Case Study & Simulasi Negosiasi",
+            "description": "Bedah studi kasus nyata dari peserta terpilih, evaluasi CV/LinkedIn langsung, dan latihan negosiasi gaji.",
+            "speakerName": "All Instructors"
+          },
+          {
+            "time": "20:30 - 20:55 WIB",
+            "sessionType": "Live Q&A",
+            "title": "Sesi Tanya Jawab Langsung & Hot-Seat",
+            "description": "Kesempatan emas berkonsultasi langsung dengan para pembicara mengenai kendala spesifik karier Anda.",
+            "speakerName": "Open Mic & Chat Q&A"
+          },
+          {
+            "time": "20:55 - 21:00 WIB",
+            "sessionType": "Closing & Distribution",
+            "title": "Distribusi E-Book, Template & Sertifikat",
+            "description": "Penjelasan akses rekaman video selamanya, link download bundle template, dan pembagian sertifikat digital resmi.",
+            "speakerName": "WebiTalk Team"
+          }
+        ],
+        "id": "Webitalk_Agenda-6"
+      }
+    },
+    {
+      "type": "Webitalk_Benefits",
+      "props": {
+        "eyebrow": "FASILITAS & VALUE MAKSIMAL",
+        "title": "Semua yang Anda Dapatkan dalam Satu Paket Lengkap",
+        "subtitle": "Bukan hanya hadir saat webinar live, Anda juga mendapatkan materi pendukung permanen yang dapat dipelajari kembali kapan saja.",
+        "benefits": [
+          {
+            "iconType": "video",
+            "title": "Rekaman Video Full HD (Lifetime Access)",
+            "description": "Akses tanpa batas waktu ke seluruh video rekaman webinar resolusi tinggi. Putar ulang kapan saja sesuai kenyamanan ritme belajar Anda.",
+            "badge": "Senilai Rp 300.000"
+          },
+          {
+            "iconType": "ebook",
+            "title": "E-Book Panduan Eksklusif & Slide PDF",
+            "description": "Dokumentasi lengkap materi pembelajaran, bagan visual, dan ringkasan eksekutif siap baca berformat PDF ramah mobile.",
+            "badge": "Senilai Rp 150.000"
+          },
+          {
+            "iconType": "certificate",
+            "title": "Sertifikat Digital Resmi & Terverifikasi",
+            "description": "Sertifikat kelulusan berlisensi resmi lengkap dengan nomor verifikasi digital, siap dipajang di LinkedIn dan CV profesional.",
+            "badge": "Official Verified"
+          },
+          {
+            "iconType": "community",
+            "title": "Akses Komunitas Alumni VIP",
+            "description": "Bergabung ke grup komunitas diskusi eksklusif bersama ribuan alumni profesional untuk networking, sharing lowongan, dan kolaborasi.",
+            "badge": "Networking Seumur Hidup"
+          },
+          {
+            "iconType": "template",
+            "title": "10+ Ready-to-Use Notion & Sheet Templates",
+            "description": "Koleksi framework aksi nyata: Action Plan Tracker, Script Negosiasi Gaji, Resume Template, dan Personal Branding Matrix.",
+            "badge": "Senilai Rp 250.000"
+          },
+          {
+            "iconType": "qa",
+            "title": "Prioritas Sesi Live Q&A & Konsultasi",
+            "description": "Peluang mendapatkan sesi hot-seat consultation langsung dengan instruktur saat live webinar untuk membedah problem karier pribadi.",
+            "badge": "Direct Access"
+          }
+        ],
+        "id": "Webitalk_Benefits-7"
+      }
+    },
+    {
+      "type": "Webitalk_Testimonials",
+      "props": {
+        "eyebrow": "KISAH SUKSES ALUMNI",
+        "title": "Apa Kata Mereka yang Telah Mengikuti Sesi Kami?",
+        "subtitle": "Ribuan alumni telah membuktikan langsung dampak strategi yang diajarkan dalam karier dan kehidupan profesional mereka.",
+        "testimonials": [
+          {
+            "name": "Bagas Wicaksono",
+            "role": "Senior UI/UX Designer • Fintech Unicorn",
+            "avatarUrl": "https://images.unsplash.com/photo-1762968280286-0bfcc4afd0ea?auto=format&fit=crop&w=120&h=120&q=80",
+            "rating": 5,
+            "quote": "Framework negosiasi gaji dan portfolio audit dari Mas Rangga benar-benar manjur. Dalam 1 bulan setelah webinar, saya berhasil mendapatkan offer baru dengan kenaikan kompensasi 55%!",
+            "outcome": "Kenaikan Gaji 55% & Pindah Role"
+          },
+          {
+            "name": "Clarissa Dewi",
+            "role": "Product Marketing Lead • Regional SaaS",
+            "avatarUrl": "https://images.unsplash.com/photo-1769839271768-aee5469799ee?auto=format&fit=crop&w=120&h=120&q=80",
+            "rating": 5,
+            "quote": "Webinar terbaik yang pernah saya ikuti tahun ini. Tidak ada materi basa-basi. Template Notion dan script LinkedIn yang dibagikan langsung mendatangkan 4 pesan recruiter dalam seminggu.",
+            "outcome": "4 Inbound Recruiter Offer"
+          },
+          {
+            "name": "Farhan Ardiansyah",
+            "role": "Growth Marketer • E-Commerce Group",
+            "avatarUrl": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&h=120&q=80",
+            "rating": 5,
+            "quote": "Insight mengenai high-income skills sangat membuka mata saya. Sesi live Q&A-nya interaktif dan pertanyaan saya dijawab tuntas dengan studi kasus spesifik. Highly recommended!",
+            "outcome": "Promosi Lead Strategist"
+          }
+        ],
+        "id": "Webitalk_Testimonials-8"
+      }
+    },
+    {
+      "type": "Webitalk_Pricing",
+      "props": {
+        "eyebrow": "INVESTASI TERBAIK KARIER ANDA",
+        "title": "Amankan Tiket Early Bird Sebelum Kuota Penuh",
+        "subtitle": "Dapatkan akses penuh ke sesi live webinar, rekaman selamanya, e-book, bundle template, dan sertifikat resmi dengan harga promo spesial.",
+        "tierBadge": "🔥 PROMO EARLY BIRD — HEMAT 40%",
+        "planName": "All-Access Masterclass Pass",
+        "originalPrice": "Rp 249.000",
+        "promoPrice": "Rp 149.000",
+        "pricePeriod": "Investasi Sekali Bayar • Akses Seumur Hidup",
+        "urgencyText": "⚡ Kuota promo tersisa 18 seat untuk batch ini",
+        "ctaLabel": "Daftar Webinar Sekarang",
+        "ctaHref": "#checkout",
+        "guaranteeTitle": "Garansi 100% Kepuasan Belajar",
+        "guaranteeSubtitle": "Jika setelah mengikuti sesi Anda merasa materi tidak bermanfaat, hubungi tim kami dalam 24 jam untuk pengembalian dana 100%.",
+        "features": [
+          { "text": "Akses Live Webinar Interaktif Zoom (2 Jam Penuh)" },
+          { "text": "Rekaman Video Full HD (Akses Selamanya & Downloadable)" },
+          { "text": "E-Book Panduan Eksklusif & Slide Materi PDF" },
+          { "text": "Sertifikat Digital Resmi dengan Kode Verifikasi" },
+          { "text": "10+ Template Action Tracker Notion & Spreadsheet" },
+          { "text": "Akses Eksklusif Komunitas Alumni Profesional" },
+          { "text": "Prioritas Sesi Live Q&A & Konsultasi Hot-Seat" }
+        ],
+        "id": "Webitalk_Pricing-9"
+      }
+    },
+    {
+      "type": "Webitalk_Faq",
+      "props": {
+        "eyebrow": "FREQUENTLY ASKED QUESTIONS",
+        "title": "Pertanyaan yang Sering Diajukan Peserta",
+        "subtitle": "Masih memiliki pertanyaan seputar webinar, materi, atau teknis pelaksanaan? Temukan jawabannya di bawah ini.",
+        "faqs": [
+          {
+            "question": "Webinar ini cocok untuk siapa saja?",
+            "answer": "Webinar ini sangat cocok untuk fresh graduate, profesional muda yang ingin promosi karier, tech talent, content creator, freelancer, hingga siapa saja yang ingin melipatgandakan penghasilan melalui high-income skills teruji."
+          },
+          {
+            "question": "Apakah saya mendapatkan rekaman video jika berhalangan hadir tepat waktu?",
+            "answer": "Ya! Semua peserta terdaftar mendapatkan akses rekaman video Full HD tanpa batas waktu (lifetime access) yang akan diunggah ke dashboard peserta maksimal 1x24 jam setelah sesi live selesai."
+          },
+          {
+            "question": "Apakah peserta akan mendapatkan sertifikat resmi?",
+            "answer": "Tentu. Anda akan menerima E-Certificate resmi terverifikasi lengkap dengan kode QR autentikasi yang dapat Anda cantumkan di LinkedIn, portofolio, dan CV kerja."
+          },
+          {
+            "question": "Bagaimana cara mengakses room webinar saat hari H pelaksanaan?",
+            "answer": "Link room Zoom Webinar beserta panduan akses akan dikirimkan otomatis ke WhatsApp dan email terdaftar 1 hari sebelum acara dan pengingat 1 jam sebelum sesi live dimulai."
+          },
+          {
+            "question": "Apakah materi e-book dan template Notion bisa diunduh permanen?",
+            "answer": "Bisa. Seluruh bundle materi PDF, slide presentasi, dan template tracker Notion dapat diunduh dan digunakan selamanya untuk kebutuhan pengembangan karier pribadi."
+          },
+          {
+            "question": "Apakah saya bisa mengikuti webinar ini hanya dari HP / Smartphone?",
+            "answer": "Bisa. Zoom Webinar dapat diakses melalui laptop, PC, tablet, maupun smartphone Android dan iOS dengan koneksi internet yang stabil."
+          }
+        ],
+        "id": "Webitalk_Faq-10"
+      }
+    },
+    {
+      "type": "Webitalk_FinalCta",
+      "props": {
+        "eyebrow": "MULAI TRANSFORMASI KARIER ANDA HARI INI",
+        "title": "Siap Naik Level dan Raih Peluang Karier Impian?",
+        "subtitle": "Jangan tunda kesempatan belajar dari praktisi terbaik. Kuota Early Bird terbatas untuk menjaga kualitas interaksi sesi live Q&A.",
+        "ctaLabel": "Daftar Webinar Sekarang",
+        "ctaHref": "#pricing",
+        "secondaryCtaLabel": "Konsultasi via WhatsApp",
+        "secondaryCtaHref": "https://wa.me/6281234567890?text=Halo%20WebiTalk,%20saya%20ingin%20tanya%20seputar%20webinar",
+        "point1": "Akses Rekaman Selamanya",
+        "point2": "Sertifikat Resmi Terverifikasi",
+        "point3": "Garansi 100% Kepuasan Belajar",
+        "id": "Webitalk_FinalCta-11"
+      }
+    },
+    {
+      "type": "Webitalk_Footer",
+      "props": {
+        "logoText": "Webi",
+        "logoHighlight": "Talk",
+        "tagline": "Platform live masterclass & webinar interaktif terdepan untuk pengembangan skill profesional bernilai tinggi.",
+        "supportEmail": "support@webitalk.id",
+        "whatsappNumber": "+62 812-3456-7890",
+        "copyrightText": "© 2026 WebiTalk Academy. Hak cipta dilindungi undang-undang.",
+        "id": "Webitalk_Footer-12"
+      }
+    },
+    {
+      "type": "Webitalk_FloatingWhatsApp",
+      "props": {
+        "phoneNumber": "6281234567890",
+        "defaultMessage": "Halo Admin WebiTalk, saya ingin bertanya seputar pendaftaran webinar.",
+        "badgeText": "Tanya CS Webinar",
+        "id": "Webitalk_FloatingWhatsApp-13"
+      }
+    }
+  ],
+  "root": {
+    "props": {
+      "title": "WebiTalk — Live Webinar & Kelas Online",
+      "primaryColor": "#0B4FD8",
+      "secondaryColor": "#38BDF8",
+      "backgroundColor": "#FFFFFF",
+      "textColor": "#0A1128"
+    }
+  }
+}

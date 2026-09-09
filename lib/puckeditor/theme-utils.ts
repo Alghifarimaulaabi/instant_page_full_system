@@ -46,6 +46,11 @@ export function getCanonicalTheme(layoutId?: string | null): string {
     case "ebook":
     case "ebook-promo":
       return "readly";
+    case "webitalk":
+    case "webinar":
+    case "webinar-v1":
+    case "webinar-conversion":
+      return "webitalk";
     case "anabul":
     case "petcare":
     default:

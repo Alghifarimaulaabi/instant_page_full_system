@@ -191,35 +191,41 @@ export const TEMPLATES: Template[] = [
     ],
   },
   {
-    id: "webinar-conversion",
-    name: "Webinar Conversion",
+    id: "webitalk",
+    name: "WebiTalk — Live Webinar & Kelas Online",
     category: "WEBINAR",
-    categoryName: "Edukasi & Workshop",
-    categoryId: "edukasi",
+    categoryName: "Webinar & Kelas Online",
+    categoryId: "webinar",
     description:
-      "Halaman registrasi webinar dengan topik, host, hasil belajar, jadwal, dan form pendaftaran yang fokus.",
-    previewImage: "/assets/themes_thumbs/tema-webinar-thumbs.jpg",
-    tags: ["Kelas", "Webinar", "Leads", "Form registrasi"],
+      "Template konversi tinggi live masterclass & online webinar dengan hero grup instruktur, live badge, silabus materi, agenda rundown, benefit eksklusif, registrasi early bird, dan WhatsApp checkout.",
+    previewImage: "https://images.unsplash.com/photo-1544531586-fde5298cdd40?auto=format&fit=crop&w=1200&q=80",
+    tags: ["Webinar", "Kelas Online", "Live Zoom", "Silabus Modul", "Early Bird", "WhatsApp Order"],
     features: [
-      "Profil pembicara & praktisi industri",
-      "Silabus ringkas & benefit pembelajaran",
-      "Indikator sisa kuota tempat peserta",
-      "Form pendaftaran cepat & konfirmasi otomatis",
+      "Hero komposisi 3 instruktur profesional dengan live badge & floating depth cards",
+      "Silabus materi 6 modul terstruktur lengkap durasi & key takeaway",
+      "Timeline agenda rundown acara interaktif & profil instruktur terverifikasi",
+      "Box penawaran tiket Early Bird focal point & garansi 100% kepuasan",
     ],
-    targetTypes: ["kelas", "event", "campaign", "jasa"],
-    targetGoals: ["leads", "ticketing", "sales", "booking"],
+    targetTypes: ["kelas", "event", "produk", "campaign"],
+    targetGoals: ["leads", "sales", "ticketing"],
     businessTypeId: "webinar",
-    layoutId: "classic",
-    themeId: "forest",
+    layoutId: "webitalk",
+    themeId: "royal-blue",
     sections: [
-      "Header",
-      "HeroSection",
-      "ServicesSection",
-      "WhySection",
-      "TestimonialsSection",
-      "FAQSection",
-      "CTASection",
-      "FooterSection",
+      "Webitalk_Navbar",
+      "Webitalk_Hero",
+      "Webitalk_Stats",
+      "Webitalk_About",
+      "Webitalk_WhatYouLearn",
+      "Webitalk_Speakers",
+      "Webitalk_Agenda",
+      "Webitalk_Benefits",
+      "Webitalk_Testimonials",
+      "Webitalk_Pricing",
+      "Webitalk_Faq",
+      "Webitalk_FinalCta",
+      "Webitalk_Footer",
+      "Webitalk_FloatingWhatsApp",
     ],
   },
   {
@@ -505,8 +511,8 @@ export function getRecommendedTemplates(
     // Direct match overrides based on typical high-intent pairs:
     if (normType === "kelas" && normGoal === "booking" && tpl.id === "klinik-gigi") {
       score += 15;
-    } else if (normType === "kelas" && tpl.id === "webinar-conversion") {
-      score += 12;
+    } else if ((normType === "kelas" || normType === "webinar") && (tpl.id === "webitalk" || tpl.id === "webinar-conversion")) {
+      score += 15;
     } else if (normType === "produk" && normGoal === "sales" && tpl.id === "ebook-sales") {
       score += 15;
     } else if (normType === "event" && normGoal === "ticketing" && tpl.id === "event-festival") {

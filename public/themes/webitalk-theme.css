@@ -1,0 +1,362 @@
+/* ==========================================================================
+   WebiTalk — Webinar & Kelas Online Design System
+   Theme: Royal Blue Education SaaS / High-Converting Online Masterclass
+   Palette: Royal Blue (#0B4FD8), Electric Blue (#1060FD), Cyan Accent (#38BDF8),
+            Deep Navy (#07132C), Pure White (#FFFFFF), Ice Slate (#F0F6FF)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap');
+
+:root,
+.webitalk-theme,
+.webinar-theme,
+.puck-site-render.webitalk-theme,
+.puck-site-render.webinar-theme,
+.public-page.webitalk-theme,
+.public-page.webinar-theme {
+  /* Core Colors */
+  --wb-primary: #0B4FD8;
+  --wb-primary-hover: #083DB0;
+  --wb-primary-active: #062E85;
+  --wb-primary-light: #EBF3FF;
+  --wb-primary-glow: rgba(11, 79, 216, 0.28);
+  --wb-primary-border: rgba(11, 79, 216, 0.18);
+
+  --wb-electric: #1060FD;
+  --wb-cyan: #38BDF8;
+  --wb-cyan-light: #E0F2FE;
+  --wb-navy: #07132C;
+  --wb-navy-soft: #0A1B3F;
+
+  --wb-bg: #FFFFFF;
+  --wb-surface: #F8FAFC;
+  --wb-surface-soft: #F0F6FF;
+  --wb-surface-muted: #E2E8F0;
+
+  --wb-text: #0A1128;
+  --wb-text-muted: #475569;
+  --wb-text-subtle: #94A3B8;
+  --wb-text-inverse: #FFFFFF;
+
+  --wb-border: #E2E8F0;
+  --wb-border-subtle: rgba(10, 17, 40, 0.08);
+
+  /* Hero Gradient */
+  --wb-hero-gradient: linear-gradient(145deg, #0940B5 0%, #0B4FD8 40%, #1060FD 75%, #0284C7 100%);
+  --wb-hero-backdrop: linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.05) 100%);
+
+  /* Shadows */
+  --wb-shadow-sm: 0 1px 3px 0 rgba(10, 17, 40, 0.06);
+  --wb-shadow-md: 0 4px 10px -2px rgba(10, 17, 40, 0.08), 0 2px 4px -2px rgba(10, 17, 40, 0.04);
+  --wb-shadow-lg: 0 14px 28px -4px rgba(11, 79, 216, 0.12), 0 6px 12px -4px rgba(10, 17, 40, 0.06);
+  --wb-shadow-xl: 0 24px 44px -8px rgba(11, 79, 216, 0.18), 0 10px 20px -6px rgba(10, 17, 40, 0.08);
+  --wb-shadow-card: 0 12px 32px -4px rgba(10, 17, 40, 0.09), 0 4px 12px -2px rgba(11, 79, 216, 0.05);
+  --wb-shadow-float: 0 16px 36px -6px rgba(7, 19, 44, 0.22), 0 6px 16px -4px rgba(11, 79, 216, 0.15);
+
+  /* Typography */
+  --wb-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Transitions */
+  --wb-transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Base Scoped Styles */
+.webitalk-theme,
+.webinar-theme,
+.puck-site-render.webitalk-theme,
+.puck-site-render.webinar-theme,
+.public-page.webitalk-theme,
+.public-page.webinar-theme {
+  font-family: var(--wb-font-sans);
+  color: var(--wb-text);
+  background-color: var(--wb-bg);
+  line-height: 1.6;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.webitalk-theme *,
+.webitalk-theme *::before,
+.webitalk-theme *::after,
+.webinar-theme *,
+.webinar-theme *::before,
+.webinar-theme *::after {
+  box-sizing: border-box;
+}
+
+.webitalk-theme h1,
+.webitalk-theme h2,
+.webitalk-theme h3,
+.webitalk-theme h4,
+.webinar-theme h1,
+.webinar-theme h2,
+.webinar-theme h3,
+.webinar-theme h4,
+.puck-site-render.webitalk-theme h1,
+.puck-site-render.webitalk-theme h2,
+.puck-site-render.webitalk-theme h3,
+.puck-site-render.webitalk-theme h4,
+.public-page.webitalk-theme h1,
+.public-page.webitalk-theme h2,
+.public-page.webitalk-theme h3,
+.public-page.webitalk-theme h4 {
+  overflow-wrap: break-word;
+  word-break: break-word;
+  letter-spacing: -0.025em;
+}
+
+.webitalk-theme a,
+.webinar-theme a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.webitalk-theme img,
+.webinar-theme img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Container */
+.wb-container {
+  width: 100%;
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .wb-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .wb-container {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+
+/* Standard Section Spacing */
+.wb-section {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+  position: relative;
+}
+
+@media (min-width: 768px) {
+  .wb-section {
+    padding-top: 6.5rem;
+    padding-bottom: 6.5rem;
+  }
+}
+
+/* Live Badge Pill */
+.wb-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.95rem;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+  color: #FFFFFF;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.wb-live-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background-color: #EF4444;
+  box-shadow: 0 0 10px #EF4444;
+  animation: wbPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes wbPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(1.2);
+  }
+}
+
+/* Event Info Chip */
+.wb-event-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 1rem;
+  background-color: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  color: #FFFFFF;
+  transition: var(--wb-transition);
+}
+
+.wb-event-chip:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.35);
+  transform: translateY(-2px);
+}
+
+/* Buttons */
+.wb-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  background-color: #FFFFFF;
+  color: var(--wb-primary) !important;
+  font-weight: 800;
+  font-size: 0.9375rem;
+  padding: 0.85rem 1.75rem;
+  border-radius: 9999px;
+  box-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.18);
+  transition: var(--wb-transition);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.wb-btn-primary:hover {
+  background-color: #F8FAFC;
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 12px 30px 0 rgba(0, 0, 0, 0.25);
+  color: var(--wb-primary-hover) !important;
+}
+
+.wb-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  background-color: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+  color: #FFFFFF !important;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  padding: 0.85rem 1.6rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  transition: var(--wb-transition);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.wb-btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.45);
+  transform: translateY(-2px);
+}
+
+/* Solid Blue Primary Button (for Light Backgrounds) */
+.wb-btn-blue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  background-color: var(--wb-primary);
+  color: #FFFFFF !important;
+  font-weight: 800;
+  font-size: 0.9375rem;
+  padding: 0.85rem 1.75rem;
+  border-radius: 9999px;
+  box-shadow: 0 8px 22px 0 var(--wb-primary-glow);
+  transition: var(--wb-transition);
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.wb-btn-blue:hover {
+  background-color: var(--wb-primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px 0 rgba(11, 79, 216, 0.4);
+}
+
+/* Floating Card Animation */
+.wb-floating-card {
+  background-color: #FFFFFF;
+  border-radius: 1.25rem;
+  padding: 0.9rem 1.2rem;
+  border: 1px solid rgba(226, 232, 240, 0.85);
+  box-shadow: var(--wb-shadow-float);
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  backdrop-filter: blur(12px);
+  animation: wbFloat 5s ease-in-out infinite alternate;
+}
+
+@keyframes wbFloat {
+  0% {
+    transform: translateY(0px);
+  }
+  100% {
+    transform: translateY(-8px);
+  }
+}
+
+.wb-floating-card-reverse {
+  animation: wbFloatReverse 6s ease-in-out infinite alternate;
+}
+
+@keyframes wbFloatReverse {
+  0% {
+    transform: translateY(0px);
+  }
+  100% {
+    transform: translateY(8px);
+  }
+}
+
+/* Circular Q&A Badge */
+.wb-circle-badge {
+  width: 100px;
+  height: 100px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #1060FD 0%, #0B4FD8 100%);
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0.5rem;
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 12px 28px rgba(11, 79, 216, 0.35);
+  animation: wbFloat 4s ease-in-out infinite alternate;
+}
+
+/* Accent Cyan Highlight Text */
+.wb-cyan-text {
+  color: var(--wb-cyan);
+}
+
+/* Pill Badge for Light Sections */
+.wb-badge-light {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.95rem;
+  border-radius: 9999px;
+  background-color: var(--wb-primary-light);
+  color: var(--wb-primary);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  border: 1px solid rgba(11, 79, 216, 0.15);
+}
