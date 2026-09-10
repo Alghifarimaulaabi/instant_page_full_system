@@ -77,10 +77,11 @@ export const navbarComponents: Config["components"] = {
         <header
           className={`sticky top-0 z-50 transition-all duration-300 ${
             scrolled
-              ? "bg-[#0940B5]/95 backdrop-blur-md shadow-lg border-b border-white/10 py-3.5"
+              ? "backdrop-blur-md shadow-lg border-b border-white/10 py-3.5"
               : "bg-transparent py-5"
           }`}
           style={{
+            backgroundColor: scrolled ? "var(--wb-primary-hover, #0940B5)" : "transparent",
             color: "#FFFFFF",
           }}
         >
@@ -147,7 +148,10 @@ export const navbarComponents: Config["components"] = {
 
           {/* Mobile Drawer Menu */}
           {mobileMenuOpen && (
-            <div className="md:hidden border-t border-white/10 bg-[#0940B5]/98 backdrop-blur-xl px-6 py-6 space-y-4 shadow-2xl">
+            <div
+              className="md:hidden border-t border-white/10 backdrop-blur-xl px-6 py-6 space-y-4 shadow-2xl"
+              style={{ backgroundColor: "var(--wb-primary-active, #0940B5)" }}
+            >
               <nav className="flex flex-col space-y-3">
                 {navLinks.map((link: NavLinkItem, idx: number) => (
                   <a

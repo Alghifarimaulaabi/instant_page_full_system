@@ -170,7 +170,7 @@ export const heroComponents: Config["components"] = {
           className="relative pt-6 pb-20 md:pt-10 md:pb-28 lg:pt-14 lg:pb-36 md:overflow-hidden text-white select-none"
           style={{
             background:
-              "linear-gradient(150deg, #07349C 0%, #0B4FD8 35%, #1060FD 70%, #0284C7 100%)",
+              "var(--wb-hero-gradient, linear-gradient(150deg, #07349C 0%, #0B4FD8 35%, #1060FD 70%, #0284C7 100%))",
           }}
         >
           {/* Subtle Ambient Radial Glows */}

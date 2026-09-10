@@ -1,4 +1,4 @@
-﻿import type { Config } from "@puckeditor/core";
+import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
 
 export const servicesSections: Config["components"] = {
@@ -158,51 +158,51 @@ export const servicesSections: Config["components"] = {
       render: ({ title, service1Name, service1Price, service2Name, service2Price, service3Name, service3Price, puck, id }: any) => {
         const componentId = id || puck?.id;
         return (
-          <section className="section" style={{ background: "#ffffff", padding: "70px 0" }}>
+          <section className="section" style={{ background: "var(--theme-surface, #ffffff)", padding: "70px 0" }}>
             <div className="container" style={{ maxWidth: 900 }}>
-              <h2 className="section-title" style={{ textAlign: "center", marginBottom: 40 }}>
+              <h2 className="section-title" style={{ textAlign: "center", marginBottom: 40, color: "var(--theme-text, inherit)" }}>
                 <InlineText id={componentId} propName="title" value={title} tag="span" />
               </h2>
               <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "20px 28px", background: "var(--bg-cream)", borderRadius: "20px" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "20px 28px", background: "var(--theme-background, var(--bg-cream))", borderRadius: "20px" }}>
                   <div>
-                    <h4 style={{ fontSize: "1.2rem", fontWeight: 800, color: "var(--dark-brown)" }}>
+                    <h4 style={{ fontSize: "1.2rem", fontWeight: 800, color: "var(--theme-text, var(--dark-brown))" }}>
                       <InlineText id={componentId} propName="service1Name" value={service1Name} tag="span" />
                     </h4>
-                    <span style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>Includes bath, nail trim, ear cleaning & fur styling</span>
+                    <span style={{ fontSize: "0.85rem", color: "var(--theme-text-muted, var(--text-muted))" }}>Includes bath, nail trim, ear cleaning & fur styling</span>
                   </div>
                   <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-                    <span style={{ fontSize: "1.5rem", fontWeight: 900, color: "var(--primary-gold)" }}>
+                    <span style={{ fontSize: "1.5rem", fontWeight: 900, color: "var(--theme-primary, var(--primary-gold))" }}>
                       <InlineText id={componentId} propName="service1Price" value={service1Price} tag="span" />
                     </span>
                     <button className="btn btn-primary open-booking-modal" style={{ padding: "10px 20px" }}>Book</button>
                   </div>
                 </div>
 
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "20px 28px", background: "var(--bg-cream)", borderRadius: "20px" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "20px 28px", background: "var(--theme-background, var(--bg-cream))", borderRadius: "20px" }}>
                   <div>
-                    <h4 style={{ fontSize: "1.2rem", fontWeight: 800, color: "var(--dark-brown)" }}>
+                    <h4 style={{ fontSize: "1.2rem", fontWeight: 800, color: "var(--theme-text, var(--dark-brown))" }}>
                       <InlineText id={componentId} propName="service2Name" value={service2Name} tag="span" />
                     </h4>
-                    <span style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>Core vaccines + health report card</span>
+                    <span style={{ fontSize: "0.85rem", color: "var(--theme-text-muted, var(--text-muted))" }}>Core vaccines + health report card</span>
                   </div>
                   <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-                    <span style={{ fontSize: "1.5rem", fontWeight: 900, color: "var(--primary-gold)" }}>
+                    <span style={{ fontSize: "1.5rem", fontWeight: 900, color: "var(--theme-primary, var(--primary-gold))" }}>
                       <InlineText id={componentId} propName="service2Price" value={service2Price} tag="span" />
                     </span>
                     <button className="btn btn-primary open-booking-modal" style={{ padding: "10px 20px" }}>Book</button>
                   </div>
                 </div>
 
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "20px 28px", background: "var(--bg-cream)", borderRadius: "20px" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "20px 28px", background: "var(--theme-background, var(--bg-cream))", borderRadius: "20px" }}>
                   <div>
-                    <h4 style={{ fontSize: "1.2rem", fontWeight: 800, color: "var(--dark-brown)" }}>
+                    <h4 style={{ fontSize: "1.2rem", fontWeight: 800, color: "var(--theme-text, var(--dark-brown))" }}>
                       <InlineText id={componentId} propName="service3Name" value={service3Name} tag="span" />
                     </h4>
-                    <span style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>Ultrasonic scaling & polishing for healthy gums</span>
+                    <span style={{ fontSize: "0.85rem", color: "var(--theme-text-muted, var(--text-muted))" }}>Ultrasonic scaling & polishing for healthy gums</span>
                   </div>
                   <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-                    <span style={{ fontSize: "1.5rem", fontWeight: 900, color: "var(--primary-gold)" }}>
+                    <span style={{ fontSize: "1.5rem", fontWeight: 900, color: "var(--theme-primary, var(--primary-gold))" }}>
                       <InlineText id={componentId} propName="service3Price" value={service3Price} tag="span" />
                     </span>
                     <button className="btn btn-primary open-booking-modal" style={{ padding: "10px 20px" }}>Book</button>
@@ -238,46 +238,46 @@ export const servicesSections: Config["components"] = {
       render: ({ title, card1Title, card1Price, card2Title, card2Price, card3Title, card3Price, puck, id }: any) => {
         const componentId = id || puck?.id;
         return (
-          <section className="section" style={{ background: "var(--bg-cream)", padding: "80px 0" }}>
+          <section className="section" style={{ background: "var(--theme-background, var(--bg-cream))", padding: "80px 0" }}>
             <div className="container">
-              <h2 className="section-title" style={{ textAlign: "center", marginBottom: 50 }}>
+              <h2 className="section-title" style={{ textAlign: "center", marginBottom: 50, color: "var(--theme-text, inherit)" }}>
                 <InlineText id={componentId} propName="title" value={title} tag="span" />
               </h2>
               <div className="services-cards-grid" style={{ display: "grid", gridTemplateColumns: "var(--services-cards-cols, repeat(3, 1fr))", gap: 30 }}>
-                <div style={{ background: "#ffffff", padding: 32, borderRadius: "28px", border: "1px solid var(--border-dashed)", boxShadow: "var(--shadow-sm)" }}>
-                  <i className="fa-solid fa-stethoscope" style={{ fontSize: "2.5rem", color: "var(--primary-gold)", marginBottom: 16 }} />
-                  <h3 style={{ fontSize: "1.4rem", fontWeight: 800, marginBottom: 8, color: "var(--dark-brown)" }}>
+                <div style={{ background: "var(--theme-surface, #ffffff)", padding: 32, borderRadius: "28px", border: "1px solid var(--theme-border, var(--border-dashed))", boxShadow: "var(--shadow-sm)" }}>
+                  <i className="fa-solid fa-stethoscope" style={{ fontSize: "2.5rem", color: "var(--theme-primary, var(--primary-gold))", marginBottom: 16 }} />
+                  <h3 style={{ fontSize: "1.4rem", fontWeight: 800, marginBottom: 8, color: "var(--theme-text, var(--dark-brown))" }}>
                     <InlineText id={componentId} propName="card1Title" value={card1Title} tag="span" />
                   </h3>
-                  <div style={{ fontSize: "1.2rem", fontWeight: 800, color: "var(--primary-gold)", marginBottom: 16 }}>
+                  <div style={{ fontSize: "1.2rem", fontWeight: 800, color: "var(--theme-primary, var(--primary-gold))", marginBottom: 16 }}>
                     <InlineText id={componentId} propName="card1Price" value={card1Price} tag="span" />
                   </div>
-                  <p style={{ fontSize: "0.9rem", color: "var(--text-muted)", lineHeight: 1.5, marginBottom: 20 }}>Comprehensive physical examination for early illness detection.</p>
+                  <p style={{ fontSize: "0.9rem", color: "var(--theme-text-muted, var(--text-muted))", lineHeight: 1.5, marginBottom: 20 }}>Comprehensive physical examination for early illness detection.</p>
                   <button className="btn btn-outline open-booking-modal" style={{ width: "100%" }}>Select Package</button>
                 </div>
 
-                <div style={{ background: "#ffffff", padding: 32, borderRadius: "28px", border: "2px solid var(--primary-gold)", boxShadow: "var(--shadow-md)", position: "relative" }}>
-                  <span style={{ position: "absolute", top: -12, right: 24, background: "var(--primary-gold)", color: "#fff", padding: "4px 14px", borderRadius: "50px", fontSize: "0.75rem", fontWeight: 800 }}>MOST POPULAR</span>
-                  <i className="fa-solid fa-notes-medical" style={{ fontSize: "2.5rem", color: "var(--primary-gold)", marginBottom: 16 }} />
-                  <h3 style={{ fontSize: "1.4rem", fontWeight: 800, marginBottom: 8, color: "var(--dark-brown)" }}>
+                <div style={{ background: "var(--theme-surface, #ffffff)", padding: 32, borderRadius: "28px", border: "2px solid var(--theme-primary, var(--primary-gold))", boxShadow: "var(--shadow-md)", position: "relative" }}>
+                  <span style={{ position: "absolute", top: -12, right: 24, background: "var(--theme-primary, var(--primary-gold))", color: "var(--theme-button-text, #fff)", padding: "4px 14px", borderRadius: "50px", fontSize: "0.75rem", fontWeight: 800 }}>MOST POPULAR</span>
+                  <i className="fa-solid fa-notes-medical" style={{ fontSize: "2.5rem", color: "var(--theme-primary, var(--primary-gold))", marginBottom: 16 }} />
+                  <h3 style={{ fontSize: "1.4rem", fontWeight: 800, marginBottom: 8, color: "var(--theme-text, var(--dark-brown))" }}>
                     <InlineText id={componentId} propName="card2Title" value={card2Title} tag="span" />
                   </h3>
-                  <div style={{ fontSize: "1.2rem", fontWeight: 800, color: "var(--primary-gold)", marginBottom: 16 }}>
+                  <div style={{ fontSize: "1.2rem", fontWeight: 800, color: "var(--theme-primary, var(--primary-gold))", marginBottom: 16 }}>
                     <InlineText id={componentId} propName="card2Price" value={card2Price} tag="span" />
                   </div>
-                  <p style={{ fontSize: "0.9rem", color: "var(--text-muted)", lineHeight: 1.5, marginBottom: 20 }}>Soft tissue & orthopedic surgeries with full anesthesia monitoring.</p>
+                  <p style={{ fontSize: "0.9rem", color: "var(--theme-text-muted, var(--text-muted))", lineHeight: 1.5, marginBottom: 20 }}>Soft tissue & orthopedic surgeries with full anesthesia monitoring.</p>
                   <button className="btn btn-primary open-booking-modal" style={{ width: "100%" }}>Select Package</button>
                 </div>
 
-                <div style={{ background: "#ffffff", padding: 32, borderRadius: "28px", border: "1px solid var(--border-dashed)", boxShadow: "var(--shadow-sm)" }}>
-                  <i className="fa-solid fa-truck-medical" style={{ fontSize: "2.5rem", color: "var(--primary-gold)", marginBottom: 16 }} />
-                  <h3 style={{ fontSize: "1.4rem", fontWeight: 800, marginBottom: 8, color: "var(--dark-brown)" }}>
+                <div style={{ background: "var(--theme-surface, #ffffff)", padding: 32, borderRadius: "28px", border: "1px solid var(--theme-border, var(--border-dashed))", boxShadow: "var(--shadow-sm)" }}>
+                  <i className="fa-solid fa-truck-medical" style={{ fontSize: "2.5rem", color: "var(--theme-primary, var(--primary-gold))", marginBottom: 16 }} />
+                  <h3 style={{ fontSize: "1.4rem", fontWeight: 800, marginBottom: 8, color: "var(--theme-text, var(--dark-brown))" }}>
                     <InlineText id={componentId} propName="card3Title" value={card3Title} tag="span" />
                   </h3>
-                  <div style={{ fontSize: "1.2rem", fontWeight: 800, color: "var(--primary-gold)", marginBottom: 16 }}>
+                  <div style={{ fontSize: "1.2rem", fontWeight: 800, color: "var(--theme-primary, var(--primary-gold))", marginBottom: 16 }}>
                     <InlineText id={componentId} propName="card3Price" value={card3Price} tag="span" />
                   </div>
-                  <p style={{ fontSize: "0.9rem", color: "var(--text-muted)", lineHeight: 1.5, marginBottom: 20 }}>Immediate critical care and triage for trauma or severe illness.</p>
+                  <p style={{ fontSize: "0.9rem", color: "var(--theme-text-muted, var(--text-muted))", lineHeight: 1.5, marginBottom: 20 }}>Immediate critical care and triage for trauma or severe illness.</p>
                   <button className="btn btn-outline open-booking-modal" style={{ width: "100%" }}>Select Package</button>
                 </div>
               </div>

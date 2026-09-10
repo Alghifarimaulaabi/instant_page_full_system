@@ -47,8 +47,8 @@ export const atomicSections: Config["components"] = {
         if (columnLayout === "40-60") gridCols = "1fr 1.5fr";
         if (columnLayout === "33-33-33") gridCols = "1fr 1fr 1fr";
 
-        const bgCss = background === "white" ? "#ffffff" : background === "dark" ? "var(--dark-brown)" : "var(--bg-cream)";
-        const colorCss = background === "dark" ? "#ffffff" : "var(--dark-brown)";
+        const bgCss = background === "white" ? "var(--theme-surface, #ffffff)" : background === "dark" ? "var(--theme-text, var(--dark-brown))" : "var(--theme-background, var(--bg-cream))";
+        const colorCss = background === "dark" ? "var(--theme-surface, #ffffff)" : "var(--theme-text, var(--dark-brown))";
 
         return (
           <section className="section" style={{ background: bgCss, color: colorCss, padding: "60px 0" }}>
@@ -88,7 +88,7 @@ export const atomicSections: Config["components"] = {
     },
 
     CustomHeading: {
-      label: "ðŸ“ Custom Heading",
+      label: "📌 Custom Heading",
       fields: {
         text: { type: "text", label: "Text Judul" },
         textAlign: {
@@ -113,9 +113,9 @@ export const atomicSections: Config["components"] = {
           type: "select",
           label: "Warna Teks",
           options: [
-            { label: "Dark Brown (Default)", value: "var(--dark-brown)" },
-            { label: "Primary Gold", value: "var(--primary-gold)" },
-            { label: "White", value: "#ffffff" },
+            { label: "Theme Text (Default)", value: "var(--theme-text, var(--dark-brown))" },
+            { label: "Theme Primary", value: "var(--theme-primary, var(--primary-gold))" },
+            { label: "Surface / White", value: "var(--theme-surface, #ffffff)" },
           ],
         },
       },
@@ -123,13 +123,14 @@ export const atomicSections: Config["components"] = {
         text: "Custom Judul Bagian Halaman",
         textAlign: "center",
         fontSize: "2.2rem",
-        color: "var(--dark-brown)",
+        color: "var(--theme-text, var(--dark-brown))",
       },
       render: ({ text, textAlign, fontSize, color, puck, id }: any) => {
         const componentId = id || puck?.id;
+        const finalColor = color === "var(--dark-brown)" ? "var(--theme-text, var(--dark-brown))" : color === "var(--primary-gold)" ? "var(--theme-primary, var(--primary-gold))" : (color || "var(--theme-text, inherit)");
         return (
           <div className="container" style={{ padding: "20px 0" }}>
-            <h2 style={{ fontSize: fontSize, textAlign: textAlign, color: color, fontWeight: 800, lineHeight: 1.2 }}>
+            <h2 style={{ fontSize: fontSize, textAlign: textAlign, color: finalColor, fontWeight: 800, lineHeight: 1.2 }}>
               <InlineText id={componentId} propName="text" value={text} tag="span" />
             </h2>
           </div>
@@ -138,7 +139,7 @@ export const atomicSections: Config["components"] = {
     },
 
     CustomText: {
-      label: "ðŸ“„ Custom Paragraph Text",
+      label: "📄 Custom Paragraph Text",
       fields: {
         content: { type: "textarea", label: "Isi Paragraf" },
         textAlign: {
@@ -165,7 +166,7 @@ export const atomicSections: Config["components"] = {
               value={content}
               tag="p"
               multiline
-              style={{ textAlign: textAlign, color: "var(--text-muted)", fontSize: "1rem", lineHeight: 1.7 }}
+              style={{ textAlign: textAlign, color: "var(--theme-text-muted, var(--text-muted))", fontSize: "1rem", lineHeight: 1.7 }}
             />
           </div>
         );

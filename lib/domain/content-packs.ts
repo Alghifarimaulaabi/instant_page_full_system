@@ -109,6 +109,7 @@ export function buildInitialPuckData(params: {
               backgroundColor: params.themeOverrides.background,
             }
           : {}),
+        ...(params.themeOverrides?.text ? { textColor: params.themeOverrides.text } : {}),
       },
     };
 

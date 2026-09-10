@@ -73,22 +73,22 @@ export const formSections: Config["components"] = {
           className="py-16 px-4 md:px-8"
           id="contact-form"
           style={{
-            backgroundColor: "var(--color-bg, var(--sc-bg, var(--mode-bg, var(--lm-bg, var(--bg-cream, #ffffff)))))",
-            color: "var(--color-text, var(--sc-text, var(--mode-text, var(--lm-cream, var(--dark-brown, #111827)))))",
+            backgroundColor: "var(--theme-background, var(--color-bg, #ffffff))",
+            color: "var(--theme-text, var(--color-text, #111827))",
           }}
         >
           <div className="max-w-2xl mx-auto text-center mb-10">
             <h2
               className="text-3xl font-bold mb-4"
               style={{
-                color: "var(--color-text, var(--sc-text, var(--mode-text, var(--lm-cream, var(--dark-brown, #111827)))))",
+                color: "var(--theme-text, var(--color-text, #111827))",
               }}
             >
               <InlineText id={componentId} propName="title" value={title} tag="span" />
             </h2>
             <p
               style={{
-                color: "var(--color-muted, var(--sc-text-variant, var(--mode-text-muted, var(--lm-cream-muted, #4b5563))))",
+                color: "var(--theme-text-muted, var(--color-muted, #4b5563))",
               }}
             >
               <InlineText id={componentId} propName="description" value={description} tag="span" multiline />
@@ -98,8 +98,8 @@ export const formSections: Config["components"] = {
           <div
             className="max-w-xl mx-auto p-8 rounded-2xl shadow-sm border"
             style={{
-              backgroundColor: "var(--color-card-bg, var(--sc-card-bg, var(--mode-surface, var(--lm-surface, #ffffff))))",
-              borderColor: "var(--color-border, var(--sc-border, var(--mode-border, var(--lm-border, #e5e7eb))))",
+              backgroundColor: "var(--theme-surface, var(--color-surface, var(--color-card-bg, #ffffff)))",
+              borderColor: "var(--theme-border, var(--color-border, #e5e7eb))",
             }}
           >
             {status === "success" ? (
@@ -121,7 +121,7 @@ export const formSections: Config["components"] = {
                     htmlFor="name"
                     className="block text-sm font-medium mb-1"
                     style={{
-                      color: "var(--color-text, var(--sc-text, var(--mode-text, var(--lm-cream, #374151))))",
+                      color: "var(--theme-text, var(--color-text, #374151))",
                     }}
                   >
                     Nama Lengkap *
@@ -133,9 +133,9 @@ export const formSections: Config["components"] = {
                     required
                     className="w-full px-4 py-2 border rounded-lg outline-none transition-shadow"
                     style={{
-                      backgroundColor: "var(--color-bg, var(--sc-bg-alt, var(--mode-bg, #ffffff)))",
-                      borderColor: "var(--color-border, var(--sc-border, var(--mode-border, #d1d5db)))",
-                      color: "var(--color-text, var(--sc-text, var(--mode-text, #111827)))",
+                      backgroundColor: "var(--theme-background, var(--color-bg, #ffffff))",
+                      borderColor: "var(--theme-border, var(--color-border, #d1d5db))",
+                      color: "var(--theme-text, var(--color-text, #111827))",
                     }}
                     placeholder="Masukkan nama Anda"
                   />
@@ -145,7 +145,7 @@ export const formSections: Config["components"] = {
                     htmlFor="phone"
                     className="block text-sm font-medium mb-1"
                     style={{
-                      color: "var(--color-text, var(--sc-text, var(--mode-text, var(--lm-cream, #374151))))",
+                      color: "var(--theme-text, var(--color-text, #374151))",
                     }}
                   >
                     Nomor WhatsApp *
@@ -157,9 +157,9 @@ export const formSections: Config["components"] = {
                     required
                     className="w-full px-4 py-2 border rounded-lg outline-none transition-shadow"
                     style={{
-                      backgroundColor: "var(--color-bg, var(--sc-bg-alt, var(--mode-bg, #ffffff)))",
-                      borderColor: "var(--color-border, var(--sc-border, var(--mode-border, #d1d5db)))",
-                      color: "var(--color-text, var(--sc-text, var(--mode-text, #111827)))",
+                      backgroundColor: "var(--theme-background, var(--color-bg, #ffffff))",
+                      borderColor: "var(--theme-border, var(--color-border, #d1d5db))",
+                      color: "var(--theme-text, var(--color-text, #111827))",
                     }}
                     placeholder="Contoh: 08123456789"
                   />
@@ -169,7 +169,7 @@ export const formSections: Config["components"] = {
                     htmlFor="message"
                     className="block text-sm font-medium mb-1"
                     style={{
-                      color: "var(--color-text, var(--sc-text, var(--mode-text, var(--lm-cream, #374151))))",
+                      color: "var(--theme-text, var(--color-text, #374151))",
                     }}
                   >
                     Pesan (Opsional)
@@ -180,9 +180,9 @@ export const formSections: Config["components"] = {
                     rows={4}
                     className="w-full px-4 py-2 border rounded-lg outline-none transition-shadow"
                     style={{
-                      backgroundColor: "var(--color-bg, var(--sc-bg-alt, var(--mode-bg, #ffffff)))",
-                      borderColor: "var(--color-border, var(--sc-border, var(--mode-border, #d1d5db)))",
-                      color: "var(--color-text, var(--sc-text, var(--mode-text, #111827)))",
+                      backgroundColor: "var(--theme-background, var(--color-bg, #ffffff))",
+                      borderColor: "var(--theme-border, var(--color-border, #d1d5db))",
+                      color: "var(--theme-text, var(--color-text, #111827))",
                     }}
                     placeholder="Ada yang bisa kami bantu?"
                   />
@@ -199,8 +199,8 @@ export const formSections: Config["components"] = {
                   disabled={status === "loading"}
                   className="w-full py-3 font-semibold rounded-lg shadow transition-opacity hover:opacity-90 disabled:opacity-50 cursor-pointer"
                   style={{
-                    backgroundColor: "var(--color-primary, var(--sc-primary, var(--mode-primary, var(--lm-gold, var(--primary-gold, var(--primary-orange, var(--color-sage, #10b981)))))))",
-                    color: "var(--color-button-text, #ffffff)",
+                    backgroundColor: "var(--theme-primary, var(--color-primary, #10b981))",
+                    color: "var(--theme-button-text, var(--color-button-text, #ffffff))",
                   }}
                 >
                   {status === "loading" ? "Mengirim..." : (

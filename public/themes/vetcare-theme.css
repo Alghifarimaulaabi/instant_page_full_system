@@ -35,6 +35,25 @@
 
     /* Transition */
     --transition: all 0.3s ease;
+
+    /* Shared Theme Tokens */
+    --theme-primary: var(--primary-orange);
+    --theme-primary-hover: var(--primary-orange-dark);
+    --theme-primary-light: var(--primary-orange-light);
+    --theme-secondary: var(--deep-espresso);
+    --theme-accent: var(--primary-orange);
+    --theme-background: var(--gray-bg);
+    --theme-surface: var(--white-clean);
+    --theme-text: var(--text-dark);
+    --theme-text-muted: var(--text-muted);
+    --theme-border: var(--gray-border);
+    --theme-button-text: #FFFFFF;
+    --color-primary: var(--primary-orange);
+    --color-secondary: var(--deep-espresso);
+    --color-bg: var(--gray-bg);
+    --color-text: var(--text-dark);
+    --color-surface: var(--white-clean);
+    --color-border: var(--gray-border);
 }
 
 /* Reset & Base */

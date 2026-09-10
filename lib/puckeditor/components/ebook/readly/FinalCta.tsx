@@ -57,7 +57,7 @@ export const finalCtaComponents: Config["components"] = {
               className="rounded-3xl p-8 sm:p-14 lg:p-16 text-center text-white relative overflow-hidden shadow-2xl"
               style={{
                 background:
-                  "linear-gradient(135deg, #1e1b4b 0%, #312e81 40%, #4338ca 75%, #4f46e5 100%)",
+                  "linear-gradient(135deg, color-mix(in srgb, var(--rd-primary, #4f46e5) 70%, #000) 0%, color-mix(in srgb, var(--rd-primary, #4f46e5) 85%, #000) 40%, var(--rd-primary-hover, #4338ca) 75%, var(--rd-primary, #4f46e5) 100%)",
               }}
             >
               {/* Subtle background circles */}

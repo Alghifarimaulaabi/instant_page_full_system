@@ -1,4 +1,4 @@
-﻿import type { Config } from "@puckeditor/core";
+import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
 
 export const extrasSections: Config["components"] = {
@@ -25,41 +25,41 @@ export const extrasSections: Config["components"] = {
       render: ({ title, quote1, name1, pet1, quote2, name2, pet2, puck, id }: any) => {
         const componentId = id || puck?.id;
         return (
-          <section className="section" style={{ background: "#ffffff", padding: "80px 0" }}>
+          <section className="section" style={{ background: "var(--theme-surface, #ffffff)", padding: "80px 0" }}>
             <div className="container">
-              <h2 className="section-title" style={{ textAlign: "center", marginBottom: 50 }}>
+              <h2 className="section-title" style={{ textAlign: "center", marginBottom: 50, color: "var(--theme-text, inherit)" }}>
                 <InlineText id={componentId} propName="title" value={title} tag="span" />
               </h2>
               <div className="testimonials-grid" style={{ display: "grid", gridTemplateColumns: "var(--testimonials-cols, 1fr 1fr)", gap: 30 }}>
-                <div style={{ background: "var(--bg-cream)", padding: 32, borderRadius: "28px", border: "1px dashed var(--border-dashed)" }}>
+                <div style={{ background: "var(--theme-background, var(--bg-cream))", padding: 32, borderRadius: "28px", border: "1px dashed var(--theme-border, var(--border-dashed))" }}>
                   <div className="stars" style={{ marginBottom: 14 }}>
                     <i className="fa-solid fa-star" /><i className="fa-solid fa-star" /><i className="fa-solid fa-star" /><i className="fa-solid fa-star" /><i className="fa-solid fa-star" />
                   </div>
-                  <p style={{ fontSize: "1rem", color: "var(--dark-brown)", fontStyle: "italic", lineHeight: 1.6, marginBottom: 20 }}>
+                  <p style={{ fontSize: "1rem", color: "var(--theme-text, var(--dark-brown))", fontStyle: "italic", lineHeight: 1.6, marginBottom: 20 }}>
                     "<InlineText id={componentId} propName="quote1" value={quote1} tag="span" multiline />"
                   </p>
                   <div>
-                    <h4 style={{ fontWeight: 800, color: "var(--dark-brown)" }}>
+                    <h4 style={{ fontWeight: 800, color: "var(--theme-text, var(--dark-brown))" }}>
                       <InlineText id={componentId} propName="name1" value={name1} tag="span" />
                     </h4>
-                    <span style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>
+                    <span style={{ fontSize: "0.85rem", color: "var(--theme-text-muted, var(--text-muted))" }}>
                       <InlineText id={componentId} propName="pet1" value={pet1} tag="span" />
                     </span>
                   </div>
                 </div>
 
-                <div style={{ background: "var(--bg-cream)", padding: 32, borderRadius: "28px", border: "1px dashed var(--border-dashed)" }}>
+                <div style={{ background: "var(--theme-background, var(--bg-cream))", padding: 32, borderRadius: "28px", border: "1px dashed var(--theme-border, var(--border-dashed))" }}>
                   <div className="stars" style={{ marginBottom: 14 }}>
                     <i className="fa-solid fa-star" /><i className="fa-solid fa-star" /><i className="fa-solid fa-star" /><i className="fa-solid fa-star" /><i className="fa-solid fa-star" />
                   </div>
-                  <p style={{ fontSize: "1rem", color: "var(--dark-brown)", fontStyle: "italic", lineHeight: 1.6, marginBottom: 20 }}>
+                  <p style={{ fontSize: "1rem", color: "var(--theme-text, var(--dark-brown))", fontStyle: "italic", lineHeight: 1.6, marginBottom: 20 }}>
                     "<InlineText id={componentId} propName="quote2" value={quote2} tag="span" multiline />"
                   </p>
                   <div>
-                    <h4 style={{ fontWeight: 800, color: "var(--dark-brown)" }}>
+                    <h4 style={{ fontWeight: 800, color: "var(--theme-text, var(--dark-brown))" }}>
                       <InlineText id={componentId} propName="name2" value={name2} tag="span" />
                     </h4>
-                    <span style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>
+                    <span style={{ fontSize: "0.85rem", color: "var(--theme-text-muted, var(--text-muted))" }}>
                       <InlineText id={componentId} propName="pet2" value={pet2} tag="span" />
                     </span>
                   </div>
@@ -94,38 +94,38 @@ export const extrasSections: Config["components"] = {
       render: ({ title, q1, a1, q2, a2, q3, a3, puck, id }: any) => {
         const componentId = id || puck?.id;
         return (
-          <section className="section" style={{ background: "var(--bg-cream-darker)", padding: "80px 0" }}>
+          <section className="section" style={{ background: "var(--theme-background, var(--bg-cream-darker))", padding: "80px 0" }}>
             <div className="container" style={{ maxWidth: 800 }}>
-              <h2 className="section-title" style={{ textAlign: "center", marginBottom: 40 }}>
+              <h2 className="section-title" style={{ textAlign: "center", marginBottom: 40, color: "var(--theme-text, inherit)" }}>
                 <InlineText id={componentId} propName="title" value={title} tag="span" />
               </h2>
               <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-                <div style={{ background: "#ffffff", padding: 24, borderRadius: "20px", boxShadow: "var(--shadow-sm)" }}>
-                  <h4 style={{ fontSize: "1.1rem", fontWeight: 800, color: "var(--dark-brown)", marginBottom: 8 }}>
-                    <i className="fa-solid fa-circle-question" style={{ color: "var(--primary-gold)", marginRight: 10 }} />
+                <div style={{ background: "var(--theme-surface, #ffffff)", border: "1px solid var(--theme-border, transparent)", padding: 24, borderRadius: "20px", boxShadow: "var(--shadow-sm)" }}>
+                  <h4 style={{ fontSize: "1.1rem", fontWeight: 800, color: "var(--theme-text, var(--dark-brown))", marginBottom: 8 }}>
+                    <i className="fa-solid fa-circle-question" style={{ color: "var(--theme-primary, var(--primary-gold))", marginRight: 10 }} />
                     <InlineText id={componentId} propName="q1" value={q1} tag="span" />
                   </h4>
-                  <p style={{ color: "var(--text-muted)", fontSize: "0.95rem", lineHeight: 1.5, paddingLeft: 28 }}>
+                  <p style={{ color: "var(--theme-text-muted, var(--text-muted))", fontSize: "0.95rem", lineHeight: 1.5, paddingLeft: 28 }}>
                     <InlineText id={componentId} propName="a1" value={a1} tag="span" multiline />
                   </p>
                 </div>
 
-                <div style={{ background: "#ffffff", padding: 24, borderRadius: "20px", boxShadow: "var(--shadow-sm)" }}>
-                  <h4 style={{ fontSize: "1.1rem", fontWeight: 800, color: "var(--dark-brown)", marginBottom: 8 }}>
-                    <i className="fa-solid fa-circle-question" style={{ color: "var(--primary-gold)", marginRight: 10 }} />
+                <div style={{ background: "var(--theme-surface, #ffffff)", border: "1px solid var(--theme-border, transparent)", padding: 24, borderRadius: "20px", boxShadow: "var(--shadow-sm)" }}>
+                  <h4 style={{ fontSize: "1.1rem", fontWeight: 800, color: "var(--theme-text, var(--dark-brown))", marginBottom: 8 }}>
+                    <i className="fa-solid fa-circle-question" style={{ color: "var(--theme-primary, var(--primary-gold))", marginRight: 10 }} />
                     <InlineText id={componentId} propName="q2" value={q2} tag="span" />
                   </h4>
-                  <p style={{ color: "var(--text-muted)", fontSize: "0.95rem", lineHeight: 1.5, paddingLeft: 28 }}>
+                  <p style={{ color: "var(--theme-text-muted, var(--text-muted))", fontSize: "0.95rem", lineHeight: 1.5, paddingLeft: 28 }}>
                     <InlineText id={componentId} propName="a2" value={a2} tag="span" multiline />
                   </p>
                 </div>
 
-                <div style={{ background: "#ffffff", padding: 24, borderRadius: "20px", boxShadow: "var(--shadow-sm)" }}>
-                  <h4 style={{ fontSize: "1.1rem", fontWeight: 800, color: "var(--dark-brown)", marginBottom: 8 }}>
-                    <i className="fa-solid fa-circle-question" style={{ color: "var(--primary-gold)", marginRight: 10 }} />
+                <div style={{ background: "var(--theme-surface, #ffffff)", border: "1px solid var(--theme-border, transparent)", padding: 24, borderRadius: "20px", boxShadow: "var(--shadow-sm)" }}>
+                  <h4 style={{ fontSize: "1.1rem", fontWeight: 800, color: "var(--theme-text, var(--dark-brown))", marginBottom: 8 }}>
+                    <i className="fa-solid fa-circle-question" style={{ color: "var(--theme-primary, var(--primary-gold))", marginRight: 10 }} />
                     <InlineText id={componentId} propName="q3" value={q3} tag="span" />
                   </h4>
-                  <p style={{ color: "var(--text-muted)", fontSize: "0.95rem", lineHeight: 1.5, paddingLeft: 28 }}>
+                  <p style={{ color: "var(--theme-text-muted, var(--text-muted))", fontSize: "0.95rem", lineHeight: 1.5, paddingLeft: 28 }}>
                     <InlineText id={componentId} propName="a3" value={a3} tag="span" multiline />
                   </p>
                 </div>

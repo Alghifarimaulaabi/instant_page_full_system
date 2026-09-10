@@ -12,15 +12,45 @@ describe("Editor Custom Color Palette & Font Controls", () => {
 
     const classic = getDefaultColors("classic");
     expect(classic.primary).toBe("#DF9B2D");
-    expect(classic.secondary).toBe("#F9EED9");
+    expect(classic.secondary).toBe("#3D2A24");
     expect(classic.background).toBe("#FAF7F2");
     expect(classic.text).toBe("#3D2A24");
 
     const vetcare = getDefaultColors("vetcare");
     expect(vetcare.primary).toBe("#E5983B");
-    expect(vetcare.secondary).toBe("#F7AE52");
-    expect(vetcare.background).toBe("#F5F5F5");
-    expect(vetcare.text).toBe("#111111");
+    expect(vetcare.secondary).toBe("#2C1A0E");
+    expect(vetcare.background).toBe("#FBF9F6");
+    expect(vetcare.text).toBe("#1E120A");
+
+    const webitalk = getDefaultColors("webitalk");
+    expect(webitalk.primary).toBe("#0B4FD8");
+    expect(webitalk.secondary).toBe("#38BDF8");
+    expect(webitalk.background).toBe("#FFFFFF");
+    expect(webitalk.text).toBe("#0A1128");
+
+    const readly = getDefaultColors("readly");
+    expect(readly.primary).toBe("#4F46E5");
+    expect(readly.secondary).toBe("#6366F1");
+    expect(readly.background).toBe("#FFFFFF");
+    expect(readly.text).toBe("#0F172A");
+
+    const smilecare = getDefaultColors("smilecare");
+    expect(smilecare.primary).toBe("#00685F");
+    expect(smilecare.secondary).toBe("#0D9488");
+    expect(smilecare.background).toBe("#F8FAFC");
+    expect(smilecare.text).toBe("#0F172A");
+
+    const lumiere = getDefaultColors("lumiere");
+    expect(lumiere.primary).toBe("#C9A876");
+    expect(lumiere.secondary).toBe("#E8DCC8");
+    expect(lumiere.background).toBe("#0B1424");
+    expect(lumiere.text).toBe("#F2EBDD");
+
+    const mode = getDefaultColors("mode");
+    expect(mode.primary).toBe("#B38B6D");
+    expect(mode.secondary).toBe("#1A1918");
+    expect(mode.background).toBe("#F6F4F0");
+    expect(mode.text).toBe("#1A1918");
 
     const fallback = getDefaultColors(null);
     expect(fallback.primary).toBe("#8BA88E");

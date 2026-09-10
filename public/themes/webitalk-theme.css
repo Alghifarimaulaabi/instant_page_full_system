@@ -43,6 +43,25 @@
 
   /* Hero Gradient */
   --wb-hero-gradient: linear-gradient(145deg, #0940B5 0%, #0B4FD8 40%, #1060FD 75%, #0284C7 100%);
+
+  /* Shared Theme Tokens */
+  --theme-primary: var(--wb-primary);
+  --theme-primary-hover: var(--wb-primary-hover);
+  --theme-primary-light: var(--wb-primary-light);
+  --theme-secondary: var(--wb-secondary, var(--wb-cyan));
+  --theme-accent: var(--wb-cyan);
+  --theme-background: var(--wb-bg);
+  --theme-surface: var(--wb-surface);
+  --theme-text: var(--wb-text);
+  --theme-text-muted: var(--wb-text-muted);
+  --theme-border: var(--wb-border);
+  --theme-button-text: #FFFFFF;
+  --color-primary: var(--wb-primary);
+  --color-secondary: var(--wb-cyan);
+  --color-bg: var(--wb-bg);
+  --color-text: var(--wb-text);
+  --color-surface: var(--wb-surface);
+  --color-border: var(--wb-border);
   --wb-hero-backdrop: linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.05) 100%);
 
   /* Shadows */
@@ -329,7 +348,7 @@
   width: 100px;
   height: 100px;
   border-radius: 9999px;
-  background: linear-gradient(135deg, #1060FD 0%, #0B4FD8 100%);
+  background: linear-gradient(135deg, var(--wb-electric, #1060FD) 0%, var(--wb-primary, #0B4FD8) 100%);
   color: #FFFFFF;
   display: flex;
   flex-direction: column;
@@ -360,3 +379,50 @@
   font-weight: 700;
   border: 1px solid rgba(11, 79, 216, 0.15);
 }
+
+/* Scoped Theme Bridge for WebiTalk & Webinar */
+.webitalk-theme .text-blue-600,
+.webinar-theme .text-blue-600 {
+  color: var(--wb-primary) !important;
+}
+.webitalk-theme .text-blue-700,
+.webinar-theme .text-blue-700 {
+  color: var(--wb-primary-hover, var(--wb-primary)) !important;
+}
+.webitalk-theme .text-blue-800,
+.webinar-theme .text-blue-800 {
+  color: var(--wb-primary-active, var(--wb-primary)) !important;
+}
+.webitalk-theme .bg-blue-600,
+.webinar-theme .bg-blue-600 {
+  background-color: var(--wb-primary) !important;
+}
+.webitalk-theme .bg-blue-700,
+.webinar-theme .bg-blue-700 {
+  background-color: var(--wb-primary-hover, var(--wb-primary)) !important;
+}
+.webitalk-theme .bg-blue-50,
+.webinar-theme .bg-blue-50 {
+  background-color: var(--wb-primary-light) !important;
+}
+.webitalk-theme .bg-blue-100,
+.webinar-theme .bg-blue-100 {
+  background-color: var(--wb-primary-light) !important;
+}
+.webitalk-theme .border-blue-600,
+.webinar-theme .border-blue-600 {
+  border-color: var(--wb-primary) !important;
+}
+.webitalk-theme .border-blue-500,
+.webinar-theme .border-blue-500 {
+  border-color: var(--wb-primary) !important;
+}
+.webitalk-theme .border-blue-300,
+.webinar-theme .border-blue-300 {
+  border-color: var(--wb-primary-border, rgba(11, 79, 216, 0.25)) !important;
+}
+.webitalk-theme .border-blue-200,
+.webinar-theme .border-blue-200 {
+  border-color: var(--wb-primary-border, rgba(11, 79, 216, 0.18)) !important;
+}
+

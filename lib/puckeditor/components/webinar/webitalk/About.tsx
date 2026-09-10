@@ -99,7 +99,10 @@ export const aboutComponents: Config["components"] = {
                 </p>
 
                 {/* Highlight Quote Box */}
-                <div className="p-6 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-700 text-white shadow-xl relative overflow-hidden mt-6">
+                <div
+                  className="p-6 rounded-2xl text-white shadow-xl relative overflow-hidden mt-6"
+                  style={{ background: "linear-gradient(to right, var(--wb-primary, #0B4FD8), var(--wb-electric, #1060FD))" }}
+                >
                   <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-2xl pointer-events-none" />
                   <p className="text-sm sm:text-base font-semibold italic leading-relaxed text-blue-50">
                     “<InlineText id={componentId} propName="quoteText" value={quoteText} tag="span" />”

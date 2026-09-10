@@ -30,6 +30,25 @@
   --radius-md: 20px;
   --radius-lg: 32px;
   --radius-pill: 50px;
+
+  /* Shared Theme Tokens */
+  --theme-primary: var(--primary-gold);
+  --theme-primary-hover: var(--primary-gold-hover);
+  --theme-primary-light: var(--primary-gold-light);
+  --theme-secondary: var(--dark-brown);
+  --theme-accent: var(--primary-gold);
+  --theme-background: var(--bg-cream);
+  --theme-surface: var(--bg-card);
+  --theme-text: var(--text-dark);
+  --theme-text-muted: var(--text-muted);
+  --theme-border: var(--border-dashed);
+  --theme-button-text: #FFFFFF;
+  --color-primary: var(--primary-gold);
+  --color-secondary: var(--dark-brown);
+  --color-bg: var(--bg-cream);
+  --color-text: var(--text-dark);
+  --color-surface: var(--bg-card);
+  --color-border: var(--border-dashed);
 }
 
 /* Base reset & typography */

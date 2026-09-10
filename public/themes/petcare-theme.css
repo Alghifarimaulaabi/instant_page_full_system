@@ -27,6 +27,24 @@
     
     /* Transitions */
     --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+
+    /* Shared Theme Tokens */
+    --theme-primary: var(--color-sage);
+    --theme-primary-hover: color-mix(in srgb, var(--color-sage) 85%, #000);
+    --theme-primary-light: var(--color-sage-light);
+    --theme-secondary: var(--color-terracotta);
+    --theme-accent: var(--color-terracotta);
+    --theme-background: var(--color-bg);
+    --theme-surface: var(--color-card-bg);
+    --theme-text: var(--color-dark);
+    --theme-text-muted: var(--color-muted);
+    --theme-border: var(--color-sage-light);
+    --theme-button-text: #FFFFFF;
+    --color-primary: var(--color-sage);
+    --color-secondary: var(--color-terracotta);
+    --color-text: var(--color-dark);
+    --color-surface: var(--color-card-bg);
+    --color-border: var(--color-sage-light);
 }
 
 /* --------------------------------------------------------------------------

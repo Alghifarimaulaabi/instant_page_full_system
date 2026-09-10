@@ -118,9 +118,15 @@ export const pricingComponents: Config["components"] = {
 
             {/* Main Pricing Box (Focal Point Card) */}
             <div className="max-w-2xl mx-auto">
-              <div className="rounded-3xl bg-white border-2 border-blue-600 shadow-2xl overflow-hidden relative">
+              <div
+                className="rounded-3xl bg-white border-2 border-blue-600 shadow-2xl overflow-hidden relative"
+                style={{ borderColor: "var(--wb-primary, #0B4FD8)" }}
+              >
                 {/* Top Promo Ribbon */}
-                <div className="bg-gradient-to-r from-blue-600 to-indigo-700 py-2.5 px-6 text-center text-xs font-black text-white tracking-wider uppercase flex items-center justify-center gap-2">
+                <div
+                  className="py-2.5 px-6 text-center text-xs font-black text-white tracking-wider uppercase flex items-center justify-center gap-2"
+                  style={{ background: "linear-gradient(to right, var(--wb-primary, #0B4FD8), var(--wb-electric, #1060FD))" }}
+                >
                   <Zap className="w-4 h-4 fill-amber-300 text-amber-300" />
                   <InlineText id={componentId} propName="tierBadge" value={tierBadge} tag="span" />
                 </div>
@@ -136,7 +142,10 @@ export const pricingComponents: Config["components"] = {
                       <span className="text-lg font-bold text-slate-400 line-through">
                         <InlineText id={componentId} propName="originalPrice" value={originalPrice} tag="span" />
                       </span>
-                      <span className="text-4xl sm:text-5xl font-black text-blue-600 tracking-tight">
+                      <span
+                        className="text-4xl sm:text-5xl font-black text-blue-600 tracking-tight"
+                        style={{ color: "var(--wb-primary, #0B4FD8)" }}
+                      >
                         <InlineText id={componentId} propName="promoPrice" value={promoPrice} tag="span" />
                       </span>
                     </div>

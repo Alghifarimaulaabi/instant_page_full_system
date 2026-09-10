@@ -56,7 +56,7 @@ export const footerComponents: Config["components"] = {
                   <div
                     className="w-10 h-10 rounded-2xl flex items-center justify-center shadow-md"
                     style={{
-                      background: "linear-gradient(135deg, #1060FD 0%, #38BDF8 100%)",
+                      background: "linear-gradient(135deg, var(--wb-electric, #1060FD) 0%, var(--wb-cyan, #38BDF8) 100%)",
                       color: "#FFFFFF",
                     }}
                   >

@@ -1,4 +1,4 @@
-﻿import type { Config } from "@puckeditor/core";
+import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
 
 export const whySections: Config["components"] = {
@@ -166,50 +166,50 @@ export const whySections: Config["components"] = {
       render: ({ title, box1Title, box2Title, box3Title, box4Title, puck, id }: any) => {
         const componentId = id || puck?.id;
         return (
-          <section className="section" style={{ background: "#ffffff", padding: "80px 0" }}>
+          <section className="section" style={{ background: "var(--theme-surface, #ffffff)", color: "var(--theme-text, #111827)", padding: "80px 0" }}>
             <div className="container">
-              <h2 className="section-title" style={{ textAlign: "center", marginBottom: 50 }}>
+              <h2 className="section-title" style={{ textAlign: "center", marginBottom: 50, color: "var(--theme-text, #111827)" }}>
                 <InlineText id={componentId} propName="title" value={title} tag="span" />
               </h2>
               <div className="why-features-grid" style={{ display: "grid", gridTemplateColumns: "var(--why-cols, repeat(4, 1fr))", gap: 24 }}>
-                <div style={{ background: "var(--bg-cream)", padding: 28, borderRadius: "24px", textAlign: "center" }}>
+                <div style={{ background: "var(--theme-background, var(--bg-cream))", padding: 28, borderRadius: "24px", textAlign: "center" }}>
                   <div className="capsule-icon orange" style={{ margin: "0 auto 16px", width: 54, height: 54, fontSize: "1.4rem" }}>
                     <i className="fa-solid fa-user-doctor" />
                   </div>
-                  <h4 style={{ fontSize: "1.1rem", fontWeight: 800, color: "var(--dark-brown)", marginBottom: 8 }}>
+                  <h4 style={{ fontSize: "1.1rem", fontWeight: 800, color: "var(--theme-text, var(--dark-brown))", marginBottom: 8 }}>
                     <InlineText id={componentId} propName="box1Title" value={box1Title} tag="span" />
                   </h4>
-                  <p style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>Licensed veterinarians with over 10+ years expertise.</p>
+                  <p style={{ fontSize: "0.85rem", color: "var(--theme-text-muted, var(--text-muted))" }}>Licensed veterinarians with over 10+ years expertise.</p>
                 </div>
 
-                <div style={{ background: "var(--bg-cream)", padding: 28, borderRadius: "24px", textAlign: "center" }}>
+                <div style={{ background: "var(--theme-background, var(--bg-cream))", padding: 28, borderRadius: "24px", textAlign: "center" }}>
                   <div className="capsule-icon green" style={{ margin: "0 auto 16px", width: 54, height: 54, fontSize: "1.4rem" }}>
                     <i className="fa-solid fa-sparkles" />
                   </div>
-                  <h4 style={{ fontSize: "1.1rem", fontWeight: 800, color: "var(--dark-brown)", marginBottom: 8 }}>
+                  <h4 style={{ fontSize: "1.1rem", fontWeight: 800, color: "var(--theme-text, var(--dark-brown))", marginBottom: 8 }}>
                     <InlineText id={componentId} propName="box2Title" value={box2Title} tag="span" />
                   </h4>
-                  <p style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>Fully sterilized wards and stress-free waiting areas.</p>
+                  <p style={{ fontSize: "0.85rem", color: "var(--theme-text-muted, var(--text-muted))" }}>Fully sterilized wards and stress-free waiting areas.</p>
                 </div>
 
-                <div style={{ background: "var(--bg-cream)", padding: 28, borderRadius: "24px", textAlign: "center" }}>
+                <div style={{ background: "var(--theme-background, var(--bg-cream))", padding: 28, borderRadius: "24px", textAlign: "center" }}>
                   <div className="capsule-icon teal" style={{ margin: "0 auto 16px", width: 54, height: 54, fontSize: "1.4rem" }}>
                     <i className="fa-solid fa-receipt" />
                   </div>
-                  <h4 style={{ fontSize: "1.1rem", fontWeight: 800, color: "var(--dark-brown)", marginBottom: 8 }}>
+                  <h4 style={{ fontSize: "1.1rem", fontWeight: 800, color: "var(--theme-text, var(--dark-brown))", marginBottom: 8 }}>
                     <InlineText id={componentId} propName="box3Title" value={box3Title} tag="span" />
                   </h4>
-                  <p style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>No hidden fees or unexpected treatment costs.</p>
+                  <p style={{ fontSize: "0.85rem", color: "var(--theme-text-muted, var(--text-muted))" }}>No hidden fees or unexpected treatment costs.</p>
                 </div>
 
-                <div style={{ background: "var(--bg-cream)", padding: 28, borderRadius: "24px", textAlign: "center" }}>
+                <div style={{ background: "var(--theme-background, var(--bg-cream))", padding: 28, borderRadius: "24px", textAlign: "center" }}>
                   <div className="capsule-icon orange" style={{ margin: "0 auto 16px", width: 54, height: 54, fontSize: "1.4rem" }}>
                     <i className="fa-solid fa-heart-pulse" />
                   </div>
-                  <h4 style={{ fontSize: "1.1rem", fontWeight: 800, color: "var(--dark-brown)", marginBottom: 8 }}>
+                  <h4 style={{ fontSize: "1.1rem", fontWeight: 800, color: "var(--theme-text, var(--dark-brown))", marginBottom: 8 }}>
                     <InlineText id={componentId} propName="box4Title" value={box4Title} tag="span" />
                   </h4>
-                  <p style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>Fear-free medical techniques for comfortable visits.</p>
+                  <p style={{ fontSize: "0.85rem", color: "var(--theme-text-muted, var(--text-muted))" }}>Fear-free medical techniques for comfortable visits.</p>
                 </div>
               </div>
             </div>

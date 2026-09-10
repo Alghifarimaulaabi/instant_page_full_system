@@ -65,7 +65,7 @@ export const finalCtaComponents: Config["components"] = {
       return (
         <section className="py-20 md:py-28 relative overflow-hidden text-white select-none"
           style={{
-            background: "linear-gradient(145deg, #072B82 0%, #0B4FD8 45%, #1060FD 80%, #0284C7 100%)",
+            background: "var(--wb-hero-gradient, linear-gradient(145deg, #072B82 0%, #0B4FD8 45%, #1060FD 80%, #0284C7 100%))",
           }}
         >
           {/* Ambient Glows */}

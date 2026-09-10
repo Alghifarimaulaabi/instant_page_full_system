@@ -40,6 +40,25 @@
   --sc-shadow-lg: 0 20px 40px -8px rgba(0, 104, 95, 0.18);
   --sc-font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --sc-transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Shared Theme Tokens */
+  --theme-primary: var(--sc-primary);
+  --theme-primary-hover: var(--sc-primary-hover);
+  --theme-primary-light: var(--sc-primary-light);
+  --theme-secondary: var(--sc-secondary);
+  --theme-accent: var(--sc-secondary);
+  --theme-background: var(--sc-bg);
+  --theme-surface: var(--sc-card-bg);
+  --theme-text: var(--sc-text);
+  --theme-text-muted: var(--sc-text-muted);
+  --theme-border: var(--sc-border);
+  --theme-button-text: #FFFFFF;
+  --color-primary: var(--sc-primary);
+  --color-secondary: var(--sc-secondary);
+  --color-bg: var(--sc-bg);
+  --color-text: var(--sc-text);
+  --color-surface: var(--sc-card-bg);
+  --color-border: var(--sc-border);
 }
 
 /* Base Reset & Typography */

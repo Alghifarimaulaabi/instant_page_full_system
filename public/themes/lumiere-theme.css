@@ -50,6 +50,25 @@
 
   /* Motion */
   --lm-transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+
+  /* Shared Theme Tokens */
+  --theme-primary: var(--lm-primary);
+  --theme-primary-hover: var(--lm-gold-dark);
+  --theme-primary-light: var(--lm-gold-12);
+  --theme-secondary: var(--lm-secondary);
+  --theme-accent: var(--lm-gold);
+  --theme-background: var(--lm-bg);
+  --theme-surface: var(--lm-surface);
+  --theme-text: var(--lm-text);
+  --theme-text-muted: var(--lm-cream-muted);
+  --theme-border: var(--lm-border);
+  --theme-button-text: #0B1424;
+  --color-primary: var(--lm-primary);
+  --color-secondary: var(--lm-secondary);
+  --color-bg: var(--lm-bg);
+  --color-text: var(--lm-text);
+  --color-surface: var(--lm-surface);
+  --color-border: var(--lm-border);
 }
 
 /* --------------------------------------------------------------------------

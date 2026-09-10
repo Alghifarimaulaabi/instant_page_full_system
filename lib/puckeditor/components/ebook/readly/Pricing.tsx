@@ -134,7 +134,10 @@ export const pricingComponents: Config["components"] = {
             {/* Focal Point Pricing Box */}
             <div className="max-w-3xl mx-auto rounded-3xl bg-white border-2 border-indigo-600/30 p-8 sm:p-12 shadow-2xl relative overflow-hidden">
               {/* Top Accent Gradient Bar */}
-              <div className="absolute top-0 inset-x-0 h-2 bg-gradient-to-r from-indigo-600 via-indigo-500 to-indigo-700" />
+              <div
+                className="absolute top-0 inset-x-0 h-2"
+                style={{ background: "linear-gradient(to right, var(--rd-primary, #4F46E5), var(--rd-secondary, #6366F1))" }}
+              />
 
               {/* Offer Pill */}
               <div className="flex justify-center mb-6">

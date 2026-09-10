@@ -38,6 +38,25 @@
   --rd-card: #FFFFFF;
   --rd-card-hover-border: rgba(79, 70, 229, 0.25);
 
+  /* Shared Theme Tokens */
+  --theme-primary: var(--rd-primary);
+  --theme-primary-hover: var(--rd-primary-hover);
+  --theme-primary-light: var(--rd-primary-light);
+  --theme-secondary: var(--rd-secondary);
+  --theme-accent: var(--rd-secondary);
+  --theme-background: var(--rd-bg);
+  --theme-surface: var(--rd-surface);
+  --theme-text: var(--rd-text);
+  --theme-text-muted: var(--rd-text-muted);
+  --theme-border: var(--rd-border);
+  --theme-button-text: #FFFFFF;
+  --color-primary: var(--rd-primary);
+  --color-secondary: var(--rd-secondary);
+  --color-bg: var(--rd-bg);
+  --color-text: var(--rd-text);
+  --color-surface: var(--rd-surface);
+  --color-border: var(--rd-border);
+
   /* Shadows */
   --rd-shadow-sm: 0 1px 3px 0 rgba(15, 23, 42, 0.05);
   --rd-shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.07), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
@@ -294,3 +313,58 @@
     transform: translateY(-6px);
   }
 }
+
+/* Scoped Theme Bridge for Readly & Ebook */
+.readly-theme .text-indigo-600,
+.ebook-theme .text-indigo-600 {
+  color: var(--rd-primary) !important;
+}
+.readly-theme .text-indigo-700,
+.ebook-theme .text-indigo-700 {
+  color: var(--rd-primary-hover, var(--rd-primary)) !important;
+}
+.readly-theme .text-indigo-500,
+.ebook-theme .text-indigo-500 {
+  color: var(--rd-primary) !important;
+}
+.readly-theme .text-indigo-400,
+.ebook-theme .text-indigo-400 {
+  color: var(--rd-primary-border, #818cf8) !important;
+}
+.readly-theme .bg-indigo-500,
+.ebook-theme .bg-indigo-500 {
+  background-color: var(--rd-primary) !important;
+}
+.readly-theme .bg-indigo-600,
+.ebook-theme .bg-indigo-600 {
+  background-color: var(--rd-primary) !important;
+}
+.readly-theme .bg-indigo-700,
+.ebook-theme .bg-indigo-700 {
+  background-color: var(--rd-primary-hover, var(--rd-primary)) !important;
+}
+.readly-theme .bg-indigo-50,
+.ebook-theme .bg-indigo-50 {
+  background-color: var(--rd-primary-light) !important;
+}
+.readly-theme .bg-indigo-100,
+.ebook-theme .bg-indigo-100 {
+  background-color: var(--rd-primary-light) !important;
+}
+.readly-theme .border-indigo-600,
+.ebook-theme .border-indigo-600 {
+  border-color: var(--rd-primary) !important;
+}
+.readly-theme .border-indigo-500,
+.ebook-theme .border-indigo-500 {
+  border-color: var(--rd-primary) !important;
+}
+.readly-theme .border-indigo-300,
+.ebook-theme .border-indigo-300 {
+  border-color: var(--rd-primary-border, rgba(79, 70, 229, 0.25)) !important;
+}
+.readly-theme .border-indigo-100,
+.ebook-theme .border-indigo-100 {
+  border-color: var(--rd-primary-border, rgba(79, 70, 229, 0.15)) !important;
+}
+
