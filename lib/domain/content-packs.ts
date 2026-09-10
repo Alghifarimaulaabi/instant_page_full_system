@@ -109,7 +109,12 @@ export function buildInitialPuckData(params: {
               backgroundColor: params.themeOverrides.background,
             }
           : {}),
-        ...(params.themeOverrides?.text ? { textColor: params.themeOverrides.text } : {}),
+        ...(params.themeOverrides?.text || params.themeOverrides?.heading
+          ? { textColor: params.themeOverrides.heading || params.themeOverrides.text }
+          : {}),
+        ...(params.themeOverrides?.bodyText || params.themeOverrides?.bodyTextColor
+          ? { bodyTextColor: params.themeOverrides.bodyTextColor || params.themeOverrides.bodyText }
+          : {}),
       },
     };
 

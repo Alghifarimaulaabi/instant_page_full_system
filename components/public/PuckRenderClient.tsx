@@ -35,6 +35,18 @@ export default function PuckRenderClient({ data, layoutId, themeOverrides }: Puc
     themeOverrides?.textColor ||
     rootProps?.textColor ||
     rootProps?.text;
+  const headingColor =
+    themeOverrides?.heading ||
+    themeOverrides?.headingColor ||
+    textColor;
+  const bodyTextColor =
+    themeOverrides?.bodyText ||
+    themeOverrides?.bodyTextColor ||
+    themeOverrides?.paragraphColor ||
+    themeOverrides?.subTextColor ||
+    rootProps?.bodyTextColor ||
+    rootProps?.bodyColor ||
+    rootProps?.paragraphColor;
 
   const customThemeCss = useMemo(() => {
     return generateCustomThemeCss(
@@ -44,10 +56,12 @@ export default function PuckRenderClient({ data, layoutId, themeOverrides }: Puc
         secondary,
         background,
         text: textColor,
+        heading: headingColor,
+        bodyText: bodyTextColor,
       },
       layoutId
     );
-  }, [themeOverrides, primary, secondary, background, textColor, layoutId]);
+  }, [themeOverrides, primary, secondary, background, textColor, headingColor, bodyTextColor, layoutId]);
 
   if (!data || !data.content) {
     return (

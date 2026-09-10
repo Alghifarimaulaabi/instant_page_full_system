@@ -9,54 +9,69 @@ describe("Editor Custom Color Palette & Font Controls", () => {
     expect(petcare.secondary).toBe("#CD8560");
     expect(petcare.background).toBe("#FAF8F5");
     expect(petcare.text).toBe("#2C2C2C");
+    expect(petcare.bodyText).toBe("#666666");
 
     const classic = getDefaultColors("classic");
     expect(classic.primary).toBe("#DF9B2D");
     expect(classic.secondary).toBe("#3D2A24");
     expect(classic.background).toBe("#FAF7F2");
     expect(classic.text).toBe("#3D2A24");
+    expect(classic.bodyText).toBe("#7E6E67");
+
+    const klinikGigi = getDefaultColors("klinik-gigi");
+    expect(klinikGigi.primary).toBe("#10B981");
+    expect(klinikGigi.secondary).toBe("#065F46");
+    expect(klinikGigi.background).toBe("#F0FDF4");
+    expect(klinikGigi.text).toBe("#1F2937");
+    expect(klinikGigi.bodyText).toBe("#6B7280");
 
     const vetcare = getDefaultColors("vetcare");
     expect(vetcare.primary).toBe("#E5983B");
     expect(vetcare.secondary).toBe("#2C1A0E");
     expect(vetcare.background).toBe("#FBF9F6");
     expect(vetcare.text).toBe("#1E120A");
+    expect(vetcare.bodyText).toBe("#6B7280");
 
     const webitalk = getDefaultColors("webitalk");
     expect(webitalk.primary).toBe("#0B4FD8");
     expect(webitalk.secondary).toBe("#38BDF8");
     expect(webitalk.background).toBe("#FFFFFF");
     expect(webitalk.text).toBe("#0A1128");
+    expect(webitalk.bodyText).toBe("#475569");
 
     const readly = getDefaultColors("readly");
     expect(readly.primary).toBe("#4F46E5");
     expect(readly.secondary).toBe("#6366F1");
     expect(readly.background).toBe("#FFFFFF");
     expect(readly.text).toBe("#0F172A");
+    expect(readly.bodyText).toBe("#64748B");
 
     const smilecare = getDefaultColors("smilecare");
     expect(smilecare.primary).toBe("#00685F");
     expect(smilecare.secondary).toBe("#0D9488");
     expect(smilecare.background).toBe("#F8FAFC");
     expect(smilecare.text).toBe("#0F172A");
+    expect(smilecare.bodyText).toBe("#475569");
 
     const lumiere = getDefaultColors("lumiere");
     expect(lumiere.primary).toBe("#C9A876");
     expect(lumiere.secondary).toBe("#E8DCC8");
     expect(lumiere.background).toBe("#0B1424");
     expect(lumiere.text).toBe("#F2EBDD");
+    expect(lumiere.bodyText).toBe("#9CA3AF");
 
     const mode = getDefaultColors("mode");
     expect(mode.primary).toBe("#B38B6D");
     expect(mode.secondary).toBe("#1A1918");
     expect(mode.background).toBe("#F6F4F0");
     expect(mode.text).toBe("#1A1918");
+    expect(mode.bodyText).toBe("#5C5854");
 
     const fallback = getDefaultColors(null);
     expect(fallback.primary).toBe("#8BA88E");
   });
 
-  it("getRootConfig includes title, primaryColor, secondaryColor, bgColor, and textColor fields in order", () => {
+  it("getRootConfig includes title, primaryColor, secondaryColor, bgColor, textColor, and bodyTextColor fields in order", () => {
     const root = getRootConfig("petcare")!;
     expect(root).toBeDefined();
     expect(root.fields).toBeDefined();
@@ -69,6 +84,7 @@ describe("Editor Custom Color Palette & Font Controls", () => {
       "secondaryColor",
       "bgColor",
       "textColor",
+      "bodyTextColor",
     ]);
 
     expect(fields.title.type).toBe("text");
@@ -76,6 +92,7 @@ describe("Editor Custom Color Palette & Font Controls", () => {
     expect(fields.secondaryColor.type).toBe("custom");
     expect(fields.bgColor.type).toBe("custom");
     expect(fields.textColor.type).toBe("custom");
+    expect(fields.bodyTextColor.type).toBe("custom");
 
     expect(root.defaultProps).toEqual({
       title: "Instant Page",
@@ -83,6 +100,7 @@ describe("Editor Custom Color Palette & Font Controls", () => {
       secondaryColor: "#CD8560",
       bgColor: "#FAF8F5",
       textColor: "#2C2C2C",
+      bodyTextColor: "#666666",
     });
   });
 
@@ -94,6 +112,7 @@ describe("Editor Custom Color Palette & Font Controls", () => {
     expect(rootFields?.secondaryColor).toBeDefined();
     expect(rootFields?.bgColor).toBeDefined();
     expect(rootFields?.textColor).toBeDefined();
+    expect(rootFields?.bodyTextColor).toBeDefined();
     const defaultProps = config.root?.defaultProps as Record<string, any> | undefined;
     expect(defaultProps?.primaryColor).toBe("#E5983B");
   });

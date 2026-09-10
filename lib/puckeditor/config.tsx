@@ -137,6 +137,10 @@ const TEMPLATE_MAP: Record<string, TemplateBundle> = {
     components: klinikGigiComponents,
     categories: klinikGigiCategories,
   },
+  "klinik-gigi": {
+    components: klinikGigiComponents,
+    categories: klinikGigiCategories,
+  },
   smilecare: {
     components: smilecareComponents,
     categories: smilecareCategories,
@@ -190,6 +194,7 @@ export interface LayoutColors {
   secondary: string;
   background: string;
   text: string;
+  bodyText: string;
 }
 
 export function getDefaultColors(layoutId?: string | null): LayoutColors {
@@ -203,6 +208,7 @@ export function getDefaultColors(layoutId?: string | null): LayoutColors {
         secondary: "#38BDF8",
         background: "#FFFFFF",
         text: "#0A1128",
+        bodyText: "#475569",
       };
     case "readly":
     case "ebook":
@@ -212,6 +218,7 @@ export function getDefaultColors(layoutId?: string | null): LayoutColors {
         secondary: "#6366F1",
         background: "#FFFFFF",
         text: "#0F172A",
+        bodyText: "#64748B",
       };
     case "mode":
     case "fashion":
@@ -220,6 +227,7 @@ export function getDefaultColors(layoutId?: string | null): LayoutColors {
         secondary: "#1A1918",
         background: "#F6F4F0",
         text: "#1A1918",
+        bodyText: "#5C5854",
       };
     case "lumiere":
       return {
@@ -227,6 +235,7 @@ export function getDefaultColors(layoutId?: string | null): LayoutColors {
         secondary: "#E8DCC8",
         background: "#0B1424",
         text: "#F2EBDD",
+        bodyText: "#9CA3AF",
       };
     case "smilecare":
       return {
@@ -234,6 +243,15 @@ export function getDefaultColors(layoutId?: string | null): LayoutColors {
         secondary: "#0D9488",
         background: "#F8FAFC",
         text: "#0F172A",
+        bodyText: "#475569",
+      };
+    case "klinik-gigi":
+      return {
+        primary: "#10B981",
+        secondary: "#065F46",
+        background: "#F0FDF4",
+        text: "#1F2937",
+        bodyText: "#6B7280",
       };
     case "classic":
       return {
@@ -241,6 +259,7 @@ export function getDefaultColors(layoutId?: string | null): LayoutColors {
         secondary: "#3D2A24",
         background: "#FAF7F2",
         text: "#3D2A24",
+        bodyText: "#7E6E67",
       };
     case "vetcare":
       return {
@@ -248,6 +267,7 @@ export function getDefaultColors(layoutId?: string | null): LayoutColors {
         secondary: "#2C1A0E",
         background: "#FBF9F6",
         text: "#1E120A",
+        bodyText: "#6B7280",
       };
     case "petcare":
     case "anabul":
@@ -257,6 +277,7 @@ export function getDefaultColors(layoutId?: string | null): LayoutColors {
         secondary: "#CD8560",
         background: "#FAF8F5",
         text: "#2C2C2C",
+        bodyText: "#666666",
       };
   }
 }
@@ -286,9 +307,15 @@ export function getRootConfig(layoutId?: string | null): Config["root"] {
         category: "background",
       }),
       textColor: colorField({
-        label: "🔤 Warna Font / Teks",
-        description: "Warna font utama untuk judul heading dan paragraf teks",
+        label: "🖋️ Warna Judul / Heading",
+        description: "Warna teks untuk semua judul utama (H1, H2, H3, H4) dan headline bagian",
         defaultValue: defaults.text,
+        category: "text",
+      }),
+      bodyTextColor: colorField({
+        label: "📝 Warna Sub-Judul / Paragraf",
+        description: "Warna teks untuk sub-judul, deskripsi, paragraf, dan teks pendukung",
+        defaultValue: defaults.bodyText,
         category: "text",
       }),
     },
@@ -298,6 +325,7 @@ export function getRootConfig(layoutId?: string | null): Config["root"] {
       secondaryColor: defaults.secondary,
       bgColor: defaults.background,
       textColor: defaults.text,
+      bodyTextColor: defaults.bodyText,
     },
   };
 }

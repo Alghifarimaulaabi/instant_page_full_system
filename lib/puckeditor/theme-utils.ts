@@ -37,6 +37,7 @@ export function getCanonicalTheme(layoutId?: string | null): string {
     case "lumiere":
       return "lumiere";
     case "classic":
+    case "klinik-gigi":
       return "classic";
     case "vetcare":
       return "vetcare";
@@ -92,6 +93,13 @@ export interface ThemeOverridesInput {
   backgroundColor?: string | null;
   text?: string | null;
   textColor?: string | null;
+  heading?: string | null;
+  headingColor?: string | null;
+  bodyText?: string | null;
+  bodyTextColor?: string | null;
+  paragraphColor?: string | null;
+  subTextColor?: string | null;
+  subText?: string | null;
   [key: string]: any;
 }
 
@@ -113,12 +121,22 @@ export function generateCustomThemeCss(
     themeOverrides.background ||
     themeOverrides.bgColor ||
     themeOverrides.backgroundColor;
-  const textColor = themeOverrides.text || themeOverrides.textColor;
+  const headingColor =
+    themeOverrides.heading ||
+    themeOverrides.headingColor ||
+    themeOverrides.text ||
+    themeOverrides.textColor;
+  const bodyColor =
+    themeOverrides.bodyText ||
+    themeOverrides.bodyTextColor ||
+    themeOverrides.paragraphColor ||
+    themeOverrides.subTextColor ||
+    themeOverrides.subText;
 
-  if (!primary && !secondary && !background && !textColor) return "";
+  if (!primary && !secondary && !background && !headingColor && !bodyColor) return "";
 
   const themeSelectors =
-    ":root, .puck-site-render, .public-page, .petcare-theme, .anabul-theme, .classic-theme, .vetcare-theme, .smilecare-theme, .lumiere-theme, .mode-theme, .fashion-theme, .readly-theme, .ebook-theme, .webitalk-theme, .webinar-theme";
+    ":root, .puck-site-render, .public-page, .petcare-theme, .anabul-theme, .classic-theme, .klinik-gigi-theme, .vetcare-theme, .smilecare-theme, .lumiere-theme, .mode-theme, .fashion-theme, .readly-theme, .ebook-theme, .webitalk-theme, .webinar-theme";
 
   let css = "";
 
@@ -345,94 +363,124 @@ export function generateCustomThemeCss(
     `;
   }
 
-  if (textColor) {
+  if (headingColor) {
     css += `
       ${themeSelectors} {
-        --theme-text: ${textColor};
-        --theme-text-muted: color-mix(in srgb, ${textColor} 65%, transparent);
-        --theme-text-subtle: color-mix(in srgb, ${textColor} 45%, transparent);
-        --theme-border: color-mix(in srgb, ${textColor} 14%, transparent);
-        --color-dark: ${textColor};
-        --text-dark: ${textColor};
-        --color-text: ${textColor};
-        --color-muted: color-mix(in srgb, ${textColor} 65%, transparent);
-        --text-muted: color-mix(in srgb, ${textColor} 65%, transparent);
-        --color-border: color-mix(in srgb, ${textColor} 14%, transparent);
-        --ip-foreground: ${textColor};
-        --ip-muted: color-mix(in srgb, ${textColor} 65%, transparent);
-        --ip-border: color-mix(in srgb, ${textColor} 14%, transparent);
+        --theme-heading: ${headingColor};
+        --theme-text: ${headingColor};
+        --color-dark: ${headingColor};
+        --text-dark: ${headingColor};
+        --color-text: ${headingColor};
+        --ip-foreground: ${headingColor};
 
         /* PetCare */
-        --color-dark: ${textColor};
+        --color-dark: ${headingColor};
 
-        /* Classic */
-        --dark-brown: ${textColor};
+        /* Classic & Klinik Gigi */
+        --dark-brown: ${headingColor};
+        --text-dark: ${headingColor};
 
         /* VetCare */
-        --deep-espresso: ${textColor};
-        --text-light-muted: color-mix(in srgb, ${textColor} 50%, transparent);
+        --deep-espresso: ${headingColor};
 
         /* SmileCare */
-        --sc-text: ${textColor};
-        --sc-text-variant: color-mix(in srgb, ${textColor} 82%, #000);
-        --sc-text-muted: color-mix(in srgb, ${textColor} 60%, transparent);
+        --sc-text: ${headingColor};
 
         /* Lumière */
-        --lm-text: ${textColor};
-        --lm-cream: ${textColor};
-        --lm-cream-muted: color-mix(in srgb, ${textColor} 72%, transparent);
-        --lm-cream-62: color-mix(in srgb, ${textColor} 62%, transparent);
-        --lm-cream-60: color-mix(in srgb, ${textColor} 60%, transparent);
-        --lm-cream-50: color-mix(in srgb, ${textColor} 50%, transparent);
-        --lm-cream-45: color-mix(in srgb, ${textColor} 45%, transparent);
-        --lm-cream-40: color-mix(in srgb, ${textColor} 40%, transparent);
-        --lm-cream-30: color-mix(in srgb, ${textColor} 30%, transparent);
-        --lm-cream-22: color-mix(in srgb, ${textColor} 22%, transparent);
-        --lm-cream-18: color-mix(in srgb, ${textColor} 18%, transparent);
-        --lm-cream-16: color-mix(in srgb, ${textColor} 16%, transparent);
-        --lm-cream-14: color-mix(in srgb, ${textColor} 14%, transparent);
-        --lm-cream-12: color-mix(in srgb, ${textColor} 12%, transparent);
-        --lm-cream-10: color-mix(in srgb, ${textColor} 10%, transparent);
-        --lm-cream-08: color-mix(in srgb, ${textColor} 8%, transparent);
-        --lm-cream-06: color-mix(in srgb, ${textColor} 6%, transparent);
-        --lm-cream-04: color-mix(in srgb, ${textColor} 4%, transparent);
-        --lm-border: color-mix(in srgb, ${textColor} 14%, transparent);
-        --lm-border-strong: color-mix(in srgb, ${textColor} 40%, transparent);
+        --lm-text: ${headingColor};
+        --lm-cream: ${headingColor};
 
         /* Mode */
-        --mode-text: ${textColor};
-        --mode-text-muted: color-mix(in srgb, ${textColor} 70%, transparent);
-        --mode-text-subtle: color-mix(in srgb, ${textColor} 45%, transparent);
-        --mode-border: color-mix(in srgb, ${textColor} 12%, transparent);
-        --mode-border-strong: color-mix(in srgb, ${textColor} 28%, transparent);
+        --mode-text: ${headingColor};
 
         /* Readly */
-        --rd-text: ${textColor};
-        --rd-text-muted: color-mix(in srgb, ${textColor} 65%, transparent);
-        --rd-text-subtle: color-mix(in srgb, ${textColor} 45%, transparent);
-        --rd-border: color-mix(in srgb, ${textColor} 14%, transparent);
+        --rd-text: ${headingColor};
 
         /* WebiTalk */
-        --wb-text: ${textColor};
-        --wb-text-muted: color-mix(in srgb, ${textColor} 65%, transparent);
-        --wb-text-subtle: color-mix(in srgb, ${textColor} 45%, transparent);
-        --wb-border: color-mix(in srgb, ${textColor} 14%, transparent);
+        --wb-text: ${headingColor};
       }
 
       :where(.puck-site-render, .public-page) :where(h1, h2, h3, h4):not(footer *, .sc-footer *, .lm-footer *, .mode-footer *, .wb-footer *, .sc-cta-box *, .cta-box *, .bg-primary *, .bg-slate-900 *, [class*="bg-black"] *, [class*="bg-slate-900"] *, [class*="from-black"] *, .text-white, .text-white *) {
-        color: ${textColor};
+        color: ${headingColor} !important;
       }
-      .sc-section-title, .lm-section-title, .lm-hero-title, .section-heading, .hero-title-pet, .hero-title-health {
-        color: ${textColor};
+      .sc-section-title, .lm-section-title, .lm-hero-title, .section-heading, .hero-title-pet, .hero-title-health, .service-title, .section-title, .footer-heading, .card-title, .plan-title {
+        color: ${headingColor} !important;
       }
-      .sc-footer h4, .sc-footer strong, .sc-footer .font-bold.text-white, .sc-footer span.text-white {
-        color: #f8fafc;
+    `;
+  }
+
+  if (bodyColor) {
+    css += `
+      ${themeSelectors} {
+        --theme-text-body: ${bodyColor};
+        --theme-text-muted: ${bodyColor};
+        --theme-subtext: ${bodyColor};
+        --color-muted: ${bodyColor};
+        --text-muted: ${bodyColor};
+        --ip-muted: ${bodyColor};
+
+        /* PetCare */
+        --color-muted: ${bodyColor};
+
+        /* Classic & Klinik Gigi */
+        --text-muted: ${bodyColor};
+
+        /* VetCare */
+        --text-light-muted: ${bodyColor};
+
+        /* SmileCare */
+        --sc-text-variant: ${bodyColor};
+        --sc-text-muted: ${bodyColor};
+
+        /* Lumière */
+        --lm-cream-muted: ${bodyColor};
+        --lm-cream-62: ${bodyColor};
+        --lm-cream-60: ${bodyColor};
+
+        /* Mode */
+        --mode-text-muted: ${bodyColor};
+        --mode-text-subtle: ${bodyColor};
+
+        /* Readly */
+        --rd-text-muted: ${bodyColor};
+        --rd-text-subtle: ${bodyColor};
+
+        /* WebiTalk */
+        --wb-text-muted: ${bodyColor};
+        --wb-text-subtle: ${bodyColor};
+      }
+
+      :where(.puck-site-render, .public-page) :where(p, .section-subtitle, .service-desc, .hero-subtitle, .sc-hero-sub, .sc-section-desc, .lm-desc, .rd-desc, .wb-desc, .text-muted):not(footer *, .sc-footer *, .lm-footer *, .mode-footer *, .wb-footer *, .sc-cta-box *, .cta-box *, .bg-primary *, .bg-slate-900 *, [class*="bg-black"] *, [class*="bg-slate-900"] *, [class*="from-black"] *, .text-white, .text-white *) {
+        color: ${bodyColor} !important;
       }
       .sc-footer p, .sc-footer li, .sc-footer a {
         color: #94a3b8;
       }
       .sc-footer a:hover {
         color: #ffffff;
+      }
+    `;
+  } else if (headingColor) {
+    css += `
+      ${themeSelectors} {
+        --theme-text-muted: color-mix(in srgb, ${headingColor} 65%, transparent);
+        --theme-text-subtle: color-mix(in srgb, ${headingColor} 45%, transparent);
+        --theme-border: color-mix(in srgb, ${headingColor} 14%, transparent);
+        --color-muted: color-mix(in srgb, ${headingColor} 65%, transparent);
+        --text-muted: color-mix(in srgb, ${headingColor} 65%, transparent);
+        --color-border: color-mix(in srgb, ${headingColor} 14%, transparent);
+        --ip-muted: color-mix(in srgb, ${headingColor} 65%, transparent);
+        --ip-border: color-mix(in srgb, ${headingColor} 14%, transparent);
+
+        /* Classic & VetCare & SmileCare Fallbacks */
+        --text-muted: color-mix(in srgb, ${headingColor} 65%, transparent);
+        --text-light-muted: color-mix(in srgb, ${headingColor} 50%, transparent);
+        --sc-text-variant: color-mix(in srgb, ${headingColor} 82%, #000);
+        --sc-text-muted: color-mix(in srgb, ${headingColor} 60%, transparent);
+        --lm-cream-muted: color-mix(in srgb, ${headingColor} 72%, transparent);
+        --mode-text-muted: color-mix(in srgb, ${headingColor} 70%, transparent);
+        --rd-text-muted: color-mix(in srgb, ${headingColor} 65%, transparent);
+        --wb-text-muted: color-mix(in srgb, ${headingColor} 65%, transparent);
       }
     `;
   }

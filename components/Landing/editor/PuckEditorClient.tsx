@@ -79,6 +79,12 @@ export default function PuckEditorClient({
         rootProps?.backgroundColor ||
         themeOverrides?.background,
       text: rootProps?.textColor || rootProps?.text || themeOverrides?.text,
+      heading: rootProps?.textColor || rootProps?.text || themeOverrides?.heading || themeOverrides?.text,
+      bodyText:
+        rootProps?.bodyTextColor ||
+        rootProps?.bodyColor ||
+        rootProps?.paragraphColor ||
+        themeOverrides?.bodyText,
     };
   }, [data?.root?.props, themeOverrides]);
 

@@ -56,8 +56,16 @@ export function useEditorSave({
           textColor:
             existingProps.textColor ||
             existingProps.text ||
+            initialThemeOverrides?.heading ||
             initialThemeOverrides?.text ||
             defaults.text,
+          bodyTextColor:
+            existingProps.bodyTextColor ||
+            existingProps.bodyColor ||
+            existingProps.paragraphColor ||
+            initialThemeOverrides?.bodyText ||
+            initialThemeOverrides?.bodyTextColor ||
+            defaults.bodyText,
           ...existingProps,
         },
       },
@@ -86,6 +94,8 @@ export function useEditorSave({
           rootProps?.backgroundColor ||
           initialThemeOverrides?.background,
         text: rootProps?.textColor || rootProps?.text || initialThemeOverrides?.text,
+        heading: rootProps?.textColor || rootProps?.text || initialThemeOverrides?.heading || initialThemeOverrides?.text,
+        bodyText: rootProps?.bodyTextColor || rootProps?.bodyColor || rootProps?.paragraphColor || initialThemeOverrides?.bodyText,
       };
 
       try {

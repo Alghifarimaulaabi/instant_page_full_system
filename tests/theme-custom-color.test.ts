@@ -18,6 +18,7 @@ describe("Custom Color & Theme System Tests", () => {
       expect(getCanonicalTheme("ebook")).toBe("readly");
       expect(getCanonicalTheme("readly")).toBe("readly");
       expect(getCanonicalTheme("classic")).toBe("classic");
+      expect(getCanonicalTheme("klinik-gigi")).toBe("classic");
       expect(getCanonicalTheme("vetcare")).toBe("vetcare");
       expect(getCanonicalTheme("smilecare")).toBe("smilecare");
       expect(getCanonicalTheme("lumiere")).toBe("lumiere");
@@ -29,12 +30,14 @@ describe("Custom Color & Theme System Tests", () => {
       expect(getThemeHref("anabul")).toBe("/themes/petcare-theme.css");
       expect(getThemeHref("webinar")).toBe("/themes/webitalk-theme.css");
       expect(getThemeHref("ebook")).toBe("/themes/readly-theme.css");
+      expect(getThemeHref("klinik-gigi")).toBe("/themes/classic-theme.css");
     });
 
     it("produces valid wrapper classes for both canonical and layout ID", () => {
       expect(getThemeWrapperClasses("webinar")).toBe("webitalk-theme webinar-theme");
       expect(getThemeWrapperClasses("fashion")).toBe("mode-theme fashion-theme");
       expect(getThemeWrapperClasses("webitalk")).toBe("webitalk-theme");
+      expect(getThemeWrapperClasses("klinik-gigi")).toBe("classic-theme klinik-gigi-theme");
     });
   });
 
@@ -91,15 +94,40 @@ describe("Custom Color & Theme System Tests", () => {
       expect(css).toContain("--bg-cream: #FDFBF7;");
     });
 
-    it("generates text, text-muted, and border tokens across templates", () => {
-      const css = generateCustomThemeCss({ textColor: "#18181B" });
+    it("generates heading tokens and rules across templates", () => {
+      const css = generateCustomThemeCss({ headingColor: "#18181B" });
 
+      expect(css).toContain("--theme-heading: #18181B;");
       expect(css).toContain("--theme-text: #18181B;");
-      expect(css).toContain("--theme-text-muted:");
-      expect(css).toContain("--theme-border:");
       expect(css).toContain("--wb-text: #18181B;");
       expect(css).toContain("--rd-text: #18181B;");
       expect(css).toContain("--dark-brown: #18181B;");
+      expect(css).toContain("--sc-text: #18181B;");
+      expect(css).toContain(":where(h1, h2, h3, h4)");
+    });
+
+    it("generates body/paragraph text tokens and rules across templates", () => {
+      const css = generateCustomThemeCss({ bodyTextColor: "#4B5563" });
+
+      expect(css).toContain("--theme-text-body: #4B5563;");
+      expect(css).toContain("--theme-text-muted: #4B5563;");
+      expect(css).toContain("--sc-text-variant: #4B5563;");
+      expect(css).toContain("--sc-text-muted: #4B5563;");
+      expect(css).toContain("--wb-text-muted: #4B5563;");
+      expect(css).toContain("--rd-text-muted: #4B5563;");
+      expect(css).toContain(":where(p, .section-subtitle, .service-desc");
+    });
+
+    it("generates distinct heading and body text rules simultaneously", () => {
+      const css = generateCustomThemeCss({
+        headingColor: "#111827",
+        bodyTextColor: "#6B7280",
+      });
+
+      expect(css).toContain("--theme-heading: #111827;");
+      expect(css).toContain("--theme-text-body: #6B7280;");
+      expect(css).toContain("--sc-text: #111827;");
+      expect(css).toContain("--sc-text-variant: #6B7280;");
     });
   });
 });

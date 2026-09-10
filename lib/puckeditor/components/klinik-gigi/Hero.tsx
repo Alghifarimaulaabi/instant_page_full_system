@@ -69,7 +69,7 @@ export const heroComponents: Config["components"] = {
             textAlign: "center",
             padding: "80px 40px",
             gap: "40px",
-            backgroundColor: "#f0fdf4",
+            backgroundColor: "var(--theme-background, #f0fdf4)",
             fontFamily: "'Plus Jakarta Sans', sans-serif",
           }
         : isLeft
@@ -80,7 +80,7 @@ export const heroComponents: Config["components"] = {
             justifyContent: "space-between",
             padding: "80px 60px",
             gap: "48px",
-            backgroundColor: "#f0fdf4",
+            backgroundColor: "var(--theme-background, #f0fdf4)",
             fontFamily: "'Plus Jakarta Sans', sans-serif",
           }
         : {
@@ -90,7 +90,7 @@ export const heroComponents: Config["components"] = {
             justifyContent: "space-between",
             padding: "80px 60px",
             gap: "48px",
-            backgroundColor: "#f0fdf4",
+            backgroundColor: "var(--theme-background, #f0fdf4)",
             fontFamily: "'Plus Jakarta Sans', sans-serif",
           };
 
@@ -102,17 +102,17 @@ export const heroComponents: Config["components"] = {
         <section style={sectionStyle}>
           <div style={contentStyle}>
             <span style={{
-              display: "inline-block", backgroundColor: "#d1fae5", color: "#065f46",
+              display: "inline-block", backgroundColor: "var(--theme-primary-light, #d1fae5)", color: "var(--theme-primary, #065f46)",
               borderRadius: "999px", padding: "4px 16px", fontSize: "13px",
               fontWeight: 600, marginBottom: "20px",
             }}><InlineText id={componentId} propName="badge" value={badge} tag="span" /></span>
-            <h1 style={{ fontSize: "clamp(36px,5vw,56px)", fontWeight: 800, lineHeight: 1.15, color: "#1f2937", margin: "0 0 16px" }}>
+            <h1 style={{ fontSize: "clamp(36px,5vw,56px)", fontWeight: 800, lineHeight: 1.15, color: "var(--theme-heading, var(--theme-text, #1f2937))", margin: "0 0 16px" }}>
               <InlineText id={componentId} propName="heading" value={heading} tag="span" />{" "}
-              <InlineText id={componentId} propName="headingHighlight" value={headingHighlight} tag="span" style={{ color: "#10b981" }} />
+              <InlineText id={componentId} propName="headingHighlight" value={headingHighlight} tag="span" style={{ color: "var(--theme-primary, #10b981)" }} />
             </h1>
-            <p style={{ fontSize: "17px", color: "#6b7280", lineHeight: 1.7, marginBottom: "32px" }}><InlineText id={componentId} propName="subtitle" value={subtitle} tag="span" multiline /></p>
+            <p style={{ fontSize: "17px", color: "var(--theme-text-muted, #6b7280)", lineHeight: 1.7, marginBottom: "32px" }}><InlineText id={componentId} propName="subtitle" value={subtitle} tag="span" multiline /></p>
             <a href={ctaHref || "#kontak"} className="open-booking-modal" style={{
-              display: "inline-block", backgroundColor: "#10b981", color: "#fff",
+              display: "inline-block", backgroundColor: "var(--theme-primary, #10b981)", color: "var(--theme-button-text, #fff)",
               padding: "14px 32px", borderRadius: "12px", fontWeight: 700,
               fontSize: "15px", textDecoration: "none",
             }}><InlineText id={componentId} propName="ctaLabel" value={ctaLabel} tag="span" /></a>
@@ -125,7 +125,7 @@ export const heroComponents: Config["components"] = {
               alt={imageAlt}
               style={{
                 width: "100%", maxWidth: "480px", borderRadius: "24px",
-                objectFit: "cover", boxShadow: "0 20px 60px rgba(16,185,129,0.15)",
+                objectFit: "cover", boxShadow: "0 20px 60px var(--theme-primary-glow, rgba(16,185,129,0.15))",
               }}
             />
           </div>

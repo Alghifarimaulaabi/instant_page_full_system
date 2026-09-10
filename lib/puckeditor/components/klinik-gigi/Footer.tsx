@@ -1,4 +1,4 @@
-﻿// @ts-nocheck
+// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
@@ -39,7 +39,7 @@ export const footerComponents: Config["components"] = {
       const componentId = id || puck?.id;
       return (
       <footer style={{
-        backgroundColor: "#065f46", color: "#d1fae5",
+        backgroundColor: "var(--theme-text, #065f46)", color: "var(--theme-surface, #d1fae5)",
         padding: "60px 60px 30px",
         fontFamily: "'Plus Jakarta Sans', sans-serif",
       }}>
@@ -50,11 +50,11 @@ export const footerComponents: Config["components"] = {
         }}>
           <div>
             <h2 style={{ fontSize: "24px", fontWeight: 800, color: "#fff", margin: "0 0 12px" }}><InlineText id={componentId} propName="clinicName" value={clinicName} tag="span" /></h2>
-            <p style={{ fontSize: "14px", lineHeight: 1.7, margin: "0 0 20px", opacity: 0.8 }}><InlineText id={componentId} propName="tagline" value={tagline} tag="span" multiline /></p>
+            <p style={{ fontSize: "14px", lineHeight: 1.7, margin: "0 0 20px", opacity: 0.85, color: "var(--theme-surface, #d1fae5)" }}><InlineText id={componentId} propName="tagline" value={tagline} tag="span" multiline /></p>
           </div>
           <div>
-            <h4 style={{ fontSize: "14px", fontWeight: 700, color: "#6ee7b7", textTransform: "uppercase", letterSpacing: "1px", margin: "0 0 16px" }}>Kontak</h4>
-            <p style={{ fontSize: "14px", lineHeight: 1.9, margin: 0, opacity: 0.85 }}>
+            <h4 style={{ fontSize: "14px", fontWeight: 700, color: "var(--theme-primary, #6ee7b7)", textTransform: "uppercase", letterSpacing: "1px", margin: "0 0 16px" }}>Kontak</h4>
+            <p style={{ fontSize: "14px", lineHeight: 1.9, margin: 0, opacity: 0.85, color: "var(--theme-surface, #d1fae5)" }}>
               📍 {address}<br />
               📞 {phone}<br />
               ✉️ {email}<br />
@@ -65,7 +65,7 @@ export const footerComponents: Config["components"] = {
         <div style={{
           borderTop: "1px solid rgba(255,255,255,0.15)",
           paddingTop: "24px", textAlign: "center",
-          fontSize: "13px", opacity: 0.6,
+          fontSize: "13px", opacity: 0.7, color: "var(--theme-surface, #d1fae5)"
         }}>
           <InlineText id={componentId} propName="copyrightText" value={copyrightText} tag="span" />
         </div>
