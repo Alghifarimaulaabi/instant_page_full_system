@@ -7,9 +7,7 @@
 
 :root,
 .mode-theme,
-.fashion-theme,
-.puck-site-render.mode-theme,
-.public-page.mode-theme {
+.fashion-theme {
   /* Core Palette */
   --mode-bg: #F6F4F0;
   --mode-surface: #FFFFFF;

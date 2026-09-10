@@ -4,9 +4,7 @@
    ========================================================================== */
 
 :root,
-.smilecare-theme,
-.puck-site-render.smilecare-theme,
-.public-page.smilecare-theme {
+.smilecare-theme {
   --sc-primary: #00685f;
   --sc-primary-hover: #00524b;
   --sc-primary-active: #003d37;

@@ -129,7 +129,7 @@ export const footerComponents: Config["components"] = {
           <div className="footer-top container">
             <div className="footer-col col-brand">
               <div className="footer-logo">
-                <svg className="logo-icon" viewBox="0 0 24 24" fill="none" stroke="#E5983B" strokeWidth="2">
+                <svg className="logo-icon" viewBox="0 0 24 24" fill="none" stroke="var(--theme-primary, var(--primary-orange, #E5983B))" strokeWidth="2">
                   <path d="M12 5.5A2.5 2.5 0 1 0 12 10.5 2.5 2.5 0 1 0 12 5.5Z" />
                   <path d="M6 8A2 2 0 1 0 6 12 2 2 0 1 0 6 8Z" />
                   <path d="M18 8A2 2 0 1 0 18 12 2 2 0 1 0 18 8Z" />

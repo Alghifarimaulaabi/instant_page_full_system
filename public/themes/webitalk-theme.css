@@ -9,11 +9,7 @@
 
 :root,
 .webitalk-theme,
-.webinar-theme,
-.puck-site-render.webitalk-theme,
-.puck-site-render.webinar-theme,
-.public-page.webitalk-theme,
-.public-page.webinar-theme {
+.webinar-theme {
   /* Core Colors */
   --wb-primary: #0B4FD8;
   --wb-primary-hover: #083DB0;

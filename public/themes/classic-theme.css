@@ -7,8 +7,7 @@
 
 :root,
 .classic-theme,
-.puck-site-render.classic-theme,
-.public-page.classic-theme {
+.klinik-gigi-theme {
   --bg-cream: #FAF7F2;
   --bg-cream-darker: #F3ECE1;
   --bg-card: #FFFFFF;
@@ -626,18 +625,18 @@ img {
 }
 
 .capsule-icon.orange {
-  background-color: #FDF1E6;
-  color: #E26D46;
+  background-color: var(--theme-primary-light, #FDF1E6);
+  color: var(--theme-primary, #E26D46);
 }
 
 .capsule-icon.green {
-  background-color: #EBF7F0;
-  color: #52B788;
+  background-color: var(--theme-primary-tint, #EBF7F0);
+  color: var(--theme-primary, #52B788);
 }
 
 .capsule-icon.teal {
-  background-color: #E6F4F8;
-  color: #4EA8DE;
+  background-color: color-mix(in srgb, var(--theme-secondary, #4EA8DE) 12%, transparent);
+  color: var(--theme-secondary, #4EA8DE);
 }
 
 .capsule-number {

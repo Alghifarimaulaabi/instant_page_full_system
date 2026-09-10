@@ -4,9 +4,7 @@
    ========================================================================== */
 
 :root,
-.vetcare-theme,
-.puck-site-render.vetcare-theme,
-.public-page.vetcare-theme {
+.vetcare-theme {
     /* Color Palette */
     --primary-orange: #E5983B;
     --primary-orange-dark: #D48B38;

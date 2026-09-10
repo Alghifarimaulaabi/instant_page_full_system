@@ -8,8 +8,7 @@
 
 :root,
 .readly-theme,
-.puck-site-render.readly-theme,
-.public-page.readly-theme {
+.ebook-theme {
   /* Core Palette */
   --rd-bg: #FFFFFF;
   --rd-surface: #F8FAFC;

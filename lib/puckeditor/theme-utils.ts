@@ -135,8 +135,52 @@ export function generateCustomThemeCss(
 
   if (!primary && !secondary && !background && !headingColor && !bodyColor) return "";
 
-  const themeSelectors =
-    ":root, .puck-site-render, .public-page, .petcare-theme, .anabul-theme, .classic-theme, .klinik-gigi-theme, .vetcare-theme, .smilecare-theme, .lumiere-theme, .mode-theme, .fashion-theme, .readly-theme, .ebook-theme, .webitalk-theme, .webinar-theme";
+  const themeSelectors = [
+    ":root",
+    "html",
+    "body",
+    ".puck-site-render",
+    ".public-page",
+    ".petcare-theme",
+    ".anabul-theme",
+    ".classic-theme",
+    ".klinik-gigi-theme",
+    ".vetcare-theme",
+    ".smilecare-theme",
+    ".lumiere-theme",
+    ".mode-theme",
+    ".fashion-theme",
+    ".readly-theme",
+    ".ebook-theme",
+    ".webitalk-theme",
+    ".webinar-theme",
+    ".puck-site-render.petcare-theme",
+    ".public-page.petcare-theme",
+    ".puck-site-render.anabul-theme",
+    ".public-page.anabul-theme",
+    ".puck-site-render.classic-theme",
+    ".public-page.classic-theme",
+    ".puck-site-render.klinik-gigi-theme",
+    ".public-page.klinik-gigi-theme",
+    ".puck-site-render.vetcare-theme",
+    ".public-page.vetcare-theme",
+    ".puck-site-render.smilecare-theme",
+    ".public-page.smilecare-theme",
+    ".puck-site-render.lumiere-theme",
+    ".public-page.lumiere-theme",
+    ".puck-site-render.mode-theme",
+    ".public-page.mode-theme",
+    ".puck-site-render.fashion-theme",
+    ".public-page.fashion-theme",
+    ".puck-site-render.readly-theme",
+    ".public-page.readly-theme",
+    ".puck-site-render.ebook-theme",
+    ".public-page.ebook-theme",
+    ".puck-site-render.webitalk-theme",
+    ".public-page.webitalk-theme",
+    ".puck-site-render.webinar-theme",
+    ".public-page.webinar-theme",
+  ].join(", ");
 
   let css = "";
 

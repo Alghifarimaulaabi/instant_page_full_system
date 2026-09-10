@@ -7,9 +7,7 @@
    -------------------------------------------------------------------------- */
 :root,
 .petcare-theme,
-.anabul-theme,
-.puck-site-render.petcare-theme,
-.public-page.petcare-theme {
+.anabul-theme {
     /* Color Palette */
     --color-bg: #FAF8F5;              /* Off-white background */
     --color-sage: #8BA88E;            /* Main Theme Green */
