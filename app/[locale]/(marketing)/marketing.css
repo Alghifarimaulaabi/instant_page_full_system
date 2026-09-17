@@ -691,6 +691,9 @@
   box-shadow: var(--shadow);
   transform: translateY(-12px);
 }
+.pricing-slider {
+  display: none;
+}
 .plan-label {
   color: #169c6a;
   font-size: 12px;
@@ -2044,6 +2047,29 @@ footer {
   }
   .pricing-card.featured {
     transform: none;
+  }
+  .pricing-grid {
+    display: none !important;
+  }
+  .pricing-slider {
+    display: flex !important;
+    gap: 18px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 12px;
+    margin-left: calc(-1 * (min(calc(100% - 32px), var(--container)) - 100%) / 2);
+    padding-left: calc(min(calc(100% - 32px), var(--container)) / 2);
+    padding-right: calc(min(calc(100% - 32px), var(--container)) / 2);
+    scrollbar-width: none;
+  }
+  .pricing-slider::-webkit-scrollbar {
+    display: none;
+  }
+  .pricing-slider .pricing-card {
+    flex: 0 0 calc(100% - 36px);
+    scroll-snap-align: center;
+    min-height: auto;
   }
   .cta-inner {
     align-items: flex-start;

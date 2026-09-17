@@ -5,6 +5,8 @@ import "./dashboard.css";
 import "./editor.css";
 import "./puck-editor.css";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = { title: "Instan[page]" };
 
 export default async function ShellLayout({ children }: { children: React.ReactNode }) {

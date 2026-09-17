@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = { title: "Editor — Instan[page]" };
 
 export default function PublicEditorLayout({ children }: { children: React.ReactNode }) {

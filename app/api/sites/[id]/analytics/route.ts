@@ -49,7 +49,7 @@ export async function GET(req: NextRequest, { params }: RouteParams) {
     }
 
     if (site.userId !== userId && userRole !== "superadmin") {
-      return errorResponse("FORBIDDEN", "Anda tidak memiliki akses ke data analytics situs ini", 403);
+      return errorResponse("NOT_FOUND", "Situs tidak ditemukan", 404);
     }
 
     // Check Plan Gating: Analytics only available on Growth & Pro

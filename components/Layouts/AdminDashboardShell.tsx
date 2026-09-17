@@ -39,7 +39,14 @@ export default function AdminDashboardShell({
 }: AdminDashboardShellProps) {
   const router = useRouter();
   const pathname = usePathname();
-  const { data: session } = useSession();
+  const { data: session, status } = useSession();
+
+  // Redirect ke login jika session habis / unauthenticated
+  useEffect(() => {
+    if (status === "unauthenticated") {
+      router.push("/login");
+    }
+  }, [status, router]);
 
   // Layout & Theme State
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -488,16 +495,17 @@ export default function AdminDashboardShell({
               >
                 {t("cancel")}
               </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setShowLogoutModal(false);
-                  signOut({ callbackUrl: "/login?loggedOut=1" });
-                }}
-                className="px-4 py-2 text-xs font-bold rounded-xl text-white bg-rose-600 hover:bg-rose-700 transition cursor-pointer"
-              >
-                {t("logout")}
-              </button>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    setShowLogoutModal(false);
+                    await signOut({ redirect: false });
+                    router.push(`/${locale}/login?loggedOut=1`);
+                  }}
+                  className="px-4 py-2 text-xs font-bold rounded-xl text-white bg-rose-600 hover:bg-rose-700 transition cursor-pointer"
+                >
+                  {t("logout")}
+                </button>
             </div>
           </div>
         </div>

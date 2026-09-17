@@ -130,7 +130,14 @@ export default function ClientDashboardShell({
 }: ClientDashboardShellProps) {
   const router = useRouter();
   const pathname = usePathname();
-  const { data: session } = useSession();
+  const { data: session, status } = useSession();
+
+  // Redirect ke login jika session habis / unauthenticated
+  useEffect(() => {
+    if (status === "unauthenticated") {
+      router.push("/login");
+    }
+  }, [status, router]);
 
   const tSidebar = useTranslations("Dashboard.sidebar");
   const tTopbar = useTranslations("Dashboard.topbar");
@@ -839,16 +846,17 @@ export default function ClientDashboardShell({
               >
                 {tLogout("cancel")}
               </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setShowLogoutModal(false);
-                  signOut({ callbackUrl: `/${locale}/login?loggedOut=1` });
-                }}
-                className="px-4 py-2 text-xs font-bold rounded-xl text-white bg-rose-600 hover:bg-rose-700 transition cursor-pointer"
-              >
-                {tLogout("confirm")}
-              </button>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    setShowLogoutModal(false);
+                    await signOut({ redirect: false });
+                    router.push(`/${locale}/login?loggedOut=1`);
+                  }}
+                  className="px-4 py-2 text-xs font-bold rounded-xl text-white bg-rose-600 hover:bg-rose-700 transition cursor-pointer"
+                >
+                  {tLogout("confirm")}
+                </button>
             </div>
           </div>
         </div>
