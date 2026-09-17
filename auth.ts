@@ -90,25 +90,35 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     async jwt({ token, user, account }) {
       if (user?.id) {
         token.id = user.id;
-      } else if (account && token.email && !token.id) {
-        const dbUser = await prisma.user.findUnique({
-          where: { email: String(token.email).toLowerCase() },
-          select: { id: true, role: true },
-        });
-        if (dbUser) {
-          token.id = dbUser.id;
-          token.role = dbUser.role;
+      } else if (account && !token.id) {
+        const email =
+          (token.email as string | undefined) ||
+          (account.email as string | undefined);
+
+        if (email) {
+          const dbUser = await prisma.user.findUnique({
+            where: { email: String(email).toLowerCase() },
+            select: { id: true, role: true },
+          });
+
+          if (dbUser) {
+            token.id = dbUser.id;
+            token.role = dbUser.role;
+          }
         }
       }
+
       if (token.id && !token.role) {
         const dbUser = await prisma.user.findUnique({
           where: { id: token.id as string },
           select: { role: true },
         });
+
         if (dbUser) {
           token.role = dbUser.role;
         }
       }
+
       return token;
     },
     async session({ session, token }) {
