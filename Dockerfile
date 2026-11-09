@@ -5,12 +5,14 @@ FROM base AS deps
 RUN apk add --no-cache libc6-compat openssl
 WORKDIR /app
 
-COPY package.json pnpm-lock.yaml* package-lock.json* ./
+ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+
+COPY package.json pnpm-lock.yaml* package-lock.json* pnpm-workspace.yaml* ./
 COPY prisma ./prisma/
 
 RUN \
   if [ -f pnpm-lock.yaml ]; then \
-    corepack enable pnpm && pnpm i --frozen-lockfile; \
+    corepack enable pnpm && pnpm i --frozen-lockfile --shamefully-hoist; \
   elif [ -f package-lock.json ]; then \
     npm ci; \
   else \
@@ -22,17 +24,29 @@ FROM base AS builder
 RUN apk add --no-cache openssl
 WORKDIR /app
 
+ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
 # Generate Prisma client
-RUN npx prisma generate
+RUN \
+  if [ -f pnpm-lock.yaml ]; then \
+    corepack enable pnpm && pnpm exec prisma generate; \
+  else \
+    npx prisma generate; \
+  fi
 
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV NODE_ENV=production
 
 # Build — akan menghasilkan .next/standalone karena output: "standalone" di next.config.ts
-RUN npm run build
+RUN \
+  if [ -f pnpm-lock.yaml ]; then \
+    pnpm run build; \
+  else \
+    npm run build; \
+  fi
 
 # ─── Step 3: Production Runner ────────────────────────────────────────────────
 FROM base AS runner
