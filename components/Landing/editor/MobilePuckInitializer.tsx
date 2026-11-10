@@ -1,14 +1,16 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { usePuck } from "@puckeditor/core";
+import { createUsePuck } from "@puckeditor/core";
+
+const usePuck = createUsePuck();
 
 /**
  * MobilePuckInitializer — Automatically closes sidebars on mobile initial load
  * so that the canvas takes 100% of available screen space.
  */
 export function MobilePuckInitializer() {
-  const { dispatch } = usePuck();
+  const dispatch = usePuck((s) => s.dispatch);
   const initializedRef = useRef(false);
 
   useEffect(() => {

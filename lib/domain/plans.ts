@@ -154,6 +154,17 @@ export function getPlanConfig(planId?: string | null): PlanConfig {
 }
 
 /**
+ * Menentukan apakah watermark / mark "Made with InstanPage" wajib ditampilkan.
+ * Mark wajib tampil untuk paket Free (noBranding: false) atau saat tidak ada
+ * langganan aktif berbayar, dan hanya dapat dihilangkan dengan paket berbayar.
+ */
+export function shouldShowBrandingMark(
+  plan?: Pick<PlanConfig, "noBranding"> | null
+): boolean {
+  return !plan?.noBranding;
+}
+
+/**
  * Hitung tanggal kedaluwarsa langganan berbayar.
  * - starter / growth: 3 bulan (+90 hari)
  * - pro: 1 tahun (+365 hari)

@@ -25,5 +25,6 @@ export interface PuckEditorClientProps {
   seoOgImage?: string | null;
   socialWhatsapp?: string | null;
   socialInstagram?: string | null;
+  showBrandingMark?: boolean;
   onSaveCompleted?: (updatedSite: any) => void;
 }

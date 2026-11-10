@@ -236,6 +236,7 @@ function DashboardPageInner() {
           fetchSites();
           showToast("Pengaturan SEO berhasil disimpan!");
         }}
+        showBrandingMark={!activePlan?.noBranding}
       />
     </DashboardShell>
   );

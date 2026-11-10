@@ -3,12 +3,14 @@
 import React from "react";
 import { useIframeInteractions } from "./hooks/useIframeInteractions";
 import { getThemeWrapperClasses } from "@/lib/puckeditor/theme-utils";
+import InstanPageMark from "@/components/public/InstanPageMark";
 
 interface PuckIframeWrapperProps {
   children: React.ReactNode;
   document?: Document;
   layoutId?: string;
   themeOverrides?: any;
+  showBrandingMark?: boolean;
 }
 
 /**
@@ -21,6 +23,7 @@ export function PuckIframeWrapper({
   document: iframeDoc,
   layoutId,
   themeOverrides,
+  showBrandingMark = true,
 }: PuckIframeWrapperProps) {
   useIframeInteractions({
     iframeDoc,
@@ -36,6 +39,7 @@ export function PuckIframeWrapper({
       style={{ minHeight: "100vh", overflow: "visible" }}
     >
       {children}
+      {showBrandingMark && <InstanPageMark isEditor variant="floating" />}
     </div>
   );
 }

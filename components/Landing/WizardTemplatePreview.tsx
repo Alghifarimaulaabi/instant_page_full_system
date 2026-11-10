@@ -9,6 +9,7 @@ import {
   Phone,
   Video,
 } from "lucide-react";
+import InstanPageMark from "@/components/public/InstanPageMark";
 
 interface WizardTemplatePreviewProps {
   businessType: string;
@@ -18,6 +19,7 @@ interface WizardTemplatePreviewProps {
   primaryColor: string;
   secondaryColor: string;
   backgroundColor: string;
+  showBrandingMark?: boolean;
 }
 
 function isDarkColor(hex?: string): boolean {
@@ -40,6 +42,7 @@ export default function WizardTemplatePreview({
   primaryColor,
   secondaryColor,
   backgroundColor,
+  showBrandingMark = true,
 }: WizardTemplatePreviewProps) {
   // Determine template variation:
   // - "v1" & "klinik-hewan" -> Petcare Modern
@@ -94,12 +97,13 @@ export default function WizardTemplatePreview({
 
   return (
     <div
-      className="w-full rounded-2xl border border-black/15 shadow-md overflow-hidden transition-all duration-300 select-none"
+      className="relative w-full rounded-2xl border border-black/15 shadow-md overflow-hidden transition-all duration-300 select-none"
       style={{
         backgroundColor: effectiveBg,
         color: isKulinerLumiere ? kulinerText : "#111827",
       }}
     >
+      {showBrandingMark && <InstanPageMark isEditor variant="contained" />}
       {/* ───────────────────────────────────────────────────────────── */}
       {/* 1. TOP BANNER (Anabul Emergency / Ebook Promo)                  */}
       {/* ───────────────────────────────────────────────────────────── */}

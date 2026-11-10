@@ -1,8 +1,10 @@
 "use client";
 
 import React, { useRef, useState, useCallback } from "react";
-import { usePuck } from "@puckeditor/core";
+import { createUsePuck } from "@puckeditor/core";
 import { useEditorContext } from "./EditorContext";
+
+const usePuck = createUsePuck();
 
 interface InlineImageProps {
   /** Component id (from Puck context) */
@@ -127,14 +129,23 @@ export function InlineImage({
   arrayPropName,
 }: InlineImageProps) {
   // Try to consume Puck context; if not in editor just render static img
-  let puck: any = null;
+  let dispatch: ((action: any) => void) | null = null;
+  let selectedTargetId: string | undefined;
   try {
-    puck = usePuck();
+    dispatch = usePuck((s) => s.dispatch);
+    selectedTargetId = usePuck((s) =>
+      id
+        ? undefined
+        : s.selectedItem?.props?.id ||
+          s.selectedItem?.id ||
+          s.appState?.ui?.itemSelector?.id
+    );
   } catch {
-    puck = null;
+    dispatch = null;
+    selectedTargetId = undefined;
   }
 
-  const isEditing = Boolean(puck?.appState);
+  const isEditing = Boolean(dispatch);
   const { siteId: ctxSiteId } = useEditorContext();
 
   // Robust siteId resolution from context or URL path (/editor/[id])
@@ -151,12 +162,7 @@ export function InlineImage({
   const [uploading, setUploading] = useState(false);
   const [dragging, setDragging] = useState(false);
 
-  const targetId =
-    id ||
-    puck?.id ||
-    puck?.selectedItem?.props?.id ||
-    puck?.selectedItem?.id ||
-    puck?.appState?.ui?.itemSelector?.id;
+  const targetId = id || selectedTargetId;
 
   const doUpload = useCallback(
     async (file: File) => {
@@ -181,8 +187,8 @@ export function InlineImage({
 
         const newUrl: string = json.data.url;
 
-        if (targetId && puck?.dispatch) {
-          puck.dispatch({
+        if (targetId && dispatch) {
+          dispatch({
             type: "setData",
             data: (prevData: any) => {
               if (!prevData) return prevData;
@@ -217,15 +223,15 @@ export function InlineImage({
         setUploading(false);
       }
     },
-    [targetId, propName, arrayPropName, arrayIndex, puck, uploading, ctxSiteId]
+    [targetId, propName, arrayPropName, arrayIndex, dispatch, uploading, ctxSiteId]
   );
 
   const handleClick = useCallback(
     (e: React.MouseEvent) => {
       if (!isEditing) return;
       e.stopPropagation();
-      if (targetId && puck?.dispatch) {
-        puck.dispatch({
+      if (targetId && dispatch) {
+        dispatch({
           type: "setUi",
           ui: {
             itemSelector: { id: targetId },
@@ -234,7 +240,7 @@ export function InlineImage({
       }
       fileInputRef.current?.click();
     },
-    [isEditing, targetId, puck]
+    [isEditing, targetId, dispatch]
   );
 
   const handleFileChange = useCallback(

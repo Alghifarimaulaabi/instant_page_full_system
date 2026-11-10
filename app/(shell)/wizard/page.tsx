@@ -63,6 +63,26 @@ function WizardContent() {
   // Submission states
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [noBranding, setNoBranding] = useState(false);
+
+  useEffect(() => {
+    if (authStatus !== "authenticated") {
+      setNoBranding(false);
+      return;
+    }
+    let cancelled = false;
+    fetch("/api/billing/subscription")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json) => {
+        if (!cancelled && json?.success) {
+          setNoBranding(Boolean(json?.data?.plan?.noBranding));
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [authStatus]);
 
   // Sync with searchParams on mount if provided
   useEffect(() => {
@@ -679,6 +699,7 @@ function WizardContent() {
                 primaryColor={effectivePrimary}
                 secondaryColor={effectiveSecondary}
                 backgroundColor={effectiveBg}
+                showBrandingMark={!noBranding}
               />
             </div>
 
@@ -871,6 +892,7 @@ function WizardContent() {
                 primaryColor={effectivePrimary}
                 secondaryColor={effectiveSecondary}
                 backgroundColor={effectiveBg}
+                showBrandingMark={!noBranding}
               />
             </div>
 

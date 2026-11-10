@@ -135,6 +135,7 @@ export async function GET(req: NextRequest) {
         customDomainAllowed: plan ? plan.customDomainAllowed : false,
         leadExportAllowed: plan ? plan.leadExportAllowed : true,
         analyticsAllowed: plan ? plan.analyticsAllowed : false,
+        noBranding: plan ? plan.noBranding : false,
         isTrial: activeDetail?.isTrial ?? false,
         status: activeDetail?.status ?? "none",
         trialEndsAt: activeDetail?.trialEndsAt ?? null,

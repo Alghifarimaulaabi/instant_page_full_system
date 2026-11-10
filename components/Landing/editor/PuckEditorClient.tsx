@@ -40,6 +40,7 @@ export default function PuckEditorClient({
   seoOgImage: initialSeoOgImage,
   socialWhatsapp: initialSocialWhatsapp,
   socialInstagram: initialSocialInstagram,
+  showBrandingMark = true,
   onSaveCompleted,
 }: PuckEditorClientProps) {
   const puckConfig = useMemo(() => getConfig(layoutId), [layoutId]);
@@ -223,6 +224,7 @@ export default function PuckEditorClient({
                   document={document}
                   layoutId={layoutId || undefined}
                   themeOverrides={currentThemeOverrides}
+                  showBrandingMark={showBrandingMark}
                 >
                   {children}
                 </PuckIframeWrapper>
@@ -281,6 +283,7 @@ export default function PuckEditorClient({
             siteTitle={title}
             currentSlug={currentSlug}
             open={showPublishModal}
+            showBrandingMark={showBrandingMark}
             onClose={() => setShowPublishModal(false)}
             onPublished={(updated: { slug: string; status: string; publishedAt?: string }) => {
               setStatus(updated.status);

@@ -6,13 +6,21 @@ import { Render } from "@puckeditor/core";
 import type { Data } from "@puckeditor/core";
 import { getConfig } from "@/lib/puckeditor/config";
 import { getThemeHref, getThemeWrapperClasses, THEME_GOOGLE_FONTS_URL, FONT_AWESOME_CSS_URL, generateCustomThemeCss } from "@/lib/puckeditor/theme-utils";
+import InstanPageMark from "@/components/public/InstanPageMark";
+
 interface PuckRenderClientProps {
   data: Data;
   layoutId?: string;
   themeOverrides?: any;
+  showBrandingMark?: boolean;
 }
 
-export default function PuckRenderClient({ data, layoutId, themeOverrides }: PuckRenderClientProps) {
+export default function PuckRenderClient({
+  data,
+  layoutId,
+  themeOverrides,
+  showBrandingMark = true,
+}: PuckRenderClientProps) {
   const config = useMemo(() => getConfig(layoutId), [layoutId]);
 
   const rootProps = data?.root?.props as any;
@@ -146,6 +154,7 @@ export default function PuckRenderClient({ data, layoutId, themeOverrides }: Puc
       `}</style>
       <div className={`puck-site-render public-page min-h-screen bg-white ${getThemeWrapperClasses(layoutId)}`}>
         <Render config={config} data={hydratedData} />
+        {showBrandingMark && <InstanPageMark />}
       </div>
     </>
   );

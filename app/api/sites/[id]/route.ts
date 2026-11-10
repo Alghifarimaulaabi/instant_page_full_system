@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { requireSiteOwner } from "@/lib/auth/require-site-owner";
 import { successResponse, errorResponse } from "@/lib/api-response";
 import { logActivity } from "@/lib/activity-logger";
+import { getUserActivePlan, shouldShowBrandingMark } from "@/lib/domain/plans";
 
 const updateSiteSchema = z.object({
   title: z.string().optional(),
@@ -33,7 +34,14 @@ export async function GET(
       return authCheck.response;
     }
 
-    return successResponse(authCheck.site);
+    const activePlan = await getUserActivePlan(authCheck.user!.id).catch(() => null);
+    const showBrandingMark = shouldShowBrandingMark(activePlan);
+
+    return successResponse({
+      ...authCheck.site,
+      noBranding: !showBrandingMark,
+      showBrandingMark,
+    });
   } catch (error) {
     console.error("GET /api/sites/:id error:", error);
     return errorResponse("SERVER_ERROR", "Gagal mengambil detail situs", 500);

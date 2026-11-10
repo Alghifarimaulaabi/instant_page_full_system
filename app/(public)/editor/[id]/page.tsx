@@ -23,6 +23,8 @@ interface Site {
   seoOgImage?: string | null;
   socialWhatsapp?: string | null;
   socialInstagram?: string | null;
+  noBranding?: boolean;
+  showBrandingMark?: boolean;
 }
 
 export default function EditorPage({
@@ -113,6 +115,8 @@ export default function EditorPage({
     );
   }
 
+  const showBrandingMark = site.showBrandingMark ?? !site.noBranding;
+
   return (
     <PuckEditorClient
       siteId={site.id}
@@ -128,6 +132,7 @@ export default function EditorPage({
       seoOgImage={site.seoOgImage}
       socialWhatsapp={site.socialWhatsapp}
       socialInstagram={site.socialInstagram}
+      showBrandingMark={showBrandingMark}
       onSaveCompleted={(updatedSite) => {
         setSite((prev) => (prev ? { ...prev, ...updatedSite } : prev));
       }}

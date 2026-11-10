@@ -56,6 +56,7 @@ export interface ActivePlan {
   customDomainAllowed?: boolean;
   leadExportAllowed?: boolean;
   analyticsAllowed?: boolean;
+  noBranding?: boolean;
   isTrial?: boolean;
   status?: string;
   trialEndsAt?: string | null;

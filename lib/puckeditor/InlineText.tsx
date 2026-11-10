@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useRef, useEffect } from "react";
-import { usePuck } from "@puckeditor/core";
+import { createUsePuck } from "@puckeditor/core";
+
+const usePuck = createUsePuck();
 
 interface InlineTextProps {
   id?: string;
@@ -76,23 +78,27 @@ export function InlineText({
   placeholder = "Ketik teks...",
   multiline = false,
 }: InlineTextProps) {
-  let puck: any = null;
+  let dispatch: ((action: any) => void) | null = null;
+  let selectedTargetId: string | undefined;
   try {
-    puck = usePuck();
-  } catch (err) {
-    puck = null;
+    dispatch = usePuck((s) => s.dispatch);
+    selectedTargetId = usePuck((s) =>
+      id
+        ? undefined
+        : s.selectedItem?.props?.id ||
+          s.selectedItem?.id ||
+          s.appState?.ui?.itemSelector?.id
+    );
+  } catch {
+    dispatch = null;
+    selectedTargetId = undefined;
   }
 
-  const isEditing = Boolean(puck?.appState);
+  const isEditing = Boolean(dispatch);
   const elementRef = useRef<HTMLElement | null>(null);
 
   // Resolve target ID from explicit prop, selected item, or itemSelector
-  const targetId =
-    id ||
-    puck?.id ||
-    puck?.selectedItem?.props?.id ||
-    puck?.selectedItem?.id ||
-    puck?.appState?.ui?.itemSelector?.id;
+  const targetId = id || selectedTargetId;
 
   // Sync element content when value changes from outside (e.g. sidebar prop change)
   useEffect(() => {
@@ -118,8 +124,8 @@ export function InlineText({
       onChange(newText);
     }
 
-    if (targetId && propName && puck?.dispatch) {
-      puck.dispatch({
+    if (targetId && propName && dispatch) {
+      dispatch({
         type: "setData",
         data: (prevData: any) => {
           if (!prevData) return prevData;

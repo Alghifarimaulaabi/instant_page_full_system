@@ -20,6 +20,7 @@ interface PublishModalProps {
   siteTitle: string;
   currentSlug: string;
   open: boolean;
+  showBrandingMark?: boolean;
   onClose: () => void;
   onPublished: (updatedSite: { slug: string; status: string; publishedAt?: string }) => void;
 }
@@ -33,6 +34,7 @@ export default function PublishModal({
   siteTitle,
   currentSlug,
   open,
+  showBrandingMark = false,
   onClose,
   onPublished,
 }: PublishModalProps) {
@@ -339,6 +341,26 @@ export default function PublishModal({
           <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-soft)] p-3.5 text-sm leading-6 text-[var(--muted)]">
             Setelah dipublikasikan, pengunjung internet dapat melihat konten terbaru dari draft situs Anda. Anda dapat melakukan pembaruan konten kapan saja di editor.
           </div>
+
+          {showBrandingMark && (
+            <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/10 p-3.5 text-xs leading-5 text-emerald-900 dark:text-emerald-200 flex flex-col gap-1.5">
+              <p className="font-semibold">
+                Mark &ldquo;Made with InstanPage&rdquo; akan tampil di pojok kanan atas untuk Paket Free.
+              </p>
+              <p className="text-[11px] opacity-90">
+                Mark ini tidak dapat dihapus pada paket Free.{" "}
+                <a
+                  href="/dashboard/billing"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-bold underline hover:text-emerald-700"
+                >
+                  Upgrade ke paket berbayar
+                </a>{" "}
+                untuk menghapus mark branding secara otomatis.
+              </p>
+            </div>
+          )}
 
           {isPublishing && (
             <div className="flex items-center gap-2 rounded-xl border border-emerald-500/20 bg-emerald-500/10 px-3.5 py-2.5 text-sm font-medium text-emerald-700" role="status" aria-live="polite">

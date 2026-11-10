@@ -391,6 +391,7 @@ interface CreateSiteWizardModalProps {
   onSuccess?: () => void;
   initialBusinessType?: string;
   initialLayoutId?: string;
+  showBrandingMark?: boolean;
 }
 
 export default function CreateSiteWizardModal({
@@ -399,6 +400,7 @@ export default function CreateSiteWizardModal({
   onSuccess,
   initialBusinessType = "klinik-hewan",
   initialLayoutId = "petcare",
+  showBrandingMark = true,
 }: CreateSiteWizardModalProps) {
   const router = useRouter();
 
@@ -1029,6 +1031,7 @@ export default function CreateSiteWizardModal({
                     primaryColor={effectivePrimary}
                     secondaryColor={effectiveSecondary}
                     backgroundColor={effectiveBg}
+                    showBrandingMark={showBrandingMark}
                   />
                 </div>
               </div>
@@ -1213,6 +1216,7 @@ export default function CreateSiteWizardModal({
                     primaryColor={effectivePrimary}
                     secondaryColor={effectiveSecondary}
                     backgroundColor={effectiveBg}
+                    showBrandingMark={showBrandingMark}
                   />
                 </div>
               </div>

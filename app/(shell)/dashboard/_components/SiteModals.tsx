@@ -54,6 +54,9 @@ interface SiteModalsProps {
   siteToSettings: Site | null;
   onCloseSettings: () => void;
   onSettingsSaved: () => void;
+
+  // Plan branding flag
+  showBrandingMark?: boolean;
 }
 
 export default function SiteModals({
@@ -65,6 +68,7 @@ export default function SiteModals({
   siteToPublish, onClosePublish, onPublished,
   siteToUnpublish, onCloseUnpublish, onUnpublished,
   siteToSettings, onCloseSettings, onSettingsSaved,
+  showBrandingMark = true,
 }: SiteModalsProps) {
   const t = useTranslations("Dashboard.modals");
 
@@ -76,6 +80,7 @@ export default function SiteModals({
         onClose={onCloseCreate}
         initialBusinessType={newBusinessType || "klinik-hewan"}
         initialLayoutId={newLayout || "petcare"}
+        showBrandingMark={showBrandingMark}
         onSuccess={onSettingsSaved}
       />
 
@@ -185,6 +190,7 @@ export default function SiteModals({
           siteTitle={siteToPublish.title}
           currentSlug={siteToPublish.slug}
           open={!!siteToPublish}
+          showBrandingMark={showBrandingMark}
           onClose={onClosePublish}
           onPublished={onPublished}
         />
