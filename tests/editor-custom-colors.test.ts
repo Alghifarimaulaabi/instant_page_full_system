@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { getConfig, getRootConfig, getDefaultColors } from "@/lib/puckeditor/config";
 import { colorField } from "@/lib/puckeditor/fields";
+import { parseFullHexColor, normalizeHex } from "@/components/Landing/editor/ColorPickerField";
 
 describe("Editor Custom Color Palette & Font Controls", () => {
   it("getDefaultColors returns valid hex colors for each template layout", () => {
@@ -131,5 +132,28 @@ describe("Editor Custom Color Palette & Font Controls", () => {
     expect(field.description).toBe("Test description");
     expect(field.defaultValue).toBe("#10B981");
     expect(field.category).toBe("primary");
+  });
+
+  describe("Custom hex typing & backspacing past 3 digits", () => {
+    it("parseFullHexColor never auto-expands 3-digit intermediate input so users can delete all digits", () => {
+      const sequenceAfterBackspace = ["#8BA88", "#8BA8", "#8BA", "#8B", "#8", "#", ""];
+      for (const partial of sequenceAfterBackspace) {
+        expect(parseFullHexColor(partial)).toBeNull();
+      }
+      expect(parseFullHexColor("8ba")).toBeNull();
+    });
+
+    it("parseFullHexColor commits complete 6-digit custom hex codes cleanly", () => {
+      expect(parseFullHexColor("#1a2b3c")).toBe("#1A2B3C");
+      expect(parseFullHexColor("ff5500")).toBe("#FF5500");
+      expect(parseFullHexColor("#1234567")).toBeNull();
+    });
+
+    it("normalizeHex expands 3-digit shorthand only on blur/Enter commit", () => {
+      expect(normalizeHex("#8ba")).toBe("#88BBAA");
+      expect(normalizeHex("f0a")).toBe("#FF00AA");
+      expect(normalizeHex("#1a2b3c")).toBe("#1A2B3C");
+      expect(normalizeHex("#12")).toBeNull();
+    });
   });
 });

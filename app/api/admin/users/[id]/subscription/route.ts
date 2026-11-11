@@ -5,6 +5,7 @@ import { requireAdmin } from "@/lib/auth/require-admin";
 import { successResponse, errorResponse } from "@/lib/api-response";
 import { logActivity } from "@/lib/activity-logger";
 import { normalizePlanId, calculateSubscriptionPeriodEnd } from "@/lib/domain/plans";
+import { revalidateUserSitesCache } from "@/lib/cache-revalidation";
 
 const validPlans = ["starter", "growth", "pro", "business", "enterprise", "Starter", "Growth", "Pro", "Business", "Enterprise"];
 
@@ -113,6 +114,8 @@ export async function PATCH(
       updatedBy: adminCheck.user.email,
       subscriptionId: updatedSub.id,
     });
+
+    await revalidateUserSitesCache(userId);
 
     return successResponse({
       message: "Status langganan pengguna berhasil diperbarui",

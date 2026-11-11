@@ -56,7 +56,9 @@ export default function EditorPage({
       setLoading(true);
       setError(null);
       try {
-        const res = await fetch(`/api/sites/${id}`);
+        const res = await fetch(`/api/sites/${id}`, {
+          cache: "no-store",
+        });
         const data = await res.json();
         if (res.ok && data.success) {
           setSite(data.data);
@@ -115,7 +117,12 @@ export default function EditorPage({
     );
   }
 
-  const showBrandingMark = site.showBrandingMark ?? !site.noBranding;
+  const showBrandingMark =
+    typeof site.showBrandingMark === "boolean"
+      ? site.showBrandingMark
+      : site.noBranding === true
+      ? false
+      : true;
 
   return (
     <PuckEditorClient

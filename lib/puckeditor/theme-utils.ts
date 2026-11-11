@@ -267,15 +267,35 @@ export function generateCustomThemeCss(
       .sc-badge {
         background-color: color-mix(in srgb, ${primary} 12%, transparent);
       }
+      .puck-site-render .sc-cta-box,
+      .public-page .sc-cta-box,
       .sc-cta-box {
         background-color: ${primary};
       }
       .sc-cta-box h2, .sc-cta-box p, .sc-cta-box span:not(.sc-cta-btn-white *) {
         color: #ffffff;
       }
+      .puck-site-render .sc-cta-box a.sc-cta-btn-white,
+      .public-page .sc-cta-box a.sc-cta-btn-white,
+      .puck-site-render .sc-cta-box a.sc-cta-btn-white *,
+      .public-page .sc-cta-box a.sc-cta-btn-white *,
       .sc-cta-btn-white, .sc-cta-btn-white *, .sc-cta-btn-white span {
-        background-color: #ffffff;
-        color: ${primary};
+        background-color: #ffffff !important;
+        color: ${primary} !important;
+      }
+      .puck-site-render a.wb-btn-primary,
+      .public-page a.wb-btn-primary,
+      .puck-site-render a.wb-btn-primary *,
+      .public-page a.wb-btn-primary *,
+      .wb-btn-primary,
+      .wb-btn-primary * {
+        background-color: #ffffff !important;
+        color: ${primary} !important;
+      }
+      .puck-site-render a.rd-btn-white svg,
+      .public-page a.rd-btn-white svg,
+      .rd-btn-white svg {
+        color: ${primary} !important;
       }
 
       .webitalk-theme .text-blue-600, .webinar-theme .text-blue-600,

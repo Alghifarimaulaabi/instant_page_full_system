@@ -7,10 +7,16 @@ export interface ApiResponseMeta {
   [key: string]: unknown;
 }
 
+export const NO_STORE_HEADERS: Record<string, string> = {
+  "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate",
+  Pragma: "no-cache",
+};
+
 export function successResponse<T>(
   data: T,
   status: number = 200,
-  meta: ApiResponseMeta = {}
+  meta: ApiResponseMeta = {},
+  headers?: HeadersInit
 ) {
   return NextResponse.json(
     {
@@ -19,7 +25,7 @@ export function successResponse<T>(
       error: null,
       meta,
     },
-    { status }
+    headers ? { status, headers } : { status }
   );
 }
 

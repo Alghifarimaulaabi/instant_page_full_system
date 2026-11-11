@@ -34,7 +34,7 @@ export default function PublishModal({
   siteTitle,
   currentSlug,
   open,
-  showBrandingMark = false,
+  showBrandingMark = true,
   onClose,
   onPublished,
 }: PublishModalProps) {

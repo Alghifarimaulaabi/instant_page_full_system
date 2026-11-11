@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { verifyMidtransSignature, parseMidtransDate } from "@/lib/midtrans";
 import { logActivity } from "@/lib/activity-logger";
 import { calculateSubscriptionPeriodEnd } from "@/lib/domain/plans";
+import { revalidateUserSitesCache } from "@/lib/cache-revalidation";
 
 export async function GET() {
   return NextResponse.json({
@@ -118,6 +119,8 @@ export async function POST(req: NextRequest) {
         plan: invoice.subscription.plan,
         amount: invoice.amount,
       });
+
+      await revalidateUserSitesCache(invoice.subscription.userId);
 
       return NextResponse.json({
         success: true,

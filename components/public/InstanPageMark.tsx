@@ -64,7 +64,7 @@ const MARK_PROTECTED_CSS = `
     right: 12px !important;
     bottom: auto !important;
     left: auto !important;
-    z-index: 1500 !important;
+    z-index: 2147483000 !important;
   }
 
   [data-instanpage-mark="true"][data-variant="contained"] {
@@ -147,7 +147,7 @@ export function InstanPageMark({
     position: variant === "contained" ? "absolute" : "fixed",
     top: variant === "contained" ? 8 : 12,
     right: variant === "contained" ? 8 : 12,
-    zIndex: variant === "contained" ? 40 : 1500,
+    zIndex: variant === "contained" ? 40 : 2147483000,
     display: "inline-flex",
     alignItems: "center",
     gap: 6,

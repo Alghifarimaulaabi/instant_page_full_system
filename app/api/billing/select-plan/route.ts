@@ -10,6 +10,7 @@ import {
 } from "@/lib/domain/plans";
 import { createSnapTransaction } from "@/lib/midtrans";
 import { logActivity } from "@/lib/activity-logger";
+import { revalidateUserSitesCache } from "@/lib/cache-revalidation";
 import { z } from "zod";
 
 const selectPlanSchema = z.object({
@@ -79,6 +80,8 @@ export async function POST(req: NextRequest) {
         subscriptionId: subscription.id,
       });
 
+      await revalidateUserSitesCache(userId);
+
       return successResponse({
         plan: planConfig,
         status: "active",
@@ -138,6 +141,8 @@ export async function POST(req: NextRequest) {
         trialStartedAt: now,
         trialEndsAt,
       });
+
+      await revalidateUserSitesCache(userId);
 
       return successResponse({
         plan: planConfig,

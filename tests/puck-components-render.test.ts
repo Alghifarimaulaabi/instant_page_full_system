@@ -1,9 +1,12 @@
+import fs from "fs";
+import path from "path";
 import { describe, it, expect } from "vitest";
 import React from "react";
 import { renderToString } from "react-dom/server";
 import { config, getConfig } from "@/lib/puckeditor/config";
 import { TEMPLATES } from "@/lib/domain/templates";
 import { buildInitialPuckData } from "@/lib/domain/content-packs";
+import { generateCustomThemeCss } from "@/lib/puckeditor/theme-utils";
 
 describe("Puck Editor & Components Comprehensive Audit", () => {
   it("only exposes components belonging to the selected template", () => {
@@ -80,5 +83,46 @@ describe("Puck Editor & Components Comprehensive Audit", () => {
         throw new Error(`Component "${name}" failed to render with empty props: ${err.message}\n${err.stack}`);
       }
     }
+  });
+
+  it("CTA banner buttons before footer preserve visible contrast against globals .text-white overrides", () => {
+    const smilecareCta = getConfig("smilecare").components.Smilecare_CtaBanner;
+    const readlyCta = getConfig("readly").components.Readly_FinalCta;
+    const webitalkCta = getConfig("webitalk").components.Webitalk_FinalCta;
+
+    const smilecareHtml = renderToString(
+      React.createElement(smilecareCta.render as any, {
+        ...(smilecareCta.defaultProps || {}),
+        id: "cta-smilecare",
+      })
+    );
+    expect(smilecareHtml).toContain("sc-cta-btn-white");
+    expect(smilecareHtml).toContain("color:var(--sc-primary, #00685f)");
+    expect(smilecareHtml).not.toContain('class="sc-cta-box rounded-2xl p-8 sm:p-12 text-center text-white');
+
+    const readlyHtml = renderToString(
+      React.createElement(readlyCta.render as any, {
+        ...(readlyCta.defaultProps || {}),
+        id: "cta-readly",
+      })
+    );
+    expect(readlyHtml).toContain("rd-btn-white");
+    expect(readlyHtml).toContain("color:#1E1B4B");
+
+    const webitalkHtml = renderToString(
+      React.createElement(webitalkCta.render as any, {
+        ...(webitalkCta.defaultProps || {}),
+        id: "cta-webitalk",
+      })
+    );
+    expect(webitalkHtml).toContain("wb-btn-primary");
+    expect(webitalkHtml).toContain("color:var(--wb-primary, #0B4FD8)");
+
+    const globalsCss = fs.readFileSync(path.join(process.cwd(), "app/globals.css"), "utf8");
+    expect(globalsCss).toContain(".text-white *:not(.puck-site-render a):not(.puck-site-render a *)");
+
+    const customCss = generateCustomThemeCss({ primary: "#E11D48" }, "smilecare");
+    expect(customCss).toContain(".puck-site-render .sc-cta-box a.sc-cta-btn-white");
+    expect(customCss).toContain("color: #E11D48 !important;");
   });
 });

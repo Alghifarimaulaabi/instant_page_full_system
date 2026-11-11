@@ -148,7 +148,7 @@ export const promoBannerComponents: Config["components"] = {
                   href={waLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto px-9 py-4 font-bold text-xs tracking-[0.18em] uppercase flex items-center justify-center gap-2 shadow-2xl transition-all rounded-none hover:bg-white hover:text-black"
+                  className="w-full sm:w-auto px-9 py-4 font-bold text-xs tracking-[0.18em] uppercase flex items-center justify-center gap-2 shadow-2xl transition-all rounded-none hover:brightness-110"
                   style={{
                     backgroundColor: "var(--mode-primary, #B38B6D)",
                     color: "#FFFFFF",

@@ -229,13 +229,17 @@
 }
 
 /* Buttons */
+.puck-site-render a.wb-btn-primary,
+.public-page a.wb-btn-primary,
+.webitalk-theme a.wb-btn-primary,
+.webinar-theme a.wb-btn-primary,
 .wb-btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
   background-color: #FFFFFF;
-  color: var(--wb-primary) !important;
+  color: var(--wb-primary, #0B4FD8) !important;
   font-weight: 800;
   font-size: 0.9375rem;
   padding: 0.85rem 1.75rem;
@@ -247,13 +251,37 @@
   text-decoration: none;
 }
 
+.puck-site-render a.wb-btn-primary *,
+.public-page a.wb-btn-primary *,
+.webitalk-theme a.wb-btn-primary *,
+.webinar-theme a.wb-btn-primary *,
+.wb-btn-primary * {
+  color: var(--wb-primary, #0B4FD8) !important;
+}
+
+.puck-site-render a.wb-btn-primary:hover,
+.public-page a.wb-btn-primary:hover,
+.webitalk-theme a.wb-btn-primary:hover,
+.webinar-theme a.wb-btn-primary:hover,
 .wb-btn-primary:hover {
   background-color: #F8FAFC;
   transform: translateY(-2px) scale(1.02);
   box-shadow: 0 12px 30px 0 rgba(0, 0, 0, 0.25);
-  color: var(--wb-primary-hover) !important;
+  color: var(--wb-primary-hover, #083DB0) !important;
 }
 
+.puck-site-render a.wb-btn-primary:hover *,
+.public-page a.wb-btn-primary:hover *,
+.webitalk-theme a.wb-btn-primary:hover *,
+.webinar-theme a.wb-btn-primary:hover *,
+.wb-btn-primary:hover * {
+  color: var(--wb-primary-hover, #083DB0) !important;
+}
+
+.puck-site-render a.wb-btn-secondary,
+.public-page a.wb-btn-secondary,
+.webitalk-theme a.wb-btn-secondary,
+.webinar-theme a.wb-btn-secondary,
 .wb-btn-secondary {
   display: inline-flex;
   align-items: center;
@@ -270,6 +298,14 @@
   transition: var(--wb-transition);
   cursor: pointer;
   text-decoration: none;
+}
+
+.puck-site-render a.wb-btn-secondary *,
+.public-page a.wb-btn-secondary *,
+.webitalk-theme a.wb-btn-secondary *,
+.webinar-theme a.wb-btn-secondary *,
+.wb-btn-secondary * {
+  color: #FFFFFF !important;
 }
 
 .wb-btn-secondary:hover {

@@ -81,11 +81,24 @@ export const finalCtaComponents: Config["components"] = {
                 <div className="pt-4 flex flex-col items-center">
                   <a
                     href={ctaHref}
-                    className="inline-flex items-center gap-3 bg-white text-indigo-950 hover:bg-indigo-50 font-extrabold text-base sm:text-lg px-8 py-4 rounded-xl shadow-xl transition-all hover:scale-[1.02] cursor-pointer"
+                    className="rd-btn-white inline-flex items-center gap-3 bg-white text-indigo-950 hover:bg-indigo-50 font-extrabold text-base sm:text-lg px-8 py-4 rounded-xl shadow-xl transition-all hover:scale-[1.02] cursor-pointer"
+                    style={{
+                      backgroundColor: "#FFFFFF",
+                      color: "#1E1B4B",
+                    }}
                   >
-                    <ShoppingBag className="w-5 h-5 text-indigo-600 stroke-[2.2]" />
-                    <span>
-                      <InlineText id={componentId} propName="ctaLabel" value={ctaLabel} tag="span" />
+                    <ShoppingBag
+                      className="w-5 h-5 text-indigo-600 stroke-[2.2]"
+                      style={{ color: "var(--rd-primary, #4F46E5)" }}
+                    />
+                    <span style={{ color: "#1E1B4B" }}>
+                      <InlineText
+                        id={componentId}
+                        propName="ctaLabel"
+                        value={ctaLabel}
+                        tag="span"
+                        style={{ color: "#1E1B4B" }}
+                      />
                     </span>
                   </a>
                 </div>

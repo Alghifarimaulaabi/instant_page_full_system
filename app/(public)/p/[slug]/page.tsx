@@ -187,7 +187,9 @@ export default async function PublicSlugPage({ params }: PublicPageProps) {
 
   const publishedData = site.publishedData as unknown as Data;
 
-  const ownerPlan = site.userId ? await getUserActivePlan(site.userId) : null;
+  const ownerPlan = site.userId
+    ? await getUserActivePlan(site.userId).catch(() => null)
+    : null;
   const showBrandingMark = shouldShowBrandingMark(ownerPlan);
 
   const layoutId = site.layoutId || "petcare";

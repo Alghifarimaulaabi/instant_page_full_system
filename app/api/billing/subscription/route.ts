@@ -1,13 +1,15 @@
 import { NextRequest } from "next/server";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
-import { successResponse, errorResponse } from "@/lib/api-response";
+import { successResponse, errorResponse, NO_STORE_HEADERS } from "@/lib/api-response";
 import {
   getUserActiveSubscriptionDetail,
   checkSiteQuota,
   checkPublishQuota,
   canUserUseTrial,
 } from "@/lib/domain/plans";
+
+export const dynamic = "force-dynamic";
 
 export async function GET(_req?: NextRequest) {
   try {
@@ -36,33 +38,38 @@ export async function GET(_req?: NextRequest) {
       checkPublishQuota(userId, undefined, plan),
     ]);
 
-    return successResponse({
-      plan,
-      isTrial: activeDetail?.isTrial ?? false,
-      canUseTrial: isEligibleForTrial,
-      subscription: latestSub
-        ? {
-            id: latestSub.id,
-            plan: latestSub.plan,
-            status: latestSub.status,
-            currentPeriodEnd: latestSub.currentPeriodEnd,
-            trialStartedAt: latestSub.trialStartedAt,
-            trialEndsAt: latestSub.trialEndsAt,
-            createdAt: latestSub.createdAt,
-            updatedAt: latestSub.updatedAt,
-          }
-        : null,
-      siteQuota: {
-        currentCount: siteQuota.currentCount,
-        limit: siteQuota.limit,
-        allowed: siteQuota.allowed,
+    return successResponse(
+      {
+        plan,
+        isTrial: activeDetail?.isTrial ?? false,
+        canUseTrial: isEligibleForTrial,
+        subscription: latestSub
+          ? {
+              id: latestSub.id,
+              plan: latestSub.plan,
+              status: latestSub.status,
+              currentPeriodEnd: latestSub.currentPeriodEnd,
+              trialStartedAt: latestSub.trialStartedAt,
+              trialEndsAt: latestSub.trialEndsAt,
+              createdAt: latestSub.createdAt,
+              updatedAt: latestSub.updatedAt,
+            }
+          : null,
+        siteQuota: {
+          currentCount: siteQuota.currentCount,
+          limit: siteQuota.limit,
+          allowed: siteQuota.allowed,
+        },
+        publishQuota: {
+          currentPublishedCount: publishQuota.currentPublishedCount,
+          limit: publishQuota.limit,
+          allowed: publishQuota.allowed,
+        },
       },
-      publishQuota: {
-        currentPublishedCount: publishQuota.currentPublishedCount,
-        limit: publishQuota.limit,
-        allowed: publishQuota.allowed,
-      },
-    });
+      200,
+      {},
+      NO_STORE_HEADERS
+    );
   } catch (error: unknown) {
     console.error("[GET_BILLING_SUBSCRIPTION_ERROR]", error);
     return errorResponse("SERVER_ERROR", "Gagal mengambil data langganan", 500);

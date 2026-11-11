@@ -133,7 +133,8 @@ export function calculateTrialPeriodEnd(startDate: Date = new Date(), days?: num
 export function normalizePlanId(planId?: string | null): PlanId {
   if (!planId) return "starter";
   const clean = planId.trim().toLowerCase();
-  if (clean === "free") return "free";
+  if (!clean) return "free";
+  if (clean === "free" || clean.includes("free") || clean.includes("gratis")) return "free";
   if (clean === "growth") return "growth";
   if (clean === "pro") return "pro";
   if (clean === "starter") return "starter";
@@ -243,6 +244,9 @@ export async function getUserActiveSubscriptionDetail(userId: string): Promise<U
   const statusNormalized = sub.status.toLowerCase();
   const now = new Date();
 
+  const resolvedPlan =
+    sub.plan && sub.plan.trim() ? getPlanConfig(sub.plan) : PLAN_CONFIGS.free;
+
   // 1. Kasus status TRIALING
   if (statusNormalized === "trialing") {
     if (sub.trialEndsAt && sub.trialEndsAt < now) {
@@ -256,7 +260,7 @@ export async function getUserActiveSubscriptionDetail(userId: string): Promise<U
     }
 
     return {
-      plan: getPlanConfig(sub.plan),
+      plan: resolvedPlan,
       status: "trialing",
       isTrial: true,
       trialEndsAt: sub.trialEndsAt,
@@ -277,7 +281,7 @@ export async function getUserActiveSubscriptionDetail(userId: string): Promise<U
     }
 
     return {
-      plan: getPlanConfig(sub.plan),
+      plan: resolvedPlan,
       status: "active",
       isTrial: false,
       trialEndsAt: sub.trialEndsAt,

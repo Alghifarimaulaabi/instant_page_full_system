@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo } from "react";
+import React, { useMemo, useContext, createContext } from "react";
 import { Puck } from "@puckeditor/core";
 import "@puckeditor/core/dist/index.css";
 import { getConfig } from "@/lib/puckeditor/config";
@@ -25,6 +25,38 @@ import { EditorSeoBanner } from "./components/EditorSeoBanner";
 import { EditorDeleteModal } from "./components/EditorDeleteModal";
 
 import type { PuckEditorClientProps } from "./types";
+
+interface EditorIframeMeta {
+  layoutId?: string;
+  themeOverrides?: any;
+  showBrandingMark: boolean;
+}
+
+const EditorIframeMetaContext = createContext<EditorIframeMeta>({
+  layoutId: undefined,
+  themeOverrides: undefined,
+  showBrandingMark: true,
+});
+
+function StableIframeFrame({
+  children,
+  document,
+}: {
+  children: React.ReactNode;
+  document?: Document;
+}) {
+  const { layoutId, themeOverrides, showBrandingMark } = useContext(EditorIframeMetaContext);
+  return (
+    <PuckIframeWrapper
+      document={document}
+      layoutId={layoutId}
+      themeOverrides={themeOverrides}
+      showBrandingMark={showBrandingMark}
+    >
+      {children}
+    </PuckIframeWrapper>
+  );
+}
 
 export default function PuckEditorClient({
   siteId,
@@ -128,8 +160,62 @@ export default function PuckEditorClient({
     initialSlug: slug,
   });
 
+  const iframeMeta = useMemo<EditorIframeMeta>(
+    () => ({
+      layoutId: layoutId || undefined,
+      themeOverrides: currentThemeOverrides,
+      showBrandingMark,
+    }),
+    [layoutId, currentThemeOverrides, showBrandingMark]
+  );
+
+  // Memoize overrides so Puck's <Frame> keeps a stable component identity and never
+  // unmounts/remounts PuckIframeWrapper + InstanPageMark across autosaves or edits.
+  const puckOverrides = useMemo(
+    () => ({
+      header: () => <MobilePuckInitializer />,
+      iframe: StableIframeFrame,
+      fieldTypes: {
+        custom: ({ field, value, onChange, id, readOnly, name }: any) => {
+          if (
+            (field as any).customType === "color" ||
+            name === "primaryColor" ||
+            name === "secondaryColor" ||
+            name === "bgColor" ||
+            name === "textColor" ||
+            name === "bodyTextColor"
+          ) {
+            return (
+              <ColorPickerField
+                value={value}
+                onChange={onChange}
+                label={(field as any).label}
+                description={(field as any).description}
+                defaultValue={(field as any).defaultValue}
+                category={(field as any).category}
+                id={id}
+                readOnly={readOnly}
+              />
+            );
+          }
+          return (
+            <ImageUploadField
+              value={value ?? ""}
+              onChange={onChange}
+              label={(field as any).label}
+              id={id}
+              readOnly={readOnly}
+            />
+          );
+        },
+      } as any,
+    }),
+    []
+  );
+
   return (
     <EditorContextProvider siteId={siteId}>
+      <EditorIframeMetaContext.Provider value={iframeMeta}>
       <div className="flex flex-col overflow-hidden bg-slate-50" style={{ height: "100dvh" }}>
         {/* ── Top Header Navigation ── */}
         <EditorHeader
@@ -217,52 +303,7 @@ export default function PuckEditorClient({
                 options: PUCK_VIEWPORTS,
               },
             }}
-            overrides={{
-              header: () => <MobilePuckInitializer />,
-              iframe: ({ children, document }) => (
-                <PuckIframeWrapper
-                  document={document}
-                  layoutId={layoutId || undefined}
-                  themeOverrides={currentThemeOverrides}
-                  showBrandingMark={showBrandingMark}
-                >
-                  {children}
-                </PuckIframeWrapper>
-              ),
-              fieldTypes: {
-                custom: ({ field, value, onChange, id, readOnly, name }: any) => {
-                  if (
-                    (field as any).customType === "color" ||
-                    name === "primaryColor" ||
-                    name === "secondaryColor" ||
-                    name === "bgColor" ||
-                    name === "textColor"
-                  ) {
-                    return (
-                      <ColorPickerField
-                        value={value}
-                        onChange={onChange}
-                        label={(field as any).label}
-                        description={(field as any).description}
-                        defaultValue={(field as any).defaultValue}
-                        category={(field as any).category}
-                        id={id}
-                        readOnly={readOnly}
-                      />
-                    );
-                  }
-                  return (
-                    <ImageUploadField
-                      value={value ?? ""}
-                      onChange={onChange}
-                      label={(field as any).label}
-                      id={id}
-                      readOnly={readOnly}
-                    />
-                  );
-                },
-              } as any,
-            }}
+            overrides={puckOverrides}
           />
         </div>
 
@@ -328,6 +369,7 @@ export default function PuckEditorClient({
           />
         )}
       </div>
+      </EditorIframeMetaContext.Provider>
     </EditorContextProvider>
   );
 }

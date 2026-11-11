@@ -623,11 +623,11 @@ footer {
 /* ============================================================
    Global Tailwind Force Overrides
    ============================================================ */
-/* Force text-white and hover:text-white to render white text across all buttons, icons, and text elements */
+/* Force text-white and hover:text-white to render white text while preserving contrasting buttons/links inside landing page templates */
 .text-white,
 button.text-white,
 a.text-white,
-.text-white *,
+.text-white *:not(.puck-site-render a):not(.puck-site-render a *):not(.puck-site-render button):not(.puck-site-render button *):not(.public-page a):not(.public-page a *):not(.public-page button):not(.public-page button *),
 button.text-white *,
 a.text-white * {
   color: #ffffff !important;

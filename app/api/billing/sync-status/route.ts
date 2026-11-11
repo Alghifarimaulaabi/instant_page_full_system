@@ -5,6 +5,7 @@ import { successResponse, errorResponse } from "@/lib/api-response";
 import { syncMidtransTransactionStatus, syncUserPendingInvoices } from "@/lib/midtrans";
 import { logActivity } from "@/lib/activity-logger";
 import { calculateSubscriptionPeriodEnd } from "@/lib/domain/plans";
+import { revalidateUserSitesCache } from "@/lib/cache-revalidation";
 import { z } from "zod";
 
 const syncSchema = z.object({
@@ -89,6 +90,8 @@ export async function POST(req: NextRequest) {
             source: "snap_callback",
           });
 
+          await revalidateUserSitesCache(invoice.subscription.userId);
+
           return successResponse({
             orderId,
             synced: true,
@@ -107,6 +110,7 @@ export async function POST(req: NextRequest) {
     // Fallback: coba sync via Midtrans API (untuk webhook / manual sync)
     if (orderId) {
       const updatedInvoice = await syncMidtransTransactionStatus(orderId);
+      await revalidateUserSitesCache(session.user.id);
       return successResponse({
         orderId,
         synced: true,
@@ -116,6 +120,7 @@ export async function POST(req: NextRequest) {
 
     // Sync semua invoice pending milik user
     await syncUserPendingInvoices(session.user.id);
+    await revalidateUserSitesCache(session.user.id);
     return successResponse({
       synced: true,
       message: "Semua invoice pending milik user telah disinkronkan",

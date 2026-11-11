@@ -157,6 +157,10 @@
 }
 
 /* White CTA Button */
+.puck-site-render .sc-cta-box a.sc-cta-btn-white,
+.public-page .sc-cta-box a.sc-cta-btn-white,
+.smilecare-theme .sc-cta-box a.sc-cta-btn-white,
+.sc-cta-box .sc-cta-btn-white,
 .sc-cta-btn-white {
   display: inline-flex;
   align-items: center;
@@ -175,10 +179,18 @@
   border: 1px solid transparent;
 }
 
+.puck-site-render .sc-cta-box a.sc-cta-btn-white *,
+.public-page .sc-cta-box a.sc-cta-btn-white *,
+.smilecare-theme .sc-cta-box a.sc-cta-btn-white *,
+.sc-cta-box .sc-cta-btn-white *,
 .sc-cta-btn-white * {
   color: var(--sc-primary, #00685f) !important;
 }
 
+.puck-site-render .sc-cta-box a.sc-cta-btn-white:hover,
+.public-page .sc-cta-box a.sc-cta-btn-white:hover,
+.smilecare-theme .sc-cta-box a.sc-cta-btn-white:hover,
+.sc-cta-box .sc-cta-btn-white:hover,
 .sc-cta-btn-white:hover {
   background-color: #f8fafc !important;
   color: var(--sc-primary-hover, #00524b) !important;
@@ -186,6 +198,10 @@
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
 }
 
+.puck-site-render .sc-cta-box a.sc-cta-btn-white:hover *,
+.public-page .sc-cta-box a.sc-cta-btn-white:hover *,
+.smilecare-theme .sc-cta-box a.sc-cta-btn-white:hover *,
+.sc-cta-box .sc-cta-btn-white:hover *,
 .sc-cta-btn-white:hover * {
   color: var(--sc-primary-hover, #00524b) !important;
 }

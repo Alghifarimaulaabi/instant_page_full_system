@@ -61,13 +61,14 @@ export const ctaBannerComponents: Config["components"] = {
         >
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <div
-              className="sc-cta-box rounded-2xl p-8 sm:p-12 text-center text-white shadow-lg relative overflow-hidden"
+              className="sc-cta-box rounded-2xl p-8 sm:p-12 text-center shadow-lg relative overflow-hidden"
               style={{
                 textAlign: "center",
                 display: "flex",
                 flexDirection: "column",
                 alignItems: "center",
                 justifyContent: "center",
+                color: "#ffffff",
               }}
             >
               <div

@@ -21,33 +21,54 @@ export function useIframeInteractions({
     const origin = typeof window !== "undefined" ? window.location.origin : "";
     const activeThemePath = getThemeHref(layoutId);
 
+    const insertBeforeThemeAnchor = (node: Node) => {
+      const themeAnchor =
+        iframeDoc.getElementById("puck-active-theme-link") ||
+        iframeDoc.getElementById("puck-theme-colors-custom") ||
+        iframeDoc.getElementById("puck-editor-no-breakpoint");
+      if (themeAnchor && themeAnchor.parentNode === iframeDoc.head) {
+        iframeDoc.head.insertBefore(node, themeAnchor);
+      } else {
+        iframeDoc.head.appendChild(node);
+      }
+    };
+
     const syncHeadStyles = () => {
       if (typeof window === "undefined" || !window.document || !iframeDoc.head) return;
       const parentHead = window.document.head;
       if (!parentHead) return;
 
-      // Copy link rel="stylesheet" (excluding extraneous parent theme links)
+      // Copy link rel="stylesheet" (excluding extraneous parent theme links) before theme styles
       parentHead.querySelectorAll('link[rel="stylesheet"]').forEach((link) => {
         const href = link.getAttribute("href");
         if (href && !href.includes("/themes/") && !iframeDoc.querySelector(`link[href="${href}"]`)) {
           const clonedLink = iframeDoc.createElement("link");
           clonedLink.rel = "stylesheet";
           clonedLink.href = href;
-          iframeDoc.head.appendChild(clonedLink);
+          insertBeforeThemeAnchor(clonedLink);
         }
       });
 
-      // Copy style tags (compiled Tailwind CSS in dev / production)
+      // Copy style tags (compiled Tailwind CSS in dev / production) before theme styles
       parentHead.querySelectorAll("style").forEach((styleEl, index) => {
         const styleId = styleEl.id || `parent-head-style-${index}`;
         let clonedStyle = iframeDoc.getElementById(styleId) as HTMLStyleElement | null;
         if (!clonedStyle) {
           clonedStyle = iframeDoc.createElement("style");
           clonedStyle.id = styleId;
-          iframeDoc.head.appendChild(clonedStyle);
+          insertBeforeThemeAnchor(clonedStyle);
         }
         if (styleEl.textContent && clonedStyle.textContent !== styleEl.textContent) {
           clonedStyle.textContent = styleEl.textContent;
+        }
+      });
+
+      // Keep active template CSS, custom theme overrides, and editor resets after any
+      // mirrored host stylesheets appended asynchronously by Puck's CopyHostStyles.
+      ["puck-active-theme-link", "puck-theme-colors-custom", "puck-editor-no-breakpoint"].forEach((anchorId) => {
+        const anchorEl = iframeDoc.getElementById(anchorId);
+        if (anchorEl && anchorEl.parentNode === iframeDoc.head && iframeDoc.head.lastElementChild !== anchorEl) {
+          iframeDoc.head.appendChild(anchorEl);
         }
       });
     };
@@ -55,10 +76,30 @@ export function useIframeInteractions({
     syncHeadStyles();
 
     // Observe parent head mutations to catch dynamically loaded Next.js stylesheets
+    // and observe iframeDoc.head to re-order after Puck's async CopyHostStyles mirrors.
     let observer: MutationObserver | null = null;
+    let iframeHeadObserver: MutationObserver | null = null;
     if (typeof window !== "undefined" && window.document?.head) {
       observer = new MutationObserver(() => syncHeadStyles());
       observer.observe(window.document.head, { childList: true, subtree: true });
+    }
+    let isReordering = false;
+    if (iframeDoc.head) {
+      iframeHeadObserver = new MutationObserver(() => {
+        if (isReordering) return;
+        isReordering = true;
+        try {
+          ["puck-active-theme-link", "puck-theme-colors-custom", "puck-editor-no-breakpoint"].forEach((anchorId) => {
+            const anchorEl = iframeDoc.getElementById(anchorId);
+            if (anchorEl && anchorEl.parentNode === iframeDoc.head && iframeDoc.head.lastElementChild !== anchorEl) {
+              iframeDoc.head.appendChild(anchorEl);
+            }
+          });
+        } finally {
+          isReordering = false;
+        }
+      });
+      iframeHeadObserver.observe(iframeDoc.head, { childList: true });
     }
 
     const preconnects = [
@@ -109,6 +150,7 @@ export function useIframeInteractions({
 
     return () => {
       if (observer) observer.disconnect();
+      if (iframeHeadObserver) iframeHeadObserver.disconnect();
     };
   }, [iframeDoc, layoutId]);
 

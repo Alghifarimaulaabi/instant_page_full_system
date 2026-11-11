@@ -228,6 +228,32 @@
   transform: translateY(-1px);
 }
 
+/* White CTA Button (High-Contrast on Gradient Banners) */
+.puck-site-render a.rd-btn-white,
+.public-page a.rd-btn-white,
+.readly-theme a.rd-btn-white,
+a.rd-btn-white,
+.rd-btn-white {
+  background-color: #FFFFFF !important;
+  color: #1E1B4B !important;
+}
+
+.puck-site-render a.rd-btn-white span,
+.public-page a.rd-btn-white span,
+.readly-theme a.rd-btn-white span,
+a.rd-btn-white span,
+.rd-btn-white span {
+  color: #1E1B4B !important;
+}
+
+.puck-site-render a.rd-btn-white svg,
+.public-page a.rd-btn-white svg,
+.readly-theme a.rd-btn-white svg,
+a.rd-btn-white svg,
+.rd-btn-white svg {
+  color: var(--rd-primary, #4F46E5) !important;
+}
+
 /* 3D Ebook Visual Presentation */
 .rd-ebook-scene {
   perspective: 1200px;

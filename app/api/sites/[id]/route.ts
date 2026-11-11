@@ -2,9 +2,11 @@ import { NextRequest } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { requireSiteOwner } from "@/lib/auth/require-site-owner";
-import { successResponse, errorResponse } from "@/lib/api-response";
+import { successResponse, errorResponse, NO_STORE_HEADERS } from "@/lib/api-response";
 import { logActivity } from "@/lib/activity-logger";
 import { getUserActivePlan, shouldShowBrandingMark } from "@/lib/domain/plans";
+
+export const dynamic = "force-dynamic";
 
 const updateSiteSchema = z.object({
   title: z.string().optional(),
@@ -37,11 +39,16 @@ export async function GET(
     const activePlan = await getUserActivePlan(authCheck.user!.id).catch(() => null);
     const showBrandingMark = shouldShowBrandingMark(activePlan);
 
-    return successResponse({
-      ...authCheck.site,
-      noBranding: !showBrandingMark,
-      showBrandingMark,
-    });
+    return successResponse(
+      {
+        ...authCheck.site,
+        noBranding: !showBrandingMark,
+        showBrandingMark,
+      },
+      200,
+      {},
+      NO_STORE_HEADERS
+    );
   } catch (error) {
     console.error("GET /api/sites/:id error:", error);
     return errorResponse("SERVER_ERROR", "Gagal mengambil detail situs", 500);

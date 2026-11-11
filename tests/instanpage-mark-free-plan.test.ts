@@ -45,6 +45,7 @@ vi.mock("@/lib/activity-logger", () => ({
 
 import {
   PLAN_CONFIGS,
+  normalizePlanId,
   shouldShowBrandingMark,
 } from "@/lib/domain/plans";
 import { TEMPLATES } from "@/lib/domain/templates";
@@ -91,7 +92,8 @@ describe("InstanPage Top-Right Branding Mark (Free Plan Enforcement)", () => {
       expect(html).toContain("position: fixed !important;");
       expect(html).toContain("top: 12px !important;");
       expect(html).toContain("right: 12px !important;");
-      expect(html).toContain("z-index: 1500 !important;");
+      expect(html).toContain("z-index: 2147483000 !important;");
+      expect(html).toContain("z-index:2147483000");
       expect(html).toContain("visibility: visible !important;");
       expect(html).toContain("opacity: 1 !important;");
     });
@@ -389,8 +391,27 @@ describe("InstanPage Top-Right Branding Mark (Free Plan Enforcement)", () => {
       });
       const jsonFree = await resFree.json();
       expect(resFree.status).toBe(200);
+      expect(resFree.headers.get("cache-control")).toContain("no-store");
       expect(jsonFree.data.noBranding).toBe(false);
       expect(jsonFree.data.showBrandingMark).toBe(true);
+
+      // Variant / blank subscription strings still enforce Free branding mark
+      expect(normalizePlanId("free-plan")).toBe("free");
+      expect(normalizePlanId("Gratis")).toBe("free");
+      expect(normalizePlanId("   ")).toBe("free");
+      mockSubscriptionFindFirst.mockResolvedValue({
+        id: "sub-blank",
+        userId: "user-1",
+        plan: "",
+        status: "active",
+        currentPeriodEnd: null,
+      });
+      const resBlankPlan = await getSiteById({} as any, {
+        params: Promise.resolve({ id: "site-1" }),
+      });
+      const jsonBlankPlan = await resBlankPlan.json();
+      expect(jsonBlankPlan.data.showBrandingMark).toBe(true);
+      expect(jsonBlankPlan.data.noBranding).toBe(false);
 
       // Upgraded to Starter plan
       mockSubscriptionFindFirst.mockResolvedValue({

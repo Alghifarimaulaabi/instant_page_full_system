@@ -98,19 +98,39 @@ export const finalCtaComponents: Config["components"] = {
               <a
                 href={ctaHref}
                 className="wb-btn-primary py-4 px-8 text-base font-extrabold shadow-2xl flex items-center gap-2 group"
+                style={{
+                  backgroundColor: "#FFFFFF",
+                  color: "var(--wb-primary, #0B4FD8)",
+                }}
               >
-                <span>
-                  <InlineText id={componentId} propName="ctaLabel" value={ctaLabel} tag="span" />
+                <span style={{ color: "var(--wb-primary, #0B4FD8)" }}>
+                  <InlineText
+                    id={componentId}
+                    propName="ctaLabel"
+                    value={ctaLabel}
+                    tag="span"
+                    style={{ color: "var(--wb-primary, #0B4FD8)" }}
+                  />
                 </span>
-                <ArrowRight className="w-5 h-5 stroke-[2.5] transition-transform group-hover:translate-x-1" />
+                <ArrowRight
+                  className="w-5 h-5 stroke-[2.5] transition-transform group-hover:translate-x-1"
+                  style={{ color: "var(--wb-primary, #0B4FD8)" }}
+                />
               </a>
 
               <a
                 href={secondaryCtaHref}
                 className="wb-btn-secondary py-4 px-7 text-base font-bold"
+                style={{ color: "#FFFFFF" }}
               >
-                <span>
-                  <InlineText id={componentId} propName="secondaryCtaLabel" value={secondaryCtaLabel} tag="span" />
+                <span style={{ color: "#FFFFFF" }}>
+                  <InlineText
+                    id={componentId}
+                    propName="secondaryCtaLabel"
+                    value={secondaryCtaLabel}
+                    tag="span"
+                    style={{ color: "#FFFFFF" }}
+                  />
                 </span>
               </a>
             </div>

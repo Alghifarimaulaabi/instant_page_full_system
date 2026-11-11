@@ -1,8 +1,10 @@
 import { NextRequest } from "next/server";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
-import { successResponse, errorResponse } from "@/lib/api-response";
+import { successResponse, errorResponse, NO_STORE_HEADERS } from "@/lib/api-response";
 import { getUserActiveSubscriptionDetail } from "@/lib/domain/plans";
+
+export const dynamic = "force-dynamic";
 
 export async function GET(req: NextRequest) {
   try {
@@ -123,24 +125,29 @@ export async function GET(req: NextRequest) {
       },
     }));
 
-    return successResponse({
-      sites: sitesWithAnalytics,
-      leads,
-      hasActivePlan: !!plan,
-      activePlan: {
-        id: plan ? plan.id : null,
-        name: plan ? plan.name : "Belum Berlangganan",
-        maxSites: plan ? plan.maxSites : 0,
-        maxPublishedSites: plan ? plan.maxPublishedSites : 0,
-        customDomainAllowed: plan ? plan.customDomainAllowed : false,
-        leadExportAllowed: plan ? plan.leadExportAllowed : true,
-        analyticsAllowed: plan ? plan.analyticsAllowed : false,
-        noBranding: plan ? plan.noBranding : false,
-        isTrial: activeDetail?.isTrial ?? false,
-        status: activeDetail?.status ?? "none",
-        trialEndsAt: activeDetail?.trialEndsAt ?? null,
+    return successResponse(
+      {
+        sites: sitesWithAnalytics,
+        leads,
+        hasActivePlan: !!plan,
+        activePlan: {
+          id: plan ? plan.id : null,
+          name: plan ? plan.name : "Belum Berlangganan",
+          maxSites: plan ? plan.maxSites : 0,
+          maxPublishedSites: plan ? plan.maxPublishedSites : 0,
+          customDomainAllowed: plan ? plan.customDomainAllowed : false,
+          leadExportAllowed: plan ? plan.leadExportAllowed : true,
+          analyticsAllowed: plan ? plan.analyticsAllowed : false,
+          noBranding: plan ? plan.noBranding : false,
+          isTrial: activeDetail?.isTrial ?? false,
+          status: activeDetail?.status ?? "none",
+          trialEndsAt: activeDetail?.trialEndsAt ?? null,
+        },
       },
-    });
+      200,
+      {},
+      NO_STORE_HEADERS
+    );
   } catch (error) {
     console.error("[GET_DASHBOARD_OVERVIEW_CRITICAL_ERROR]", error);
     return errorResponse("SERVER_ERROR", "Gagal mengambil data dashboard", 500);

@@ -82,13 +82,12 @@ export function InlineText({
   let selectedTargetId: string | undefined;
   try {
     dispatch = usePuck((s) => s.dispatch);
-    selectedTargetId = usePuck((s) =>
-      id
-        ? undefined
-        : s.selectedItem?.props?.id ||
-          s.selectedItem?.id ||
-          s.appState?.ui?.itemSelector?.id
-    );
+    selectedTargetId = usePuck((s) => {
+      if (id) return undefined;
+      const selected = s.selectedItem as { props?: { id?: string }; id?: string } | null | undefined;
+      const selector = s.appState?.ui?.itemSelector as { id?: string } | null | undefined;
+      return selected?.props?.id || selected?.id || selector?.id;
+    });
   } catch {
     dispatch = null;
     selectedTargetId = undefined;
