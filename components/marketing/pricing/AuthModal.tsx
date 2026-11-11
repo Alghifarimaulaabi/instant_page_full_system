@@ -118,13 +118,15 @@ export function AuthModal({
           {mode === "REGISTER" && (
             <div className="space-y-1">
               <label className="block text-xs font-bold text-[var(--ink)]">
-                {isEn ? "Full Name" : "Nama Lengkap"}
+                {isEn ? "Full Name" : "Nama Lengkap"}{" "}
+                <span className="text-rose-500" aria-hidden="true">*</span>
               </label>
               <div className="relative">
                 <User className="w-4 h-4 text-[var(--muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   required
+                  aria-required="true"
                   value={regName}
                   onChange={(e) => setRegName(e.target.value)}
                   placeholder={isEn ? "Your full name" : "Nama lengkap Anda"}

@@ -46,8 +46,16 @@ const INTL_ROOT_PATHS = new Set([
   "terms-of-service",
 ]);
 
+// Halaman auth yang hanya boleh diakses saat belum login
+const AUTH_GUEST_ONLY_PATHS = new Set([
+  "/login",
+  "/register",
+  "/forgot-password",
+  "/reset-password",
+]);
+
 export default auth(async (req) => {
-  const isLoggedIn = !!req.auth;
+  const isLoggedIn = !!req.auth?.user;
   const { pathname } = req.nextUrl;
   const hostname = req.headers.get("host") || "";
   const cleanHost = hostname.split(":")[0].toLowerCase();
@@ -82,6 +90,12 @@ export default auth(async (req) => {
   // 2. Auth Guard & Shell Route Normalization
   // =================================================================
   const pathnameWithoutLocale = pathname.replace(/^\/(id|en)/, "") || "/";
+  const normalizedAuthPath = pathnameWithoutLocale.replace(/\/+$/, "") || "/";
+
+  // User yang sudah login tidak dapat mengakses halaman login/register/forgot/reset lagi
+  if (isLoggedIn && AUTH_GUEST_ONLY_PATHS.has(normalizedAuthPath)) {
+    return NextResponse.redirect(new URL("/dashboard", req.nextUrl.origin));
+  }
 
   const isProtected =
     pathnameWithoutLocale.startsWith("/dashboard") ||

@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { useRouter } from "next/navigation";
-import { useSession, signIn } from "next-auth/react";
+import { useSession, signIn, getSession } from "next-auth/react";
+import { useSyncedLocalStorage } from "@/lib/use-local-storage-value";
 import {
   PricingPlan,
   ModalStep,
@@ -24,7 +25,18 @@ export function usePricingCheckout({
   const [selectedPlan, setSelectedPlan] = useState<PricingPlan | null>(null);
   const [modalStep, setModalStep] = useState<ModalStep>(null);
 
-  const [pendingDraft, setPendingDraft] = useState<PendingWizardDraft | null>(null);
+  const [pendingDraftRaw, setPendingDraftRaw] = useSyncedLocalStorage(
+    "instanpage-pending-wizard-draft",
+    ""
+  );
+  const pendingDraft = useMemo<PendingWizardDraft | null>(() => {
+    if (!pendingDraftRaw) return null;
+    try {
+      return JSON.parse(pendingDraftRaw) as PendingWizardDraft;
+    } catch {
+      return null;
+    }
+  }, [pendingDraftRaw]);
   const [createdSite, setCreatedSite] = useState<CreatedSiteData | null>(null);
   const [targetSiteId, setTargetSiteId] = useState<string | null>(null);
   const targetSiteIdRef = useRef<string | null>(null);
@@ -71,20 +83,18 @@ export function usePricingCheckout({
       clearInterval(timerRef.current);
       timerRef.current = null;
     }
-    if (typeof window !== "undefined") {
-      localStorage.removeItem("instanpage-pending-wizard-draft");
-    }
+    setPendingDraftRaw(null);
     const destinationId = targetSiteIdRef.current || targetSiteId || createdSite?.id;
     if (destinationId) {
       router.push(`/editor/${destinationId}`);
     } else {
       router.push("/dashboard");
     }
-  }, [router, targetSiteId, createdSite]);
+  }, [router, targetSiteId, createdSite, setPendingDraftRaw]);
 
   // Payment Success Handler - Show success alert & auto redirect countdown
   const handlePaymentSuccess = useCallback(
-    async (orderId: string, callbackResult?: any) => {
+    async (orderId: string, callbackResult?: unknown) => {
       try {
         setPaymentLoading(false);
         setModalStep("SUCCESS_EDIT");
@@ -120,9 +130,7 @@ export function usePricingCheckout({
             const siteJson = await siteRes.json();
             if (siteRes.ok && siteJson.success && siteJson.data?.id) {
               resolvedSiteData = siteJson.data;
-              if (typeof window !== "undefined") {
-                localStorage.removeItem("instanpage-pending-wizard-draft");
-              }
+              setPendingDraftRaw(null);
             }
           } catch (e) {
             console.error("Gagal auto-create site dari draft:", e);
@@ -168,49 +176,42 @@ export function usePricingCheckout({
             }
           }
         }, 1000);
-      } catch (err: any) {
+      } catch (err: unknown) {
         console.error("Error on payment success processing:", err);
         setIsPreparingSite(false);
         setPaymentLoading(false);
         router.push("/dashboard");
       }
     },
-    [router]
+    [router, setPendingDraftRaw]
   );
 
-  // Read pending wizard draft from localStorage & check redirect from Midtrans
+  // Check redirect from Midtrans on mount
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      try {
-        const saved = localStorage.getItem("instanpage-pending-wizard-draft");
-        if (saved) {
-          setPendingDraft(JSON.parse(saved));
-        }
-      } catch (e) {
-        console.error("Error reading wizard draft from localStorage", e);
-      }
+    if (typeof window === "undefined") return;
+    // Check if redirected back from Midtrans with payment status
+    const urlParams = new URLSearchParams(window.location.search);
+    const orderId = urlParams.get("order_id") || urlParams.get("orderId");
+    const status = urlParams.get("status") || urlParams.get("transaction_status");
+    const statusCode = urlParams.get("status_code");
 
-      // Check if redirected back from Midtrans with payment status
-      const urlParams = new URLSearchParams(window.location.search);
-      const orderId = urlParams.get("order_id") || urlParams.get("orderId");
-      const status = urlParams.get("status") || urlParams.get("transaction_status");
-      const statusCode = urlParams.get("status_code");
-
-      if (
-        (orderId || status === "success" || statusCode === "200") &&
-        (status === "success" ||
-          status === "finish" ||
-          status === "settlement" ||
-          statusCode === "200" ||
-          !status)
-      ) {
-        handlePaymentSuccess(orderId || "latest", {
+    if (
+      (orderId || status === "success" || statusCode === "200") &&
+      (status === "success" ||
+        status === "finish" ||
+        status === "settlement" ||
+        statusCode === "200" ||
+        !status)
+    ) {
+      window.history.replaceState({}, "", window.location.pathname);
+      const timer = window.setTimeout(() => {
+        void handlePaymentSuccess(orderId || "latest", {
           order_id: orderId,
           transaction_status: status,
           status_code: statusCode,
         });
-        window.history.replaceState({}, "", window.location.pathname);
-      }
+      }, 0);
+      return () => window.clearTimeout(timer);
     }
   }, [handlePaymentSuccess]);
 
@@ -247,23 +248,57 @@ export function usePricingCheckout({
     }
   };
 
+  // Never allow REGISTER or LOGIN step when session is authenticated
+  const effectiveModalStep: ModalStep =
+    authStatus === "authenticated" &&
+    (modalStep === "REGISTER" || modalStep === "LOGIN")
+      ? "CONFIRMATION"
+      : modalStep;
+
+  const updateModalStep = useCallback(
+    (nextStep: ModalStep) => {
+      if (
+        authStatus === "authenticated" &&
+        (nextStep === "REGISTER" || nextStep === "LOGIN")
+      ) {
+        setModalStep("CONFIRMATION");
+        return;
+      }
+      setModalStep(nextStep);
+    },
+    [authStatus]
+  );
+
   // Select Plan Handler
-  const handleSelectPlan = (plan: PricingPlan) => {
+  const handleSelectPlan = async (plan: PricingPlan) => {
     setSelectedPlan(plan);
     setErrorMessage(null);
 
     if (authStatus === "authenticated") {
       setModalStep("CONFIRMATION");
-    } else {
-      setModalStep("REGISTER");
+      return;
     }
+
+    if (authStatus === "loading") {
+      const freshSession = await getSession();
+      if (freshSession?.user) {
+        setModalStep("CONFIRMATION");
+        return;
+      }
+    }
+
+    setModalStep("REGISTER");
   };
 
   // Registration Form Submission
   const handleRegisterSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!regEmail || !regPassword) {
-      setErrorMessage("Email dan password wajib diisi");
+    if (authStatus === "authenticated") {
+      setModalStep("CONFIRMATION");
+      return;
+    }
+    if (!regName.trim() || !regEmail.trim() || !regPassword) {
+      setErrorMessage("Nama lengkap, email, dan password wajib diisi");
       return;
     }
 
@@ -276,7 +311,7 @@ export function usePricingCheckout({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name: regName.trim(),
-          email: regEmail.trim(),
+          email: regEmail.trim().toLowerCase(),
           password: regPassword,
         }),
       });
@@ -288,7 +323,7 @@ export function usePricingCheckout({
 
       const signInRes = await signIn("credentials", {
         redirect: false,
-        email: regEmail.trim(),
+        email: regEmail.trim().toLowerCase(),
         password: regPassword,
       });
 
@@ -297,8 +332,10 @@ export function usePricingCheckout({
       }
 
       setModalStep("CONFIRMATION");
-    } catch (err: any) {
-      setErrorMessage(err.message || "Terjadi kesalahan saat pendaftaran");
+    } catch (err: unknown) {
+      setErrorMessage(
+        err instanceof Error ? err.message : "Terjadi kesalahan saat pendaftaran"
+      );
     } finally {
       setFormLoading(false);
     }
@@ -307,7 +344,11 @@ export function usePricingCheckout({
   // Login Form Submission
   const handleLoginSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!regEmail || !regPassword) {
+    if (authStatus === "authenticated") {
+      setModalStep("CONFIRMATION");
+      return;
+    }
+    if (!regEmail.trim() || !regPassword) {
       setErrorMessage("Email dan password wajib diisi");
       return;
     }
@@ -318,7 +359,7 @@ export function usePricingCheckout({
     try {
       const signInRes = await signIn("credentials", {
         redirect: false,
-        email: regEmail.trim(),
+        email: regEmail.trim().toLowerCase(),
         password: regPassword,
       });
 
@@ -327,8 +368,10 @@ export function usePricingCheckout({
       }
 
       setModalStep("CONFIRMATION");
-    } catch (err: any) {
-      setErrorMessage(err.message || "Gagal masuk ke akun");
+    } catch (err: unknown) {
+      setErrorMessage(
+        err instanceof Error ? err.message : "Gagal masuk ke akun"
+      );
     } finally {
       setFormLoading(false);
     }
@@ -362,10 +405,10 @@ export function usePricingCheckout({
 
       if (scriptLoaded && window.snap && snapToken) {
         window.snap.pay(snapToken, {
-          onSuccess: async (payResult: any) => {
+          onSuccess: async (payResult: unknown) => {
             await handlePaymentSuccess(orderId, payResult);
           },
-          onPending: async (payResult: any) => {
+          onPending: async (payResult: unknown) => {
             await fetch("/api/billing/sync-status", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
@@ -376,7 +419,7 @@ export function usePricingCheckout({
             );
             setPaymentLoading(false);
           },
-          onError: async (payResult: any) => {
+          onError: async (payResult: unknown) => {
             await fetch("/api/billing/sync-status", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
@@ -392,8 +435,10 @@ export function usePricingCheckout({
       } else if (snapUrl) {
         window.location.href = snapUrl;
       }
-    } catch (err: any) {
-      setErrorMessage(err.message || "Terjadi kesalahan saat memproses checkout");
+    } catch (err: unknown) {
+      setErrorMessage(
+        err instanceof Error ? err.message : "Terjadi kesalahan saat memproses checkout"
+      );
       setPaymentLoading(false);
     }
   };
@@ -414,8 +459,8 @@ export function usePricingCheckout({
     setCurrency,
     selectedPlan,
     setSelectedPlan,
-    modalStep,
-    setModalStep,
+    modalStep: effectiveModalStep,
+    setModalStep: updateModalStep,
     pendingDraft,
     createdSite,
     targetSiteId,

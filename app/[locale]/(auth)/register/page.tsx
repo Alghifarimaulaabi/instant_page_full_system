@@ -1,15 +1,17 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Link from "next/link";
+import NextLink from "next/link";
 import { useRouter } from "next/navigation";
-import { signIn } from "next-auth/react";
+import { Link } from "@/i18n/routing";
+import { signIn, useSession } from "next-auth/react";
 import { useTranslations } from "next-intl";
 import PasswordInput from "@/components/ui/PasswordInput";
 
 export default function RegisterPage() {
   const router = useRouter();
   const t = useTranslations("Auth");
+  const { data: session, status } = useSession();
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -20,6 +22,12 @@ export default function RegisterPage() {
   const [googleAvailable, setGoogleAvailable] = useState(true);
 
   useEffect(() => {
+    if (status === "authenticated" && session?.user) {
+      router.replace("/dashboard");
+    }
+  }, [status, session, router]);
+
+  useEffect(() => {
     fetch("/api/auth/oauth-status")
       .then((r) => r.json())
       .then((data) => {
@@ -28,8 +36,61 @@ export default function RegisterPage() {
       .catch(() => setGoogleAvailable(false));
   }, []);
 
+  if (status === "loading") {
+    return (
+      <>
+        <span className="eyebrow">{t("register")}</span>
+        <h1>{t("registerTitle")}</h1>
+        <p className="flow-subtitle">{t("checkingSession")}</p>
+      </>
+    );
+  }
+
+  if (status === "authenticated" && session?.user) {
+    return (
+      <>
+        <span className="eyebrow">{t("register")}</span>
+        <h1>{t("alreadyLoggedIn")}</h1>
+        <p className="flow-subtitle">{t("redirectingSession")}</p>
+        <div className="mt-6">
+          <NextLink href="/dashboard" className="btn btn-primary auth-submit text-center">
+            {t("goToDashboard")}
+          </NextLink>
+        </div>
+      </>
+    );
+  }
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim().toLowerCase();
+
+    if (!trimmedName) {
+      setError(t("errors.nameRequired"));
+      return;
+    }
+
+    if (!trimmedEmail) {
+      setError(t("errors.emailRequired"));
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      setError(t("errors.invalidEmail"));
+      return;
+    }
+
+    if (!password) {
+      setError(t("errors.passwordRequired"));
+      return;
+    }
+
+    if (password.length < 8) {
+      setError(t("errors.passwordMin"));
+      return;
+    }
+
     setLoading(true);
     setError(null);
 
@@ -37,7 +98,11 @@ export default function RegisterPage() {
       const res = await fetch("/api/auth/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, password }),
+        body: JSON.stringify({
+          name: trimmedName,
+          email: trimmedEmail,
+          password,
+        }),
       });
 
       const data = await res.json();
@@ -51,7 +116,7 @@ export default function RegisterPage() {
       // Auto sign-in setelah account berhasil dibuat, lalu arahkan ke pemilihan paket
       const signInRes = await signIn("credentials", {
         redirect: false,
-        email: email.trim().toLowerCase(),
+        email: trimmedEmail,
         password,
       });
 
@@ -61,6 +126,7 @@ export default function RegisterPage() {
       }
 
       router.push("/choose-plan");
+      router.refresh();
     } catch (err) {
       console.error(err);
       setError(t("errors.registrationConnection"));
@@ -90,6 +156,7 @@ export default function RegisterPage() {
 
       {error && (
         <div
+          role="alert"
           style={{
             padding: "12px 16px",
             borderRadius: "10px",
@@ -108,36 +175,45 @@ export default function RegisterPage() {
 
       <form className="auth-form" id="auth-form" onSubmit={handleSubmit} noValidate>
         <label>
-          <span>{t("name")}</span>
+          <span>
+            {t("name")} <span className="text-rose-500" aria-hidden="true">*</span>
+          </span>
           <input
             type="text"
             name="name"
             autoComplete="name"
             required
+            aria-required="true"
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder={t("fullNamePlaceholder")}
           />
         </label>
         <label>
-          <span>Email</span>
+          <span>
+            Email <span className="text-rose-500" aria-hidden="true">*</span>
+          </span>
           <input
             type="email"
             name="email"
             autoComplete="email"
             required
+            aria-required="true"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="nama@email.com"
           />
         </label>
         <label>
-          <span>Password</span>
+          <span>
+            Password <span className="text-rose-500" aria-hidden="true">*</span>
+          </span>
           <PasswordInput
             variant="auth"
             name="password"
             autoComplete="new-password"
             required
+            aria-required="true"
             minLength={8}
             value={password}
             onChange={(e) => setPassword(e.target.value)}

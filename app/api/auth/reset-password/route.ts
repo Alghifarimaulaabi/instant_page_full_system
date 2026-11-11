@@ -3,12 +3,24 @@ import { z } from "zod";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
 import { successResponse, errorResponse } from "@/lib/api-response";
+import { logActivity } from "@/lib/activity-logger";
 
-const resetPasswordSchema = z.object({
-  email: z.string().email("Format email tidak valid"),
-  token: z.string().min(1, "Token reset wajib diisi"),
-  password: z.string().min(8, "Password minimal 8 karakter"),
-});
+const resetPasswordSchema = z
+  .object({
+    email: z
+      .string({ error: "Email wajib diisi" })
+      .trim()
+      .email("Format email tidak valid"),
+    token: z.string().trim().optional(),
+    otp: z.string().trim().optional(),
+    password: z
+      .string({ error: "Password wajib diisi" })
+      .min(8, "Password minimal 8 karakter"),
+  })
+  .refine((data) => Boolean(data.token || data.otp), {
+    message: "Token reset atau kode OTP wajib diisi",
+    path: ["token"],
+  });
 
 export async function POST(req: NextRequest) {
   try {
@@ -24,39 +36,43 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const { email, token, password } = validation.data;
+    const { email, password } = validation.data;
+    const secretCode = (validation.data.token || validation.data.otp || "").trim();
     const normalizedEmail = email.toLowerCase().trim();
-    const identifier = `forgot-password:${normalizedEmail}`;
+    const linkIdentifier = `forgot-password:${normalizedEmail}`;
+    const candidateIdentifiers = [normalizedEmail, linkIdentifier];
 
     const verificationToken = await prisma.verificationToken.findFirst({
       where: {
-        identifier,
-        token,
+        token: secretCode,
+        identifier: { in: candidateIdentifiers },
       },
     });
 
     if (!verificationToken) {
       return errorResponse(
         "INVALID_TOKEN",
-        "Token reset kata sandi tidak valid atau tidak ditemukan.",
+        "Token reset atau kode OTP tidak valid atau tidak ditemukan.",
         400
       );
     }
 
     if (verificationToken.expires < new Date()) {
       await prisma.verificationToken.deleteMany({
-        where: { identifier },
+        where: { identifier: { in: candidateIdentifiers } },
       });
       return errorResponse(
         "TOKEN_EXPIRED",
-        "Token reset kata sandi telah kedaluwarsa. Silakan minta link baru.",
+        "Token atau kode OTP telah kedaluwarsa. Silakan minta ulang kode reset.",
         400
       );
     }
 
-    const user = await prisma.user.findUnique({
-      where: { email: normalizedEmail },
-    });
+    const user =
+      (await prisma.user.findUnique({ where: { email: normalizedEmail } })) ||
+      (await prisma.user.findFirst({
+        where: { email: { equals: normalizedEmail, mode: "insensitive" } },
+      }));
 
     if (!user) {
       return errorResponse("USER_NOT_FOUND", "Pengguna tidak ditemukan", 404);
@@ -65,14 +81,15 @@ export async function POST(req: NextRequest) {
     const passwordHash = await bcrypt.hash(password, 10);
 
     await prisma.user.update({
-      where: { email: normalizedEmail },
+      where: { id: user.id },
       data: { passwordHash },
     });
 
-    // Delete used verification token
     await prisma.verificationToken.deleteMany({
-      where: { identifier },
+      where: { identifier: { in: candidateIdentifiers } },
     });
+
+    await logActivity(user.id, "PASSWORD_RESET", { email: user.email });
 
     return successResponse({
       message: "Kata sandi Anda berhasil diperbarui. Silakan login.",

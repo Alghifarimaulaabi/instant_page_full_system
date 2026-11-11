@@ -1,11 +1,17 @@
 "use client";
 
-import React, { useState, Suspense } from "react";
-import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import React, { useState, useEffect, Suspense } from "react";
+import NextLink from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Link } from "@/i18n/routing";
+import { useSession } from "next-auth/react";
+import { useTranslations } from "next-intl";
 import PasswordInput from "@/components/ui/PasswordInput";
 
 function ResetPasswordContent() {
+  const router = useRouter();
+  const t = useTranslations("Auth");
+  const { data: session, status } = useSession();
   const searchParams = useSearchParams();
   const tokenFromUrl = searchParams.get("token") || "";
   const emailFromUrl = searchParams.get("email") || "";
@@ -18,15 +24,59 @@ function ResetPasswordContent() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  useEffect(() => {
+    if (status === "authenticated" && session?.user) {
+      router.replace("/dashboard");
+    }
+  }, [status, session, router]);
+
+  if (status === "loading") {
+    return (
+      <>
+        <span className="eyebrow">{t("reset.eyebrow")}</span>
+        <h1>{t("reset.title")}</h1>
+        <p className="flow-subtitle">{t("checkingSession")}</p>
+      </>
+    );
+  }
+
+  if (status === "authenticated" && session?.user) {
+    return (
+      <>
+        <span className="eyebrow">{t("reset.eyebrow")}</span>
+        <h1>{t("alreadyLoggedIn")}</h1>
+        <p className="flow-subtitle">{t("redirectingSession")}</p>
+        <div className="mt-6">
+          <NextLink href="/dashboard" className="btn btn-primary auth-submit text-center">
+            {t("goToDashboard")}
+          </NextLink>
+        </div>
+      </>
+    );
+  }
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (password !== confirmPassword) {
-      setError("Konfirmasi kata sandi tidak cocok.");
+    const trimmedEmail = email.trim().toLowerCase();
+    const trimmedToken = token.trim();
+
+    if (!trimmedEmail || !trimmedToken) {
+      setError(t("reset.errMissingToken"));
       return;
     }
 
-    if (!token || !email) {
-      setError("Token atau email tidak ditemukan. Gunakan link dari email Anda.");
+    if (!password) {
+      setError(t("errors.passwordRequired"));
+      return;
+    }
+
+    if (password.length < 8) {
+      setError(t("errors.passwordMin"));
+      return;
+    }
+
+    if (password !== confirmPassword) {
+      setError(t("reset.errPasswordMismatch"));
       return;
     }
 
@@ -37,13 +87,17 @@ function ResetPasswordContent() {
       const res = await fetch("/api/auth/reset-password", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, token, password }),
+        body: JSON.stringify({
+          email: trimmedEmail,
+          token: trimmedToken,
+          password,
+        }),
       });
 
       const data = await res.json();
 
       if (!res.ok || !data.success) {
-        setError(data.error?.message || "Gagal memperbarui kata sandi.");
+        setError(data.error?.message || t("reset.errFailed"));
         setLoading(false);
         return;
       }
@@ -51,7 +105,7 @@ function ResetPasswordContent() {
       setSubmitted(true);
     } catch (err) {
       console.error(err);
-      setError("Terjadi kesalahan koneksi saat memperbarui kata sandi.");
+      setError(t("reset.errConnection"));
     } finally {
       setLoading(false);
     }
@@ -59,11 +113,9 @@ function ResetPasswordContent() {
 
   return (
     <>
-      <span className="eyebrow">Atur Ulang Kata Sandi</span>
-      <h1>Atur Ulang Kata Sandi</h1>
-      <p className="flow-subtitle">
-        Masukkan kata sandi baru untuk akun Anda.
-      </p>
+      <span className="eyebrow">{t("reset.eyebrow")}</span>
+      <h1>{t("reset.title")}</h1>
+      <p className="flow-subtitle">{t("reset.subtitle")}</p>
 
       {error && (
         <div
@@ -99,14 +151,14 @@ function ResetPasswordContent() {
               lineHeight: 1.6,
             }}
           >
-            Kata sandi Anda telah berhasil diperbarui. Silakan masuk menggunakan kata sandi baru.
+            {t("reset.success")}
           </div>
           <div className="pt-2">
             <Link
               href="/login"
               className="btn btn-primary auth-submit inline-block text-center"
             >
-              Masuk dengan Kata Sandi Baru &rarr;
+              {t("reset.loginWithNew")}
             </Link>
           </div>
         </div>
@@ -114,11 +166,15 @@ function ResetPasswordContent() {
         <form className="auth-form" onSubmit={handleSubmit} noValidate>
           {!emailFromUrl && (
             <label>
-              <span>Alamat Email</span>
+              <span>
+                {t("reset.emailLabel")}{" "}
+                <span className="text-rose-500" aria-hidden="true">*</span>
+              </span>
               <input
                 type="email"
                 name="email"
                 required
+                aria-required="true"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="nama@email.com"
@@ -128,23 +184,33 @@ function ResetPasswordContent() {
 
           {!tokenFromUrl && (
             <label>
-              <span>Token Reset</span>
+              <span>
+                {t("reset.tokenLabel")}{" "}
+                <span className="text-rose-500" aria-hidden="true">*</span>
+              </span>
               <input
                 type="text"
                 name="token"
                 required
+                aria-required="true"
                 value={token}
                 onChange={(e) => setToken(e.target.value)}
-                placeholder="Masukkan token reset"
+                placeholder={t("reset.tokenPlaceholder")}
               />
             </label>
           )}
 
           <label>
-            <span>Kata Sandi Baru</span>
+            <span>
+              {t("reset.passwordLabel")}{" "}
+              <span className="text-rose-500" aria-hidden="true">*</span>
+            </span>
             <PasswordInput
               variant="auth"
+              name="password"
+              autoComplete="new-password"
               required
+              aria-required="true"
               minLength={8}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -153,10 +219,16 @@ function ResetPasswordContent() {
           </label>
 
           <label>
-            <span>Konfirmasi Kata Sandi Baru</span>
+            <span>
+              {t("reset.confirmLabel")}{" "}
+              <span className="text-rose-500" aria-hidden="true">*</span>
+            </span>
             <PasswordInput
               variant="auth"
+              name="confirmPassword"
+              autoComplete="new-password"
               required
+              aria-required="true"
               minLength={8}
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
@@ -169,13 +241,11 @@ function ResetPasswordContent() {
             className="btn btn-primary auth-submit"
             disabled={loading}
           >
-            {loading ? "Memproses..." : "Simpan Kata Sandi Baru"}
+            {loading ? t("reset.submitting") : t("reset.submit")}
           </button>
 
           <div className="auth-switch text-center">
-            <Link href="/login">
-              &larr; Batal dan Kembali ke Login
-            </Link>
+            <Link href="/login">{t("reset.cancelBack")}</Link>
           </div>
         </form>
       )}
@@ -185,7 +255,7 @@ function ResetPasswordContent() {
 
 export default function ResetPasswordPage() {
   return (
-    <Suspense fallback={<div className="text-center py-4">Memuat...</div>}>
+    <Suspense fallback={<p className="flow-subtitle">Loading...</p>}>
       <ResetPasswordContent />
     </Suspense>
   );

@@ -1,12 +1,34 @@
+import crypto from "crypto";
 import { NextRequest } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { successResponse, errorResponse } from "@/lib/api-response";
-import { generateSecureToken, sendPasswordResetEmail } from "@/lib/email";
+import {
+  generateSecureToken,
+  isSmtpConfigured,
+  sendPasswordResetEmail,
+} from "@/lib/email";
 
 const forgotPasswordSchema = z.object({
-  email: z.string().email("Format email tidak valid"),
+  email: z
+    .string({ error: "Email wajib diisi" })
+    .trim()
+    .email("Format email tidak valid"),
 });
+
+function getRequestOrigin(req: NextRequest): string {
+  const forwardedProto = req.headers.get("x-forwarded-proto")?.split(",")[0]?.trim();
+  const forwardedHost = req.headers.get("x-forwarded-host")?.split(",")[0]?.trim();
+  if (forwardedProto && forwardedHost) {
+    return `${forwardedProto}://${forwardedHost}`;
+  }
+  const host = req.headers.get("host")?.trim();
+  if (host) {
+    const proto = req.nextUrl.protocol.replace(":", "") || "http";
+    return `${proto}://${host}`;
+  }
+  return req.nextUrl.origin;
+}
 
 export async function POST(req: NextRequest) {
   try {
@@ -23,40 +45,79 @@ export async function POST(req: NextRequest) {
     }
 
     const email = validation.data.email.toLowerCase().trim();
-    const user = await prisma.user.findUnique({
-      where: { email },
-    });
+    const smtpConfigured = isSmtpConfigured();
 
-    // For security reasons, if user is not found, return success response without sending email
+    if (!smtpConfigured && process.env.NODE_ENV === "production") {
+      return errorResponse(
+        "EMAIL_NOT_CONFIGURED",
+        "Layanan pengiriman email belum dikonfigurasi oleh administrator.",
+        503
+      );
+    }
+
+    const user =
+      (await prisma.user.findUnique({ where: { email } })) ||
+      (await prisma.user.findFirst({
+        where: { email: { equals: email, mode: "insensitive" } },
+      }));
+
     if (!user) {
       return successResponse({
         message: "Jika email terdaftar, instruksi pemulihan telah dikirim.",
+        deliveryMode: smtpConfigured ? ("smtp" as const) : ("dev" as const),
       });
     }
 
     const token = generateSecureToken();
-    const identifier = `forgot-password:${email}`;
-    const expires = new Date(Date.now() + 60 * 60 * 1000); // 1 hour expiration
+    const otp = crypto.randomInt(100000, 1000000).toString();
+    const linkIdentifier = `forgot-password:${email}`;
+    const otpExpires = new Date(Date.now() + 15 * 60 * 1000); // 15 minutes
+    const linkExpires = new Date(Date.now() + 60 * 60 * 1000); // 1 hour
 
-    // Delete existing token if any
     await prisma.verificationToken.deleteMany({
-      where: { identifier },
-    });
-
-    // Create new verification token in DB
-    await prisma.verificationToken.create({
-      data: {
-        identifier,
-        token,
-        expires,
+      where: {
+        identifier: { in: [email, linkIdentifier] },
       },
     });
 
-    // Send reset email with token link
-    await sendPasswordResetEmail(email, token);
+    await prisma.verificationToken.createMany({
+      data: [
+        {
+          identifier: email,
+          token: otp,
+          expires: otpExpires,
+        },
+        {
+          identifier: linkIdentifier,
+          token,
+          expires: linkExpires,
+        },
+      ],
+    });
+
+    const origin = getRequestOrigin(req);
+    const sent = await sendPasswordResetEmail(email, token, otp, origin);
+
+    if (smtpConfigured && !sent) {
+      return errorResponse(
+        "EMAIL_SEND_FAILED",
+        "Gagal mengirim email pemulihan kata sandi. Silakan periksa konfigurasi SMTP.",
+        500
+      );
+    }
+
+    if (!smtpConfigured) {
+      return successResponse({
+        message: "Kode OTP dan tautan reset kata sandi telah dibuat (mode pengembangan).",
+        deliveryMode: "dev" as const,
+        devOtp: otp,
+        devResetPath: `/reset-password?token=${token}&email=${encodeURIComponent(email)}`,
+      });
+    }
 
     return successResponse({
-      message: "Instruksi pemulihan kata sandi telah dikirim ke email Anda.",
+      message: "Kode OTP dan instruksi pemulihan kata sandi telah dikirim ke email Anda.",
+      deliveryMode: "smtp" as const,
     });
   } catch (error) {
     console.error("Forgot Password Error:", error);

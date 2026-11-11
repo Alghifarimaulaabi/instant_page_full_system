@@ -13,7 +13,8 @@ export async function POST(req: Request) {
     );
   }
 
-  const { email, otp } = parsed.data;
+  const email = parsed.data.email.toLowerCase().trim();
+  const otp = parsed.data.otp.trim();
   const record = await prisma.verificationToken.findUnique({
     where: { identifier_token: { identifier: email, token: otp } },
   });

@@ -1,13 +1,25 @@
 import nodemailer from "nodemailer";
 
+const smtpPort = Number(process.env.SMTP_PORT ?? 587);
+const smtpSecure =
+  process.env.SMTP_SECURE !== undefined
+    ? process.env.SMTP_SECURE === "true"
+    : smtpPort === 465;
+
 const transporter = nodemailer.createTransport({
   host: process.env.SMTP_HOST,
-  port: Number(process.env.SMTP_PORT ?? 587),
+  port: smtpPort,
+  secure: smtpSecure,
   auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
 });
 
 export async function sendOtpEmail(to: string, code: string) {
-  if (process.env.NODE_ENV === "test" || !process.env.SMTP_HOST) {
+  if (
+    process.env.NODE_ENV === "test" ||
+    !process.env.SMTP_HOST ||
+    !process.env.SMTP_USER ||
+    !process.env.SMTP_PASS
+  ) {
     console.log(`[TEST/DEV] OTP for ${to}: ${code}`);
     return;
   }

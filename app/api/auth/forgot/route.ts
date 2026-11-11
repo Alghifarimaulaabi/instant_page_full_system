@@ -14,8 +14,12 @@ export async function POST(req: Request) {
     );
   }
 
-  const { email } = parsed.data;
-  const user = await prisma.user.findUnique({ where: { email } });
+  const email = parsed.data.email.toLowerCase().trim();
+  const user =
+    (await prisma.user.findUnique({ where: { email } })) ||
+    (await prisma.user.findFirst({
+      where: { email: { equals: email, mode: "insensitive" } },
+    }));
 
   // Selalu return sukses walau email tidak ditemukan (anti user-enumeration)
   if (user) {

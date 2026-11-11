@@ -1,9 +1,10 @@
 "use client";
 
 import React, { useState, Suspense, useEffect } from "react";
-import Link from "next/link";
+import NextLink from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { signIn, signOut, useSession } from "next-auth/react";
+import { Link } from "@/i18n/routing";
+import { signIn, useSession } from "next-auth/react";
 import { useTranslations } from "next-intl";
 import PasswordInput from "@/components/ui/PasswordInput";
 
@@ -36,12 +37,24 @@ function getAuthErrorMessage(
   return t("errors.failed");
 }
 
+function getSafeCallbackUrl(rawCallback: string | null): string {
+  if (!rawCallback) return "/dashboard";
+  if (
+    rawCallback.startsWith("/") &&
+    !rawCallback.startsWith("//") &&
+    !/^\/(id|en)?\/?(login|register|forgot-password|reset-password)/.test(rawCallback)
+  ) {
+    return rawCallback;
+  }
+  return "/dashboard";
+}
+
 function LoginFormContent() {
   const router = useRouter();
   const t = useTranslations("Auth");
   const searchParams = useSearchParams();
   const { data: session, status } = useSession();
-  const callbackUrl = searchParams.get("callbackUrl") || "/dashboard";
+  const callbackUrl = getSafeCallbackUrl(searchParams.get("callbackUrl"));
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -50,6 +63,12 @@ function LoginFormContent() {
   const [error, setError] = useState<string | null>(null);
 
   const [googleAvailable, setGoogleAvailable] = useState(true);
+
+  useEffect(() => {
+    if (status === "authenticated" && session?.user) {
+      router.replace(callbackUrl);
+    }
+  }, [status, session, callbackUrl, router]);
 
   useEffect(() => {
     fetch("/api/auth/oauth-status")
@@ -66,12 +85,29 @@ function LoginFormContent() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const trimmedEmail = email.trim().toLowerCase();
+
+    if (!trimmedEmail) {
+      setError(t("errors.emailRequired"));
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      setError(t("errors.invalidEmail"));
+      return;
+    }
+
+    if (!password) {
+      setError(t("errors.passwordRequired"));
+      return;
+    }
+
     setLoading(true);
     setError(null);
 
     try {
       const res = await signIn("credentials", {
-        email: email.trim().toLowerCase(),
+        email: trimmedEmail,
         password,
         redirect: false,
         callbackUrl,
@@ -112,34 +148,32 @@ function LoginFormContent() {
     }
   };
 
-  const handleSwitchAccount = async () => {
-    await signOut({ redirect: false });
-    router.refresh();
-  };
-
   const message = searchParams.get("message");
   const loggedOut = searchParams.get("loggedOut") === "1";
   const displayError = error || urlErrorMessage;
 
-  if (status === "authenticated" && session) {
+  if (status === "loading") {
+    return (
+      <>
+        <span className="eyebrow">{t("login")}</span>
+        <h1>{t("title")}</h1>
+        <p className="flow-subtitle">{t("checkingSession")}</p>
+      </>
+    );
+  }
+
+  if (status === "authenticated" && session?.user) {
     return (
       <>
         <span className="eyebrow">{t("login")}</span>
         <h1>{t("alreadyLoggedIn")}</h1>
         <p className="flow-subtitle">
-          {t("activeSession")} <strong>{session.user?.email}</strong>.
+          {t("activeSession")} <strong>{session.user?.email}</strong>. {t("redirectingSession")}
         </p>
         <div className="flex flex-col gap-3 mt-6">
-          <Link href="/dashboard" className="btn btn-primary auth-submit text-center">
+          <NextLink href="/dashboard" className="btn btn-primary auth-submit text-center">
             {t("goToDashboard")}
-          </Link>
-          <button
-            type="button"
-            className="btn btn-secondary auth-submit"
-            onClick={handleSwitchAccount}
-          >
-            {t("switchAccount")}
-          </button>
+          </NextLink>
         </div>
       </>
     );

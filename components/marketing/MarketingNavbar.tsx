@@ -6,21 +6,21 @@ import { useTranslations, useLocale } from "next-intl";
 import { useRouter, usePathname, Link } from "@/i18n/routing";
 import { useSession } from "next-auth/react";
 import { Menu, X, Moon, Sun } from "lucide-react";
+import { useSyncedLocalStorage } from "@/lib/use-local-storage-value";
 
 export function MarketingNavbar() {
   const t = useTranslations("Navbar");
   const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
-  const { data: session } = useSession();
+  const { data: session, status } = useSession();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [storedTheme, setStoredTheme] = useSyncedLocalStorage("instanpage-theme", "light");
+  const theme: "light" | "dark" = storedTheme === "dark" ? "dark" : "light";
 
   useEffect(() => {
-    const savedTheme = (localStorage.getItem("instanpage-theme") as "light" | "dark") || "light";
-    setTheme(savedTheme);
-    document.documentElement.setAttribute("data-theme", savedTheme);
-  }, []);
+    document.documentElement.setAttribute("data-theme", theme);
+  }, [theme]);
 
   // Terapkan data-language attribute berdasarkan locale saat ini
   useEffect(() => {
@@ -29,8 +29,7 @@ export function MarketingNavbar() {
 
   const toggleTheme = () => {
     const nextTheme = theme === "light" ? "dark" : "light";
-    setTheme(nextTheme);
-    localStorage.setItem("instanpage-theme", nextTheme);
+    setStoredTheme(nextTheme);
     document.documentElement.setAttribute("data-theme", nextTheme);
   };
 
@@ -112,11 +111,11 @@ export function MarketingNavbar() {
           >
             {t("faq")}
           </Link>
-          {session?.user ? (
+          {status === "authenticated" && session?.user ? (
             <NextLink href="/dashboard" onClick={closeMenu} className="nav-cta">
               {t("dashboard")}
             </NextLink>
-          ) : (
+          ) : status === "unauthenticated" ? (
             <>
               <Link href="/login" onClick={closeMenu}>
                 {t("login")}
@@ -125,7 +124,7 @@ export function MarketingNavbar() {
                 {t("register")}
               </Link>
             </>
-          )}
+          ) : null}
         </div>
 
         {/* Action Controls (Language, Theme, Menu Toggle) */}
@@ -234,11 +233,11 @@ export function MarketingNavbar() {
           </div>
 
           <div className="mobile-nav-auth">
-            {session?.user ? (
+            {status === "authenticated" && session?.user ? (
               <NextLink href="/dashboard" onClick={closeMenu} className="btn btn-primary mobile-cta-btn">
                 {t("dashboard")}
               </NextLink>
-            ) : (
+            ) : status === "unauthenticated" ? (
               <>
                 <Link href="/register" onClick={closeMenu} className="btn btn-primary mobile-cta-btn">
                   {t("register")}
@@ -247,7 +246,7 @@ export function MarketingNavbar() {
                   {t("login")}
                 </Link>
               </>
-            )}
+            ) : null}
           </div>
 
           <div className="mobile-nav-footer">

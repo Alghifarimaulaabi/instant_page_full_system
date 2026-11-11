@@ -1,12 +1,13 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter, usePathname } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
 import { useTranslations } from "next-intl";
 import { useDashboardLocale } from "@/components/providers/DashboardIntlProvider";
+import { useSyncedLocalStorage } from "@/lib/use-local-storage-value";
 import {
   LayoutDashboard,
   Globe,
@@ -18,7 +19,6 @@ import {
   Shield,
   Menu,
   X,
-  Search,
   Bell,
   User,
   LogOut,
@@ -26,6 +26,7 @@ import {
   Moon,
   Sparkles,
   ChevronRight,
+  ChevronUp,
   Pin,
   ArrowUp,
   Languages,
@@ -139,23 +140,16 @@ export default function ClientDashboardShell({
 
   // Layout & Theme State
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [isCollapsed, setIsCollapsed] = useState(() => {
-    if (typeof window === "undefined") return false;
-    return localStorage.getItem("ip-sidebar-collapsed") === "true";
-  });
+  const [storedCollapsed, setStoredCollapsed] = useSyncedLocalStorage("ip-sidebar-collapsed", "false");
+  const isCollapsed = storedCollapsed === "true";
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const [notifMenuOpen, setNotifMenuOpen] = useState(false);
   const [showLogoutModal, setShowLogoutModal] = useState(false);
-  const [theme, setTheme] = useState<"light" | "dark">(() => {
-    if (typeof window === "undefined") return "light";
-    return (localStorage.getItem("ip-theme") as "light" | "dark") || "light";
-  });
-  const [globalSearch, setGlobalSearch] = useState("");
+  const [storedTheme, setStoredTheme] = useSyncedLocalStorage("ip-theme", "light");
+  const theme: "light" | "dark" = storedTheme === "dark" ? "dark" : "light";
 
   const toggleCollapse = () => {
-    const nextState = !isCollapsed;
-    setIsCollapsed(nextState);
-    localStorage.setItem("ip-sidebar-collapsed", String(nextState));
+    setStoredCollapsed(String(!isCollapsed));
   };
 
   // Plan Quota State
@@ -182,31 +176,27 @@ export default function ClientDashboardShell({
       getMessage: () => tTopbar("domainMsg"),
     },
   ];
-  const [readNotifIds, setReadNotifIds] = useState<Set<string>>(() => {
-    if (typeof window === "undefined") return new Set();
+  const [storedReadNotifs, setStoredReadNotifs] = useSyncedLocalStorage(NOTIF_STORAGE_KEY, "[]");
+  const readNotifIds = useMemo<Set<string>>(() => {
     try {
-      const stored = localStorage.getItem(NOTIF_STORAGE_KEY);
-      return stored ? new Set(JSON.parse(stored)) : new Set();
+      const parsed = JSON.parse(storedReadNotifs);
+      return Array.isArray(parsed) ? new Set(parsed) : new Set();
     } catch {
       return new Set();
     }
-  });
+  }, [storedReadNotifs]);
 
   const unreadCount = SYSTEM_NOTIFICATIONS.filter((n) => !readNotifIds.has(n.id)).length;
 
   const markNotifRead = (id: string) => {
-    setReadNotifIds((prev) => {
-      const next = new Set(prev);
-      next.add(id);
-      localStorage.setItem(NOTIF_STORAGE_KEY, JSON.stringify([...next]));
-      return next;
-    });
+    const next = new Set(readNotifIds);
+    next.add(id);
+    setStoredReadNotifs(JSON.stringify([...next]));
   };
 
   const markAllNotifsRead = () => {
     const allIds = SYSTEM_NOTIFICATIONS.map((n) => n.id);
-    setReadNotifIds(new Set(allIds));
-    localStorage.setItem(NOTIF_STORAGE_KEY, JSON.stringify(allIds));
+    setStoredReadNotifs(JSON.stringify(allIds));
   };
 
   const accountMenuRef = useRef<HTMLDivElement>(null);
@@ -233,8 +223,7 @@ export default function ClientDashboardShell({
 
   const toggleTheme = () => {
     const nextTheme = theme === "light" ? "dark" : "light";
-    setTheme(nextTheme);
-    localStorage.setItem("ip-theme", nextTheme);
+    setStoredTheme(nextTheme);
     document.documentElement.setAttribute("data-theme", nextTheme);
   };
 
@@ -332,9 +321,20 @@ export default function ClientDashboardShell({
                 </Link>
               </SidebarTooltip>
 
+              {/* Desktop Collapse Toggle (3 lines inside sidebar) */}
+              <button
+                className="client-sidebar-collapse-btn p-2 rounded-xl border border-[var(--line)] text-[var(--ink)] bg-[var(--surface-soft)] hover:bg-emerald-500/10 hover:border-emerald-500 transition cursor-pointer shrink-0"
+                type="button"
+                onClick={toggleCollapse}
+                aria-label={isCollapsed ? tSidebar("expandSidebar") : tSidebar("collapseSidebar")}
+                title={isCollapsed ? tSidebar("expandSidebar") : tSidebar("collapseSidebar")}
+              >
+                <Menu className="w-4 h-4" />
+              </button>
+
               {/* Close Button Mobile */}
               <button
-                className="md:hidden client-sidebar-close flex items-center justify-center p-2 rounded-xl text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-soft)] transition focus-visible:ring-2 focus-visible:ring-emerald-500"
+                className="client-sidebar-close flex items-center justify-center p-2 rounded-xl text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-soft)] transition focus-visible:ring-2 focus-visible:ring-emerald-500"
                 type="button"
                 onClick={() => setSidebarOpen(false)}
                 aria-label={tSidebar("closeMenu")}
@@ -628,187 +628,182 @@ export default function ClientDashboardShell({
                 </SidebarTooltip>
               </div>
             </div>
+
+            {/* SIDEBAR ACCOUNT & LOGOUT */}
+            <div className="client-sidebar-account mt-3 pt-3 border-t border-[var(--line)]" ref={accountMenuRef}>
+              <button
+                className="client-sidebar-account-btn w-full flex items-center justify-between gap-2.5 p-2 rounded-xl border border-[var(--line)] bg-[var(--surface-soft)] text-[var(--ink)] hover:border-emerald-500 transition cursor-pointer"
+                type="button"
+                onClick={() => {
+                  setNotifMenuOpen(false);
+                  setAccountMenuOpen(!accountMenuOpen);
+                }}
+                title={isCollapsed ? session?.user?.name || "User" : undefined}
+              >
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="w-8 h-8 rounded-lg bg-emerald-800 text-white flex items-center justify-center font-extrabold text-xs shrink-0">
+                    {session?.user?.name?.[0]?.toUpperCase() || "U"}
+                  </div>
+                  <div className="sidebar-account-details flex flex-col text-left min-w-0">
+                    <span className="text-xs font-bold text-[var(--ink)] truncate leading-tight">
+                      {session?.user?.name || "User"}
+                    </span>
+                    <span className="text-[10px] text-[var(--muted)] truncate leading-tight">
+                      {session?.user?.email || ""}
+                    </span>
+                  </div>
+                </div>
+                <ChevronUp
+                  className={`sidebar-account-chevron w-4 h-4 text-[var(--muted)] shrink-0 transition-transform duration-150 ${
+                    accountMenuOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+
+              {accountMenuOpen && (
+                <div className="client-sidebar-account-menu bg-[var(--surface)] border border-[var(--line)] rounded-2xl shadow-xl p-2 text-xs space-y-1 animate-in zoom-in-95 duration-150">
+                  <div className="px-3 py-1.5 border-b border-[var(--line)] mb-1">
+                    <div className="font-bold text-[var(--ink)] truncate">
+                      {session?.user?.name || "User"}
+                    </div>
+                    {session?.user?.email && (
+                      <div className="text-[10px] text-[var(--muted)] truncate">
+                        {session.user.email}
+                      </div>
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAccountMenuOpen(false);
+                      handleNavClick("settings");
+                    }}
+                    className="w-full text-left px-3 py-2 rounded-xl hover:bg-[var(--surface-soft)] text-[var(--ink)] font-medium transition flex items-center gap-2 cursor-pointer"
+                  >
+                    <User className="w-3.5 h-3.5 text-[var(--muted)]" />
+                    {tTopbar("profileSettings")}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAccountMenuOpen(false);
+                      handleNavClick("billing", "/dashboard/billing");
+                    }}
+                    className="w-full text-left px-3 py-2 rounded-xl hover:bg-[var(--surface-soft)] text-[var(--ink)] font-medium transition flex items-center gap-2 cursor-pointer"
+                  >
+                    <CreditCard className="w-3.5 h-3.5 text-[var(--muted)]" />
+                    {tTopbar("billingMenu")}
+                  </button>
+                  <hr className="my-1 border-[var(--line)]" />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAccountMenuOpen(false);
+                      setShowLogoutModal(true);
+                    }}
+                    className="w-full text-left px-3 py-2 rounded-xl hover:bg-rose-500/10 text-rose-600 dark:text-rose-400 font-semibold transition flex items-center gap-2 cursor-pointer"
+                  >
+                    <LogOut className="w-3.5 h-3.5" />
+                    {tTopbar("logoutMenu")}
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
         </aside>
 
         {/* MOBILE BACKDROP */}
         {sidebarOpen && (
           <div
-            className="fixed inset-0 z-[110] bg-black/60 backdrop-blur-xs md:hidden"
+            className="fixed inset-0 z-[110] bg-black/60 backdrop-blur-xs min-[981px]:hidden"
             onClick={() => setSidebarOpen(false)}
           />
         )}
 
         {/* MAIN DASHBOARD CONTENT */}
         <div className="client-dashboard-content min-w-0">
-          <header className="client-topbar sticky top-0 z-40 bg-[var(--surface)]/90 backdrop-blur-md border-b border-[var(--line)] px-4 md:px-8 py-3.5 flex items-center justify-between gap-4">
-            <div className="flex items-center gap-2">
+          {/* FLOATING NOTIFICATION & MOBILE DRAWER TRIGGER (TANPA TOPBAR) */}
+          <div className="client-floating-topbar sticky top-0 z-40 pointer-events-none px-4 md:px-8 pt-4 flex items-center justify-between gap-4">
+            <button
+              className="client-mobile-menu-btn pointer-events-auto p-2.5 rounded-xl border border-[var(--line)] text-[var(--ink)] bg-[var(--surface)]/95 backdrop-blur-md shadow-xs hover:bg-[var(--surface-soft)] transition cursor-pointer"
+              type="button"
+              onClick={() => setSidebarOpen(!sidebarOpen)}
+              aria-label={tTopbar("openNav")}
+            >
+              <Menu className="w-5 h-5" />
+            </button>
+
+            <div className="relative ml-auto pointer-events-auto" ref={notifMenuRef}>
               <button
-                className="md:hidden p-2 rounded-xl border border-[var(--line)] text-[var(--ink)] bg-[var(--surface-soft)] hover:bg-[var(--line)] transition cursor-pointer"
+                className="p-2.5 rounded-xl border border-[var(--line)] text-[var(--ink)] bg-[var(--surface)]/95 backdrop-blur-md shadow-xs hover:bg-emerald-500/10 hover:border-emerald-500 transition relative cursor-pointer"
                 type="button"
-                onClick={() => setSidebarOpen(!sidebarOpen)}
-                aria-label={tTopbar("openNav")}
+                onClick={() => {
+                  setAccountMenuOpen(false);
+                  setNotifMenuOpen(!notifMenuOpen);
+                }}
+                aria-label={tTopbar("notifications")}
+                title={tTopbar("notifications")}
               >
-                <Menu className="w-5 h-5" />
+                <Bell className="w-4 h-4 text-[var(--ink)]" />
+                {unreadCount > 0 && (
+                  <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-emerald-700 rounded-full" />
+                )}
               </button>
 
-              <button
-                className="hidden md:flex p-2 rounded-xl border border-[var(--line)] client-sidebar-toggle-btn bg-[var(--surface-soft)] hover:bg-emerald-500/10 hover:border-emerald-500 transition cursor-pointer"
-                type="button"
-                onClick={toggleCollapse}
-                aria-label={isCollapsed ? tSidebar("expandSidebar") : tSidebar("collapseSidebar")}
-                title={isCollapsed ? tSidebar("expandSidebar") : tSidebar("collapseSidebar")}
-              >
-                <Menu className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="client-search flex-1 max-w-md bg-[var(--surface-soft)] border border-[var(--line)] rounded-xl px-3 py-2 flex items-center gap-2 focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-500/20 transition">
-              <Search className="w-4 h-4 text-[var(--muted)] shrink-0" />
-              <input
-                type="search"
-                placeholder={tTopbar("searchPlaceholder")}
-                value={globalSearch}
-                onChange={(e) => setGlobalSearch(e.target.value)}
-                className="w-full bg-transparent text-xs text-[var(--ink)] outline-none placeholder:text-[var(--muted)]"
-              />
-            </div>
-
-            <div className="client-topbar-actions flex items-center gap-3">
-              {/* Language Switcher in Topbar */}
-              <button
-                type="button"
-                onClick={toggleLocale}
-                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-[var(--line)] bg-[var(--surface-soft)] text-xs font-bold text-[var(--ink)] hover:border-emerald-500 transition cursor-pointer"
-                title={`${tSidebar("language")}: ${locale.toUpperCase()}`}
-              >
-                <Languages className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                <span className="text-[11px] uppercase tracking-wider">{locale}</span>
-              </button>
-
-              <div className="relative" ref={notifMenuRef}>
-                <button
-                  className="p-2.5 rounded-xl border border-[var(--line)] text-[var(--ink)] bg-[var(--surface-soft)] hover:bg-emerald-500/10 transition relative cursor-pointer"
-                  type="button"
-                  onClick={() => {
-                    setAccountMenuOpen(false);
-                    setNotifMenuOpen(!notifMenuOpen);
-                  }}
-                  aria-label={tTopbar("notifications")}
-                >
-                  <Bell className="w-4 h-4 text-[var(--ink)]" />
-                  {unreadCount > 0 && (
-                    <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-emerald-700 rounded-full" />
-                  )}
-                </button>
-
-                {notifMenuOpen && (
-                  <div className="absolute right-0 top-full mt-2 w-72 bg-[var(--surface)] border border-[var(--line)] rounded-2xl shadow-xl p-4 z-50 text-xs space-y-3 animate-in zoom-in-95 duration-150">
-                    <div className="flex justify-between items-center border-b border-[var(--line)] pb-2">
-                      <strong className="text-[var(--ink)] font-bold">{tTopbar("systemNotifs")}</strong>
-                      {unreadCount > 0 ? (
+              {notifMenuOpen && (
+                <div className="absolute right-0 top-full mt-2 w-72 bg-[var(--surface)] border border-[var(--line)] rounded-2xl shadow-xl p-4 z-50 text-xs space-y-3 animate-in zoom-in-95 duration-150">
+                  <div className="flex justify-between items-center border-b border-[var(--line)] pb-2">
+                    <strong className="text-[var(--ink)] font-bold">{tTopbar("systemNotifs")}</strong>
+                    {unreadCount > 0 ? (
+                      <button
+                        type="button"
+                        onClick={markAllNotifsRead}
+                        className="text-[10px] text-emerald-700 dark:text-emerald-400 font-bold hover:underline cursor-pointer"
+                      >
+                        {tTopbar("markAllRead")}
+                      </button>
+                    ) : (
+                      <span className="text-[10px] text-[var(--muted)]">{tTopbar("allRead")}</span>
+                    )}
+                  </div>
+                  <div className="space-y-2">
+                    {SYSTEM_NOTIFICATIONS.map((notif) => {
+                      const isRead = readNotifIds.has(notif.id);
+                      return (
                         <button
+                          key={notif.id}
                           type="button"
-                          onClick={markAllNotifsRead}
-                          className="text-[10px] text-emerald-700 dark:text-emerald-400 font-bold hover:underline cursor-pointer"
+                          onClick={() => markNotifRead(notif.id)}
+                          className={`w-full text-left p-2.5 rounded-xl border flex items-start gap-2 transition cursor-pointer ${
+                            isRead
+                              ? "bg-[var(--surface-soft)] text-[var(--muted)] border-[var(--line)]"
+                              : notif.type === "success"
+                                ? "bg-emerald-500/10 text-emerald-900 dark:text-emerald-200 border-emerald-500/20"
+                                : "bg-amber-500/10 text-amber-900 dark:text-amber-200 border-amber-500/20"
+                          }`}
                         >
-                          {tTopbar("markAllRead")}
-                        </button>
-                      ) : (
-                        <span className="text-[10px] text-[var(--muted)]">{tTopbar("allRead")}</span>
-                      )}
-                    </div>
-                    <div className="space-y-2">
-                      {SYSTEM_NOTIFICATIONS.map((notif) => {
-                        const isRead = readNotifIds.has(notif.id);
-                        return (
-                          <button
-                            key={notif.id}
-                            type="button"
-                            onClick={() => markNotifRead(notif.id)}
-                            className={`w-full text-left p-2.5 rounded-xl border flex items-start gap-2 transition cursor-pointer ${
-                              isRead
-                                ? "bg-[var(--surface-soft)] text-[var(--muted)] border-[var(--line)]"
-                                : notif.type === "success"
-                                  ? "bg-emerald-500/10 text-emerald-900 dark:text-emerald-200 border-emerald-500/20"
-                                  : "bg-amber-500/10 text-amber-900 dark:text-amber-200 border-amber-500/20"
-                            }`}
-                          >
-                            {notif.type === "success" ? (
-                              <Sparkles className={`w-4 h-4 shrink-0 mt-0.5 ${isRead ? "text-[var(--muted)]" : "text-emerald-600"}`} />
-                            ) : (
-                              <Pin className={`w-4 h-4 shrink-0 mt-0.5 ${isRead ? "text-[var(--muted)]" : "text-amber-500"}`} />
+                          {notif.type === "success" ? (
+                            <Sparkles className={`w-4 h-4 shrink-0 mt-0.5 ${isRead ? "text-[var(--muted)]" : "text-emerald-600"}`} />
+                          ) : (
+                            <Pin className={`w-4 h-4 shrink-0 mt-0.5 ${isRead ? "text-[var(--muted)]" : "text-amber-500"}`} />
+                          )}
+                          <div>
+                            {!isRead && (
+                              <span className="inline-block w-1.5 h-1.5 bg-emerald-600 rounded-full mr-1.5 align-middle" />
                             )}
-                            <div>
-                              {!isRead && (
-                                <span className="inline-block w-1.5 h-1.5 bg-emerald-600 rounded-full mr-1.5 align-middle" />
-                              )}
-                              <strong>{notif.title}</strong>{" "}
-                              {notif.getMessage(activePlan.name)}
-                            </div>
-                          </button>
-                        );
-                      })}
-                    </div>
+                            <strong>{notif.title}</strong>{" "}
+                            {notif.getMessage(activePlan.name)}
+                          </div>
+                        </button>
+                      );
+                    })}
                   </div>
-                )}
-              </div>
-
-              <div className="client-account relative" ref={accountMenuRef}>
-                <button
-                  className="client-account-button flex items-center gap-2 px-3 py-1.5 rounded-xl border border-[var(--line)] bg-[var(--surface-soft)] text-[var(--ink)] text-xs font-semibold hover:border-emerald-500 transition cursor-pointer"
-                  type="button"
-                  onClick={() => {
-                    setNotifMenuOpen(false);
-                    setAccountMenuOpen(!accountMenuOpen);
-                  }}
-                >
-                  <div className="w-7 h-7 rounded-lg bg-emerald-800 text-white flex items-center justify-center font-extrabold text-xs shrink-0">
-                    {session?.user?.name?.[0]?.toUpperCase() || "U"}
-                  </div>
-                  <span className="hidden sm:inline max-w-[100px] truncate">{session?.user?.name || "User"}</span>
-                </button>
-
-                {accountMenuOpen && (
-                  <div className="client-account-menu absolute right-0 top-full mt-2 w-48 bg-[var(--surface)] border border-[var(--line)] rounded-2xl shadow-xl p-2 z-50 text-xs space-y-1 animate-in zoom-in-95 duration-150">
-                    <button
-                      onClick={() => {
-                        setAccountMenuOpen(false);
-                        handleNavClick("settings");
-                      }}
-                      className="w-full text-left px-3 py-2 rounded-xl hover:bg-[var(--surface-soft)] text-[var(--ink)] font-medium transition flex items-center gap-2 cursor-pointer"
-                    >
-                      <User className="w-3.5 h-3.5 text-[var(--muted)]" />
-                      {tTopbar("profileSettings")}
-                    </button>
-                    <button
-                      onClick={() => {
-                        setAccountMenuOpen(false);
-                        handleNavClick("billing", "/dashboard/billing");
-                      }}
-                      className="w-full text-left px-3 py-2 rounded-xl hover:bg-[var(--surface-soft)] text-[var(--ink)] font-medium transition flex items-center gap-2 cursor-pointer"
-                    >
-                      <CreditCard className="w-3.5 h-3.5 text-[var(--muted)]" />
-                      {tTopbar("billingMenu")}
-                    </button>
-                    <hr className="my-1 border-[var(--line)]" />
-                    <button
-                      onClick={() => {
-                        setAccountMenuOpen(false);
-                        setShowLogoutModal(true);
-                      }}
-                      className="w-full text-left px-3 py-2 rounded-xl hover:bg-rose-500/10 text-rose-600 dark:text-rose-400 font-semibold transition flex items-center gap-2 cursor-pointer"
-                    >
-                      <LogOut className="w-3.5 h-3.5" />
-                      {tTopbar("logoutMenu")}
-                    </button>
-                  </div>
-                )}
-              </div>
+                </div>
+              )}
             </div>
-          </header>
+          </div>
 
-          <main className="client-main px-4 md:px-8 py-6 md:py-8">
+          <main className="client-main px-4 md:px-8 py-4 md:py-5">
             {children}
           </main>
         </div>

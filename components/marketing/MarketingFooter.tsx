@@ -1,24 +1,26 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useEffect } from "react";
+import NextLink from "next/link";
 import { Link } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
+import { useSession } from "next-auth/react";
 import { Moon, Sun } from "lucide-react";
+import { useSyncedLocalStorage } from "@/lib/use-local-storage-value";
 
 export function MarketingFooter() {
   const t = useTranslations("Footer");
-  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const { data: session, status } = useSession();
+  const [storedTheme, setStoredTheme] = useSyncedLocalStorage("instanpage-theme", "light");
+  const theme: "light" | "dark" = storedTheme === "dark" ? "dark" : "light";
 
   useEffect(() => {
-    const savedTheme = (localStorage.getItem("instanpage-theme") as "light" | "dark") || "light";
-    setTheme(savedTheme);
-    document.documentElement.setAttribute("data-theme", savedTheme);
-  }, []);
+    document.documentElement.setAttribute("data-theme", theme);
+  }, [theme]);
 
   const toggleTheme = () => {
     const nextTheme = theme === "light" ? "dark" : "light";
-    setTheme(nextTheme);
-    localStorage.setItem("instanpage-theme", nextTheme);
+    setStoredTheme(nextTheme);
     document.documentElement.setAttribute("data-theme", nextTheme);
   };
 
@@ -54,8 +56,14 @@ export function MarketingFooter() {
           <div className="footer-column">
             <h3>{t("colNav")}</h3>
             <Link href="/tentang">{t("about")}</Link>
-            <Link href="/register">{t("register")}</Link>
-            <Link href="/login">{t("login")}</Link>
+            {status === "authenticated" && session?.user ? (
+              <NextLink href="/dashboard">{t("dashboard")}</NextLink>
+            ) : status === "unauthenticated" ? (
+              <>
+                <Link href="/register">{t("register")}</Link>
+                <Link href="/login">{t("login")}</Link>
+              </>
+            ) : null}
           </div>
           <div className="footer-column">
             <h3>{t("colHelp")}</h3>
