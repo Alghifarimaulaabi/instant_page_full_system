@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 
 import { getThemeHref, THEME_GOOGLE_FONTS_URL, FONT_AWESOME_CSS_URL, generateCustomThemeCss } from "@/lib/puckeditor/theme-utils";
+import { createIframeHeadOrderGuard, ensureThemeAnchorsOrder } from "@/lib/puckeditor/iframe-style-order";
 
 interface UseIframeInteractionsParams {
   iframeDoc?: Document;
@@ -32,6 +33,8 @@ export function useIframeInteractions({
         iframeDoc.head.appendChild(node);
       }
     };
+
+    let headOrderGuard: ReturnType<typeof createIframeHeadOrderGuard> | null = null;
 
     const syncHeadStyles = () => {
       if (typeof window === "undefined" || !window.document || !iframeDoc.head) return;
@@ -65,41 +68,24 @@ export function useIframeInteractions({
 
       // Keep active template CSS, custom theme overrides, and editor resets after any
       // mirrored host stylesheets appended asynchronously by Puck's CopyHostStyles.
-      ["puck-active-theme-link", "puck-theme-colors-custom", "puck-editor-no-breakpoint"].forEach((anchorId) => {
-        const anchorEl = iframeDoc.getElementById(anchorId);
-        if (anchorEl && anchorEl.parentNode === iframeDoc.head && iframeDoc.head.lastElementChild !== anchorEl) {
-          iframeDoc.head.appendChild(anchorEl);
-        }
-      });
+      if (headOrderGuard) {
+        headOrderGuard.reorderSafely();
+      } else {
+        ensureThemeAnchorsOrder(iframeDoc);
+      }
     };
 
     syncHeadStyles();
 
     // Observe parent head mutations to catch dynamically loaded Next.js stylesheets
-    // and observe iframeDoc.head to re-order after Puck's async CopyHostStyles mirrors.
+    // and observe iframeDoc.head to re-order safely after Puck's async CopyHostStyles mirrors.
     let observer: MutationObserver | null = null;
-    let iframeHeadObserver: MutationObserver | null = null;
-    if (typeof window !== "undefined" && window.document?.head) {
+    if (typeof window !== "undefined" && window.document?.head && typeof MutationObserver !== "undefined") {
       observer = new MutationObserver(() => syncHeadStyles());
       observer.observe(window.document.head, { childList: true, subtree: true });
     }
-    let isReordering = false;
-    if (iframeDoc.head) {
-      iframeHeadObserver = new MutationObserver(() => {
-        if (isReordering) return;
-        isReordering = true;
-        try {
-          ["puck-active-theme-link", "puck-theme-colors-custom", "puck-editor-no-breakpoint"].forEach((anchorId) => {
-            const anchorEl = iframeDoc.getElementById(anchorId);
-            if (anchorEl && anchorEl.parentNode === iframeDoc.head && iframeDoc.head.lastElementChild !== anchorEl) {
-              iframeDoc.head.appendChild(anchorEl);
-            }
-          });
-        } finally {
-          isReordering = false;
-        }
-      });
-      iframeHeadObserver.observe(iframeDoc.head, { childList: true });
+    if (iframeDoc.head && typeof MutationObserver !== "undefined") {
+      headOrderGuard = createIframeHeadOrderGuard(iframeDoc, (cb) => new MutationObserver(cb));
     }
 
     const preconnects = [
@@ -112,7 +98,7 @@ export function useIframeInteractions({
         link.rel = "preconnect";
         link.href = href;
         if (href.includes("gstatic")) link.crossOrigin = "anonymous";
-        iframeDoc.head.appendChild(link);
+        insertBeforeThemeAnchor(link);
       }
     });
 
@@ -122,7 +108,7 @@ export function useIframeInteractions({
         const link = iframeDoc.createElement("link");
         link.rel = "stylesheet";
         link.href = href;
-        iframeDoc.head.appendChild(link);
+        insertBeforeThemeAnchor(link);
       }
     });
 
@@ -148,15 +134,21 @@ export function useIframeInteractions({
       themeLink.href = activeThemeUrl;
     }
 
+    if (headOrderGuard) {
+      headOrderGuard.reorderSafely();
+    } else {
+      ensureThemeAnchorsOrder(iframeDoc);
+    }
+
     return () => {
       if (observer) observer.disconnect();
-      if (iframeHeadObserver) iframeHeadObserver.disconnect();
+      if (headOrderGuard) headOrderGuard.dispose();
     };
   }, [iframeDoc, layoutId]);
 
   // Inject themeOverrides CSS colors dynamically into iframe
   useEffect(() => {
-    if (!iframeDoc) return;
+    if (!iframeDoc || !iframeDoc.head) return;
 
     const id = "puck-theme-colors-custom";
     let style = iframeDoc.getElementById(id) as HTMLStyleElement | null;
@@ -164,6 +156,7 @@ export function useIframeInteractions({
       style = iframeDoc.createElement("style");
       style.id = id;
       iframeDoc.head.appendChild(style);
+      ensureThemeAnchorsOrder(iframeDoc);
     }
 
     style.textContent = generateCustomThemeCss(themeOverrides, layoutId);
@@ -171,13 +164,14 @@ export function useIframeInteractions({
 
   // Inject a no-breakpoint override so the editor preview always renders desktop layout
   useEffect(() => {
-    if (!iframeDoc) return;
+    if (!iframeDoc || !iframeDoc.head) return;
     const id = "puck-editor-no-breakpoint";
     let style = iframeDoc.getElementById(id) as HTMLStyleElement | null;
     if (!style) {
       style = iframeDoc.createElement("style");
       style.id = id;
       iframeDoc.head.appendChild(style);
+      ensureThemeAnchorsOrder(iframeDoc);
     }
     style.textContent = `
       /* Global Editor Reset */
