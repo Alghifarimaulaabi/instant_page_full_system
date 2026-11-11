@@ -69,10 +69,6 @@ const sharedCategories: Config["categories"] = {
     title: "🧩 Custom Layout Bebas",
     components: ["CustomColumns", "CustomHeading", "CustomText", "CustomImage", "CustomButton"],
   },
-  forms: {
-    title: "📋 Lead Generation",
-    components: ["LeadForm"],
-  },
 };
 
 // =============================================================================

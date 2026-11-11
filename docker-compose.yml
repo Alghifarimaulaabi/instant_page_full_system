@@ -18,7 +18,7 @@ services:
       retries: 5
 
   minio:
-    image: minio/minio:latest
+    image: pgsty/silo:RELEASE.2026-10-26T00-00-00Z
     container_name: instanpage-minio
     restart: always
     command: server /data --console-address ":9001"
@@ -37,13 +37,14 @@ services:
       retries: 5
 
   minio-init:
-    image: minio/mc
+    image: pgsty/mc:RELEASE.2026-10-26T00-00-00Z
     container_name: instanpage-minio-init
     depends_on:
       minio:
         condition: service_healthy
     entrypoint: >
       /bin/sh -c "
+      set -e;
       /usr/bin/mc alias set myminio http://minio:9000 admin password123;
       /usr/bin/mc mb myminio/instanpage --ignore-existing;
       /usr/bin/mc anonymous set download myminio/instanpage;
@@ -59,7 +60,8 @@ services:
     ports:
       - "3000:3000"
     environment:
-      - DATABASE_URL=postgresql://postgres:[REDACTED]@postgres:5432/instanpage
+      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/instanpage
+      - DIRECT_URL=postgresql://postgres:postgres@postgres:5432/instanpage
       - AUTH_SECRET=dev-secret-key-32-chars-minimum-length-for-authjs
       - AUTH_URL=http://localhost:3000
       - MINIO_ENDPOINT=minio
@@ -67,12 +69,16 @@ services:
       - MINIO_ACCESS_KEY=admin
       - MINIO_SECRET_KEY=password123
       - MINIO_BUCKET=instanpage
+      - MINIO_USE_SSL=false
+      - MINIO_PUBLIC_URL=http://localhost:9000
       - INTERNAL_API_SECRET=dev-secret-key-32-chars-minimum-length
     depends_on:
       postgres:
         condition: service_healthy
       minio:
         condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
     profiles:
       - fullstack
 
@@ -98,4 +104,3 @@ volumes:
   minio_data:
   caddy_data:
   caddy_config:
-
