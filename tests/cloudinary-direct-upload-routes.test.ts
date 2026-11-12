@@ -314,4 +314,41 @@ describe("Direct Cloudinary Signed Upload Flow (Vercel 413 Fix)", () => {
 
     await expect(uploadImageFile(file)).rejects.toThrow(/413/);
   });
+
+  it("uploadImageFile formats Cloudinary 403 missing permissions (actions=['create']) with actionable Master Admin guidance", async () => {
+    globalThis.fetch = vi.fn(async (url: string) => {
+      if (url === "/api/uploads/signature") {
+        return new Response(
+          JSON.stringify({
+            success: true,
+            data: {
+              mode: "cloudinary-direct",
+              uploadUrl: "https://api.cloudinary.com/v1_1/demo-cloud/image/upload",
+              cloudName: "demo-cloud",
+              apiKey: "123456789012345",
+              timestamp: 1700000000,
+              signature: "sig-xyz",
+              publicId: "uuid-photo",
+              folder: "instanpage",
+            },
+          }),
+          { status: 200 }
+        );
+      }
+      return new Response(
+        JSON.stringify({
+          error: {
+            message:
+              '[prodenv:799d6328957cfb1a860ddef5ff1a3e] Request forbidden due to missing permissions (actions=["create"])',
+          },
+        }),
+        { status: 403 }
+      );
+    }) as any;
+
+    const { uploadImageFile } = await import("@/lib/upload-client");
+    const file = new File(["img"], "photo.png", { type: "image/png" });
+
+    await expect(uploadImageFile(file)).rejects.toThrow(/Master Admin/);
+  });
 });

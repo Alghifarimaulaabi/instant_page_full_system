@@ -124,7 +124,7 @@ export interface CloudinaryDirectUploadSignature {
 }
 
 function getCloudinaryFolder(): string {
-  return (process.env.CLOUDINARY_FOLDER || "instanpage")
+  return (process.env.CLOUDINARY_FOLDER ?? "instanpage")
     .trim()
     .replace(/^["'/]+|["'/]+$/g, "");
 }
@@ -271,8 +271,8 @@ export async function uploadToCloudinary(
         `Respon Cloudinary: "${rawMsg}".\n` +
         `Kredensial terbaca: Cloud Name = "${cloudName}", API Key = "${maskedKey}".\n` +
         `Panduan perbaikan:\n` +
-        `1. Pastikan Cloud Name di Vercel sama dengan yang tertera di Product Environment pada console.cloudinary.com (bukan username/email login).\n` +
-        `2. Pastikan API Key dan API Secret dari Product Environment tersebut disalin secara lengkap.\n` +
+        `1. Di Cloudinary Console -> Settings -> API Keys, pastikan API Key di atas berstatus Active dan memiliki Role "Master Admin" (API Key baru Cloudinary default-nya dibuat tanpa role sehingga ditolak dengan "missing permissions (actions=[\"create\"])").\n` +
+        `2. Pastikan Cloud Name, API Key, dan API Secret di Vercel berasal dari Product Environment yang sama.\n` +
         `3. Lakukan REDEPLOY di Vercel Dashboard setelah menyimpan Environment Variables agar perubahan aktif.`
       );
     }

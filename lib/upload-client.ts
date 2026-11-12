@@ -22,6 +22,41 @@ interface SignatureResponseData {
   folder?: string;
 }
 
+function maskApiKey(apiKey?: string): string {
+  if (!apiKey) return "(kosong)";
+  if (apiKey.length <= 7) return "***";
+  return `${apiKey.slice(0, 4)}***${apiKey.slice(-3)}`;
+}
+
+function formatCloudinaryUploadError(
+  status: number,
+  cldMessage: string | undefined,
+  directive: SignatureResponseData
+): string {
+  if (!cldMessage) {
+    return `Cloudinary upload gagal (Status ${status})`;
+  }
+
+  const lower = cldMessage.toLowerCase();
+  if (
+    status === 403 &&
+    (lower.includes("missing permissions") || lower.includes('actions=["create"]'))
+  ) {
+    const cloudLabel = directive.cloudName || "(tidak diketahui)";
+    const keyLabel = maskApiKey(directive.apiKey);
+    return (
+      `Cloudinary upload gagal: ${cldMessage}\n\n` +
+      `Kredensial aktif: Cloud Name = "${cloudLabel}", API Key = "${keyLabel}".\n` +
+      `Cara mengatasi:\n` +
+      `1. Buka Cloudinary Console -> Settings (ikon gir) -> API Keys pada Product Environment "${cloudLabel}".\n` +
+      `2. Cek API Key "${keyLabel}" lalu pastikan kolom Role diisi "Master Admin" (di Cloudinary, API Key baru default-nya tanpa role sehingga ditolak saat upload / "create").\n` +
+      `3. Pastikan CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, dan CLOUDINARY_API_SECRET di Vercel berasal dari Product Environment yang sama (jika mengubah env di Vercel, lakukan Redeploy).`
+    );
+  }
+
+  return `Cloudinary upload gagal: ${cldMessage}`;
+}
+
 function buildServerErrorMessage(
   res: Response,
   json: { error?: { message?: string } } | null,
@@ -99,11 +134,7 @@ export async function uploadImageFile(file: File, siteId?: string): Promise<Uplo
 
     if (!cldRes.ok || !cldJson?.secure_url) {
       const cldMessage = cldJson?.error?.message;
-      throw new Error(
-        cldMessage
-          ? `Cloudinary upload gagal: ${cldMessage}`
-          : `Cloudinary upload gagal (Status ${cldRes.status})`
-      );
+      throw new Error(formatCloudinaryUploadError(cldRes.status, cldMessage, directive));
     }
 
     const uploadedPublicId: string = cldJson.public_id || (directive.folder ? `${directive.folder}/${directive.publicId}` : directive.publicId);
