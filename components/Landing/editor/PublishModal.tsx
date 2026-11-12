@@ -22,6 +22,7 @@ interface PublishModalProps {
   currentSlug: string;
   open: boolean;
   showBrandingMark?: boolean;
+  onBeforePublish?: () => Promise<boolean>;
   onClose: () => void;
   onPublished: (updatedSite: { slug: string; status: string; publishedAt?: string }) => void;
 }
@@ -36,6 +37,7 @@ export default function PublishModal({
   currentSlug,
   open,
   showBrandingMark = true,
+  onBeforePublish,
   onClose,
   onPublished,
 }: PublishModalProps) {
@@ -52,6 +54,11 @@ export default function PublishModal({
   const slugInputRef = useRef<HTMLInputElement>(null);
   const confirmButtonRef = useRef<HTMLButtonElement>(null);
   const successActionRef = useRef<HTMLButtonElement>(null);
+  const latestCurrentSlugRef = useRef(currentSlug);
+
+  useEffect(() => {
+    latestCurrentSlugRef.current = currentSlug;
+  }, [currentSlug]);
 
   // Helper to sanitize slug on input
   const formatSlug = (value: string) => {
@@ -86,11 +93,11 @@ export default function PublishModal({
     [siteId, currentSlug, t]
   );
 
-  // Sync initial slug when modal opens and restore focus to the slug field
+  // Sync initial slug only when modal opens (not when currentSlug updates after onPublished)
   useEffect(() => {
     if (!open) return;
 
-    const initial = currentSlug || "";
+    const initial = latestCurrentSlugRef.current || "";
     const timer = window.setTimeout(() => {
       setSlug(initial);
       setStep("edit");
@@ -111,7 +118,7 @@ export default function PublishModal({
     }, 0);
 
     return () => window.clearTimeout(timer);
-  }, [open, currentSlug]);
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -144,9 +151,18 @@ export default function PublishModal({
   }, []);
 
   const handlePublish = async () => {
+    if (isPublishing) return;
     setIsPublishing(true);
     setPublishError(null);
     try {
+      if (onBeforePublish) {
+        const savedOk = await onBeforePublish();
+        if (!savedOk) {
+          setPublishError(t("publishFailed"));
+          return;
+        }
+      }
+
       let res = await fetch(`/api/sites/${siteId}/publish`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },

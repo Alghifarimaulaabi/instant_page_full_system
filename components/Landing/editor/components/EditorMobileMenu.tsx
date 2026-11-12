@@ -9,7 +9,6 @@ import {
   Globe,
   Loader2,
   Search,
-  Share2,
 } from "lucide-react";
 import type { SaveStatus } from "../types";
 
@@ -18,13 +17,11 @@ interface EditorMobileMenuProps {
   status: string;
   saveStatus: SaveStatus;
   isSeoIncomplete: boolean;
-  hasSocialConfigured?: boolean;
   onClose: () => void;
   onManualSave: () => void;
   onOpenPublishModal: () => void;
   onOpenUnpublishModal: () => void;
   onOpenSeoModal: () => void;
-  onOpenSocialModal?: () => void;
   onOpenDeleteModal: () => void;
 }
 
@@ -33,13 +30,11 @@ export function EditorMobileMenu({
   status,
   saveStatus,
   isSeoIncomplete,
-  hasSocialConfigured = false,
   onClose,
   onManualSave,
   onOpenPublishModal,
   onOpenUnpublishModal,
   onOpenSeoModal,
-  onOpenSocialModal,
   onOpenDeleteModal,
 }: EditorMobileMenuProps) {
   if (!open) return null;
@@ -123,44 +118,6 @@ export function EditorMobileMenu({
         </button>
 
         <div className="my-1 border-t border-slate-100" />
-
-        {/* Media Sosial (WA & IG) */}
-        {onOpenSocialModal && (
-          <button
-            type="button"
-            onClick={() => {
-              onOpenSocialModal();
-              onClose();
-            }}
-            className="w-full flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50 active:bg-slate-100 transition text-left cursor-pointer"
-          >
-            <div
-              className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 border relative ${
-                hasSocialConfigured
-                  ? "bg-emerald-50 text-emerald-600 border-emerald-100"
-                  : "bg-slate-50 text-slate-600 border-slate-200"
-              }`}
-            >
-              <Share2 className="w-4 h-4" />
-              {hasSocialConfigured && (
-                <span className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-emerald-500 rounded-full" />
-              )}
-            </div>
-            <div className="flex-1 min-w-0">
-              <div className="font-semibold text-xs text-slate-800">
-                Media Sosial (WA &amp; IG)
-              </div>
-              <div className="text-[10px] text-slate-500 font-normal">
-                {hasSocialConfigured ? "Sudah terhubung" : "Atur link WhatsApp & IG"}
-              </div>
-            </div>
-            {hasSocialConfigured && (
-              <span className="text-[9px] font-bold px-1.5 py-0.5 bg-emerald-100 text-emerald-700 rounded-md">
-                Aktif
-              </span>
-            )}
-          </button>
-        )}
 
         {/* Pengaturan SEO */}
         <button

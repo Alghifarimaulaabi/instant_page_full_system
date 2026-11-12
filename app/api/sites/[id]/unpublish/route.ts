@@ -1,9 +1,9 @@
 import { NextRequest } from "next/server";
-import { revalidateTag, revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireSiteOwner } from "@/lib/auth/require-site-owner";
 import { successResponse, errorResponse } from "@/lib/api-response";
 import { logActivity } from "@/lib/activity-logger";
+import { revalidateSiteCache } from "@/lib/cache-revalidation";
 
 // POST /api/sites/:id/unpublish - Change site status from published to draft (owner only)
 export async function POST(
@@ -38,16 +38,7 @@ export async function POST(
     });
 
     // Revalidate cache for slug routes so public access is revoked immediately
-    try {
-      const safeRevalidateTag = revalidateTag as unknown as (tag: string, profile?: string) => void;
-      if (site.slug) {
-        safeRevalidateTag(`site:${site.slug}`);
-        safeRevalidateTag(`site-${site.slug}`);
-        revalidatePath(`/${site.slug}`);
-      }
-    } catch (revalidateError) {
-      console.warn("[Unpublish API] Cache revalidation note:", revalidateError);
-    }
+    revalidateSiteCache(site.slug);
 
     // Log activity
     await logActivity(authCheck.user!.id, "UNPUBLISH_SITE", {

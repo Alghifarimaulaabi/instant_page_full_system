@@ -72,15 +72,27 @@ export function useEditorSave({
     };
   });
 
-  const [status, setStatus] = useState(initialStatus || "draft");
+  const [status, setStatusState] = useState(initialStatus || "draft");
   const [saveStatus, setSaveStatus] = useState<SaveStatus>("idle");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const saveTimerRef = useRef<NodeJS.Timeout | null>(null);
   const isFirstRenderRef = useRef(true);
+  const latestDataRef = useRef<Data>(data);
+  const latestTitleRef = useRef<string>(title);
+  const isDirtyRef = useRef(false);
+  const statusVersionRef = useRef(0);
+  const inFlightSaveRef = useRef<Promise<boolean> | null>(null);
+
+  const setStatus = useCallback((nextStatus: string) => {
+    statusVersionRef.current += 1;
+    setStatusState(nextStatus);
+  }, []);
 
   const saveToDatabase = useCallback(
     async (currentData: Data, currentTitle: string, extraData?: Record<string, any>) => {
+      const saveVersion = statusVersionRef.current;
+      isDirtyRef.current = false;
       setSaveStatus("saving");
       setErrorMessage(null);
 
@@ -98,40 +110,62 @@ export function useEditorSave({
         bodyText: rootProps?.bodyTextColor || rootProps?.bodyColor || rootProps?.paragraphColor || initialThemeOverrides?.bodyText,
       };
 
-      try {
-        const res = await fetch(`/api/sites/${siteId}`, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            title: currentTitle,
-            draftData: currentData,
-            themeOverrides: themeOverridesToSave,
-            ...extraData,
-          }),
-        });
+      const requestPromise = (async (): Promise<boolean> => {
+        try {
+          const res = await fetch(`/api/sites/${siteId}`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              title: currentTitle,
+              draftData: currentData,
+              themeOverrides: themeOverridesToSave,
+              ...extraData,
+            }),
+          });
 
-        const json = await res.json();
+          const json = await res.json();
 
-        if (res.ok && json.success) {
-          setSaveStatus("saved");
-          if (json.data?.status) {
-            setStatus(json.data.status);
+          if (res.ok && json.success) {
+            setSaveStatus("saved");
+            const statusChangedExternally = statusVersionRef.current !== saveVersion;
+            if (!statusChangedExternally && json.data?.status) {
+              setStatusState(json.data.status);
+            }
+            if (onSaveCompleted) {
+              if (statusChangedExternally && json.data && "status" in json.data) {
+                const safeData = { ...json.data };
+                delete safeData.status;
+                onSaveCompleted(safeData);
+              } else {
+                onSaveCompleted(json.data);
+              }
+            }
+            setTimeout(() => {
+              setSaveStatus((prev) => (prev === "saved" ? "idle" : prev));
+            }, 2500);
+            return true;
+          } else {
+            isDirtyRef.current = true;
+            setSaveStatus("error");
+            setErrorMessage(json.error?.message || "Gagal menyimpan ke database");
+            return false;
           }
-          if (onSaveCompleted) onSaveCompleted(json.data);
-          setTimeout(() => {
-            setSaveStatus((prev) => (prev === "saved" ? "idle" : prev));
-          }, 2500);
-          return true;
-        } else {
+        } catch (err) {
+          console.error("Autosave error:", err);
+          isDirtyRef.current = true;
           setSaveStatus("error");
-          setErrorMessage(json.error?.message || "Gagal menyimpan ke database");
+          setErrorMessage("Kesalahan jaringan saat menyimpan");
           return false;
         }
-      } catch (err) {
-        console.error("Autosave error:", err);
-        setSaveStatus("error");
-        setErrorMessage("Kesalahan jaringan saat menyimpan");
-        return false;
+      })();
+
+      inFlightSaveRef.current = requestPromise;
+      try {
+        return await requestPromise;
+      } finally {
+        if (inFlightSaveRef.current === requestPromise) {
+          inFlightSaveRef.current = null;
+        }
       }
     },
     [siteId, initialThemeOverrides, onSaveCompleted]
@@ -139,12 +173,14 @@ export function useEditorSave({
 
   const handlePuckChange = (newData: Data) => {
     setData(newData);
+    latestDataRef.current = newData;
 
     if (isFirstRenderRef.current) {
       isFirstRenderRef.current = false;
       return;
     }
 
+    isDirtyRef.current = true;
     setSaveStatus("saving");
 
     if (saveTimerRef.current) {
@@ -152,13 +188,16 @@ export function useEditorSave({
     }
 
     saveTimerRef.current = setTimeout(() => {
-      saveToDatabase(newData, title);
+      saveTimerRef.current = null;
+      saveToDatabase(latestDataRef.current, latestTitleRef.current);
     }, 1000);
   };
 
   const handleTitleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const newTitle = e.target.value;
     setTitle(newTitle);
+    latestTitleRef.current = newTitle;
+    isDirtyRef.current = true;
     setSaveStatus("saving");
 
     if (saveTimerRef.current) {
@@ -166,16 +205,38 @@ export function useEditorSave({
     }
 
     saveTimerRef.current = setTimeout(() => {
-      saveToDatabase(data, newTitle);
+      saveTimerRef.current = null;
+      saveToDatabase(latestDataRef.current, latestTitleRef.current);
     }, 1000);
   };
 
   const handleManualSave = () => {
     if (saveTimerRef.current) {
       clearTimeout(saveTimerRef.current);
+      saveTimerRef.current = null;
     }
-    saveToDatabase(data, title);
+    saveToDatabase(latestDataRef.current, latestTitleRef.current);
   };
+
+  const flushPendingSave = useCallback(async (): Promise<boolean> => {
+    if (saveTimerRef.current) {
+      clearTimeout(saveTimerRef.current);
+      saveTimerRef.current = null;
+    }
+
+    if (inFlightSaveRef.current) {
+      const inFlightOk = await inFlightSaveRef.current;
+      if (!inFlightOk && !isDirtyRef.current) {
+        return false;
+      }
+    }
+
+    if (isDirtyRef.current) {
+      return await saveToDatabase(latestDataRef.current, latestTitleRef.current);
+    }
+
+    return true;
+  }, [saveToDatabase]);
 
   useEffect(() => {
     return () => {
@@ -198,6 +259,7 @@ export function useEditorSave({
     handlePuckChange,
     handleTitleChange,
     handleManualSave,
+    flushPendingSave,
     saveToDatabase,
   };
 }

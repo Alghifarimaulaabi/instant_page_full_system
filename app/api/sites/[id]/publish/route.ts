@@ -1,12 +1,12 @@
 import { NextRequest } from "next/server";
 import { z } from "zod";
-import { revalidateTag, revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireSiteOwner } from "@/lib/auth/require-site-owner";
 import { successResponse, errorResponse } from "@/lib/api-response";
 import { logActivity } from "@/lib/activity-logger";
 import { RESERVED_SLUGS, slugSchema } from "@/lib/slug";
 import { checkPublishQuota } from "@/lib/domain/plans";
+import { revalidateSiteCache } from "@/lib/cache-revalidation";
 
 const publishSchema = z.object({
   slug: slugSchema.optional(),
@@ -100,18 +100,10 @@ export async function POST(
       },
     });
 
-    // Revalidate cache for old and new slug routes
-    try {
-      const safeRevalidateTag = revalidateTag as unknown as (tag: string, profile?: string) => void;
-      safeRevalidateTag(`site:${finalSlug}`);
-      safeRevalidateTag(`site-${finalSlug}`);
-      if (site.slug && site.slug !== finalSlug) {
-        safeRevalidateTag(`site:${site.slug}`);
-        safeRevalidateTag(`site-${site.slug}`);
-      }
-      revalidatePath(`/${finalSlug}`);
-    } catch (revalidateError) {
-      console.warn("[Publish API] Cache revalidation note:", revalidateError);
+    // Revalidate cache for old and new slug routes immediately
+    revalidateSiteCache(finalSlug);
+    if (site.slug && site.slug !== finalSlug) {
+      revalidateSiteCache(site.slug);
     }
 
     // Log activity

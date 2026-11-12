@@ -9,7 +9,6 @@ import { SiteSocialProvider } from "@/lib/puckeditor/SiteSocialContext";
 import PublishModal from "./PublishModal";
 import UnpublishModal from "./UnpublishModal";
 import SiteSettingsModal from "./SiteSettingsModal";
-import SocialMediaModal from "./SocialMediaModal";
 import { ColorPickerField } from "./ColorPickerField";
 import { ImageUploadField } from "./ImageUploadField";
 import { PuckIframeWrapper } from "./PuckIframeWrapper";
@@ -108,6 +107,7 @@ export default function PuckEditorClient({
     handlePuckChange,
     handleTitleChange,
     handleManualSave,
+    flushPendingSave,
   } = useEditorSave({
     siteId,
     initialTitle,
@@ -139,19 +139,15 @@ export default function PuckEditorClient({
     };
   }, [data?.root?.props, themeOverrides]);
 
-  // 3. SEO & Social Media state and modal management
+  // 3. SEO & Social Media state and modal management (accessed inside SEO modal)
   const {
     seoData,
     showSeoModal,
     setShowSeoModal,
-    showSocialModal,
-    setShowSocialModal,
     seoBannerDismissed,
     setSeoBannerDismissed,
     isSeoIncomplete,
-    hasSocialConfigured,
     handleSeoSaved,
-    handleSocialSaved,
   } = useEditorSeo({
     siteId,
     initialSeoTitle,
@@ -270,11 +266,9 @@ export default function PuckEditorClient({
           status={status}
           saveStatus={saveStatus}
           isSeoIncomplete={isSeoIncomplete}
-          hasSocialConfigured={hasSocialConfigured}
           onTitleChange={handleTitleChange}
           onManualSave={handleManualSave}
           onOpenSeoModal={() => setShowSeoModal(true)}
-          onOpenSocialModal={() => setShowSocialModal(true)}
           onOpenDeleteModal={() => setShowDeleteModal(true)}
           onOpenPublishModal={() => setShowPublishModal(true)}
           onOpenUnpublishModal={() => setShowUnpublishModal(true)}
@@ -287,13 +281,11 @@ export default function PuckEditorClient({
           status={status}
           saveStatus={saveStatus}
           isSeoIncomplete={isSeoIncomplete}
-          hasSocialConfigured={hasSocialConfigured}
           onClose={() => setMobileMoreOpen(false)}
           onManualSave={handleManualSave}
           onOpenPublishModal={() => setShowPublishModal(true)}
           onOpenUnpublishModal={() => setShowUnpublishModal(true)}
           onOpenSeoModal={() => setShowSeoModal(true)}
-          onOpenSocialModal={() => setShowSocialModal(true)}
           onOpenDeleteModal={() => setShowDeleteModal(true)}
         />
 
@@ -376,6 +368,7 @@ export default function PuckEditorClient({
             currentSlug={currentSlug}
             open={showPublishModal}
             showBrandingMark={showBrandingMark}
+            onBeforePublish={flushPendingSave}
             onClose={() => setShowPublishModal(false)}
             onPublished={(updated: { slug: string; status: string; publishedAt?: string }) => {
               setStatus(updated.status);
@@ -400,13 +393,14 @@ export default function PuckEditorClient({
           />
         )}
 
-        {/* Modal 4: SEO & Site Settings Modal */}
+        {/* Modal 4: SEO & Site Settings Modal (includes Media Sosial tab & trigger) */}
         {showSeoModal && (
           <SiteSettingsModal
             site={{
               id: siteId,
               title: title,
               slug: currentSlug,
+              status: status,
               seoTitle: seoData.seoTitle || null,
               seoDescription: seoData.seoDescription || null,
               seoKeywords: seoData.seoKeywords || null,
@@ -417,24 +411,6 @@ export default function PuckEditorClient({
             open={showSeoModal}
             onClose={() => setShowSeoModal(false)}
             onSaved={handleSeoSaved}
-          />
-        )}
-
-        {/* Modal 5: Social Media Quick Popup (WhatsApp & Instagram) */}
-        {showSocialModal && (
-          <SocialMediaModal
-            site={{
-              id: siteId,
-              title: title,
-              slug: currentSlug,
-              status: status,
-              socialWhatsapp: seoData.socialWhatsapp || null,
-              socialInstagram: seoData.socialInstagram || null,
-            }}
-            open={showSocialModal}
-            onClose={() => setShowSocialModal(false)}
-            onSaved={handleSocialSaved}
-            onOpenSeoSettings={() => setShowSeoModal(true)}
           />
         )}
       </div>

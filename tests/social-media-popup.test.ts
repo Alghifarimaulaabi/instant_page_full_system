@@ -226,25 +226,24 @@ describe("Social Media Popup (WhatsApp & Instagram) End-to-End Flow", () => {
       expect(openHtml).toContain("Buka SEO &amp; Pengaturan Lengkap");
     });
 
-    it("surfaces Media Sosial trigger in EditorHeader and EditorMobileMenu", () => {
+    it("omits standalone Media Sosial trigger from EditorHeader and EditorMobileMenu so it lives inside SEO modal", () => {
       const headerHtml = renderToString(
         React.createElement(EditorHeader, {
           title: "Situs Test",
           status: "published",
           saveStatus: "saved",
           isSeoIncomplete: false,
-          hasSocialConfigured: true,
           onTitleChange: () => {},
           onManualSave: () => {},
           onOpenSeoModal: () => {},
-          onOpenSocialModal: () => {},
           onOpenDeleteModal: () => {},
           onOpenPublishModal: () => {},
           onOpenUnpublishModal: () => {},
           onToggleMobileMore: () => {},
         })
       );
-      expect(headerHtml).toContain("Media Sosial");
+      expect(headerHtml).not.toContain("Media Sosial");
+      expect(headerHtml).toContain("SEO");
 
       const mobileMenuHtml = renderToString(
         React.createElement(EditorMobileMenu, {
@@ -252,27 +251,46 @@ describe("Social Media Popup (WhatsApp & Instagram) End-to-End Flow", () => {
           status: "published",
           saveStatus: "saved",
           isSeoIncomplete: false,
-          hasSocialConfigured: true,
           onClose: () => {},
           onManualSave: () => {},
           onOpenPublishModal: () => {},
           onOpenUnpublishModal: () => {},
           onOpenSeoModal: () => {},
-          onOpenSocialModal: () => {},
           onOpenDeleteModal: () => {},
         })
       );
-      expect(mobileMenuHtml).toContain("Media Sosial (WA &amp; IG)");
-      expect(mobileMenuHtml).toContain("Sudah terhubung");
+      expect(mobileMenuHtml).not.toContain("Media Sosial (WA &amp; IG)");
+      expect(mobileMenuHtml).toContain("Pengaturan SEO");
     });
 
-    it("supports opening SiteSettingsModal directly on social tab via initialTab", () => {
+    it("surfaces Media Sosial button inside SiteSettingsModal SEO tab and renders social tab", () => {
+      const seoTabHtml = renderToString(
+        React.createElement(SiteSettingsModal, {
+          site: {
+            id: "site-1",
+            title: "Cafe Lumiere",
+            slug: "cafe-lumiere",
+            status: "published",
+            socialWhatsapp: "6281122334455",
+            socialInstagram: "lumiere.jkt",
+          },
+          open: true,
+          initialTab: "seo",
+          onClose: () => {},
+        })
+      );
+      expect(seoTabHtml).toContain("Media Sosial (WhatsApp &amp; Instagram)");
+      expect(seoTabHtml).toContain("Media Sosial");
+      expect(seoTabHtml).toContain("+6281122334455");
+      expect(seoTabHtml).toContain("@lumiere.jkt");
+
       const settingsHtml = renderToString(
         React.createElement(SiteSettingsModal, {
           site: {
             id: "site-1",
             title: "Cafe Lumiere",
             slug: "cafe-lumiere",
+            status: "published",
             socialWhatsapp: "6281122334455",
             socialInstagram: "lumiere.jkt",
           },

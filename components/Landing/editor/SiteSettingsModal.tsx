@@ -21,6 +21,8 @@ import {
   Trash2,
   Copy,
   ArrowUpRight,
+  X,
+  Radio,
 } from "lucide-react";
 import Modal from "@/components/ui/Modal";
 import {
@@ -38,6 +40,7 @@ interface SiteSettingsModalProps {
     id: string;
     title: string;
     slug: string;
+    status?: string | null;
     seoTitle?: string | null;
     seoDescription?: string | null;
     seoKeywords?: string | null;
@@ -216,6 +219,10 @@ export default function SiteSettingsModal({
   const displayTitle = seoTitle || site.title;
   const displayDesc = seoDescription || t("defaultSiteDesc", { title: site.title });
   const baseUrl = "instan.page";
+  const cleanWaDigits = cleanWhatsAppDisplayNumber(socialWhatsapp);
+  const cleanIgHandle = cleanInstagramUsername(socialInstagram);
+  const hasSocialConfigured = Boolean(cleanWaDigits || cleanIgHandle);
+  const showShortWaWarning = cleanWaDigits.length > 0 && cleanWaDigits.length < 8;
 
   const handleSave = async () => {
     setSaving(true);
@@ -295,6 +302,9 @@ export default function SiteSettingsModal({
         >
           <Share2 className="w-3.5 h-3.5" />
           <span>{t("tabSocial")}</span>
+          {hasSocialConfigured && (
+            <span className="w-2 h-2 bg-emerald-500 rounded-full shrink-0" />
+          )}
         </button>
         <button
           type="button"
@@ -442,11 +452,64 @@ export default function SiteSettingsModal({
                   {displayDesc || t("googlePreviewFallbackDesc")}
                 </div>
               </div>
+
+              {/* Social Media Entry Point inside SEO Modal */}
+              <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-soft)] p-3.5 flex items-center justify-between gap-3">
+                <div className="min-w-0 space-y-0.5">
+                  <p className="text-xs font-bold text-[var(--ink)] flex items-center gap-1.5">
+                    <Share2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <span className="truncate">{t("socialSectionTitle")}</span>
+                  </p>
+                  <p className="text-[11px] text-[var(--muted)] truncate">
+                    {hasSocialConfigured
+                      ? `${t("socialSectionConfigured")} ${[
+                          cleanWaDigits ? `+62${cleanWaDigits}` : null,
+                          cleanIgHandle ? `@${cleanIgHandle}` : null,
+                        ]
+                          .filter(Boolean)
+                          .join(" · ")}`
+                      : t("socialSectionEmpty")}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("social")}
+                  className={`shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${
+                    hasSocialConfigured
+                      ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/20"
+                      : "bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] hover:bg-[var(--surface-soft)]"
+                  }`}
+                >
+                  <Share2 className="w-3.5 h-3.5 text-emerald-600" />
+                  <span>{t("openSocialTabBtn")}</span>
+                </button>
+              </div>
             </>
           )}
 
           {activeTab === "social" && (
             <>
+              {site.status && (
+                <div
+                  className={`flex items-start gap-3 rounded-xl border px-3.5 py-3 text-xs leading-relaxed ${
+                    site.status === "published"
+                      ? "border-emerald-500/25 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200"
+                      : "border-[var(--line)] bg-[var(--surface-soft)] text-[var(--muted)]"
+                  }`}
+                >
+                  <Radio
+                    className={`w-4 h-4 mt-0.5 shrink-0 ${
+                      site.status === "published"
+                        ? "text-emerald-600 dark:text-emerald-400"
+                        : "text-[var(--muted)]"
+                    }`}
+                  />
+                  <p className="font-medium">
+                    {site.status === "published" ? t("liveStatusNote") : t("draftStatusNote")}
+                  </p>
+                </div>
+              )}
+
               {/* WhatsApp */}
               <div>
                 <label className="block mb-1.5">
@@ -455,19 +518,36 @@ export default function SiteSettingsModal({
                     {t("waLabel")}
                   </span>
                 </label>
-                <div className="relative">
-                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs text-[var(--muted)] font-mono">+62</span>
+                <div className="flex items-center rounded-xl border border-[var(--line)] bg-[var(--surface)] focus-within:ring-2 focus-within:ring-emerald-500/20 focus-within:border-emerald-600 transition overflow-hidden">
+                  <span className="px-3.5 py-2.5 text-xs text-[var(--muted)] font-mono font-semibold bg-[var(--surface-soft)] border-r border-[var(--line)] select-none shrink-0">+62</span>
                   <input
                     type="tel"
+                    inputMode="numeric"
                     value={socialWhatsapp}
                     onChange={(e) => setSocialWhatsapp(cleanWhatsAppDisplayNumber(e.target.value))}
                     placeholder="8123456789"
-                className="w-full pl-12 pr-3.5 py-2.5 text-xs font-medium border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition placeholder:text-[var(--muted)]"
+                    className="flex-1 min-w-0 px-3.5 py-2.5 text-xs font-medium bg-transparent text-[var(--ink)] focus:outline-none placeholder:text-[var(--muted)]"
                   />
+                  {socialWhatsapp && (
+                    <button
+                      type="button"
+                      onClick={() => setSocialWhatsapp("")}
+                      aria-label={t("clearWa")}
+                      title={t("clearWa")}
+                      className="mr-1.5 p-1.5 rounded-lg text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-soft)] transition cursor-pointer"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  )}
                 </div>
                 <p className="text-[11px] text-[var(--muted)] mt-1">
                   {t("waHintPrefix")} <strong>{t("waHintHighlight")}</strong>{t("waHintSuffix")}
                 </p>
+                {showShortWaWarning && (
+                  <p className="text-[11px] font-medium text-amber-600 dark:text-amber-400 mt-1">
+                    {t("waLengthHint")}
+                  </p>
+                )}
                 {socialWhatsapp && (
                   <a
                     href={buildWhatsAppUrl(socialWhatsapp)}
@@ -489,15 +569,29 @@ export default function SiteSettingsModal({
                     {t("igLabel")}
                   </span>
                 </label>
-                <div className="relative">
-                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs text-[var(--muted)]">@</span>
+                <div className="flex items-center rounded-xl border border-[var(--line)] bg-[var(--surface)] focus-within:ring-2 focus-within:ring-emerald-500/20 focus-within:border-emerald-600 transition overflow-hidden">
+                  <span className="px-3.5 py-2.5 text-xs text-[var(--muted)] font-mono font-semibold bg-[var(--surface-soft)] border-r border-[var(--line)] select-none shrink-0">@</span>
                   <input
                     type="text"
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    spellCheck={false}
                     value={socialInstagram}
                     onChange={(e) => setSocialInstagram(normalizeInstagramInput(e.target.value))}
                     placeholder={t("igPlaceholder")}
-                className="w-full pl-8 pr-3.5 py-2.5 text-xs font-medium border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition placeholder:text-[var(--muted)]"
+                    className="flex-1 min-w-0 px-3.5 py-2.5 text-xs font-medium bg-transparent text-[var(--ink)] focus:outline-none placeholder:text-[var(--muted)]"
                   />
+                  {socialInstagram && (
+                    <button
+                      type="button"
+                      onClick={() => setSocialInstagram("")}
+                      aria-label={t("clearIg")}
+                      title={t("clearIg")}
+                      className="mr-1.5 p-1.5 rounded-lg text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-soft)] transition cursor-pointer"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  )}
                 </div>
                 {cleanInstagramUsername(socialInstagram) && (
                   <a

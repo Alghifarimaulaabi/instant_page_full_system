@@ -1142,6 +1142,7 @@
       "noTrafficSources": "No traffic source data for this period yet.",
       "noRegions": "No location data for this period yet.",
       "userUnit": "users",
+      "totalAllUsers": "Total: {count} users",
       "quickActionsSubtitle": "Manage leads, open the visual editor, or test your live landing page responsiveness.",
       "loadError": "Failed to load site analytics.",
       "networkError": "Network error while fetching analytics data.",
@@ -1568,7 +1569,16 @@
         "saveError": "Failed to save SEO settings",
         "close": "Close",
         "saving": "Saving...",
-        "saveSettings": "Save Settings"
+        "saveSettings": "Save Settings",
+        "socialSectionTitle": "Social Media (WhatsApp & Instagram)",
+        "socialSectionConfigured": "Connected:",
+        "socialSectionEmpty": "Set your WhatsApp number and Instagram username for CTA buttons on your website.",
+        "openSocialTabBtn": "Social Media",
+        "clearWa": "Clear WhatsApp number",
+        "clearIg": "Clear Instagram username",
+        "waLengthHint": "Number looks too short — please make sure it has at least 8 digits.",
+        "liveStatusNote": "This website is currently Live. Save settings to immediately update WhatsApp & Instagram buttons on the published page.",
+        "draftStatusNote": "Changes are saved to your draft and will activate as soon as this website is published."
       },
       "social": {
         "title": "Connect Social Media",

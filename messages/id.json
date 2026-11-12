@@ -1142,6 +1142,7 @@
       "noTrafficSources": "Belum ada data sumber trafik untuk periode ini.",
       "noRegions": "Belum ada data lokasi untuk periode ini.",
       "userUnit": "user",
+      "totalAllUsers": "Total: {count} user",
       "quickActionsSubtitle": "Kelola leads, buka editor visual, atau uji langsung responsivitas halaman landing page.",
       "loadError": "Gagal memuat analitik situs.",
       "networkError": "Terjadi kesalahan jaringan saat mengambil data analitik.",
@@ -1568,7 +1569,16 @@
         "saveError": "Gagal menyimpan pengaturan SEO",
         "close": "Tutup",
         "saving": "Menyimpan...",
-        "saveSettings": "Simpan Pengaturan"
+        "saveSettings": "Simpan Pengaturan",
+        "socialSectionTitle": "Media Sosial (WhatsApp & Instagram)",
+        "socialSectionConfigured": "Terhubung:",
+        "socialSectionEmpty": "Atur nomor WhatsApp dan username Instagram untuk tombol CTA di website Anda.",
+        "openSocialTabBtn": "Media Sosial",
+        "clearWa": "Hapus nomor WhatsApp",
+        "clearIg": "Hapus username Instagram",
+        "waLengthHint": "Nomor terlihat terlalu pendek — pastikan terdiri dari minimal 8 digit.",
+        "liveStatusNote": "Website ini sedang tayang (Live). Simpan pengaturan untuk langsung memperbarui tombol WhatsApp & Instagram di halaman publik.",
+        "draftStatusNote": "Perubahan tersimpan di draft dan otomatis aktif saat website dipublikasikan."
       },
       "social": {
         "title": "Hubungkan Media Sosial",

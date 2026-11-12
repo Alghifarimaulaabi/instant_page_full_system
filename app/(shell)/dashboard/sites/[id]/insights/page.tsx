@@ -750,12 +750,19 @@ export default function SiteInsightsPage({ params }: { params: Promise<{ id: str
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {/* Traffic Sources Panel */}
               <div className="p-5 md:p-6 border border-[var(--line)] rounded-2xl bg-[var(--surface)] shadow-xs space-y-4">
-                <div className="border-b border-[var(--line)] pb-3">
-                  <h3 className="text-base font-extrabold text-[var(--ink)] flex items-center gap-2">
-                    <Share2 className="w-4 h-4 text-emerald-500" />
-                    <span>{t("trafficSourcesTitle")}</span>
-                  </h3>
-                  <p className="text-xs text-[var(--muted)] mt-0.5">{t("trafficSourcesSubtitle")}</p>
+                <div className="border-b border-[var(--line)] pb-3 flex items-start justify-between gap-2 flex-wrap">
+                  <div>
+                    <h3 className="text-base font-extrabold text-[var(--ink)] flex items-center gap-2">
+                      <Share2 className="w-4 h-4 text-emerald-500" />
+                      <span>{t("trafficSourcesTitle")}</span>
+                    </h3>
+                    <p className="text-xs text-[var(--muted)] mt-0.5">{t("trafficSourcesSubtitle")}</p>
+                  </div>
+                  <span className="shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[var(--surface-soft)] border border-[var(--line)] text-[var(--ink)] font-mono">
+                    {t("totalAllUsers", {
+                      count: data.summary.totalVisitors.toLocaleString(locale === "id" ? "id-ID" : "en-US"),
+                    })}
+                  </span>
                 </div>
 
                 {data.trafficSources.length === 0 ? (
@@ -773,12 +780,7 @@ export default function SiteInsightsPage({ params }: { params: Promise<{ id: str
                             </div>
                             <span className="font-bold text-[var(--ink)]">{getLocalizedSourceName(source)}</span>
                           </div>
-                          <div className="flex items-center gap-2 font-mono">
-                            <span className="text-[var(--muted)]">
-                              {source.visitors.toLocaleString(locale === "id" ? "id-ID" : "en-US")} {t("userUnit")}
-                            </span>
-                            <strong className="text-[var(--ink)]">{source.percentage}%</strong>
-                          </div>
+                          <strong className="text-[var(--ink)] font-mono">{source.percentage}%</strong>
                         </div>
                         {/* Meter bar */}
                         <div className="w-full h-2 rounded-full bg-[var(--surface-soft)] overflow-hidden border border-[var(--line)]/50">
@@ -798,12 +800,19 @@ export default function SiteInsightsPage({ params }: { params: Promise<{ id: str
 
               {/* Geographic Regions Panel */}
               <div className="p-5 md:p-6 border border-[var(--line)] rounded-2xl bg-[var(--surface)] shadow-xs space-y-4">
-                <div className="border-b border-[var(--line)] pb-3">
-                  <h3 className="text-base font-extrabold text-[var(--ink)] flex items-center gap-2">
-                    <MapPin className="w-4 h-4 text-sky-500" />
-                    <span>{t("regionsTitle")}</span>
-                  </h3>
-                  <p className="text-xs text-[var(--muted)] mt-0.5">{t("regionsSubtitle")}</p>
+                <div className="border-b border-[var(--line)] pb-3 flex items-start justify-between gap-2 flex-wrap">
+                  <div>
+                    <h3 className="text-base font-extrabold text-[var(--ink)] flex items-center gap-2">
+                      <MapPin className="w-4 h-4 text-sky-500" />
+                      <span>{t("regionsTitle")}</span>
+                    </h3>
+                    <p className="text-xs text-[var(--muted)] mt-0.5">{t("regionsSubtitle")}</p>
+                  </div>
+                  <span className="shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[var(--surface-soft)] border border-[var(--line)] text-[var(--ink)] font-mono">
+                    {t("totalAllUsers", {
+                      count: data.summary.totalVisitors.toLocaleString(locale === "id" ? "id-ID" : "en-US"),
+                    })}
+                  </span>
                 </div>
 
                 {data.regions.length === 0 ? (
@@ -819,12 +828,7 @@ export default function SiteInsightsPage({ params }: { params: Promise<{ id: str
                             <span className="w-4 text-[10px] font-bold text-[var(--muted)]">#{idx + 1}</span>
                             <span className="font-bold text-[var(--ink)] truncate">{getLocalizedRegionName(region.name)}</span>
                           </div>
-                          <div className="flex items-center gap-2 font-mono shrink-0">
-                            <span className="text-[var(--muted)]">
-                              {region.visitors.toLocaleString(locale === "id" ? "id-ID" : "en-US")} {t("userUnit")}
-                            </span>
-                            <strong className="text-[var(--ink)]">{region.percentage}%</strong>
-                          </div>
+                          <strong className="text-[var(--ink)] font-mono shrink-0">{region.percentage}%</strong>
                         </div>
                         {/* Meter bar */}
                         <div className="w-full h-2 rounded-full bg-[var(--surface-soft)] overflow-hidden border border-[var(--line)]/50">
@@ -847,12 +851,19 @@ export default function SiteInsightsPage({ params }: { params: Promise<{ id: str
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               {/* Devices Panel */}
               <div className="p-5 md:p-6 border border-[var(--line)] rounded-2xl bg-[var(--surface)] shadow-xs space-y-4">
-                <div className="border-b border-[var(--line)] pb-3">
-                  <h3 className="text-base font-extrabold text-[var(--ink)] flex items-center gap-2">
-                    <Smartphone className="w-4 h-4 text-emerald-500" />
-                    <span>{t("devicesTitle")}</span>
-                  </h3>
-                  <p className="text-xs text-[var(--muted)] mt-0.5">{t("devicesSubtitle")}</p>
+                <div className="border-b border-[var(--line)] pb-3 flex items-start justify-between gap-2 flex-wrap">
+                  <div>
+                    <h3 className="text-base font-extrabold text-[var(--ink)] flex items-center gap-2">
+                      <Smartphone className="w-4 h-4 text-emerald-500" />
+                      <span>{t("devicesTitle")}</span>
+                    </h3>
+                    <p className="text-xs text-[var(--muted)] mt-0.5">{t("devicesSubtitle")}</p>
+                  </div>
+                  <span className="shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[var(--surface-soft)] border border-[var(--line)] text-[var(--ink)] font-mono">
+                    {t("totalAllUsers", {
+                      count: data.summary.totalVisitors.toLocaleString(locale === "id" ? "id-ID" : "en-US"),
+                    })}
+                  </span>
                 </div>
 
                 <div className="grid grid-cols-3 gap-2 text-center">
