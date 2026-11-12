@@ -101,7 +101,7 @@ export default function SettingsSection({
   const handleOpenDeleteModal = (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     if (hasPassword && !deletePassword.trim()) {
-      alert("Silakan masukkan kata sandi Anda terlebih dahulu.");
+      alert(t("enterPasswordAlert"));
       return;
     }
     setShowDeleteModal(true);
@@ -132,7 +132,7 @@ export default function SettingsSection({
               {t("title")}
             </h1>
             <p className="text-xs text-[var(--muted)] mt-0.5 font-medium">
-              Kelola informasi profil, keamanan kata sandi, dan preferensi akun Anda dalam satu tempat.
+              {t("headerSubtitle")}
             </p>
           </div>
         </div>
@@ -145,7 +145,7 @@ export default function SettingsSection({
             </div>
             <div>
               <div className="text-xs font-bold text-[var(--ink)] truncate max-w-[160px]">
-                {profileName || "Pengguna"}
+                {profileName || t("defaultUserName")}
               </div>
               <div className="text-[10px] text-[var(--muted)] truncate max-w-[160px] font-medium">
                 {profileEmail}
@@ -153,7 +153,7 @@ export default function SettingsSection({
             </div>
           </div>
           <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
-            <CheckCircle2 className="w-3 h-3 text-emerald-600" /> Aktif
+            <CheckCircle2 className="w-3 h-3 text-emerald-600" /> {t("statusActive")}
           </span>
         </div>
       </div>
@@ -174,8 +174,8 @@ export default function SettingsSection({
             <User className="w-5 h-5" />
           </div>
           <div>
-            <div className="text-xs font-black text-[var(--ink)]">Informasi Profil &amp; Keamanan</div>
-            <div className="text-[10px] text-[var(--muted)] font-medium">Data diri, email, dan kata sandi</div>
+            <div className="text-xs font-black text-[var(--ink)]">{t("tabProfileSecurity")}</div>
+            <div className="text-[10px] text-[var(--muted)] font-medium">{t("tabProfileSecurityDesc")}</div>
           </div>
         </button>
 
@@ -193,8 +193,8 @@ export default function SettingsSection({
             <Bell className="w-5 h-5" />
           </div>
           <div>
-            <div className="text-xs font-black text-[var(--ink)]">Preferensi Notifikasi</div>
-            <div className="text-[10px] text-[var(--muted)] font-medium">Pengaturan notifikasi email &amp; leads</div>
+            <div className="text-xs font-black text-[var(--ink)]">{t("tabNotifications")}</div>
+            <div className="text-[10px] text-[var(--muted)] font-medium">{t("tabNotificationsDesc")}</div>
           </div>
         </button>
 
@@ -212,8 +212,8 @@ export default function SettingsSection({
             <ShieldCheck className="w-5 h-5" />
           </div>
           <div>
-            <div className="text-xs font-black text-[var(--ink)]">Privasi &amp; Ekspor Data (UU PDP)</div>
-            <div className="text-[10px] text-[var(--muted)] font-medium">Portabilitas data &amp; zona bahaya</div>
+            <div className="text-xs font-black text-[var(--ink)]">{t("tabPrivacy")}</div>
+            <div className="text-[10px] text-[var(--muted)] font-medium">{t("tabPrivacyDesc")}</div>
           </div>
         </button>
       </div>
@@ -231,15 +231,15 @@ export default function SettingsSection({
                     <User className="w-4 h-4" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-extrabold text-[var(--ink)]">Informasi Profil</h3>
-                    <p className="text-[11px] text-[var(--muted)] font-medium">Perbarui nama lengkap dan alamat email Anda.</p>
+                    <h3 className="text-sm font-extrabold text-[var(--ink)]">{t("profileInfoTitle")}</h3>
+                    <p className="text-[11px] text-[var(--muted)] font-medium">{t("profileInfoDesc")}</p>
                   </div>
                 </div>
 
                 <form onSubmit={onUpdateName} className="space-y-4">
                   <div>
                     <label className="block text-xs font-bold text-[var(--ink)] mb-1.5">
-                      Nama Lengkap
+                      {t("nameLabel")}
                     </label>
                     <div className="relative">
                       <User className="w-4 h-4 text-[var(--muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -248,7 +248,7 @@ export default function SettingsSection({
                         value={profileName}
                         onChange={(e) => onProfileNameChange(e.target.value)}
                         required
-                        placeholder="Nama Anda"
+                        placeholder={t("namePlaceholder")}
                         className="w-full pl-10 pr-3.5 py-2.5 text-xs border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] rounded-xl outline-hidden focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 font-medium transition-all"
                       />
                     </div>
@@ -256,7 +256,7 @@ export default function SettingsSection({
 
                   <div>
                     <label className="block text-xs font-bold text-[var(--ink)] mb-1.5">
-                      Alamat Email
+                      {t("emailLabel")}
                     </label>
                     <div className="relative">
                       <Mail className="w-4 h-4 text-[var(--muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -269,7 +269,7 @@ export default function SettingsSection({
                     </div>
                     {authProviders.includes("google") && (
                       <p className="text-[10px] text-emerald-700 dark:text-emerald-400 mt-1 font-bold flex items-center gap-1">
-                        <CheckCircle2 className="w-3 h-3 text-emerald-600" /> Terhubung dengan Google OAuth
+                        <CheckCircle2 className="w-3 h-3 text-emerald-600" /> {t("googleLinked")}
                       </p>
                     )}
                   </div>
@@ -281,7 +281,7 @@ export default function SettingsSection({
                       className="px-6 py-2.5 bg-[#1E9E6A] hover:bg-[#178458] active:scale-95 text-white font-bold text-xs rounded-xl transition-all shadow-sm disabled:opacity-50 flex items-center gap-2 cursor-pointer"
                     >
                       {nameLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : null}
-                      <span>Simpan Perubahan</span>
+                      <span>{t("saveChanges")}</span>
                     </button>
                   </div>
                 </form>
@@ -295,8 +295,8 @@ export default function SettingsSection({
                   <Camera className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-extrabold text-[var(--ink)]">Foto Profil</h3>
-                  <p className="text-[11px] text-[var(--muted)] font-medium">Gambar avatar profil Anda.</p>
+                  <h3 className="text-sm font-extrabold text-[var(--ink)]">{t("profilePhotoTitle")}</h3>
+                  <p className="text-[11px] text-[var(--muted)] font-medium">{t("profilePhotoDesc")}</p>
                 </div>
               </div>
 
@@ -309,16 +309,16 @@ export default function SettingsSection({
                     <Camera className="w-3.5 h-3.5" />
                   </div>
                 </div>
-                <div className="text-xs font-bold text-[var(--ink)]">{profileName || "User Avatar"}</div>
-                <div className="text-[10px] text-[var(--muted)] font-medium mt-0.5">JPG, PNG maks. 2MB</div>
+                <div className="text-xs font-bold text-[var(--ink)]">{profileName || t("avatarFallback")}</div>
+                <div className="text-[10px] text-[var(--muted)] font-medium mt-0.5">{t("avatarLimitHint")}</div>
               </div>
 
               <button
                 type="button"
-                onClick={() => showToast ? showToast("Fitur unggah foto profil akan tersedia di pembaruan berikutnya.") : undefined}
+                onClick={() => showToast ? showToast(t("avatarComingSoon")) : undefined}
                 className="w-full py-2.5 px-4 border border-[var(--line)] bg-[var(--surface-soft)] text-[var(--ink)] hover:bg-[var(--surface)] font-bold text-xs rounded-xl transition cursor-pointer shadow-xs"
               >
-                Ubah Foto Profil
+                {t("changeProfilePhoto")}
               </button>
             </div>
           </div>
@@ -333,9 +333,9 @@ export default function SettingsSection({
                     <Lock className="w-4 h-4" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-extrabold text-[var(--ink)]">Keamanan &amp; Ubah Kata Sandi</h3>
+                    <h3 className="text-sm font-extrabold text-[var(--ink)]">{t("securityPasswordTitle")}</h3>
                     <p className="text-[11px] text-[var(--muted)] font-medium">
-                      Pastikan kata sandi Anda kuat dan tidak mudah ditebak.
+                      {t("securityPasswordDesc")}
                     </p>
                   </div>
                 </div>
@@ -349,7 +349,7 @@ export default function SettingsSection({
               <form onSubmit={onUpdatePassword} className="space-y-4">
                 {authProviders.includes("google") && !hasPassword ? (
                   <div className="p-3.5 rounded-2xl bg-blue-500/10 border border-blue-500/20 text-blue-700 dark:text-blue-300 text-xs leading-relaxed font-medium">
-                    ℹ️ Anda login via Google. Atur kata sandi baru jika ingin bisa login dengan email &amp; password manual.
+                    ℹ️ {t("googleSetPasswordHint")}
                   </div>
                 ) : null}
 
@@ -357,13 +357,13 @@ export default function SettingsSection({
                 {hasPassword && (
                   <div>
                     <label className="block text-xs font-bold text-[var(--ink)] mb-1.5">
-                      Kata Sandi Lama
+                      {t("oldPassword")}
                     </label>
                     <PasswordInput
                       value={currentPassword}
                       onChange={(e) => onCurrentPasswordChange(e.target.value)}
                       required
-                      placeholder="Masukkan kata sandi lama"
+                      placeholder={t("oldPasswordPlaceholder")}
                       className="w-full px-3.5 py-2.5 text-xs border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] rounded-xl outline-hidden focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 font-medium transition-all"
                     />
                   </div>
@@ -373,26 +373,26 @@ export default function SettingsSection({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-bold text-[var(--ink)] mb-1.5">
-                      Kata Sandi Baru
+                      {t("newPassword")}
                     </label>
                     <PasswordInput
                       value={newPassword}
                       onChange={(e) => onNewPasswordChange(e.target.value)}
                       required
                       minLength={8}
-                      placeholder="Minimal 8 karakter"
+                      placeholder={t("newPasswordPlaceholder")}
                       className="w-full px-3.5 py-2.5 text-xs border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] rounded-xl outline-hidden focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 font-medium transition-all"
                     />
                   </div>
 
                   <div>
                     <label className="block text-xs font-bold text-[var(--ink)] mb-1.5">
-                      Konfirmasi Kata Sandi Baru
+                      {t("confirmPasswordLabel")}
                     </label>
                     <PasswordInput
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
-                      placeholder="Ulangi kata sandi baru"
+                      placeholder={t("confirmPasswordPlaceholder")}
                       className="w-full px-3.5 py-2.5 text-xs border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] rounded-xl outline-hidden focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 font-medium transition-all"
                     />
                   </div>
@@ -422,7 +422,7 @@ export default function SettingsSection({
                     className="px-6 py-2.5 bg-[#1E9E6A] hover:bg-[#178458] active:scale-95 text-white font-bold text-xs rounded-xl transition-all shadow-sm disabled:opacity-50 flex items-center gap-2 cursor-pointer"
                   >
                     {settingsLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Lock className="w-3.5 h-3.5" />}
-                    <span>Perbarui Kata Sandi</span>
+                    <span>{t("savePassword")}</span>
                   </button>
                 </div>
               </form>
@@ -436,35 +436,35 @@ export default function SettingsSection({
                     <Shield className="w-4 h-4" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-extrabold text-[var(--ink)]">Ringkasan Keamanan</h3>
-                    <p className="text-[11px] text-[var(--muted)] font-medium">Status proteksi akun Anda.</p>
+                    <h3 className="text-sm font-extrabold text-[var(--ink)]">{t("securitySummaryTitle")}</h3>
+                    <p className="text-[11px] text-[var(--muted)] font-medium">{t("securitySummaryDesc")}</p>
                   </div>
                 </div>
 
                 <div className="p-4 border border-[var(--line)] rounded-2xl bg-[var(--surface-soft)] space-y-3.5 text-xs font-medium">
                   <div className="flex items-center justify-between">
-                    <span className="text-[var(--muted)]">Status Kata Sandi</span>
+                    <span className="text-[var(--muted)]">{t("passwordStatusLabel")}</span>
                     <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-extrabold text-[11px] flex items-center gap-1 border border-emerald-500/20">
-                      Kuat <CheckCircle2 className="w-3 h-3 text-emerald-600" />
+                      {t("passwordStrong")} <CheckCircle2 className="w-3 h-3 text-emerald-600" />
                     </span>
                   </div>
 
                   <div className="flex items-center justify-between pt-2 border-t border-[var(--line)]">
-                    <span className="text-[var(--muted)]">Verifikasi Email</span>
+                    <span className="text-[var(--muted)]">{t("emailVerificationLabel")}</span>
                     <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-extrabold text-[11px] flex items-center gap-1 border border-emerald-500/20">
-                      Terverifikasi <CheckCircle2 className="w-3 h-3 text-emerald-600" />
+                      {t("emailVerified")} <CheckCircle2 className="w-3 h-3 text-emerald-600" />
                     </span>
                   </div>
 
                   <div className="flex items-center justify-between pt-2 border-t border-[var(--line)]">
-                    <span className="text-[var(--muted)]">Sesi Login</span>
-                    <span className="text-[var(--ink)] font-bold">Aktif saat ini</span>
+                    <span className="text-[var(--muted)]">{t("loginSessionLabel")}</span>
+                    <span className="text-[var(--ink)] font-bold">{t("sessionActiveNow")}</span>
                   </div>
 
                   <div className="flex items-center justify-between pt-2 border-t border-[var(--line)]">
-                    <span className="text-[var(--muted)]">Status Keamanan</span>
+                    <span className="text-[var(--muted)]">{t("securityStatusLabel")}</span>
                     <span className="text-emerald-700 dark:text-emerald-400 font-bold flex items-center gap-1">
-                      Aman &amp; Terlindungi <CheckCircle2 className="w-3 h-3 text-emerald-600" />
+                      {t("securityProtected")} <CheckCircle2 className="w-3 h-3 text-emerald-600" />
                     </span>
                   </div>
                 </div>
@@ -472,7 +472,7 @@ export default function SettingsSection({
 
               <div className="p-3 bg-emerald-500/10 border border-emerald-500/20 rounded-2xl text-[11px] text-emerald-800 dark:text-emerald-300 font-bold flex items-center gap-2 mt-2">
                 <Sparkles className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Kredensial akun Anda dilindungi enkripsi standar industri.</span>
+                <span>{t("securityEncryptionNote")}</span>
               </div>
             </div>
           </div>
@@ -489,8 +489,8 @@ export default function SettingsSection({
                 <Bell className="w-4 h-4" />
               </div>
               <div>
-                <h3 className="text-sm font-extrabold text-[var(--ink)]">Preferensi Notifikasi</h3>
-                <p className="text-[11px] text-[var(--muted)] font-medium">Pilih jenis notifikasi yang ingin Anda terima di email.</p>
+                <h3 className="text-sm font-extrabold text-[var(--ink)]">{t("notifPrefTitle")}</h3>
+                <p className="text-[11px] text-[var(--muted)] font-medium">{t("notifPrefDesc")}</p>
               </div>
             </div>
 
@@ -498,8 +498,8 @@ export default function SettingsSection({
               {/* Switch 1: Lead Email Notification */}
               <div className="flex items-center justify-between gap-4 p-4 rounded-2xl border border-[var(--line)] bg-[var(--surface-soft)]">
                 <div>
-                  <div className="font-bold text-[var(--ink)]">Notifikasi Email Prospek</div>
-                  <div className="text-[10px] text-[var(--muted)] font-medium mt-0.5">Terima pemberitahuan langsung saat ada leads baru masuk dari landing page Anda</div>
+                  <div className="font-bold text-[var(--ink)]">{t("leadNotifTitle")}</div>
+                  <div className="text-[10px] text-[var(--muted)] font-medium mt-0.5">{t("leadNotifDesc")}</div>
                 </div>
                 <button
                   type="button"
@@ -520,8 +520,8 @@ export default function SettingsSection({
               {/* Switch 2: Update Produk */}
               <div className="flex items-center justify-between gap-4 p-4 rounded-2xl border border-[var(--line)] bg-[var(--surface-soft)]">
                 <div>
-                  <div className="font-bold text-[var(--ink)]">Update Produk &amp; Fitur Baru</div>
-                  <div className="text-[10px] text-[var(--muted)] font-medium mt-0.5">Dapatkan info pembaruan editor, template baru, dan optimasi sistem</div>
+                  <div className="font-bold text-[var(--ink)]">{t("productUpdateTitle")}</div>
+                  <div className="text-[10px] text-[var(--muted)] font-medium mt-0.5">{t("productUpdateDesc")}</div>
                 </div>
                 <button
                   type="button"
@@ -541,8 +541,8 @@ export default function SettingsSection({
               {/* Switch 3: Newsletter & Tips */}
               <div className="flex items-center justify-between gap-4 p-4 rounded-2xl border border-[var(--line)] bg-[var(--surface-soft)]">
                 <div>
-                  <div className="font-bold text-[var(--ink)]">Newsletter &amp; Tips Konversi</div>
-                  <div className="text-[10px] text-[var(--muted)] font-medium mt-0.5">Tips copywriting, panduan iklan, dan inspirasi desain landing page</div>
+                  <div className="font-bold text-[var(--ink)]">{t("newsletterTitle")}</div>
+                  <div className="text-[10px] text-[var(--muted)] font-medium mt-0.5">{t("newsletterDesc")}</div>
                 </div>
                 <button
                   type="button"
@@ -569,24 +569,24 @@ export default function SettingsSection({
                   <Sparkles className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-extrabold text-[var(--ink)]">Pemberitahuan Real-time</h3>
-                  <p className="text-[11px] text-[var(--muted)] font-medium">Bantu Anda merespons calon pelanggan lebih cepat.</p>
+                  <h3 className="text-sm font-extrabold text-[var(--ink)]">{t("realtimeNotifTitle")}</h3>
+                  <p className="text-[11px] text-[var(--muted)] font-medium">{t("realtimeNotifDesc")}</p>
                 </div>
               </div>
 
               <div className="space-y-3 text-xs font-medium text-[var(--muted)] leading-relaxed">
                 <p>
-                  Notifikasi email dikirimkan secara otomatis setiap kali ada pengunjung mengisi formulir prospek pada situs landing page Anda.
+                  {t("realtimeNotifBody1")}
                 </p>
                 <p>
-                  Anda juga dapat memantau seluruh riwayat prospek secara langsung pada tab <strong className="text-[var(--ink)]">Leads &amp; WA</strong> di menu dashboard utama.
+                  {t("realtimeNotifBody2Prefix")} <strong className="text-[var(--ink)]">{t("realtimeNotifBody2Tab")}</strong> {t("realtimeNotifBody2Suffix")}
                 </p>
               </div>
             </div>
 
             <div className="p-3.5 bg-emerald-500/10 border border-emerald-500/20 rounded-2xl text-xs font-bold text-emerald-800 dark:text-emerald-300 flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-              <span>Pengiriman email notifikasi aktif 24/7.</span>
+              <span>{t("notifActive247")}</span>
             </div>
           </div>
         </div>
@@ -602,10 +602,10 @@ export default function SettingsSection({
               </div>
               <div>
                 <h3 className="text-sm font-extrabold text-[var(--ink)]">
-                  Privasi &amp; Portabilitas Data (Sesuai Regulasi UU PDP)
+                  {t("privacyPortabilityTitle")}
                 </h3>
                 <p className="text-[11px] text-[var(--muted)] font-medium">
-                  Hak portabilitas data Anda — unduh salinan data profil dan prospek kapan saja secara independen.
+                  {t("privacyPortabilityDesc")}
                 </p>
               </div>
             </div>
@@ -618,7 +618,7 @@ export default function SettingsSection({
                   </div>
                   <h4 className="text-xs font-bold text-[var(--ink)]">{t("exportJsonTitle")}</h4>
                   <p className="text-[11px] text-[var(--muted)] font-medium leading-relaxed">
-                    Unduh salinan arsip data akun, situs, media, dan riwayat tagihan Anda (JSON format).
+                    {t("exportJsonDesc")}
                   </p>
                 </div>
                 <button
@@ -638,7 +638,7 @@ export default function SettingsSection({
                   </div>
                   <h4 className="text-xs font-bold text-[var(--ink)]">{t("exportCsvTitle")}</h4>
                   <p className="text-[11px] text-[var(--muted)] font-medium leading-relaxed">
-                    Ekspor seluruh daftar kontak prospek / leads dari semua halaman landing page Anda ke CSV.
+                    {t("exportCsvDesc")}
                   </p>
                 </div>
                 <button
@@ -661,10 +661,10 @@ export default function SettingsSection({
               </div>
               <div>
                 <h3 className="text-sm font-extrabold text-rose-600 dark:text-rose-400">
-                  Zona Bahaya — Penghapusan Akun Permanen
+                  {t("dangerZoneTitle")}
                 </h3>
                 <p className="text-[11px] text-[var(--muted)] font-medium">
-                  Tindakan ini akan menghapus akun dan seluruh data terkait selamanya.
+                  {t("dangerZoneDesc")}
                 </p>
               </div>
             </div>
@@ -675,7 +675,7 @@ export default function SettingsSection({
                   <PasswordInput
                     value={deletePassword}
                     onChange={(e) => setDeletePassword(e.target.value)}
-                    placeholder="Masukkan kata sandi Anda"
+                    placeholder={t("deletePasswordPlaceholder")}
                     className="w-full px-3.5 py-2.5 text-xs border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] rounded-xl outline-hidden focus:border-rose-500 font-medium"
                   />
                 </div>

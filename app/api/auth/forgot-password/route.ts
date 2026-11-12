@@ -1,13 +1,20 @@
-import crypto from "crypto";
 import { NextRequest } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { successResponse, errorResponse } from "@/lib/api-response";
 import {
-  generateSecureToken,
   isSmtpConfigured,
+  resolveBaseUrl,
   sendPasswordResetEmail,
 } from "@/lib/email";
+import { extractClientIp } from "@/lib/rate-limit";
+import {
+  clearPasswordResetTokens,
+  enforceForgotPasswordRateLimit,
+  issuePasswordResetTokens,
+} from "@/lib/auth/password-reset";
+
+export const runtime = "nodejs";
 
 const forgotPasswordSchema = z.object({
   email: z
@@ -32,7 +39,13 @@ function getRequestOrigin(req: NextRequest): string {
 
 export async function POST(req: NextRequest) {
   try {
-    const body = await req.json();
+    let body: unknown;
+    try {
+      body = await req.json();
+    } catch {
+      return errorResponse("INVALID_INPUT", "Format JSON tidak valid", 400);
+    }
+
     const validation = forgotPasswordSchema.safeParse(body);
 
     if (!validation.success) {
@@ -55,6 +68,19 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const clientIp = extractClientIp(req);
+    const rateLimit = await enforceForgotPasswordRateLimit(email, clientIp);
+
+    if (!rateLimit.allowed) {
+      return errorResponse(
+        rateLimit.code,
+        rateLimit.message,
+        429,
+        { retryAfterSeconds: rateLimit.retryAfterSeconds },
+        rateLimit.headers
+      );
+    }
+
     const user =
       (await prisma.user.findUnique({ where: { email } })) ||
       (await prisma.user.findFirst({
@@ -62,43 +88,31 @@ export async function POST(req: NextRequest) {
       }));
 
     if (!user) {
-      return successResponse({
-        message: "Jika email terdaftar, instruksi pemulihan telah dikirim.",
-        deliveryMode: smtpConfigured ? ("smtp" as const) : ("dev" as const),
-      });
+      return successResponse(
+        {
+          message: "Jika email terdaftar, instruksi pemulihan telah dikirim.",
+          deliveryMode: smtpConfigured ? ("smtp" as const) : ("dev" as const),
+        },
+        200,
+        {},
+        rateLimit.headers
+      );
     }
 
-    const token = generateSecureToken();
-    const otp = crypto.randomInt(100000, 1000000).toString();
-    const linkIdentifier = `forgot-password:${email}`;
-    const otpExpires = new Date(Date.now() + 15 * 60 * 1000); // 15 minutes
-    const linkExpires = new Date(Date.now() + 60 * 60 * 1000); // 1 hour
-
-    await prisma.verificationToken.deleteMany({
-      where: {
-        identifier: { in: [email, linkIdentifier] },
-      },
+    const { otp, token } = await issuePasswordResetTokens(email, {
+      includeLinkToken: true,
     });
 
-    await prisma.verificationToken.createMany({
-      data: [
-        {
-          identifier: email,
-          token: otp,
-          expires: otpExpires,
-        },
-        {
-          identifier: linkIdentifier,
-          token,
-          expires: linkExpires,
-        },
-      ],
-    });
+    // In production, never trust raw Host/X-Forwarded-Host headers for password reset links.
+    const baseUrl =
+      process.env.NODE_ENV === "production"
+        ? resolveBaseUrl()
+        : resolveBaseUrl(getRequestOrigin(req));
 
-    const origin = getRequestOrigin(req);
-    const sent = await sendPasswordResetEmail(email, token, otp, origin);
+    const sent = await sendPasswordResetEmail(email, token!, otp, baseUrl);
 
     if (smtpConfigured && !sent) {
+      await clearPasswordResetTokens(email).catch(() => {});
       return errorResponse(
         "EMAIL_SEND_FAILED",
         "Gagal mengirim email pemulihan kata sandi. Silakan periksa konfigurasi SMTP.",
@@ -107,18 +121,28 @@ export async function POST(req: NextRequest) {
     }
 
     if (!smtpConfigured) {
-      return successResponse({
-        message: "Kode OTP dan tautan reset kata sandi telah dibuat (mode pengembangan).",
-        deliveryMode: "dev" as const,
-        devOtp: otp,
-        devResetPath: `/reset-password?token=${token}&email=${encodeURIComponent(email)}`,
-      });
+      return successResponse(
+        {
+          message: "Kode OTP dan tautan reset kata sandi telah dibuat (mode pengembangan).",
+          deliveryMode: "dev" as const,
+          devOtp: otp,
+          devResetPath: `/reset-password?token=${token}&email=${encodeURIComponent(email)}`,
+        },
+        200,
+        {},
+        rateLimit.headers
+      );
     }
 
-    return successResponse({
-      message: "Kode OTP dan instruksi pemulihan kata sandi telah dikirim ke email Anda.",
-      deliveryMode: "smtp" as const,
-    });
+    return successResponse(
+      {
+        message: "Kode OTP dan instruksi pemulihan kata sandi telah dikirim ke email Anda.",
+        deliveryMode: "smtp" as const,
+      },
+      200,
+      {},
+      rateLimit.headers
+    );
   } catch (error) {
     console.error("Forgot Password Error:", error);
     return errorResponse(

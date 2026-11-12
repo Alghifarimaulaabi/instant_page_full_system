@@ -33,7 +33,8 @@ export function errorResponse(
   code: string,
   message: string,
   status: number = 400,
-  details: unknown = null
+  details: unknown = null,
+  headers?: HeadersInit
 ) {
   return NextResponse.json(
     {
@@ -46,6 +47,6 @@ export function errorResponse(
       },
       meta: {},
     },
-    { status }
+    headers ? { status, headers } : { status }
   );
 }

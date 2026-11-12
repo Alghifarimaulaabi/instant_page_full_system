@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { useTranslations } from "next-intl";
 import { AlertOctagon, AlertTriangle, Loader2 } from "lucide-react";
 import Modal from "@/components/ui/Modal";
 
@@ -21,6 +22,7 @@ export default function UnpublishModal({
   onClose,
   onUnpublished,
 }: UnpublishModalProps) {
+  const t = useTranslations("Dashboard.editorModals.unpublish");
   const [isUnpublishing, setIsUnpublishing] = useState(false);
   const [unpublishError, setUnpublishError] = useState<string | null>(null);
 
@@ -45,12 +47,12 @@ export default function UnpublishModal({
         onClose();
       } else {
         setUnpublishError(
-          json.error?.message || "Gagal membatalkan publikasi situs. Silakan coba lagi."
+          json.error?.message || t("errorDefault")
         );
       }
     } catch (err) {
       console.error("Unpublish error:", err);
-      setUnpublishError("Terjadi kesalahan jaringan saat membatalkan publikasi situs.");
+      setUnpublishError(t("errorNetwork"));
     } finally {
       setIsUnpublishing(false);
     }
@@ -63,10 +65,10 @@ export default function UnpublishModal({
       title={
         <span className="flex items-center gap-2">
           <AlertOctagon className="w-5 h-5 text-amber-500 shrink-0" />
-          Membatalkan Publikasi Situs
+          {t("title")}
         </span>
       }
-      description="Situs Anda akan dinonaktifkan dan tidak dapat diakses publik."
+      description={t("description")}
     >
       <div className="space-y-4 text-xs">
         {/* Global Error Banner */}
@@ -81,22 +83,20 @@ export default function UnpublishModal({
         <div className="p-4 bg-amber-500/10 rounded-2xl border border-amber-500/20 space-y-2">
           <div className="flex items-center gap-2 text-amber-700 font-bold text-xs">
             <AlertTriangle className="w-4 h-4 shrink-0 text-amber-600" />
-            <span>Konfirmasi Unpublish</span>
+            <span>{t("confirmTitle")}</span>
           </div>
           <p className="text-xs text-[var(--ink)] font-medium leading-relaxed">
-            Anda yakin ingin membatalkan publikasi situs{" "}
-            <strong>&quot;{siteTitle}&quot;</strong>?
+            {t("confirmQuestion", { title: siteTitle })}
           </p>
           <div className="p-2.5 bg-[var(--surface)] rounded-xl border border-amber-500/30 text-xs font-mono font-bold text-[var(--ink)] truncate">
-            URL Publik: https://instan.page/{slug}
+            {t("publicUrlPrefix")} https://instan.page/{slug}
           </div>
         </div>
 
         <p className="text-xs text-[var(--muted)] leading-relaxed font-normal">
-          Setelah dipublikasikan dibatalkan, halaman publik situs Anda tidak akan dapat diakses lagi
-          oleh pengunjung internet (akan menampilkan pesan{" "}
-          <em>404 Not Found</em>). Data draft Anda tetap aman dan dapat dipublikasikan kembali kapan
-          saja.
+          {t("explanationPrefix")}{" "}
+          <em>{t("explanationNotFound")}</em>
+          {t("explanationSuffix")}
         </p>
 
         {/* Actions */}
@@ -107,7 +107,7 @@ export default function UnpublishModal({
             disabled={isUnpublishing}
             className="px-4 py-2 border border-[var(--line)] text-[var(--muted)] hover:text-[var(--ink)] bg-[var(--surface)] hover:bg-[var(--surface-soft)] rounded-xl font-semibold shrink-0 transition cursor-pointer"
           >
-            Batal
+            {t("cancel")}
           </button>
           <button
             type="button"
@@ -119,11 +119,11 @@ export default function UnpublishModal({
             {isUnpublishing ? (
               <>
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                <span>Membatalkan...</span>
+                <span>{t("unpublishing")}</span>
               </>
             ) : (
               <>
-                <span>Ya, Unpublish Situs</span>
+                <span>{t("confirmBtn")}</span>
                 <AlertOctagon className="w-3.5 h-3.5" />
               </>
             )}

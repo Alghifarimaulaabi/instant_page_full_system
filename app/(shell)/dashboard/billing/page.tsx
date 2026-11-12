@@ -343,7 +343,7 @@ export default function BillingDashboardPage() {
 
         const result = await res.json();
         if (!result.success) {
-          setErrorMessage(result.error?.message || "Gagal memproses checkout");
+          setErrorMessage(result.error?.message || t("checkoutFailed"));
           return;
         }
 
@@ -354,15 +354,15 @@ export default function BillingDashboardPage() {
           setShowPlanModal(false);
           window.snap.pay(snapToken, {
             onSuccess: async (result: any) => {
-              await syncStatusAndRefresh(orderId, `Pembayaran paket ${plan.name} berhasil!`, result);
+              await syncStatusAndRefresh(orderId, t("paymentSuccessPlan", { plan: plan.name }), result);
             },
             onPending: async (result: any) => {
               await syncStatusAndRefresh(orderId, undefined, result);
-              setErrorMessage("Pembayaran pending. Silakan selesaikan pembayaran Anda.");
+              setErrorMessage(t("paymentPending"));
             },
             onError: async (result: any) => {
               await syncStatusAndRefresh(orderId, undefined, result);
-              setErrorMessage("Pembayaran gagal atau dibatalkan.");
+              setErrorMessage(t("paymentFailed"));
             },
             onClose: async () => {
               await syncStatusAndRefresh(orderId);
@@ -372,7 +372,7 @@ export default function BillingDashboardPage() {
           window.location.href = snapUrl;
         }
       } catch (err: any) {
-        setErrorMessage(err.message || "Terjadi kesalahan koneksi");
+        setErrorMessage(err.message || t("connectionError"));
       } finally {
         setCheckoutLoading(null);
       }
@@ -399,14 +399,14 @@ export default function BillingDashboardPage() {
         });
         const result = await res.json();
         if (result.success) {
-          setSuccessMessage(`Berhasil mengubah paket ke ${plan.name}`);
+          setSuccessMessage(t("downgradeSuccess", { plan: plan.name }));
           setShowPlanModal(false);
           fetchBillingData();
         } else {
-          setErrorMessage(result.error?.message || "Gagal memproses downgrade");
+          setErrorMessage(result.error?.message || t("downgradeFailed"));
         }
       } catch (err: any) {
-        setErrorMessage(err.message || "Terjadi kesalahan");
+        setErrorMessage(err.message || t("genericError"));
       } finally {
         setCheckoutLoading(null);
       }
@@ -419,7 +419,7 @@ export default function BillingDashboardPage() {
       if (scriptLoaded && window.snap) {
         window.snap.pay(inv.snapToken, {
           onSuccess: async (result: any) => {
-            await syncStatusAndRefresh(inv.midtransOrderId, "Pembayaran berhasil!", result);
+            await syncStatusAndRefresh(inv.midtransOrderId, t("paymentSuccess"), result);
           },
           onPending: async (result: any) => {
             await syncStatusAndRefresh(inv.midtransOrderId, undefined, result);
@@ -454,15 +454,18 @@ export default function BillingDashboardPage() {
       const result = await res.json();
       if (result.success) {
         setSuccessMessage(
-          `Berhasil memperbarui paket! ${result.data.onlineSites} situs tetap online dan ${result.data.offlineSites} situs diubah ke offline.`
+          t("downgradeSelectionSuccess", {
+            online: result.data.onlineSites,
+            offline: result.data.offlineSites,
+          })
         );
         setShowDowngradeModal(false);
         fetchBillingData();
       } else {
-        setErrorMessage(result.error?.message || "Gagal menyimpan pilihan situs");
+        setErrorMessage(result.error?.message || t("downgradeSelectionFailed"));
       }
     } catch (err: any) {
-      setErrorMessage(err.message || "Terjadi kesalahan");
+      setErrorMessage(err.message || t("genericError"));
     } finally {
       setDowngradeSubmitting(false);
     }

@@ -6,6 +6,8 @@ import { checkRateLimit } from "@/lib/rate-limit";
 import { z } from "zod";
 import { getUserActivePlan } from "@/lib/domain/plans";
 
+export const runtime = "nodejs";
+
 // Validasi nomor HP Indonesia — maks 15 digit total
 const PHONE_REGEX = /^(\+?62|0)[8][0-9]{7,12}$/;
 

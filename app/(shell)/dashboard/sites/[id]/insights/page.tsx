@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useCallback, use } from "react";
+import React, { useState, useEffect, useCallback, use, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
@@ -114,13 +114,21 @@ interface AnalyticsData {
 }
 
 // Custom Glassmorphism Recharts Tooltip
-const CustomChartTooltip = ({ active, payload, label, locale }: any) => {
+const CustomChartTooltip = ({
+  active,
+  payload,
+  label,
+  locale,
+  headerLabel,
+  visitorsLabel,
+  viewsLabel,
+}: any) => {
   if (active && payload && payload.length) {
     return (
       <div className="bg-[var(--surface)]/95 backdrop-blur-md border border-[var(--line)] rounded-2xl p-3.5 shadow-xl text-xs space-y-2 min-w-[170px] animate-in fade-in zoom-in-95 duration-100">
         <p className="font-extrabold text-[var(--ink)] border-b border-[var(--line)] pb-1.5 flex items-center justify-between">
           <span>{label}</span>
-          <span className="text-[10px] font-normal text-[var(--muted)]">Trafik</span>
+          <span className="text-[10px] font-normal text-[var(--muted)]">{headerLabel}</span>
         </p>
         <div className="space-y-1.5 pt-0.5">
           {payload.map((entry: any, index: number) => {
@@ -132,7 +140,7 @@ const CustomChartTooltip = ({ active, payload, label, locale }: any) => {
                     className="w-2.5 h-2.5 rounded-full shrink-0"
                     style={{ backgroundColor: entry.color || entry.stroke || entry.fill }}
                   />
-                  {isVisitor ? "Pengunjung" : "Tayangan"}
+                  {isVisitor ? visitorsLabel : viewsLabel}
                 </span>
                 <strong className="text-[var(--ink)] font-black">
                   {entry.value.toLocaleString(locale === "id" ? "id-ID" : "en-US")}
@@ -202,19 +210,68 @@ export default function SiteInsightsPage({ params }: { params: Promise<{ id: str
       } else if (res.ok && json.success) {
         setData(json.data);
       } else {
-        setError(json.error?.message || "Gagal memuat analitik situs.");
+        setError(json.error?.message || t("loadError"));
       }
     } catch (e) {
       console.error(e);
-      setError("Terjadi kesalahan jaringan saat mengambil data analitik.");
+      setError(t("networkError"));
     } finally {
       setLoading(false);
     }
-  }, [siteId, period]);
+  }, [siteId, period, t]);
 
   useEffect(() => {
     fetchAnalytics();
   }, [fetchAnalytics]);
+
+  const localizedTimeline = useMemo(() => {
+    if (!data?.timeline) return [];
+    const loc = locale === "id" ? "id-ID" : "en-US";
+    return data.timeline.map((pt) => {
+      const parsed = pt.date ? new Date(`${pt.date}T00:00:00Z`) : null;
+      const formattedLabel =
+        parsed && !Number.isNaN(parsed.getTime())
+          ? parsed.toLocaleDateString(loc, {
+              day: "numeric",
+              month: "short",
+              timeZone: "UTC",
+            })
+          : pt.label;
+      return { ...pt, label: formattedLabel };
+    });
+  }, [data?.timeline, locale]);
+
+  const getLocalizedSourceName = (source: TrafficSourceItem) => {
+    switch (source.key) {
+      case "google":
+        return t("trafficGoogle");
+      case "direct":
+        return t("trafficDirect");
+      case "instagram":
+        return t("trafficInstagram");
+      case "whatsapp":
+        return t("trafficWhatsapp");
+      case "tiktok":
+        return t("trafficTiktok");
+      case "facebook":
+        return t("trafficFacebook");
+      case "other":
+        return t("trafficOther");
+      default:
+        return source.name;
+    }
+  };
+
+  const getLocalizedRegionName = (rawName: string) =>
+    rawName === "Wilayah Lainnya / Lokal" ? t("otherRegions") : rawName;
+
+  const getLocalizedDeviceName = (idx: number, rawName: string) => {
+    const lower = rawName.toLowerCase();
+    if (lower.includes("mobile") || idx === 0) return t("mobile");
+    if (lower.includes("desktop") || idx === 1) return t("desktop");
+    if (lower.includes("tablet") || idx === 2) return t("tablet");
+    return rawName;
+  };
 
   const formatDuration = (seconds: number) => {
     if (!seconds) return "0s";
@@ -249,15 +306,24 @@ export default function SiteInsightsPage({ params }: { params: Promise<{ id: str
     : "#";
 
   const renderChart = () => {
-    if (!data || data.timeline.length === 0) return null;
+    if (!data || localizedTimeline.length === 0) return null;
 
     const commonProps = {
-      data: data.timeline,
+      data: localizedTimeline,
       margin: { top: 10, right: 10, left: -20, bottom: 0 },
     };
 
     const showVisitors = metricFilter === "both" || metricFilter === "visitors";
     const showViews = metricFilter === "both" || metricFilter === "views";
+
+    const tooltipContent = (
+      <CustomChartTooltip
+        locale={locale}
+        headerLabel={t("trafficTooltipHeader")}
+        visitorsLabel={t("tooltipVisitors")}
+        viewsLabel={t("tooltipViews")}
+      />
+    );
 
     if (chartType === "bar") {
       return (
@@ -276,10 +342,10 @@ export default function SiteInsightsPage({ params }: { params: Promise<{ id: str
             axisLine={false}
             tickLine={false}
           />
-          <Tooltip content={<CustomChartTooltip locale={locale} />} />
+          <Tooltip content={tooltipContent} />
           {showViews && (
             <Bar
-              name="Tayangan"
+              name={t("tooltipViews")}
               dataKey="views"
               fill="#0ea5e9"
               radius={[6, 6, 0, 0]}
@@ -288,7 +354,7 @@ export default function SiteInsightsPage({ params }: { params: Promise<{ id: str
           )}
           {showVisitors && (
             <Bar
-              name="Pengunjung"
+              name={t("tooltipVisitors")}
               dataKey="visitors"
               fill="#10b981"
               radius={[6, 6, 0, 0]}
@@ -316,10 +382,10 @@ export default function SiteInsightsPage({ params }: { params: Promise<{ id: str
             axisLine={false}
             tickLine={false}
           />
-          <Tooltip content={<CustomChartTooltip locale={locale} />} />
+          <Tooltip content={tooltipContent} />
           {showViews && (
             <Line
-              name="Tayangan"
+              name={t("tooltipViews")}
               type="monotone"
               dataKey="views"
               stroke="#0ea5e9"
@@ -330,7 +396,7 @@ export default function SiteInsightsPage({ params }: { params: Promise<{ id: str
           )}
           {showVisitors && (
             <Line
-              name="Pengunjung"
+              name={t("tooltipVisitors")}
               type="monotone"
               dataKey="visitors"
               stroke="#10b981"
@@ -370,10 +436,10 @@ export default function SiteInsightsPage({ params }: { params: Promise<{ id: str
           axisLine={false}
           tickLine={false}
         />
-        <Tooltip content={<CustomChartTooltip locale={locale} />} />
+        <Tooltip content={tooltipContent} />
         {showViews && (
           <Area
-            name="Tayangan"
+            name={t("tooltipViews")}
             type="monotone"
             dataKey="views"
             stroke="#0ea5e9"
@@ -385,7 +451,7 @@ export default function SiteInsightsPage({ params }: { params: Promise<{ id: str
         )}
         {showVisitors && (
           <Area
-            name="Pengunjung"
+            name={t("tooltipVisitors")}
             type="monotone"
             dataKey="visitors"
             stroke="#10b981"
@@ -438,7 +504,11 @@ export default function SiteInsightsPage({ params }: { params: Promise<{ id: str
                 <span>•</span>
                 <span className="flex items-center gap-1">
                   <Clock className="w-3.5 h-3.5" />
-                  Diperbarui {new Date(data.site.updatedAt).toLocaleDateString(locale === "id" ? "id-ID" : "en-US")}
+                  {t("updatedAt", {
+                    date: new Date(data.site.updatedAt).toLocaleDateString(
+                      locale === "id" ? "id-ID" : "en-US"
+                    ),
+                  })}
                 </span>
               </div>
             )}
@@ -523,7 +593,7 @@ export default function SiteInsightsPage({ params }: { params: Promise<{ id: str
                     <span className="text-[11px] text-[var(--muted)]">{t("visitorsSub")}</span>
                     {data.summary.todayVisitors > 0 && (
                       <span className="text-[10px] font-bold text-emerald-600 bg-emerald-500/10 px-1.5 py-0.5 rounded-md">
-                        +{data.summary.todayVisitors} hari ini
+                        {t("todayBadge", { count: data.summary.todayVisitors })}
                       </span>
                     )}
                   </div>
@@ -548,7 +618,7 @@ export default function SiteInsightsPage({ params }: { params: Promise<{ id: str
                     </span>
                     {data.summary.todayViews > 0 && (
                       <span className="text-[10px] font-bold text-sky-600 bg-sky-500/10 px-1.5 py-0.5 rounded-md">
-                        +{data.summary.todayViews} hari ini
+                        {t("todayBadge", { count: data.summary.todayViews })}
                       </span>
                     )}
                   </div>
@@ -569,7 +639,7 @@ export default function SiteInsightsPage({ params }: { params: Promise<{ id: str
                       {data.summary.totalLeads.toLocaleString(locale === "id" ? "id-ID" : "en-US")}
                     </strong>
                     <span className="text-xs font-extrabold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
-                      {data.summary.conversionRate}% Konversi
+                      {t("conversionBadge", { rate: data.summary.conversionRate })}
                     </span>
                   </div>
                   <span className="text-[11px] text-[var(--muted)] block mt-1">{t("leadsSub")}</span>
@@ -590,7 +660,7 @@ export default function SiteInsightsPage({ params }: { params: Promise<{ id: str
                   </strong>
                   <div className="flex items-center gap-2 mt-1">
                     <span className="text-[11px] text-[var(--muted)]">
-                      Pantulan: <strong>{data.summary.bounceRate}%</strong>
+                      {t("bounceLabel")} <strong>{data.summary.bounceRate}%</strong>
                     </span>
                   </div>
                 </div>
@@ -667,11 +737,11 @@ export default function SiteInsightsPage({ params }: { params: Promise<{ id: str
               <div className="flex items-center justify-center gap-4 sm:gap-6 flex-wrap pt-2 border-t border-[var(--line)]/50 text-xs">
                 <div className="flex items-center gap-2">
                   <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-emerald-500 shrink-0" />
-                  <span className="font-semibold text-[var(--ink)]">Pengunjung Unik</span>
+                  <span className="font-semibold text-[var(--ink)]">{t("visitors")}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-sky-500 shrink-0" />
-                  <span className="font-semibold text-[var(--ink)]">Total Tayangan</span>
+                  <span className="font-semibold text-[var(--ink)]">{t("views")}</span>
                 </div>
               </div>
             </div>
@@ -690,7 +760,7 @@ export default function SiteInsightsPage({ params }: { params: Promise<{ id: str
 
                 {data.trafficSources.length === 0 ? (
                   <div className="py-8 text-center text-xs text-[var(--muted)]">
-                    Belum ada data sumber trafik untuk periode ini.
+                    {t("noTrafficSources")}
                   </div>
                 ) : (
                   <div className="space-y-3.5">
@@ -701,11 +771,11 @@ export default function SiteInsightsPage({ params }: { params: Promise<{ id: str
                             <div className="p-1 rounded-md bg-[var(--surface-soft)] border border-[var(--line)] shrink-0">
                               {getSourceIcon(source.key)}
                             </div>
-                            <span className="font-bold text-[var(--ink)]">{source.name}</span>
+                            <span className="font-bold text-[var(--ink)]">{getLocalizedSourceName(source)}</span>
                           </div>
                           <div className="flex items-center gap-2 font-mono">
                             <span className="text-[var(--muted)]">
-                              {source.visitors.toLocaleString(locale === "id" ? "id-ID" : "en-US")} user
+                              {source.visitors.toLocaleString(locale === "id" ? "id-ID" : "en-US")} {t("userUnit")}
                             </span>
                             <strong className="text-[var(--ink)]">{source.percentage}%</strong>
                           </div>
@@ -738,7 +808,7 @@ export default function SiteInsightsPage({ params }: { params: Promise<{ id: str
 
                 {data.regions.length === 0 ? (
                   <div className="py-8 text-center text-xs text-[var(--muted)]">
-                    Belum ada data lokasi untuk periode ini.
+                    {t("noRegions")}
                   </div>
                 ) : (
                   <div className="space-y-3">
@@ -747,11 +817,11 @@ export default function SiteInsightsPage({ params }: { params: Promise<{ id: str
                         <div className="flex items-center justify-between text-xs">
                           <div className="flex items-center gap-2 min-w-0">
                             <span className="w-4 text-[10px] font-bold text-[var(--muted)]">#{idx + 1}</span>
-                            <span className="font-bold text-[var(--ink)] truncate">{region.name}</span>
+                            <span className="font-bold text-[var(--ink)] truncate">{getLocalizedRegionName(region.name)}</span>
                           </div>
                           <div className="flex items-center gap-2 font-mono shrink-0">
                             <span className="text-[var(--muted)]">
-                              {region.visitors.toLocaleString(locale === "id" ? "id-ID" : "en-US")} user
+                              {region.visitors.toLocaleString(locale === "id" ? "id-ID" : "en-US")} {t("userUnit")}
                             </span>
                             <strong className="text-[var(--ink)]">{region.percentage}%</strong>
                           </div>
@@ -796,7 +866,7 @@ export default function SiteInsightsPage({ params }: { params: Promise<{ id: str
                         <DevIcon className="w-4 h-4 sm:w-5 sm:h-5 text-[var(--ink)]" />
                         <div>
                           <strong className="text-sm sm:text-base font-black text-[var(--ink)] block">{dev.percentage}%</strong>
-                          <span className="text-[9px] sm:text-[10px] font-bold text-[var(--muted)] block truncate">{dev.name}</span>
+                          <span className="text-[9px] sm:text-[10px] font-bold text-[var(--muted)] block truncate">{getLocalizedDeviceName(idx, dev.name)}</span>
                         </div>
                       </div>
                     );
@@ -812,7 +882,7 @@ export default function SiteInsightsPage({ params }: { params: Promise<{ id: str
                     <span>{t("quickActionsTitle")}</span>
                   </h3>
                   <p className="text-xs text-[var(--muted)] mt-0.5">
-                    Kelola leads, buka editor visual, atau uji langsung responsivitas halaman landing page.
+                    {t("quickActionsSubtitle")}
                   </p>
                 </div>
 

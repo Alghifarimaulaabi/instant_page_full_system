@@ -8,6 +8,10 @@ export interface EmailOptions {
   text?: string;
 }
 
+const SMTP_CONNECTION_TIMEOUT_MS = 8000;
+const SMTP_GREETING_TIMEOUT_MS = 8000;
+const SMTP_SOCKET_TIMEOUT_MS = 12000;
+
 export function isSmtpConfigured(): boolean {
   return Boolean(
     process.env.SMTP_HOST?.trim() &&
@@ -21,11 +25,17 @@ function createTransporter() {
     return null;
   }
 
-  const port = parseInt(process.env.SMTP_PORT || "587", 10);
+  const rawPort = process.env.SMTP_PORT?.trim();
+  const parsedPort = rawPort ? Number.parseInt(rawPort, 10) : 465;
+  const port = Number.isFinite(parsedPort) && parsedPort > 0 ? parsedPort : 465;
+
+  const rawSecure = process.env.SMTP_SECURE?.trim().toLowerCase();
   const secure =
-    process.env.SMTP_SECURE !== undefined
-      ? process.env.SMTP_SECURE === "true"
-      : port === 465;
+    rawSecure === "true"
+      ? true
+      : rawSecure === "false"
+        ? false
+        : port === 465;
 
   return nodemailer.createTransport({
     host: process.env.SMTP_HOST!.trim(),
@@ -35,16 +45,80 @@ function createTransporter() {
       user: process.env.SMTP_USER!.trim(),
       pass: process.env.SMTP_PASS!.trim(),
     },
+    connectionTimeout: SMTP_CONNECTION_TIMEOUT_MS,
+    greetingTimeout: SMTP_GREETING_TIMEOUT_MS,
+    socketTimeout: SMTP_SOCKET_TIMEOUT_MS,
+    tls: {
+      minVersion: "TLSv1.2",
+    },
   });
 }
 
-function resolveBaseUrl(baseUrlOverride?: string): string {
-  const raw =
-    baseUrlOverride ||
-    process.env.AUTH_URL ||
-    process.env.NEXTAUTH_URL ||
-    "http://localhost:3000";
-  return raw.replace(/\/+$/, "");
+function normalizeBaseUrl(raw?: string | null): string | null {
+  const trimmed = raw?.trim();
+  if (!trimmed) {
+    return null;
+  }
+
+  const withProtocol = /^https?:\/\//i.test(trimmed)
+    ? trimmed
+    : `https://${trimmed}`;
+
+  try {
+    const parsed = new URL(withProtocol);
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+      return null;
+    }
+    return parsed.origin;
+  } catch {
+    return null;
+  }
+}
+
+function isLocalhostUrl(url: string): boolean {
+  try {
+    const { hostname } = new URL(url);
+    return hostname === "localhost" || hostname === "127.0.0.1";
+  } catch {
+    return false;
+  }
+}
+
+export function resolveBaseUrl(baseUrlOverride?: string): string {
+  const override = normalizeBaseUrl(baseUrlOverride);
+  if (override) {
+    return override;
+  }
+
+  const isVercel = Boolean(process.env.VERCEL);
+
+  const authUrl = normalizeBaseUrl(process.env.AUTH_URL);
+  if (authUrl && (!isVercel || !isLocalhostUrl(authUrl))) {
+    return authUrl;
+  }
+
+  const nextAuthUrl = normalizeBaseUrl(process.env.NEXTAUTH_URL);
+  if (nextAuthUrl && (!isVercel || !isLocalhostUrl(nextAuthUrl))) {
+    return nextAuthUrl;
+  }
+
+  const vercelProdUrl = normalizeBaseUrl(process.env.VERCEL_PROJECT_PRODUCTION_URL);
+  const vercelUrl = normalizeBaseUrl(process.env.VERCEL_URL);
+
+  if (process.env.VERCEL_ENV === "preview") {
+    if (vercelUrl) return vercelUrl;
+    if (vercelProdUrl) return vercelProdUrl;
+  }
+
+  if (vercelProdUrl) {
+    return vercelProdUrl;
+  }
+
+  if (vercelUrl) {
+    return vercelUrl;
+  }
+
+  return "http://localhost:3000";
 }
 
 export async function sendEmail({ to, subject, html, text }: EmailOptions): Promise<boolean> {
@@ -61,8 +135,12 @@ export async function sendEmail({ to, subject, html, text }: EmailOptions): Prom
   }
 
   try {
+    const from =
+      process.env.SMTP_FROM?.trim() ||
+      `"InstanPage" <${process.env.SMTP_USER!.trim()}>`;
+
     await transporter.sendMail({
-      from: process.env.SMTP_FROM || `"InstanPage" <${process.env.SMTP_USER}>`,
+      from,
       to,
       subject,
       html,
@@ -70,9 +148,35 @@ export async function sendEmail({ to, subject, html, text }: EmailOptions): Prom
     });
     return true;
   } catch (error) {
-    console.error("[SMTP Email Error]", error);
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    console.error("[SMTP Email Error]", errorMessage);
     return false;
+  } finally {
+    if (typeof (transporter as { close?: () => void }).close === "function") {
+      (transporter as { close: () => void }).close();
+    }
   }
+}
+
+export async function sendOtpEmail(email: string, code: string): Promise<boolean> {
+  const html = `
+    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e0e0e0; border-radius: 8px;">
+      <h2 style="color: #12352A;">Kode Verifikasi Instan[page]</h2>
+      <p>Halo,</p>
+      <p>Gunakan kode OTP berikut untuk memverifikasi permintaan akun Anda (berlaku 10 menit):</p>
+      <div style="margin: 24px 0; padding: 16px; background-color: #f4f7f5; border: 1px solid #d7e2dc; border-radius: 8px; text-align: center;">
+        <div style="font-size: 28px; font-weight: 800; letter-spacing: 6px; color: #12352A;">${code}</div>
+      </div>
+      <p style="font-size: 12px; color: #666;">Jika Anda tidak merasa melakukan permintaan ini, silakan abaikan email ini.</p>
+    </div>
+  `;
+
+  return sendEmail({
+    to: email,
+    subject: "Kode verifikasi Instan[page]",
+    html,
+    text: `Kode OTP kamu: ${code}. Berlaku 10 menit.`,
+  });
 }
 
 export async function sendPasswordResetEmail(
@@ -82,7 +186,7 @@ export async function sendPasswordResetEmail(
   baseUrlOverride?: string
 ): Promise<boolean> {
   const baseUrl = resolveBaseUrl(baseUrlOverride);
-  const resetUrl = `${baseUrl}/reset-password?token=${token}&email=${encodeURIComponent(email)}`;
+  const resetUrl = `${baseUrl}/reset-password?token=${encodeURIComponent(token)}&email=${encodeURIComponent(email)}`;
 
   const otpSection = otp
     ? `
@@ -128,7 +232,7 @@ export async function sendVerificationEmail(
   baseUrlOverride?: string
 ): Promise<boolean> {
   const baseUrl = resolveBaseUrl(baseUrlOverride);
-  const verifyUrl = `${baseUrl}/verify-email?token=${token}&email=${encodeURIComponent(email)}`;
+  const verifyUrl = `${baseUrl}/verify-email?token=${encodeURIComponent(token)}&email=${encodeURIComponent(email)}`;
 
   const html = `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e0e0e0; border-radius: 8px;">
@@ -149,6 +253,7 @@ export async function sendVerificationEmail(
     to: email,
     subject: "Verifikasi Alamat Email Akun InstanPage",
     html,
+    text: `Verifikasi email akun InstanPage Anda melalui tautan berikut: ${verifyUrl}`,
   });
 }
 

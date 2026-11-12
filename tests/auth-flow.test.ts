@@ -1,9 +1,10 @@
-import { describe, it, expect, afterAll, beforeEach, vi } from "vitest";
+import { describe, it, expect, afterAll, beforeAll, beforeEach, vi } from "vitest";
 import { NextRequest } from "next/server";
 import bcrypt from "bcryptjs";
 import type { AdapterUser } from "next-auth/adapters";
 import { prisma } from "@/lib/prisma";
 import { createSanitizedPrismaAdapter } from "@/lib/auth/adapter";
+import { hashRateLimitIdentifier } from "@/lib/rate-limit";
 
 vi.mock("@/auth", () => ({
   auth: vi.fn(),
@@ -18,16 +19,37 @@ import { POST as resetPasswordHandler } from "@/app/api/auth/reset-password/rout
 
 const mockAuth = auth as unknown as ReturnType<typeof vi.fn>;
 
-beforeEach(() => {
-  mockAuth.mockResolvedValue(null);
-});
-
 const timestamp = Date.now();
+const testClientIp = `198.51.100.${timestamp % 200}`;
 const testEmail = `flow-${timestamp}@test.com`;
 const oauthEmail = `oauth-${timestamp}@test.com`;
 const forgotFlowEmail = `forgot-${timestamp}@test.com`;
 
+beforeAll(() => {
+  vi.stubEnv("SMTP_HOST", "");
+  vi.stubEnv("SMTP_USER", "");
+  vi.stubEnv("SMTP_PASS", "");
+});
+
+beforeEach(() => {
+  mockAuth.mockResolvedValue(null);
+});
+
 afterAll(async () => {
+  vi.unstubAllEnvs();
+  await prisma.authRateLimit.deleteMany({
+    where: {
+      key: {
+        in: [
+          `forgot-password:ip:${hashRateLimitIdentifier(testClientIp)}`,
+          `forgot-password:email:${hashRateLimitIdentifier(testEmail)}`,
+          `forgot-password:email:${hashRateLimitIdentifier(forgotFlowEmail)}`,
+          `verify-otp:ip:${hashRateLimitIdentifier(testClientIp)}`,
+          `reset-password:ip:${hashRateLimitIdentifier(testClientIp)}`,
+        ],
+      },
+    },
+  }).catch(() => {});
   await prisma.verificationToken.deleteMany({
     where: {
       identifier: {
@@ -165,6 +187,7 @@ describe("Alur forgot password (OTP)", () => {
   it("Forgot -> generate OTP di VerificationToken", async () => {
     const req = new NextRequest("http://localhost/api/auth/forgot", {
       method: "POST",
+      headers: { "x-forwarded-for": testClientIp },
       body: JSON.stringify({ email: testEmail }),
     });
     const res = await forgotHandler(req);
@@ -177,6 +200,7 @@ describe("Alur forgot password (OTP)", () => {
   it("Verify OTP salah -> 400", async () => {
     const req = new NextRequest("http://localhost/api/auth/verify-otp", {
       method: "POST",
+      headers: { "x-forwarded-for": testClientIp },
       body: JSON.stringify({ email: testEmail, otp: "000000" }),
     });
     const res = await verifyOtpHandler(req);
@@ -187,6 +211,7 @@ describe("Alur forgot password (OTP)", () => {
     const token = await prisma.verificationToken.findFirst({ where: { identifier: testEmail } });
     const req = new NextRequest("http://localhost/api/auth/reset-password", {
       method: "POST",
+      headers: { "x-forwarded-for": testClientIp },
       body: JSON.stringify({ email: testEmail, otp: token!.token, password: "newpassword456" }),
     });
     const res = await resetPasswordHandler(req);
@@ -212,7 +237,7 @@ describe("Alur forgot-password & reset-password lengkap (#7)", () => {
 
     const forgotReq = new NextRequest("http://localhost:3000/api/auth/forgot-password", {
       method: "POST",
-      headers: { host: "localhost:3000" },
+      headers: { host: "localhost:3000", "x-forwarded-for": testClientIp },
       body: JSON.stringify({ email: forgotFlowEmail }),
     });
     const forgotRes = await forgotPasswordHandler(forgotReq);
@@ -223,6 +248,7 @@ describe("Alur forgot-password & reset-password lengkap (#7)", () => {
 
     const verifyReq = new NextRequest("http://localhost/api/auth/verify-otp", {
       method: "POST",
+      headers: { "x-forwarded-for": testClientIp },
       body: JSON.stringify({ email: forgotFlowEmail, otp: forgotJson.data.devOtp }),
     });
     const verifyRes = await verifyOtpHandler(verifyReq);
@@ -235,6 +261,7 @@ describe("Alur forgot-password & reset-password lengkap (#7)", () => {
 
     const resetReq = new NextRequest("http://localhost/api/auth/reset-password", {
       method: "POST",
+      headers: { "x-forwarded-for": testClientIp },
       body: JSON.stringify({
         email: forgotFlowEmail,
         token: linkToken!.token,

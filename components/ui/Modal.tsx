@@ -2,6 +2,7 @@
 
 import React, { useEffect } from "react";
 import { X } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 interface ModalProps {
   isOpen: boolean;
@@ -24,6 +25,7 @@ export default function Modal({
   maxWidth = "md",
   showCloseButton = true,
 }: ModalProps) {
+  const tCommon = useTranslations("Common");
   // Close on Escape key press
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -94,7 +96,7 @@ export default function Modal({
                 type="button"
                 onClick={onClose}
                 className="p-1.5 rounded-xl text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-soft)] transition focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:outline-hidden cursor-pointer"
-                aria-label="Tutup modal"
+                aria-label={tCommon("closeModal")}
               >
                 <X className="w-5 h-5" />
               </button>

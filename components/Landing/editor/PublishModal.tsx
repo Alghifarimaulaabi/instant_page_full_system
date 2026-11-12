@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef, useCallback } from "react";
+import { useTranslations } from "next-intl";
 import {
   Globe,
   AlertTriangle,
@@ -38,6 +39,7 @@ export default function PublishModal({
   onClose,
   onPublished,
 }: PublishModalProps) {
+  const t = useTranslations("Dashboard.editorModals.publish");
   const [slug, setSlug] = useState(currentSlug || "");
   const [slugState, setSlugState] = useState<SlugCheckState>("idle");
   const [reason, setReason] = useState<string | null>(null);
@@ -63,11 +65,11 @@ export default function PublishModal({
   // Check slug availability against GET /api/sites/check-slug
   const checkSlugAvailability = useCallback(
     async (targetSlug: string) => {
-      if (!targetSlug) { setSlugState("unavailable"); setReason("Slug tidak boleh kosong"); return; }
-      if (targetSlug.length < 3) { setSlugState("unavailable"); setReason("Slug minimal 3 karakter"); return; }
-      if (targetSlug.length > 63) { setSlugState("unavailable"); setReason("Slug maksimal 63 karakter"); return; }
-      if (!SLUG_REGEX.test(targetSlug)) { setSlugState("unavailable"); setReason("Slug hanya boleh huruf kecil, angka, dan strip"); return; }
-      if (/^[0-9-]+$/.test(targetSlug)) { setSlugState("unavailable"); setReason("Slug harus mengandung minimal satu huruf, tidak boleh hanya angka atau strip saja"); return; }
+      if (!targetSlug) { setSlugState("unavailable"); setReason(t("slugEmpty")); return; }
+      if (targetSlug.length < 3) { setSlugState("unavailable"); setReason(t("slugMinLength")); return; }
+      if (targetSlug.length > 63) { setSlugState("unavailable"); setReason(t("slugMaxLength")); return; }
+      if (!SLUG_REGEX.test(targetSlug)) { setSlugState("unavailable"); setReason(t("slugInvalidChars")); return; }
+      if (/^[0-9-]+$/.test(targetSlug)) { setSlugState("unavailable"); setReason(t("slugNeedsLetter")); return; }
       if (targetSlug === currentSlug) { setSlugState("available"); setReason(null); return; }
 
       setSlugState("checking");
@@ -77,11 +79,11 @@ export default function PublishModal({
         const json = await res.json();
         if (res.ok && json.success) {
           if (json.data.available) { setSlugState("available"); setReason(null); }
-          else { setSlugState("unavailable"); setReason(json.data.reason || "Slug sudah digunakan"); }
-        } else { setSlugState("unavailable"); setReason(json.error?.message || "Gagal memeriksa slug"); }
-      } catch { setSlugState("unavailable"); setReason("Kesalahan koneksi saat memeriksa slug"); }
+          else { setSlugState("unavailable"); setReason(json.data.reason || t("slugTaken")); }
+        } else { setSlugState("unavailable"); setReason(json.error?.message || t("slugCheckFailed")); }
+      } catch { setSlugState("unavailable"); setReason(t("slugCheckNetworkError")); }
     },
-    [siteId, currentSlug]
+    [siteId, currentSlug, t]
   );
 
   // Sync initial slug when modal opens and restore focus to the slug field
@@ -166,10 +168,10 @@ export default function PublishModal({
         setStep("success");
         onPublished({ slug: finalSlug, status: "published", publishedAt: json.data?.publishedAt || new Date().toISOString() });
       } else {
-        setPublishError(json.error?.message || "Gagal mempublikasikan situs. Silakan coba lagi.");
+        setPublishError(json.error?.message || t("publishFailed"));
       }
     } catch {
-      setPublishError("Terjadi kesalahan jaringan saat mempublikasikan situs.");
+      setPublishError(t("publishNetworkError"));
     } finally {
       setIsPublishing(false);
     }
@@ -179,17 +181,17 @@ export default function PublishModal({
 
   const modalTitle =
     step === "success"
-      ? <span className="flex items-center gap-2"><Globe className="w-5 h-5 text-emerald-600 shrink-0" />Situs Berhasil Dipublikasikan!</span>
+      ? <span className="flex items-center gap-2"><Globe className="w-5 h-5 text-emerald-600 shrink-0" />{t("titleSuccess")}</span>
       : step === "confirm"
-      ? <span className="flex items-center gap-2"><Globe className="w-5 h-5 text-emerald-600 shrink-0" />Konfirmasi Publikasi Situs</span>
-      : <span className="flex items-center gap-2"><Globe className="w-5 h-5 text-emerald-600 shrink-0" />Pengaturan Pre-Publish</span>;
+      ? <span className="flex items-center gap-2"><Globe className="w-5 h-5 text-emerald-600 shrink-0" />{t("titleConfirm")}</span>
+      : <span className="flex items-center gap-2"><Globe className="w-5 h-5 text-emerald-600 shrink-0" />{t("titleEdit")}</span>;
 
   const modalDescription =
     step === "success"
-      ? "Situs Anda kini siap dibagikan dan dapat diakses publik."
+      ? t("descSuccess")
       : step === "confirm"
-      ? "Periksa URL publik sebelum Anda mengirimkan situs ke live."
-      : "Tentukan slug publik yang rapi dan mudah diingat.";
+      ? t("descConfirm")
+      : t("descEdit");
 
   return (
     <Modal
@@ -210,7 +212,7 @@ export default function PublishModal({
           <div className="flex items-start gap-2">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
             <div className="space-y-1">
-              <p className="font-semibold">Tidak dapat mempublikasikan situs</p>
+              <p className="font-semibold">{t("errorTitle")}</p>
               <p className="text-xs leading-5">{publishError}</p>
             </div>
           </div>
@@ -223,33 +225,33 @@ export default function PublishModal({
           <div className="space-y-3">
             <div>
               <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--muted)]">
-                Judul Situs
+                {t("siteTitleLabel")}
               </label>
               <div className="truncate rounded-xl border border-[var(--line)] bg-[var(--surface-soft)] px-3.5 py-3 text-sm font-semibold text-[var(--ink)]">
-                {siteTitle || "Tanpa Judul"}
+                {siteTitle || t("untitledSite")}
               </div>
             </div>
 
             <div>
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                 <label className="block text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--muted)]">
-                  URL / Slug Publik
+                  {t("publicSlugLabel")}
                 </label>
                 <div className="flex min-h-6 items-center">
                   {slugState === "checking" && (
                     <span className="flex items-center gap-1 text-xs font-medium text-amber-600">
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                      Memeriksa...
+                      {t("checking")}
                     </span>
                   )}
                   {slugState === "available" && (
                     <span className="flex items-center gap-1 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-xs font-semibold text-emerald-700">
-                      <Check className="h-3.5 w-3.5" /> Slug tersedia
+                      <Check className="h-3.5 w-3.5" /> {t("slugAvailable")}
                     </span>
                   )}
                   {slugState === "unavailable" && (
                     <span className="flex items-center gap-1 rounded-full border border-rose-500/20 bg-rose-500/10 px-2.5 py-1 text-xs font-semibold text-rose-700">
-                      <X className="h-3.5 w-3.5" /> Slug tidak tersedia
+                      <X className="h-3.5 w-3.5" /> {t("slugUnavailable")}
                     </span>
                   )}
                 </div>
@@ -264,7 +266,7 @@ export default function PublishModal({
                   type="text"
                   value={slug}
                   onChange={handleSlugChange}
-                  placeholder="slug-situs-anda"
+                  placeholder={t("slugPlaceholder")}
                   className={`w-full rounded-xl border bg-[var(--surface)] py-2.5 pl-24 pr-3 text-sm font-mono text-[var(--ink)] transition-all focus:outline-none ${
                     slugState === "available"
                       ? "border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
@@ -285,7 +287,7 @@ export default function PublishModal({
                   </p>
                 ) : (
                   <p className="text-[11px] leading-5 text-[var(--muted)]">
-                    Hanya huruf kecil, angka, dan tanda hubung (-). Contoh: <code className="font-mono">klinik-gigi-permata</code>
+                    {t("slugHintPrefix")} <code className="font-mono">{t("slugHintExample")}</code>
                   </p>
                 )}
               </div>
@@ -294,10 +296,10 @@ export default function PublishModal({
 
           <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-3.5">
             <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-emerald-700">
-              Preview URL Publik
+              {t("previewUrlLabel")}
             </span>
             <p className="mt-1 break-all text-sm font-mono font-semibold text-emerald-800">
-              https://instan.page/{slug || "slug-situs"}
+              https://instan.page/{slug || t("slugPlaceholder")}
             </p>
           </div>
 
@@ -307,7 +309,7 @@ export default function PublishModal({
               onClick={onClose}
               className="px-4 py-2 border border-[var(--line)] text-[var(--muted)] hover:text-[var(--ink)] bg-[var(--surface)] hover:bg-[var(--surface-soft)] rounded-xl font-semibold shrink-0 transition cursor-pointer"
             >
-              Batal
+              {t("cancel")}
             </button>
             <button
               type="button"
@@ -315,7 +317,7 @@ export default function PublishModal({
               onClick={() => setStep("confirm")}
               className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl disabled:cursor-not-allowed disabled:opacity-40 flex items-center justify-center gap-1.5 cursor-pointer shrink-0 transition"
             >
-              <span>Lanjutkan Konfirmasi</span>
+              <span>{t("continueConfirm")}</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </button>
           </div>
@@ -328,10 +330,10 @@ export default function PublishModal({
           <div className="rounded-xl border border-amber-500/20 bg-amber-500/10 p-4">
             <div className="flex items-start gap-2 text-xs font-bold uppercase tracking-[0.2em] text-amber-700">
               <Rocket className="mt-0.5 h-4 w-4 text-amber-500" />
-              <span>Situs Siap Dipublikasikan</span>
+              <span>{t("readyBadge")}</span>
             </div>
             <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
-              Situs Anda <strong>&quot;{siteTitle}&quot;</strong> akan dapat diakses publik secara online melalui alamat URL berikut.
+              {t("confirmText", { title: siteTitle })}
             </p>
             <div className="mt-3 rounded-xl border border-amber-500/30 bg-[var(--surface)] px-3 py-2.5 text-sm font-mono font-semibold break-all text-emerald-700">
               https://instan.page/{slug}
@@ -339,25 +341,25 @@ export default function PublishModal({
           </div>
 
           <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-soft)] p-3.5 text-sm leading-6 text-[var(--muted)]">
-            Setelah dipublikasikan, pengunjung internet dapat melihat konten terbaru dari draft situs Anda. Anda dapat melakukan pembaruan konten kapan saja di editor.
+            {t("afterPublishNote")}
           </div>
 
           {showBrandingMark && (
             <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/10 p-3.5 text-xs leading-5 text-emerald-900 dark:text-emerald-200 flex flex-col gap-1.5">
               <p className="font-semibold">
-                Mark &ldquo;Made with InstanPage&rdquo; akan tampil di pojok kanan atas untuk Paket Free.
+                {t("freeBrandingTitle")}
               </p>
               <p className="text-[11px] opacity-90">
-                Mark ini tidak dapat dihapus pada paket Free.{" "}
+                {t("freeBrandingDesc")}{" "}
                 <a
                   href="/dashboard/billing"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-bold underline hover:text-emerald-700"
                 >
-                  Upgrade ke paket berbayar
+                  {t("upgradePlan")}
                 </a>{" "}
-                untuk menghapus mark branding secara otomatis.
+                {t("freeBrandingSuffix")}
               </p>
             </div>
           )}
@@ -365,7 +367,7 @@ export default function PublishModal({
           {isPublishing && (
             <div className="flex items-center gap-2 rounded-xl border border-emerald-500/20 bg-emerald-500/10 px-3.5 py-2.5 text-sm font-medium text-emerald-700" role="status" aria-live="polite">
               <Loader2 className="h-4 w-4 animate-spin" />
-              <span>Memproses publikasi, harap tunggu...</span>
+              <span>{t("publishingStatus")}</span>
             </div>
           )}
 
@@ -377,7 +379,7 @@ export default function PublishModal({
               className="px-4 py-2 border border-[var(--line)] text-[var(--muted)] hover:text-[var(--ink)] bg-[var(--surface)] hover:bg-[var(--surface-soft)] rounded-xl font-semibold shrink-0 transition flex items-center gap-1.5 cursor-pointer"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Kembali Edit Slug</span>
+              <span>{t("backToEditSlug")}</span>
             </button>
             <button
               ref={confirmButtonRef}
@@ -389,11 +391,11 @@ export default function PublishModal({
               {isPublishing ? (
                 <>
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                  <span>Mempublikasikan...</span>
+                  <span>{t("publishingBtn")}</span>
                 </>
               ) : (
                 <>
-                  <span>Ya, Publikasikan Sekarang</span>
+                  <span>{t("publishNowBtn")}</span>
                   <Check className="h-3.5 w-3.5" />
                 </>
               )}
@@ -411,10 +413,10 @@ export default function PublishModal({
 
           <div className="space-y-1">
             <h3 className="text-base font-bold text-[var(--ink)]">
-              Selamat! Situs Anda Telah Live
+              {t("liveTitle")}
             </h3>
             <p className="text-sm leading-6 text-[var(--muted)]">
-              Situs <strong>&quot;{siteTitle}&quot;</strong> sekarang aktif dan siap dikunjungi.
+              {t("liveDesc", { title: siteTitle })}
             </p>
           </div>
 
@@ -423,7 +425,7 @@ export default function PublishModal({
           </div>
 
           <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/10 px-3.5 py-2.5 text-sm font-medium text-emerald-700">
-            URL siap dibagikan dan dapat diakses publik sekarang.
+            {t("urlReadyNote")}
           </div>
 
           <div className="flex flex-col gap-2.5 pt-3 border-t border-[var(--line)] sm:flex-row sm:items-center sm:justify-center sm:gap-3">
@@ -434,7 +436,7 @@ export default function PublishModal({
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-1.5 px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl transition cursor-pointer"
               >
-                <span>Lihat Situs Live</span>
+                <span>{t("viewLiveSite")}</span>
                 <ExternalLink className="h-3.5 w-3.5" />
               </a>
             )}
@@ -444,7 +446,7 @@ export default function PublishModal({
               onClick={onClose}
               className="px-4 py-2 border border-[var(--line)] text-[var(--muted)] hover:text-[var(--ink)] bg-[var(--surface)] hover:bg-[var(--surface-soft)] rounded-xl font-semibold transition cursor-pointer"
             >
-              Tutup Modal
+              {t("closeModal")}
             </button>
           </div>
         </div>

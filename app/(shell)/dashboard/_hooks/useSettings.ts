@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { useSession, signOut } from "next-auth/react";
 import useSWR from "swr";
+import { useTranslations } from "next-intl";
 
 interface UserSettings {
   leadNotifEnabled: boolean;
@@ -18,6 +19,7 @@ interface UseSettingsProps {
 }
 
 export function useSettings({ showToast }: UseSettingsProps) {
+  const t = useTranslations("Dashboard.settings");
   const { data: session, update: updateSession } = useSession();
 
   const { data: userSettings, mutate } = useSWR<UserSettings>(
@@ -69,7 +71,7 @@ export function useSettings({ showToast }: UseSettingsProps) {
     e.preventDefault();
     const trimmed = profileName.trim();
     if (!trimmed) {
-      showToast("Nama tidak boleh kosong");
+      showToast(t("toastNameEmpty"));
       return;
     }
 
@@ -85,12 +87,12 @@ export function useSettings({ showToast }: UseSettingsProps) {
         setProfileName(data.data.name);
         mutate(data.data, false);
         await updateSession({ name: data.data.name });
-        showToast("Nama berhasil diperbarui!");
+        showToast(t("toastNameUpdated"));
       } else {
-        showToast(data.error?.message || "Gagal memperbarui nama");
+        showToast(data.error?.message || t("toastNameUpdateFailed"));
       }
     } catch {
-      showToast("Terjadi kesalahan koneksi");
+      showToast(t("toastConnectionError"));
     } finally {
       setNameLoading(false);
     }
@@ -110,7 +112,7 @@ export function useSettings({ showToast }: UseSettingsProps) {
 
       if (needsCurrentPassword) {
         if (!currentPassword) {
-          setSettingsStatus("Gagal: Password lama wajib diisi");
+          setSettingsStatus(t("statusOldPasswordRequired"));
           setSettingsError(true);
           setSettingsLoading(false);
           return;
@@ -127,8 +129,8 @@ export function useSettings({ showToast }: UseSettingsProps) {
       if (res.ok && data.success) {
         const msg =
           isGoogleAccount && !hasPassword
-            ? "Kata sandi email berhasil diatur!"
-            : "Kata sandi berhasil diperbarui!";
+            ? t("statusPasswordSetSuccess")
+            : t("statusPasswordUpdatedSuccess");
         setSettingsStatus(msg);
         setSettingsError(false);
         setCurrentPassword("");
@@ -137,15 +139,16 @@ export function useSettings({ showToast }: UseSettingsProps) {
         mutate();
         showToast(msg);
       } else {
-        const errMsg = data.error?.message || "Gagal memperbarui kata sandi";
-        setSettingsStatus(`Gagal: ${errMsg}`);
+        const errMsg = data.error?.message || t("statusPasswordUpdateFailed");
+        setSettingsStatus(t("statusPrefixFailed", { message: errMsg }));
         setSettingsError(true);
         showToast(errMsg);
       }
     } catch {
-      setSettingsStatus("Gagal: Terjadi kesalahan koneksi");
+      const connErr = t("toastConnectionError");
+      setSettingsStatus(t("statusPrefixFailed", { message: connErr }));
       setSettingsError(true);
-      showToast("Terjadi kesalahan koneksi");
+      showToast(connErr);
     } finally {
       setSettingsLoading(false);
     }
@@ -166,13 +169,13 @@ export function useSettings({ showToast }: UseSettingsProps) {
         mutate(data.data, false);
         showToast(
           data.data.leadNotifEnabled
-            ? "Notifikasi lead diaktifkan"
-            : "Notifikasi lead dinonaktifkan"
+            ? t("toastNotifEnabled")
+            : t("toastNotifDisabled")
         );
       }
     } catch (err) {
       console.error(err);
-      showToast("Gagal memperbarui pengaturan notifikasi");
+      showToast(t("toastNotifUpdateFailed"));
     } finally {
       setNotifToggleLoading(false);
     }
@@ -190,19 +193,19 @@ export function useSettings({ showToast }: UseSettingsProps) {
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
-        showToast("Data pribadi (JSON) berhasil diekspor!");
+        showToast(t("toastExportJsonSuccess"));
       } else {
-        showToast("Gagal mengekspor data");
+        showToast(t("toastExportJsonFailed"));
       }
     } catch (err) {
       console.error(err);
-      showToast("Terjadi kesalahan koneksi saat mengekspor data");
+      showToast(t("toastExportConnectionError"));
     }
   };
 
   const handleExportLeadsCSV = async () => {
     window.location.href = "/api/leads?format=csv";
-    showToast("Data prospek (CSV) berhasil diekspor!");
+    showToast(t("toastExportCsvSuccess"));
   };
 
   const handleDeleteAccount = async (password: string) => {
@@ -219,20 +222,25 @@ export function useSettings({ showToast }: UseSettingsProps) {
       });
       const data = await res.json();
       if (res.ok && data.success) {
-        showToast("Akun berhasil dihapus. Mengalihkan ke halaman login...");
+        showToast(t("toastAccountDeleted"));
+        const callbackUrl = `/login?message=${encodeURIComponent(t("accountDeletedRedirectMsg"))}`;
         try {
-          await signOut({ redirect: true, callbackUrl: "/login?message=Akun+Anda+telah+berhasil+dihapus." });
+          await signOut({ redirect: true, callbackUrl });
         } catch {
-          window.location.href = "/login?message=Akun+Anda+telah+berhasil+dihapus.";
+          window.location.href = callbackUrl;
         }
         return true;
       } else {
-        showToast(`Gagal menghapus akun: ${data.error?.message || "Kata sandi salah."}`);
+        showToast(
+          t("toastDeleteFailed", {
+            message: data.error?.message || t("wrongPasswordFallback"),
+          })
+        );
         return false;
       }
     } catch (err) {
       console.error(err);
-      showToast("Terjadi kesalahan koneksi saat menghapus akun");
+      showToast(t("toastDeleteConnectionError"));
       return false;
     }
   };

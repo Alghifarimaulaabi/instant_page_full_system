@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import { useTranslations } from "next-intl";
 import {
   Search,
   FileText,
@@ -71,6 +72,7 @@ export default function SiteSettingsModal({
   onClose,
   onSaved,
 }: SiteSettingsModalProps) {
+  const t = useTranslations("Dashboard.editorModals.settings");
   const [seoTitle, setSeoTitle] = useState(site.seoTitle || "");
   const [seoDescription, setSeoDescription] = useState(site.seoDescription || "");
   const [seoKeywords, setSeoKeywords] = useState(site.seoKeywords || "");
@@ -142,12 +144,12 @@ export default function SiteSettingsModal({
       const json = await res.json();
       if (res.ok && json.data) {
         setDomainData(json.data);
-        setDomainMsg({ type: "success", text: "Domain berhasil didaftarkan! Silakan konfigurasi DNS lalu klik Verifikasi." });
+        setDomainMsg({ type: "success", text: t("domainSavedSuccess") });
       } else {
-        setDomainMsg({ type: "error", text: json.error?.message || "Gagal menyimpan domain." });
+        setDomainMsg({ type: "error", text: json.error?.message || t("domainSaveError") });
       }
     } catch {
-      setDomainMsg({ type: "error", text: "Kesalahan koneksi jaringan." });
+      setDomainMsg({ type: "error", text: t("networkError") });
     } finally {
       setDomainSaving(false);
     }
@@ -161,21 +163,21 @@ export default function SiteSettingsModal({
       const json = await res.json();
       if (res.ok && json.data?.verified) {
         setDomainData({ ...domainData, status: "active", verifiedAt: json.data.verifiedAt });
-        setDomainMsg({ type: "success", text: "Domain berhasil diverifikasi dan sekarang aktif!" });
+        setDomainMsg({ type: "success", text: t("domainVerifySuccess") });
       } else if (res.ok && !json.data?.verified) {
-        setDomainMsg({ type: "error", text: json.data?.message || "Verifikasi DNS belum berhasil." });
+        setDomainMsg({ type: "error", text: json.data?.message || t("domainVerifyPending") });
       } else {
-        setDomainMsg({ type: "error", text: json.error?.message || "Gagal memverifikasi domain." });
+        setDomainMsg({ type: "error", text: json.error?.message || t("domainVerifyError") });
       }
     } catch {
-      setDomainMsg({ type: "error", text: "Kesalahan koneksi jaringan." });
+      setDomainMsg({ type: "error", text: t("networkError") });
     } finally {
       setDomainVerifying(false);
     }
   };
 
   const handleDeleteDomain = async () => {
-    if (!confirm("Yakin ingin menghapus custom domain ini?")) return;
+    if (!confirm(t("confirmDeleteDomain"))) return;
     setDomainSaving(true);
     setDomainMsg(null);
     try {
@@ -183,10 +185,10 @@ export default function SiteSettingsModal({
       if (res.ok) {
         setDomainData(null);
         setDomainInput("");
-        setDomainMsg({ type: "info", text: "Custom domain telah dihapus." });
+        setDomainMsg({ type: "info", text: t("domainDeletedInfo") });
       }
     } catch {
-      setDomainMsg({ type: "error", text: "Gagal menghapus domain." });
+      setDomainMsg({ type: "error", text: t("domainDeleteError") });
     } finally {
       setDomainSaving(false);
     }
@@ -213,7 +215,7 @@ export default function SiteSettingsModal({
   if (!open) return null;
 
   const displayTitle = seoTitle || site.title;
-  const displayDesc = seoDescription || `Landing page resmi ${site.title}. Dibuat dan dipublikasikan dengan InstanPage.`;
+  const displayDesc = seoDescription || t("defaultSiteDesc", { title: site.title });
   const baseUrl = "instan.page";
 
   const handleSave = async () => {
@@ -245,11 +247,11 @@ export default function SiteSettingsModal({
         setTimeout(() => setSaveStatus("idle"), 3000);
       } else {
         setSaveStatus("error");
-        setErrorMsg(json.error?.message || "Gagal menyimpan pengaturan SEO");
+        setErrorMsg(json.error?.message || t("saveError"));
       }
     } catch (err: any) {
       setSaveStatus("error");
-      setErrorMsg("Kesalahan koneksi jaringan");
+      setErrorMsg(t("networkError"));
     } finally {
       setSaving(false);
     }
@@ -262,7 +264,7 @@ export default function SiteSettingsModal({
       title={
         <span className="flex items-center gap-2">
           <Search className="w-5 h-5 text-emerald-600 shrink-0" />
-          Pengaturan Situs &amp; SEO
+          {t("title")}
         </span>
       }
       description={`${site.title} · ${baseUrl}/${site.slug}`}
@@ -279,7 +281,7 @@ export default function SiteSettingsModal({
           }`}
         >
           <Search className="w-3.5 h-3.5" />
-          <span>SEO &amp; Metadata</span>
+          <span>{t("tabSeo")}</span>
         </button>
         <button
           onClick={() => setActiveTab("social")}
@@ -290,7 +292,7 @@ export default function SiteSettingsModal({
           }`}
         >
           <Share2 className="w-3.5 h-3.5" />
-          <span>Media Sosial</span>
+          <span>{t("tabSocial")}</span>
         </button>
         <button
           onClick={() => setActiveTab("domain")}
@@ -301,7 +303,7 @@ export default function SiteSettingsModal({
           }`}
         >
           <Globe className="w-3.5 h-3.5" />
-          <span>Domain Kustom</span>
+          <span>{t("tabDomain")}</span>
         </button>
       </div>
 
@@ -318,15 +320,15 @@ export default function SiteSettingsModal({
                   <AlertCircle className="w-4 h-4 mt-0.5 shrink-0 text-amber-500" />
                   <div className="space-y-0.5">
                     <p className="text-xs font-bold text-amber-700 dark:text-amber-300">
-                      SEO Belum Lengkap
+                      {t("seoIncompleteTitle")}
                     </p>
                     <p className="text-[11px] leading-relaxed text-amber-600 dark:text-amber-400">
                       {!seoTitle && !seoDescription
-                        ? "Judul SEO dan Deskripsi Meta belum diisi."
+                        ? t("seoIncompleteBoth")
                         : !seoTitle
-                        ? "Judul SEO (SEO Title) belum diisi."
-                        : "Deskripsi Meta belum diisi."}{" "}
-                      Lengkapi agar situs Anda muncul optimal di hasil pencarian Google.
+                        ? t("seoIncompleteTitleOnly")
+                        : t("seoIncompleteDescOnly")}{" "}
+                      {t("seoIncompleteHint")}
                     </p>
                   </div>
                 </div>
@@ -337,7 +339,7 @@ export default function SiteSettingsModal({
                 <label className="flex items-center justify-between mb-1.5">
                 <span className="text-xs font-bold text-[var(--ink)] flex items-center gap-1.5">
                     <FileText className="w-3.5 h-3.5 text-emerald-600" />
-                    SEO Title
+                    {t("seoTitleLabel")}
                   </span>
                   <span className={`text-xs font-mono font-semibold ${seoTitle.length > 55 ? "text-amber-600" : "text-[var(--muted)]"}`}>
                     {seoTitle.length}/60
@@ -351,7 +353,7 @@ export default function SiteSettingsModal({
                   className="w-full px-3.5 py-2.5 text-xs font-medium border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition placeholder:text-[var(--muted)]"
                 />
                 <p className="text-[11px] text-[var(--muted)] font-medium mt-1">
-                  Kosongkan untuk menggunakan judul situs: <em>"{site.title}"</em>
+                  {t("seoTitleHintPrefix")} <em>"{site.title}"</em>
                 </p>
               </div>
 
@@ -360,7 +362,7 @@ export default function SiteSettingsModal({
                 <label className="flex items-center justify-between mb-1.5">
                 <span className="text-xs font-bold text-[var(--ink)] flex items-center gap-1.5">
                     <FileText className="w-3.5 h-3.5 text-emerald-600" />
-                    Meta Description
+                    {t("metaDescLabel")}
                   </span>
                   <span className={`text-xs font-mono font-semibold ${seoDescription.length > 145 ? "text-amber-600" : "text-[var(--muted)]"}`}>
                     {seoDescription.length}/160
@@ -369,7 +371,7 @@ export default function SiteSettingsModal({
                 <textarea
                   value={seoDescription}
                   onChange={(e) => setSeoDescription(e.target.value.slice(0, 160))}
-                  placeholder="Deskripsi singkat yang muncul di hasil pencarian Google..."
+                  placeholder={t("metaDescPlaceholder")}
                   rows={3}
                   className="w-full px-3.5 py-2.5 text-xs font-medium border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition placeholder:text-[var(--muted)] resize-none"
                 />
@@ -380,17 +382,17 @@ export default function SiteSettingsModal({
                 <label className="block mb-1.5">
                   <span className="text-xs font-bold text-[var(--ink)] flex items-center gap-1.5">
                     <Tag className="w-3.5 h-3.5 text-emerald-500" />
-                    Keywords
+                    {t("keywordsLabel")}
                   </span>
                 </label>
                 <input
                   type="text"
                   value={seoKeywords}
                   onChange={(e) => setSeoKeywords(e.target.value)}
-                  placeholder="klinik gigi, dokter gigi, scaling gigi, Jakarta..."
+                  placeholder={t("keywordsPlaceholder")}
                   className="w-full px-3.5 py-2.5 text-xs font-medium border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition placeholder:text-[var(--muted)]"
                 />
-                <p className="text-[11px] text-[var(--muted)] mt-1">Pisahkan dengan koma. Contoh: restoran, makanan sehat, delivery</p>
+                <p className="text-[11px] text-[var(--muted)] mt-1">{t("keywordsHint")}</p>
               </div>
 
               {/* OG Image */}
@@ -398,7 +400,7 @@ export default function SiteSettingsModal({
                 <label className="block mb-1.5">
                   <span className="text-xs font-bold text-[var(--ink)] flex items-center gap-1.5">
                     <Image className="w-3.5 h-3.5 text-emerald-500" />
-                    Open Graph Image (Thumbnail Media Sosial)
+                    {t("ogImageLabel")}
                   </span>
                 </label>
                 <input
@@ -418,23 +420,23 @@ export default function SiteSettingsModal({
                     />
                   </div>
                 )}
-                <p className="text-[11px] text-[var(--muted)] mt-1">Gambar yang muncul saat link dibagikan di WhatsApp, Facebook, Twitter. Rasio 1200×630px.</p>
+                <p className="text-[11px] text-[var(--muted)] mt-1">{t("ogImageHint")}</p>
               </div>
 
               {/* Google SERP Preview */}
               <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-soft)] p-4 space-y-1.5">
                 <p className="text-xs font-bold text-[var(--ink)] mb-2 flex items-center gap-1.5">
                   <Search className="w-3.5 h-3.5 text-emerald-600" />
-                  Pratinjau di Google Search
+                  {t("googlePreviewTitle")}
                 </p>
                 <div className="text-[11px] text-emerald-700 font-mono font-semibold">
                   {baseUrl}/{site.slug}
                 </div>
                 <div className="text-sm font-bold text-blue-700 leading-snug truncate">
-                  {displayTitle || "Judul Halaman Anda"}
+                  {displayTitle || t("googlePreviewFallbackTitle")}
                 </div>
                 <div className="text-xs text-[var(--muted)] leading-relaxed line-clamp-2 font-normal">
-                  {displayDesc || "Deskripsi halaman akan muncul di sini..."}
+                  {displayDesc || t("googlePreviewFallbackDesc")}
                 </div>
               </div>
             </>
@@ -447,7 +449,7 @@ export default function SiteSettingsModal({
                 <label className="block mb-1.5">
                   <span className="text-xs font-bold text-[var(--ink)] flex items-center gap-1.5">
                     <MessageCircle className="w-3.5 h-3.5 text-emerald-500" />
-                    Nomor WhatsApp Bisnis
+                    {t("waLabel")}
                   </span>
                 </label>
                 <div className="relative">
@@ -461,7 +463,7 @@ export default function SiteSettingsModal({
                   />
                 </div>
                 <p className="text-[11px] text-[var(--muted)] mt-1">
-                  Masukkan nomor tanpa 0 atau +62 (contoh: <strong>8123456789</strong>). Nomor ini digunakan untuk tombol "Hubungi via WhatsApp" di halaman publik.
+                  {t("waHintPrefix")} <strong>{t("waHintHighlight")}</strong>{t("waHintSuffix")}
                 </p>
                 {socialWhatsapp && (
                   <a
@@ -471,7 +473,7 @@ export default function SiteSettingsModal({
                     className="mt-2 inline-flex items-center gap-1 text-xs text-emerald-600 dark:text-emerald-400 font-bold hover:underline"
                   >
                     <ExternalLink className="w-3 h-3" />
-                    Uji link WA
+                    {t("testWaLink")}
                   </a>
                 )}
               </div>
@@ -481,7 +483,7 @@ export default function SiteSettingsModal({
                 <label className="block mb-1.5">
                   <span className="text-xs font-bold text-[var(--ink)] flex items-center gap-1.5">
                     <AtSign className="w-3.5 h-3.5 text-emerald-500" />
-                    Username Instagram
+                    {t("igLabel")}
                   </span>
                 </label>
                 <div className="relative">
@@ -490,7 +492,7 @@ export default function SiteSettingsModal({
                     type="text"
                     value={socialInstagram}
                     onChange={(e) => setSocialInstagram(e.target.value.replace(/^@/, ""))}
-                    placeholder="namausername"
+                    placeholder={t("igPlaceholder")}
                 className="w-full pl-8 pr-3.5 py-2.5 text-xs font-medium border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition placeholder:text-[var(--muted)]"
                   />
                 </div>
@@ -502,7 +504,7 @@ export default function SiteSettingsModal({
                     className="mt-2 inline-flex items-center gap-1 text-xs text-pink-600 dark:text-pink-400 font-bold hover:underline"
                   >
                     <ExternalLink className="w-3 h-3" />
-                    Lihat profil Instagram
+                    {t("viewIgProfile")}
                   </a>
                 )}
               </div>
@@ -511,9 +513,9 @@ export default function SiteSettingsModal({
               <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-xl p-4 text-xs text-emerald-700 leading-relaxed">
                 <p className="font-bold mb-1 flex items-center gap-1.5">
                   <Lightbulb className="w-3.5 h-3.5 text-amber-500" />
-                  Tips Integration
+                  {t("tipsTitle")}
                 </p>
-                <p>Data WhatsApp dan Instagram yang Anda isi akan otomatis tersedia di komponen tombol CTA Puck Editor sehingga halaman publik dapat menampilkan link kontak yang benar.</p>
+                <p>{t("tipsDesc")}</p>
               </div>
             </>
           )}
@@ -532,9 +534,9 @@ export default function SiteSettingsModal({
                       <div className="flex items-start gap-2.5 text-amber-700 dark:text-amber-300">
                         <AlertCircle className="w-4 h-4 mt-0.5 shrink-0 text-amber-600" />
                         <div className="space-y-1">
-                          <h4 className="text-xs font-bold">Fitur Khusus Paket Growth & Pro</h4>
+                          <h4 className="text-xs font-bold">{t("gatedTitle")}</h4>
                           <p className="text-[11px] leading-relaxed text-amber-600 dark:text-amber-400">
-                            Paket Starter Anda saat ini tidak mendukung fitur Custom Domain. Silakan upgrade ke paket Growth atau Pro untuk menghubungkan domain kustom milik Anda.
+                            {t("gatedDesc")}
                           </p>
                         </div>
                       </div>
@@ -542,7 +544,7 @@ export default function SiteSettingsModal({
                         href="/dashboard/billing"
                         className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-lg transition"
                       >
-                        Upgrade Paket Langganan
+                        {t("upgradePlan")}
                       </a>
                     </div>
                   )}
@@ -555,9 +557,9 @@ export default function SiteSettingsModal({
                         : "bg-amber-500/10 border-amber-500/20 text-amber-700 dark:text-amber-300"
                     }`}>
                       {domainData.status === "active" ? (
-                        <><ShieldCheck className="w-4 h-4" /> Domain aktif dan terverifikasi</>
+                        <><ShieldCheck className="w-4 h-4" /> {t("domainActiveBadge")}</>
                       ) : (
-                        <><AlertCircle className="w-4 h-4" /> Menunggu verifikasi DNS</>
+                        <><AlertCircle className="w-4 h-4" /> {t("domainPendingBadge")}</>
                       )}
                     </div>
                   )}
@@ -567,7 +569,7 @@ export default function SiteSettingsModal({
                     <label className="block mb-1.5">
                       <span className="text-xs font-bold text-[var(--ink)] flex items-center gap-1.5">
                         <Globe className="w-3.5 h-3.5 text-emerald-500" />
-                        Custom Domain
+                        {t("customDomainLabel")}
                       </span>
                     </label>
                     <div className="flex gap-2">
@@ -575,8 +577,8 @@ export default function SiteSettingsModal({
                         type="text"
                         value={domainInput}
                         onChange={(e) => setDomainInput(e.target.value)}
-                        placeholder="bisnis-saya.com"
-                        title={domainInput || "bisnis-saya.com"}
+                        placeholder={t("domainPlaceholder")}
+                        title={domainInput || t("domainPlaceholder")}
                         disabled={domainData?.status === "active" || (userPlanConfig !== null && !userPlanConfig.customDomainAllowed)}
                         className="flex-1 px-3.5 py-2.5 text-xs font-medium border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition placeholder:text-[var(--muted)] disabled:opacity-50"
                       />
@@ -587,11 +589,11 @@ export default function SiteSettingsModal({
                           className="px-4 py-2.5 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl transition shadow-xs disabled:opacity-60 flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
                         >
                           {domainSaving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
-                          Simpan
+                          {t("save")}
                         </button>
                       )}
                     </div>
-                    <p className="text-[11px] text-[var(--muted)] mt-1">Masukkan domain tanpa http:// atau www. Contoh: bisnis-saya.com</p>
+                    <p className="text-[11px] text-[var(--muted)] mt-1">{t("domainHint")}</p>
                   </div>
 
                   {/* DNS Instructions */}
@@ -599,15 +601,15 @@ export default function SiteSettingsModal({
                     <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-soft)] p-4 space-y-4">
                       <p className="text-xs font-bold text-[var(--ink)] flex items-center gap-1.5">
                         <Lightbulb className="w-3.5 h-3.5 text-amber-500" />
-                        Konfigurasi DNS
+                        {t("dnsConfigTitle")}
                       </p>
                       <p className="text-[11px] text-[var(--muted)] leading-relaxed">
-                        Buka panel DNS di penyedia domain Anda dan buat salah satu (atau kedua) record berikut:
+                        {t("dnsConfigDesc")}
                       </p>
 
                       {/* CNAME Record */}
                       <div className="space-y-1">
-                        <p className="text-[11px] font-bold text-[var(--ink)]">Opsi 1: CNAME Record</p>
+                        <p className="text-[11px] font-bold text-[var(--ink)]">{t("cnameOptionTitle")}</p>
                         <div className="flex items-center gap-2">
                           <code
                             className="flex-1 px-3 py-2 bg-[var(--surface)] border border-[var(--line)] rounded-lg text-[11px] font-mono text-[var(--ink)] break-all select-all"
@@ -618,7 +620,7 @@ export default function SiteSettingsModal({
                           <button
                             onClick={() => copyToClipboard("cname.instan.page", "cname")}
                             className="p-2 rounded-lg hover:bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] transition cursor-pointer shrink-0"
-                            title="Salin"
+                            title={t("copyTitle")}
                           >
                             {copied === "cname" ? <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
                           </button>
@@ -627,10 +629,10 @@ export default function SiteSettingsModal({
 
                       {/* TXT Record */}
                       <div className="space-y-1">
-                        <p className="text-[11px] font-bold text-[var(--ink)]">Opsi 2: TXT Record (Verifikasi Kepemilikan)</p>
+                        <p className="text-[11px] font-bold text-[var(--ink)]">{t("txtOptionTitle")}</p>
                         <div className="space-y-1.5">
                           <div className="flex items-center gap-2">
-                            <span className="text-[11px] text-[var(--muted)] w-12 shrink-0">Host:</span>
+                            <span className="text-[11px] text-[var(--muted)] w-12 shrink-0">{t("hostLabel")}</span>
                             <code
                               className="flex-1 px-3 py-2 bg-[var(--surface)] border border-[var(--line)] rounded-lg text-[11px] font-mono text-[var(--ink)] break-all select-all"
                               title={`_instanpage-challenge.${domainData.domain}`}
@@ -640,12 +642,13 @@ export default function SiteSettingsModal({
                             <button
                               onClick={() => copyToClipboard(`_instanpage-challenge.${domainData.domain}`, "txt-host")}
                               className="p-2 rounded-lg hover:bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] transition cursor-pointer shrink-0"
+                              title={t("copyTitle")}
                             >
                               {copied === "txt-host" ? <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
                             </button>
                           </div>
                           <div className="flex items-center gap-2">
-                            <span className="text-[11px] text-[var(--muted)] w-12 shrink-0">Value:</span>
+                            <span className="text-[11px] text-[var(--muted)] w-12 shrink-0">{t("valueLabel")}</span>
                             <code
                               className="flex-1 px-3 py-2 bg-[var(--surface)] border border-[var(--line)] rounded-lg text-[11px] font-mono text-[var(--ink)] break-all select-all"
                               title={domainData.verifyToken}
@@ -655,6 +658,7 @@ export default function SiteSettingsModal({
                             <button
                               onClick={() => copyToClipboard(domainData.verifyToken, "txt-val")}
                               className="p-2 rounded-lg hover:bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] transition cursor-pointer shrink-0"
+                              title={t("copyTitle")}
                             >
                               {copied === "txt-val" ? <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
                             </button>
@@ -670,7 +674,7 @@ export default function SiteSettingsModal({
                           className="px-4 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl transition shadow-xs disabled:opacity-60 flex items-center gap-1.5 cursor-pointer"
                         >
                           {domainVerifying ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <ShieldCheck className="w-3.5 h-3.5" />}
-                          Verifikasi Sekarang
+                          {t("verifyNow")}
                         </button>
                         <button
                           onClick={handleDeleteDomain}
@@ -678,7 +682,7 @@ export default function SiteSettingsModal({
                           className="px-4 py-2 text-xs font-bold text-rose-600 hover:text-white border border-rose-500/30 hover:bg-rose-600 rounded-xl transition flex items-center gap-1.5 cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
-                          Hapus Domain
+                          {t("deleteDomain")}
                         </button>
                         {domainData.status === "active" && (
                           <a
@@ -688,7 +692,7 @@ export default function SiteSettingsModal({
                             className="px-4 py-2 text-xs font-bold text-emerald-600 hover:text-emerald-700 border border-emerald-500/30 rounded-xl transition flex items-center gap-1.5 ml-auto"
                           >
                             <ArrowUpRight className="w-3.5 h-3.5" />
-                            Buka
+                            {t("open")}
                           </a>
                         )}
                       </div>
@@ -718,7 +722,7 @@ export default function SiteSettingsModal({
           {saveStatus === "success" && (
             <span className="text-xs text-emerald-700 font-bold flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-              Pengaturan berhasil disimpan
+              {t("savedSuccess")}
             </span>
           )}
           {saveStatus === "error" && (
@@ -734,7 +738,7 @@ export default function SiteSettingsModal({
             onClick={onClose}
             className="px-4 py-2 border border-[var(--line)] text-[var(--muted)] hover:text-[var(--ink)] bg-[var(--surface)] hover:bg-[var(--surface-soft)] rounded-xl font-semibold text-xs shrink-0 transition cursor-pointer"
           >
-            Tutup
+            {t("close")}
           </button>
           <button
             onClick={handleSave}
@@ -744,12 +748,12 @@ export default function SiteSettingsModal({
             {saving ? (
               <>
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                Menyimpan...
+                {t("saving")}
               </>
             ) : (
               <>
                 <Save className="w-3.5 h-3.5" />
-                Simpan Pengaturan
+                {t("saveSettings")}
               </>
             )}
           </button>

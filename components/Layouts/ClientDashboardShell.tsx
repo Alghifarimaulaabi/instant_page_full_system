@@ -55,6 +55,7 @@ function SidebarTooltip({
   isCollapsed,
   children,
 }: SidebarTooltipProps) {
+  const tSidebar = useTranslations("Dashboard.sidebar");
   const [clickedOpen, setClickedOpen] = useState(false);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -115,7 +116,7 @@ function SidebarTooltip({
             </span>
           ) : isActive ? (
             <span className="text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider bg-emerald-500/15 text-emerald-900 dark:text-emerald-300 font-extrabold border border-emerald-500/30">
-              Aktif
+              {tSidebar("activeBadge")}
             </span>
           ) : null}
         </div>
@@ -249,7 +250,7 @@ export default function ClientDashboardShell({
           });
         } else {
           setActivePlan({
-            name: "Belum Berlangganan",
+            name: tSidebar("noPlan"),
             maxSites: 0,
             currentSites: currentSitesCount,
             hasPlan: false,
@@ -570,7 +571,7 @@ export default function ClientDashboardShell({
                   </div>
                   <div className="min-w-0 flex-1">
                     <strong className="block text-xs font-bold text-[var(--ink)] truncate leading-tight">
-                      {activePlan.hasPlan ? `${tSidebar("planPrefix")} ${activePlan.name}` : activePlan.name}
+                      {activePlan.hasPlan ? `${tSidebar("planPrefix")} ${activePlan.name}` : tSidebar("noPlan")}
                     </strong>
                     <span className="text-[10px] text-[var(--muted)] block truncate mt-0.5">
                       {tSidebar("activePagesCount", { current: activePlan.currentSites, max: activePlan.maxSites })}
@@ -605,7 +606,7 @@ export default function ClientDashboardShell({
                     type="button"
                     onClick={() => handleNavClick("billing", "/dashboard/billing")}
                     className="w-full flex flex-col items-center justify-center gap-2.5 group cursor-pointer"
-                    title={isCollapsed ? undefined : `${activePlan.name}: ${activePlan.currentSites}/${activePlan.maxSites}`}
+                    title={isCollapsed ? undefined : `${activePlan.hasPlan ? activePlan.name : tSidebar("noPlan")}: ${activePlan.currentSites}/${activePlan.maxSites}`}
                   >
                     <div
                       className="w-9 h-9 rounded-full flex items-center justify-center text-[10px] font-black text-[var(--ink)] group-hover:scale-105 transition shrink-0"
@@ -792,7 +793,7 @@ export default function ClientDashboardShell({
                               <span className="inline-block w-1.5 h-1.5 bg-emerald-600 rounded-full mr-1.5 align-middle" />
                             )}
                             <strong>{notif.title}</strong>{" "}
-                            {notif.getMessage(activePlan.name)}
+                            {notif.getMessage(activePlan.hasPlan ? activePlan.name : tSidebar("noPlan"))}
                           </div>
                         </button>
                       );

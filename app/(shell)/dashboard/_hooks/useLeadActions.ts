@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Lead } from "../_types";
 
 interface UseLeadActionsProps {
@@ -8,6 +9,8 @@ interface UseLeadActionsProps {
 }
 
 export function useLeadActions({ setLeads, showToast }: UseLeadActionsProps) {
+  const t = useTranslations("Dashboard.toasts");
+
   const updateLeadStatus = async (id: string, newStatus: string) => {
     try {
       const res = await fetch(`/api/leads/${id}`, {
@@ -19,13 +22,13 @@ export function useLeadActions({ setLeads, showToast }: UseLeadActionsProps) {
         setLeads((prev) =>
           prev.map((l) => (l.id === id ? { ...l, status: newStatus } : l))
         );
-        showToast("Status prospek berhasil diperbarui!");
+        showToast(t("leadStatusUpdated"));
       } else {
-        showToast("Gagal memperbarui status prospek");
+        showToast(t("leadStatusUpdateFailed"));
       }
     } catch (err) {
       console.error(err);
-      showToast("Terjadi kesalahan jaringan");
+      showToast(t("networkError"));
     }
   };
 
@@ -34,13 +37,13 @@ export function useLeadActions({ setLeads, showToast }: UseLeadActionsProps) {
       const res = await fetch(`/api/leads/${id}`, { method: "DELETE" });
       if (res.ok) {
         setLeads((prev) => prev.filter((l) => l.id !== id));
-        showToast("Prospek berhasil dihapus");
+        showToast(t("leadDeleted"));
       } else {
-        showToast("Gagal menghapus prospek");
+        showToast(t("leadDeleteFailed"));
       }
     } catch (err) {
       console.error(err);
-      showToast("Terjadi kesalahan jaringan");
+      showToast(t("networkError"));
     }
   };
 

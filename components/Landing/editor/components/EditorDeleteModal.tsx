@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useTranslations } from "next-intl";
 import { AlertTriangle, Trash2, Loader2 } from "lucide-react";
 import Modal from "@/components/ui/Modal";
 
@@ -19,19 +20,20 @@ export function EditorDeleteModal({
   onClose,
   onConfirmDelete,
 }: EditorDeleteModalProps) {
+  const t = useTranslations("Dashboard.editorModals.delete");
+
   return (
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title="Hapus Landing Page?"
-      description={`Anda yakin ingin menghapus situs "${title}" secara permanen?`}
+      title={t("title")}
+      description={t("description", { title })}
     >
       <div className="space-y-4 text-xs">
         <div className="p-3.5 bg-rose-500/10 border border-rose-500/20 rounded-xl text-rose-600 font-semibold flex items-center gap-2">
           <AlertTriangle className="w-4 h-4 shrink-0 text-rose-500" />
           <span>
-            Tindakan ini tidak dapat dibatalkan. Semua data & prospek situs ini akan dihapus dari
-            database.
+            {t("warning")}
           </span>
         </div>
         <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[var(--line)] w-full">
@@ -41,7 +43,7 @@ export function EditorDeleteModal({
             disabled={isDeleting}
             className="px-4 py-2 border border-[var(--line)] text-[var(--muted)] hover:text-[var(--ink)] bg-[var(--surface)] hover:bg-[var(--surface-soft)] rounded-xl font-semibold shrink-0 transition cursor-pointer"
           >
-            Batal
+            {t("cancel")}
           </button>
           <button
             type="button"
@@ -52,12 +54,12 @@ export function EditorDeleteModal({
             {isDeleting ? (
               <>
                 <Loader2 className="w-3.5 h-3.5 animate-spin text-white" />
-                <span>Menghapus...</span>
+                <span>{t("deleting")}</span>
               </>
             ) : (
               <>
                 <Trash2 className="w-3.5 h-3.5 text-white" />
-                <span>Ya, Hapus Permanen</span>
+                <span>{t("confirmBtn")}</span>
               </>
             )}
           </button>

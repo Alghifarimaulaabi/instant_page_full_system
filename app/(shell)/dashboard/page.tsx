@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useTranslations } from "next-intl";
 import DashboardShell from "@/components/Layouts/DashboardShell";
 import Toast from "@/components/ui/Toast";
 
@@ -26,6 +27,7 @@ const validViews: DashboardView[] = ["overview", "pages", "leads", "templates", 
 function DashboardPageInner() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const tToasts = useTranslations("Dashboard.toasts");
 
   // Baca ?view= dari URL, fallback ke "overview"
   const viewFromUrl = searchParams.get("view") as DashboardView | null;
@@ -219,7 +221,7 @@ function DashboardPageInner() {
         onPublished={() => {
           siteActions.setSiteToPublish(null);
           fetchSites();
-          showToast("Landing page berhasil dipublikasikan!");
+          showToast(tToasts("sitePublished"));
         }}
         // Unpublish
         siteToUnpublish={siteActions.siteToUnpublish}
@@ -227,14 +229,14 @@ function DashboardPageInner() {
         onUnpublished={() => {
           siteActions.setSiteToUnpublish(null);
           fetchSites();
-          showToast("Publikasi landing page telah dibatalkan.");
+          showToast(tToasts("siteUnpublished"));
         }}
         // Settings/SEO
         siteToSettings={siteActions.siteToSettings}
         onCloseSettings={() => siteActions.setSiteToSettings(null)}
         onSettingsSaved={() => {
           fetchSites();
-          showToast("Pengaturan SEO berhasil disimpan!");
+          showToast(tToasts("seoSaved"));
         }}
         showBrandingMark={!activePlan?.noBranding}
       />

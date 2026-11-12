@@ -38,7 +38,8 @@
     "tryNowArrow": "Get Started →",
     "selectPlan": "Choose Plan",
     "viewTemplates": "View Templates",
-    "viewTemplatesArrow": "View Templates →"
+    "viewTemplatesArrow": "View Templates →",
+    "closeModal": "Close modal"
   },
   "Auth": {
     "login": "Log In",
@@ -174,7 +175,7 @@
     "livePreview": "Live Template Preview & Selected Color Scheme",
     "layoutLabel": "Layout",
     "templateLabel": "Template",
-    "preparing": "Preparing Landing Page...",
+    "preparing": "Preparing...",
     "createAndOpenEditor": "Create & Open Site Editor →",
     "templateDescription": "Template Description",
     "featuresAndComponents": "Ready-to-use Features & Components",
@@ -204,43 +205,303 @@
     "colorSchemeLabel": "Color Scheme (Theme) Selection",
     "colorSchemeHint": "Select one of the recommended color presets, or customize your own brand colors.",
     "cancel": "Cancel",
-    "preparing": "Preparing...",
     "previousFull": "Previous",
     "next": "Next",
     "preparingFull": "Preparing Editor...",
     "createSite": "Create Site →",
     "templateVersionsBadge": "Template Versions",
     "business": {
-      "klinik-hewan": { "name": "Veterinary Clinic & Pet Care", "badge": "3 Template Versions", "description": "For veterinary clinics, vets, pet shops, grooming salons, and pet boarding." },
-      "klinik-gigi": { "name": "Dental Clinic & Dental Care", "badge": "1 Template Version", "description": "For dental clinics, orthodontics, scaling, fillings, and cosmetic dental care." },
-      "kuliner": { "name": "Restaurant & Artisan Cafe", "badge": "1 Template Version", "description": "Aesthetic food menu catalog and WhatsApp table reservations." },
-      "fashion": { "name": "Fashion & Lifestyle Boutique", "badge": "1 Template Version", "description": "Modern outfit lookbook, New Drops catalog, and WhatsApp orders." },
-      "ebook": { "name": "Digital Products & Ebook", "badge": "1 Template Version", "description": "High-converting templates for books, PDF guides, and digital materials." },
-      "webinar": { "name": "Webinar & Online Class", "badge": "Coming Soon", "description": "Registration for bootcamps, workshops, and online classes." }
+      "klinik-hewan": {
+        "name": "Veterinary Clinic & Pet Care",
+        "badge": "3 Template Versions",
+        "description": "For veterinary clinics, vets, pet shops, grooming salons, and pet boarding."
+      },
+      "klinik-gigi": {
+        "name": "Dental Clinic & Dental Care",
+        "badge": "2 Template Versions",
+        "description": "For dental clinics, orthodontics, scaling, fillings, and cosmetic dental care."
+      },
+      "kuliner": {
+        "name": "Restaurant & Artisan Cafe",
+        "badge": "1 Template Version",
+        "description": "Aesthetic food menu catalog and WhatsApp table reservations."
+      },
+      "fashion": {
+        "name": "Fashion & Lifestyle Boutique",
+        "badge": "1 Template Version",
+        "description": "Modern outfit lookbook, New Drops catalog, and WhatsApp orders."
+      },
+      "ebook": {
+        "name": "Digital Products & Ebook",
+        "badge": "1 Template Version",
+        "description": "High-converting templates for books, PDF guides, and digital materials."
+      },
+      "webinar": {
+        "name": "Webinar & Online Class",
+        "badge": "Coming Soon",
+        "description": "Registration for bootcamps, workshops, and online classes."
+      }
     },
     "versions": {
-      "v1": { "name": "Version 1: Modern Petcare", "badge": "Bright & Friendly", "description": "A warm and playful design for pet shops, grooming salons, and everyday veterinary practices." },
-      "v2": { "name": "Version 2: Pro Vetcare", "badge": "Medical & Elegant", "description": "A professional and credible design for specialist veterinary clinics and integrated animal hospitals." },
-      "v3": { "name": "Version 3: Anabul Clinic & Hospital", "badge": "24h Emergency", "description": "A comprehensive design focusing on 24-hour emergency units, pet boarding, vaccination & surgery packages, and instant WhatsApp booking." },
-      "kuliner-v1": { "name": "Version 1: Lumière Café & Resto", "badge": "Elegant & Cozy", "description": "A dark-elegant artisan café design with an immersive photo hero, signature menu, ambiance gallery, and WhatsApp table reservations." },
-      "fashion-v1": { "name": "Version 1: MODE. Atelier & Lookbook", "badge": "Editorial Luxury", "description": "A luxury editorial fashion design with a model portrait hero, rotating circular badge, New Drop product catalog, magazine lookbook spread, and WhatsApp order." },
-      "ebook-v1": { "name": "Version 1: Readly Ebook & Promo", "badge": "Modern Editorial", "description": "A modern editorial layout featuring a 3D ebook mockup hero, structured chapter outline, page previews, author bio, and WhatsApp checkout." }
+      "v1": {
+        "name": "Version 1: Modern Petcare",
+        "badge": "Bright & Friendly",
+        "description": "A warm and playful design for pet shops, grooming salons, and everyday veterinary practices."
+      },
+      "v2": {
+        "name": "Version 2: Pro Vetcare",
+        "badge": "Medical & Elegant",
+        "description": "A professional and credible design for specialist veterinary clinics and integrated animal hospitals."
+      },
+      "v3": {
+        "name": "Version 3: Anabul Clinic & Hospital",
+        "badge": "24h Emergency",
+        "description": "A comprehensive design focusing on 24-hour emergency units, pet boarding, vaccination & surgery packages, and instant WhatsApp booking."
+      },
+      "kuliner-v1": {
+        "name": "Version 1: Lumière Café & Resto",
+        "badge": "Elegant & Cozy",
+        "description": "A dark-elegant artisan café design with an immersive photo hero, signature menu, ambiance gallery, and WhatsApp table reservations."
+      },
+      "fashion-v1": {
+        "name": "Version 1: MODE. Atelier & Lookbook",
+        "badge": "Editorial Luxury",
+        "description": "A luxury editorial fashion design with a model portrait hero, rotating circular badge, New Drop product catalog, magazine lookbook spread, and WhatsApp order."
+      },
+      "ebook-v1": {
+        "name": "Version 1: Readly Ebook & Promo",
+        "badge": "Modern Editorial",
+        "description": "A modern editorial layout featuring a 3D ebook mockup hero, structured chapter outline, page previews, author bio, and WhatsApp checkout."
+      }
     },
     "colors": {
-      "modern-indigo": { "name": "Modern Indigo", "badge": "Ebook & Digital" },
-      "editorial-camel": { "name": "Editorial Camel", "badge": "Fashion & Boutique" },
-      "artisan-gold": { "name": "Artisan Gold", "badge": "Café & Culinary" },
-      "emerald-fresh": { "name": "Emerald Fresh", "badge": "Clinic & Medical" },
-      "warm-terracotta": { "name": "Warm Terracotta", "badge": "Pet Care & Warmth" },
-      "forest-nature": { "name": "Forest Nature", "badge": "Natural & Trusted" },
-      "ocean-blue": { "name": "Ocean Blue", "badge": "Credible & Modern" },
-      "royal-purple": { "name": "Royal Purple", "badge": "Premium & Elegant" },
-      "modern-slate": { "name": "Modern Slate", "badge": "Clean Monochrome" }
+      "modern-indigo": {
+        "name": "Modern Indigo",
+        "badge": "Ebook & Digital"
+      },
+      "editorial-camel": {
+        "name": "Editorial Camel",
+        "badge": "Fashion & Boutique"
+      },
+      "artisan-gold": {
+        "name": "Artisan Gold",
+        "badge": "Café & Culinary"
+      },
+      "emerald-fresh": {
+        "name": "Emerald Fresh",
+        "badge": "Clinic & Medical"
+      },
+      "warm-terracotta": {
+        "name": "Warm Terracotta",
+        "badge": "Pet Care & Warmth"
+      },
+      "forest-nature": {
+        "name": "Forest Nature",
+        "badge": "Natural & Trusted"
+      },
+      "ocean-blue": {
+        "name": "Ocean Blue",
+        "badge": "Credible & Modern"
+      },
+      "royal-purple": {
+        "name": "Royal Purple",
+        "badge": "Premium & Elegant"
+      },
+      "modern-slate": {
+        "name": "Modern Slate",
+        "badge": "Clean Monochrome"
+      }
     },
     "layouts": {
-      "right": { "name": "Image on Right", "badge": "Most Popular", "description": "Headline, description, and action button on the left; visual on the right. A natural reading flow." },
-      "center": { "name": "Centered Layout", "badge": "Symmetric & Focused", "description": "Headline, subtitle, visual, and CTA centered with a symmetric layout. Strong for key messages." },
-      "left": { "name": "Image on Left", "badge": "Visual First", "description": "Highlights the visual on the left before inviting visitors to take action on the right." }
+      "right": {
+        "name": "Image on Right",
+        "badge": "Most Popular",
+        "description": "Headline, description, and action button on the left; visual on the right. A natural reading flow."
+      },
+      "center": {
+        "name": "Centered Layout",
+        "badge": "Symmetric & Focused",
+        "description": "Headline, subtitle, visual, and CTA centered with a symmetric layout. Strong for key messages."
+      },
+      "left": {
+        "name": "Image on Left",
+        "badge": "Visual First",
+        "description": "Highlights the visual on the left before inviting visitors to take action on the right."
+      }
+    },
+    "liveLayoutPreview": "Live Layout Preview ({alignment})",
+    "alignmentLeft": "Image on Left",
+    "alignmentCenter": "Image Centered",
+    "alignmentRight": "Image on Right",
+    "colorSchemeModalLabel": "Choose Brand Color Scheme",
+    "colorSchemeModalHint": "Choose a ready-to-use color palette or customize Primary (buttons/accents), Secondary (badges), and Background colors.",
+    "customColorsModal": "Use Custom Brand Colors (Custom Color Picker)",
+    "livePreviewSelected": "Live Template Preview for Your Selection",
+    "createFailed": "Failed to create landing page",
+    "createError": "An error occurred while creating the landing page.",
+    "defaultSiteTitle": "My Site",
+    "defaultSiteTitles": {
+      "klinik-hewan": "Sahabat Veterinary Clinic",
+      "klinik-gigi": "Healthy Smile Dental Clinic",
+      "kuliner": "Lumière Café & Resto",
+      "fashion": "MODE. Atelier Boutique",
+      "ebook": "Readly Ebooks",
+      "webinar": "WebiTalk Masterclass"
+    },
+    "templateByLayout": {
+      "petcare": {
+        "name": "Version 1: Modern Petcare",
+        "badge": "Bright & Friendly",
+        "description": "A warm and playful design ideal for pet shops, grooming salons, and everyday veterinary practices.",
+        "tags": [
+          "Grooming Booking",
+          "Online Consultation",
+          "Owner Reviews",
+          "Doctor Slider"
+        ],
+        "features": [
+          "Veterinary & grooming WhatsApp appointment form",
+          "Periodic care & vaccination package listings",
+          "Real pet owner reviews & testimonials",
+          "Home visit service area coverage check"
+        ]
+      },
+      "vetcare": {
+        "name": "Version 2: Vetcare Pro",
+        "badge": "Medical & Elegant",
+        "description": "A professional and credible design tailored for specialist veterinary clinics and integrated animal hospitals.",
+        "tags": [
+          "Specialist Vets",
+          "Medical Facilities",
+          "Video Showcase",
+          "Clinic Gallery"
+        ],
+        "features": [
+          "Video showcase & specialist vet team profiles",
+          "Surgery & inpatient facility gallery carousel",
+          "Doctor schedule & medical consultation timetable",
+          "Direct emergency contact hotline"
+        ]
+      },
+      "anabul": {
+        "name": "Version 3: Anabul Clinic & Hospital",
+        "badge": "24h Service",
+        "description": "A comprehensive layout focused on 24-hour emergency care, inpatient boarding, vaccination & surgery packages, and fast WhatsApp booking.",
+        "tags": [
+          "24h Emergency",
+          "Boarding Packages",
+          "Medical Showcase",
+          "Fast Booking"
+        ],
+        "features": [
+          "Instant-response 24-hour emergency hotline banner",
+          "Complete spay/neuter, vaccination & boarding packages",
+          "Medical staff credentials & excellence showcase",
+          "Integrated WhatsApp consultation registration form"
+        ]
+      },
+      "classic": {
+        "name": "Version 1: Dental Promo & Aesthetic",
+        "badge": "Medical & Hygienic",
+        "description": "A clean and hygienic design to promote braces, scaling, fillings, and patient appointment booking.",
+        "tags": [
+          "WA Booking Form",
+          "Doctor Schedule",
+          "Before-After",
+          "Service Catalog"
+        ],
+        "features": [
+          "Dental consultation & appointment booking form",
+          "Aesthetic, braces, scaling & implant service catalog",
+          "Certified dentist profiles & practice schedule",
+          "Real patient reviews & testimonials gallery"
+        ]
+      },
+      "smilecare": {
+        "name": "Version 2: SmileCare Dental Premium",
+        "badge": "Bento Grid & Aesthetic",
+        "description": "Modern bento-grid design featuring specialist doctor showcases, clinic interior gallery, 5-star reviews, and instant booking.",
+        "tags": [
+          "Bento Grid",
+          "Specialist Showcase",
+          "Interior Gallery",
+          "4.9/5 Rating"
+        ],
+        "features": [
+          "Modern clinic sterilization & highlights bento grid",
+          "Aesthetic, whitening, veneer & pediatric services",
+          "Specialist doctor profiles & clinic photo gallery",
+          "5-star patient reviews & instant booking form"
+        ]
+      },
+      "lumiere": {
+        "name": "Version 1: Lumière Café & Resto",
+        "badge": "Elegant & Cozy",
+        "description": "A dark-elegant artisan café design with an immersive hero photo, signature menu, ambiance gallery, and WhatsApp table reservations.",
+        "tags": [
+          "Table Reservation",
+          "Signature Menu",
+          "Ambiance Gallery",
+          "Dark Elegant"
+        ],
+        "features": [
+          "Immersive hero photo with cinematic overlay & scroll hint",
+          "Signature menu catalog with photos, descriptions & prices",
+          "Café ambiance gallery & 5-star guest testimonials",
+          "Instant table reservation via WhatsApp & online form"
+        ]
+      },
+      "mode": {
+        "name": "Version 1: MODE. Atelier & Lookbook",
+        "badge": "Editorial Luxury",
+        "description": "A luxury editorial fashion design with a portrait model hero, rotating circular badge, New Drop catalog, magazine lookbook, and WhatsApp ordering.",
+        "tags": [
+          "Magazine Lookbook",
+          "New Drop Catalog",
+          "WhatsApp Order",
+          "Editorial Luxury"
+        ],
+        "features": [
+          "Classy editorial hero with rotating badge & serif typography",
+          "New Drop catalog with prices, status badges & color variants",
+          "Asymmetric Vogue-style editorial lookbook spread",
+          "Seasonal drop countdown promo & instant WhatsApp ordering"
+        ]
+      },
+      "readly": {
+        "name": "Version 1: Readly Ebook & Digital Promo",
+        "badge": "Modern Editorial",
+        "description": "Modern editorial design with a 3D ebook mockup hero, structured chapter syllabus, page previews, author bio, and WhatsApp checkout.",
+        "tags": [
+          "3D Ebook Mockup",
+          "Chapter Syllabus",
+          "WhatsApp Order",
+          "Modern Editorial"
+        ],
+        "features": [
+          "Realistic 3D book mockup hero & pedestal platform",
+          "Structured chapter syllabus & reading time estimate",
+          "PDF & ePub page layout composition preview",
+          "Focal-point promo pricing box & 30-day guarantee"
+        ]
+      },
+      "webitalk": {
+        "name": "Version 1: WebiTalk — Live Webinar & Online Class",
+        "badge": "High Conversion",
+        "description": "Modern education design with speaker group hero, live badge, 6-module syllabus, event rundown, bundle benefits, and Early Bird registration.",
+        "tags": [
+          "Live Zoom",
+          "Speaker Group",
+          "6-Module Syllabus",
+          "Early Bird Pass"
+        ],
+        "features": [
+          "3-instructor hero composition with live badge & depth cards",
+          "6-module structured syllabus with duration & key takeaways",
+          "Interactive event rundown timeline & verified speaker bios",
+          "Focal-point Early Bird ticket box & 100% satisfaction guarantee"
+        ]
+      }
     }
   },
   "HomePage": {
@@ -771,7 +1032,11 @@
         "loading": "Loading data...",
         "emptyTitle": "No leads in this period yet",
         "emptyDesc": "Leads will appear when visitors fill out forms on your landing pages"
-      }
+      },
+      "noPlanBannerTitle": "You do not have an active plan yet.",
+      "choosePlanBtn": "Choose a Plan",
+      "detail": "Detail",
+      "insightLocked": "Insight ({plan})"
     },
     "pages": {
       "title": "Landing Page List",
@@ -863,7 +1128,21 @@
       "otherRegions": "Other Regions",
       "gatedTitle": "Insights Feature Locked",
       "gatedDesc": "Upgrade to Growth or Pro plan to unlock analytics graphs, traffic sources, and geographic distribution.",
-      "upgradeButton": "Upgrade Plan Now"
+      "upgradeButton": "Upgrade Plan Now",
+      "trafficTooltipHeader": "Traffic",
+      "tooltipVisitors": "Visitors",
+      "tooltipViews": "Views",
+      "updatedAt": "Updated {date}",
+      "todayBadge": "+{count} today",
+      "conversionBadge": "{rate}% Conversion",
+      "bounceLabel": "Bounce:",
+      "noTrafficSources": "No traffic source data for this period yet.",
+      "noRegions": "No location data for this period yet.",
+      "userUnit": "users",
+      "quickActionsSubtitle": "Manage leads, open the visual editor, or test your live landing page responsiveness.",
+      "loadError": "Failed to load site analytics.",
+      "networkError": "Network error while fetching analytics data.",
+      "trafficOther": "Other / Referral"
     },
     "leads": {
       "title": "Leads & WhatsApp Data",
@@ -886,7 +1165,41 @@
       "statusContacted": "Contacted",
       "statusClosed": "Closed",
       "anonymous": "Anonymous",
-      "whatsapp": "WA"
+      "whatsapp": "WA",
+      "cancel": "Cancel",
+      "refreshTitle": "Refresh data",
+      "refreshAria": "Refresh leads data",
+      "deleteTitle": "Delete lead",
+      "deleteAria": "Delete lead from {name}",
+      "deleteModalTitle": "Delete Lead / Prospect?",
+      "deleteModalDesc": "Are you sure you want to delete lead data from \"{name}\"?",
+      "deleteModalWarning": "This contact info and lead message will be permanently deleted from the database.",
+      "deleteConfirmBtn": "Delete Permanently",
+      "backToDashboard": "Back to Dashboard",
+      "siteLeadsTitle": "Leads & Contact Data",
+      "siteLeadsSubtitle": "Visitors who submitted messages or contact info on this site.",
+      "exportCsvUpgrade": "Export CSV (Upgrade)",
+      "exportCsvUpgradeTitle": "Available on Growth & Pro plans",
+      "loadingLeads": "Loading leads data...",
+      "siteEmptyTitle": "No Leads Yet",
+      "siteEmptyDesc": "No visitors have submitted the contact form on this page yet. Share your landing page with potential customers.",
+      "colWhatsapp": "WhatsApp Contact",
+      "colSubmittedAt": "Submitted At",
+      "csvHeaderId": "ID",
+      "csvHeaderName": "Name",
+      "csvHeaderPhone": "Phone",
+      "csvHeaderMessage": "Message",
+      "csvHeaderStatus": "Status",
+      "csvHeaderDate": "Date",
+      "csvExportedToast": "Leads data (CSV) exported successfully!",
+      "loadError": "Failed to load leads data",
+      "networkError": "A network error occurred",
+      "statusUpdatedToast": "Lead status updated!",
+      "statusUpdateFailedToast": "Failed to update lead status.",
+      "statusUpdateNetworkToast": "Connection error while updating status.",
+      "leadDeletedToast": "Lead deleted successfully!",
+      "leadDeleteFailedToast": "Failed to delete lead.",
+      "leadDeleteNetworkToast": "Connection error while deleting."
     },
     "templates": {
       "title": "Landing Page Template Library",
@@ -943,7 +1256,88 @@
       "deletePoint3": "Media files, images, and uploaded assets",
       "deletePoint4": "Your subscriptions, billing history, and account sessions",
       "deletePostConfirmPassword": "Once you confirm, the account will be deleted immediately and you will be redirected to the login page.",
-      "deletePostConfirmGoogle": "Your Google login account will be disconnected and all data will be permanently deleted."
+      "deletePostConfirmGoogle": "Your Google login account will be disconnected and all data will be permanently deleted.",
+      "headerSubtitle": "Manage your profile information, password security, and account preferences in one place.",
+      "defaultUserName": "User",
+      "statusActive": "Active",
+      "tabProfileSecurity": "Profile & Security",
+      "tabProfileSecurityDesc": "Personal info, email, and password",
+      "tabNotifications": "Notification Preferences",
+      "tabNotificationsDesc": "Email & lead alert settings",
+      "tabPrivacy": "Privacy & Data Export (UU PDP)",
+      "tabPrivacyDesc": "Data portability & danger zone",
+      "profileInfoTitle": "Profile Information",
+      "profileInfoDesc": "Update your full name and review your email address.",
+      "namePlaceholder": "Your Name",
+      "saveChanges": "Save Changes",
+      "profilePhotoTitle": "Profile Photo",
+      "profilePhotoDesc": "Your profile avatar image.",
+      "avatarFallback": "User Avatar",
+      "avatarLimitHint": "JPG, PNG max 2MB",
+      "avatarComingSoon": "Profile photo upload will be available in the next update.",
+      "changeProfilePhoto": "Change Profile Photo",
+      "securityPasswordTitle": "Security & Change Password",
+      "securityPasswordDesc": "Make sure your password is strong and hard to guess.",
+      "googleSetPasswordHint": "You signed in with Google. Set a new password if you also want to log in with email & password.",
+      "oldPasswordPlaceholder": "Enter current password",
+      "newPasswordPlaceholder": "Minimum 8 characters",
+      "confirmPasswordLabel": "Confirm New Password",
+      "confirmPasswordPlaceholder": "Re-enter new password",
+      "securitySummaryTitle": "Security Summary",
+      "securitySummaryDesc": "Your account protection status.",
+      "passwordStatusLabel": "Password Status",
+      "passwordStrong": "Strong",
+      "emailVerificationLabel": "Email Verification",
+      "emailVerified": "Verified",
+      "loginSessionLabel": "Login Session",
+      "sessionActiveNow": "Active now",
+      "securityStatusLabel": "Security Status",
+      "securityProtected": "Safe & Protected",
+      "securityEncryptionNote": "Your account credentials are protected with industry-standard encryption.",
+      "notifPrefTitle": "Notification Preferences",
+      "notifPrefDesc": "Choose which notifications you want to receive by email.",
+      "leadNotifTitle": "Lead Email Notifications",
+      "leadNotifDesc": "Receive instant notifications when new leads arrive from your landing pages",
+      "productUpdateTitle": "Product Updates & New Features",
+      "productUpdateDesc": "Get updates on editor improvements, new templates, and system optimizations",
+      "newsletterTitle": "Newsletter & Conversion Tips",
+      "newsletterDesc": "Copywriting tips, ad guides, and landing page design inspiration",
+      "realtimeNotifTitle": "Real-time Alerts",
+      "realtimeNotifDesc": "Respond faster to potential customers.",
+      "realtimeNotifBody1": "Email notifications are sent automatically whenever a visitor fills out a lead form on your landing page.",
+      "realtimeNotifBody2Prefix": "You can also track your full lead history directly on the",
+      "realtimeNotifBody2Tab": "Leads & WA",
+      "realtimeNotifBody2Suffix": "tab in the main dashboard menu.",
+      "notifActive247": "Email notification delivery is active 24/7.",
+      "privacyPortabilityTitle": "Privacy & Data Portability (UU PDP Compliant)",
+      "privacyPortabilityDesc": "Your data portability rights — independently download a copy of your profile and leads data anytime.",
+      "exportJsonDesc": "Download an archive copy of your account, sites, media, and billing history (JSON format).",
+      "exportCsvDesc": "Export the complete list of lead contacts from all your landing pages to CSV.",
+      "dangerZoneTitle": "Danger Zone — Permanent Account Deletion",
+      "dangerZoneDesc": "This action will permanently delete your account and all associated data.",
+      "deletePasswordPlaceholder": "Enter your password",
+      "enterPasswordAlert": "Please enter your password first.",
+      "toastNameEmpty": "Name cannot be empty",
+      "toastNameUpdated": "Name updated successfully!",
+      "toastNameUpdateFailed": "Failed to update name",
+      "toastConnectionError": "Connection error occurred",
+      "statusOldPasswordRequired": "Failed: Current password is required",
+      "statusPasswordSetSuccess": "Email password set successfully!",
+      "statusPasswordUpdatedSuccess": "Password updated successfully!",
+      "statusPasswordUpdateFailed": "Failed to update password",
+      "statusPrefixFailed": "Failed: {message}",
+      "toastNotifEnabled": "Lead notifications enabled",
+      "toastNotifDisabled": "Lead notifications disabled",
+      "toastNotifUpdateFailed": "Failed to update notification settings",
+      "toastExportJsonSuccess": "Personal data (JSON) exported successfully!",
+      "toastExportJsonFailed": "Failed to export data",
+      "toastExportConnectionError": "Connection error while exporting data",
+      "toastExportCsvSuccess": "Leads data (CSV) exported successfully!",
+      "toastAccountDeleted": "Account deleted successfully. Redirecting to login page...",
+      "accountDeletedRedirectMsg": "Your account has been permanently deleted.",
+      "toastDeleteFailed": "Failed to delete account: {message}",
+      "toastDeleteConnectionError": "Connection error while deleting account",
+      "wrongPasswordFallback": "Incorrect password."
     },
     "billing": {
       "badge": "Plans & Billing",
@@ -993,7 +1387,18 @@
       "cancelling": "Cancelling...",
       "processing": "Processing...",
       "selectPlan": "Select {name} Plan",
-      "loadingData": "Loading billing & subscription data..."
+      "loadingData": "Loading billing & subscription data...",
+      "checkoutFailed": "Failed to process checkout",
+      "paymentSuccessPlan": "Payment for {plan} plan succeeded!",
+      "paymentPending": "Payment is pending. Please complete your payment.",
+      "paymentFailed": "Payment failed or was cancelled.",
+      "connectionError": "Connection error occurred",
+      "downgradeSuccess": "Successfully switched plan to {plan}",
+      "downgradeFailed": "Failed to process downgrade",
+      "genericError": "An error occurred",
+      "paymentSuccess": "Payment succeeded!",
+      "downgradeSelectionSuccess": "Plan updated! {online} site(s) stay online and {offline} site(s) were set offline.",
+      "downgradeSelectionFailed": "Failed to save site selection"
     },
     "logs": {
       "title": "Activity Logs",
@@ -1031,6 +1436,168 @@
       "archiveDesc": "Are you sure you want to archive site \"{title}\"?",
       "archiveNotice": "Archived sites will not be visible to the public and their status becomes inactive. You can reactivate anytime.",
       "archiveConfirm": "Archive Now"
+    },
+    "editorModals": {
+      "publish": {
+        "titleSuccess": "Site Published Successfully!",
+        "titleConfirm": "Confirm Site Publication",
+        "titleEdit": "Pre-Publish Settings",
+        "descSuccess": "Your site is now live and ready to share publicly.",
+        "descConfirm": "Review the public URL before taking your site live.",
+        "descEdit": "Choose a clean, memorable public slug for your site.",
+        "errorTitle": "Unable to publish site",
+        "slugEmpty": "Slug cannot be empty",
+        "slugMinLength": "Slug must be at least 3 characters",
+        "slugMaxLength": "Slug must be at most 63 characters",
+        "slugInvalidChars": "Slug can only contain lowercase letters, numbers, and hyphens",
+        "slugNeedsLetter": "Slug must contain at least one letter, not only numbers or hyphens",
+        "slugTaken": "Slug is already in use",
+        "slugCheckFailed": "Failed to check slug availability",
+        "slugCheckNetworkError": "Connection error while checking slug",
+        "publishFailed": "Failed to publish site. Please try again.",
+        "publishNetworkError": "Network error while publishing site.",
+        "siteTitleLabel": "Site Title",
+        "untitledSite": "Untitled Site",
+        "publicSlugLabel": "Public URL / Slug",
+        "checking": "Checking...",
+        "slugAvailable": "Slug available",
+        "slugUnavailable": "Slug unavailable",
+        "slugPlaceholder": "your-site-slug",
+        "slugHintPrefix": "Only lowercase letters, numbers, and hyphens (-). Example:",
+        "slugHintExample": "permata-dental-clinic",
+        "previewUrlLabel": "Public URL Preview",
+        "cancel": "Cancel",
+        "continueConfirm": "Continue to Confirm",
+        "readyBadge": "Site Ready to Publish",
+        "confirmText": "Your site \"{title}\" will be publicly accessible online via the URL below.",
+        "afterPublishNote": "Once published, visitors can view the latest content from your site draft. You can update the content anytime in the editor.",
+        "freeBrandingTitle": "The “Made with InstanPage” mark will appear in the top-right corner on the Free plan.",
+        "freeBrandingDesc": "This branding mark cannot be removed on the Free plan.",
+        "upgradePlan": "Upgrade to a paid plan",
+        "freeBrandingSuffix": "to automatically remove the branding mark.",
+        "publishingStatus": "Publishing site, please wait...",
+        "backToEditSlug": "Back to Edit Slug",
+        "publishingBtn": "Publishing...",
+        "publishNowBtn": "Yes, Publish Now",
+        "liveTitle": "Congratulations! Your Site is Live",
+        "liveDesc": "Site \"{title}\" is now active and ready for visitors.",
+        "urlReadyNote": "Your URL is ready to share and publicly accessible now.",
+        "viewLiveSite": "View Live Site",
+        "closeModal": "Close Modal"
+      },
+      "unpublish": {
+        "title": "Unpublish Site",
+        "description": "Your site will be deactivated and no longer publicly accessible.",
+        "confirmTitle": "Confirm Unpublish",
+        "confirmQuestion": "Are you sure you want to unpublish \"{title}\"?",
+        "publicUrlPrefix": "Public URL:",
+        "explanationPrefix": "Once unpublished, your public site page will no longer be accessible to visitors (it will show a",
+        "explanationNotFound": "404 Not Found",
+        "explanationSuffix": "message). Your draft data remains safe and can be republished anytime.",
+        "cancel": "Cancel",
+        "unpublishing": "Unpublishing...",
+        "confirmBtn": "Yes, Unpublish Site",
+        "errorDefault": "Failed to unpublish site. Please try again.",
+        "errorNetwork": "Network error while unpublishing site."
+      },
+      "settings": {
+        "title": "Site & SEO Settings",
+        "tabSeo": "SEO & Metadata",
+        "tabSocial": "Social Media",
+        "tabDomain": "Custom Domain",
+        "seoIncompleteTitle": "Incomplete SEO",
+        "seoIncompleteBoth": "SEO Title and Meta Description are missing.",
+        "seoIncompleteTitleOnly": "SEO Title is missing.",
+        "seoIncompleteDescOnly": "Meta Description is missing.",
+        "seoIncompleteHint": "Complete these so your site ranks optimally on Google Search.",
+        "seoTitleLabel": "SEO Title",
+        "seoTitleHintPrefix": "Leave blank to use site title:",
+        "metaDescLabel": "Meta Description",
+        "metaDescPlaceholder": "Short description that appears in Google search results...",
+        "keywordsLabel": "Keywords",
+        "keywordsPlaceholder": "dental clinic, dentist, teeth scaling, Jakarta...",
+        "keywordsHint": "Separate with commas. Example: restaurant, healthy food, delivery",
+        "ogImageLabel": "Open Graph Image (Social Media Thumbnail)",
+        "ogImageHint": "Image shown when link is shared on WhatsApp, Facebook, or X. Recommended ratio 1200×630px.",
+        "googlePreviewTitle": "Google Search Preview",
+        "googlePreviewFallbackTitle": "Your Page Title",
+        "googlePreviewFallbackDesc": "Your page description will appear here...",
+        "defaultSiteDesc": "Official landing page for {title}. Built and published with InstanPage.",
+        "waLabel": "Business WhatsApp Number",
+        "waHintPrefix": "Enter number without leading 0 or +62 (example:",
+        "waHintHighlight": "8123456789",
+        "waHintSuffix": "). This number is used for the \"Contact via WhatsApp\" button on your public page.",
+        "testWaLink": "Test WA link",
+        "igLabel": "Instagram Username",
+        "igPlaceholder": "username",
+        "viewIgProfile": "View Instagram profile",
+        "tipsTitle": "Integration Tips",
+        "tipsDesc": "WhatsApp and Instagram info you enter will automatically populate CTA buttons in the Puck Editor so your public page shows the right contact links.",
+        "gatedTitle": "Exclusive to Growth & Pro Plans",
+        "gatedDesc": "Your current Starter plan does not support Custom Domains. Upgrade to Growth or Pro to connect your own custom domain.",
+        "upgradePlan": "Upgrade Subscription Plan",
+        "domainActiveBadge": "Domain active and verified",
+        "domainPendingBadge": "Waiting for DNS verification",
+        "customDomainLabel": "Custom Domain",
+        "domainPlaceholder": "my-business.com",
+        "save": "Save",
+        "domainHint": "Enter domain without http:// or www. Example: my-business.com",
+        "dnsConfigTitle": "DNS Configuration",
+        "dnsConfigDesc": "Open your domain provider DNS panel and add either (or both) of these records:",
+        "cnameOptionTitle": "Option 1: CNAME Record",
+        "copyTitle": "Copy",
+        "txtOptionTitle": "Option 2: TXT Record (Ownership Verification)",
+        "hostLabel": "Host:",
+        "valueLabel": "Value:",
+        "verifyNow": "Verify Now",
+        "deleteDomain": "Remove Domain",
+        "open": "Open",
+        "confirmDeleteDomain": "Are you sure you want to remove this custom domain?",
+        "domainSavedSuccess": "Domain registered! Configure your DNS records, then click Verify.",
+        "domainSaveError": "Failed to save domain.",
+        "domainVerifySuccess": "Domain verified and is now active!",
+        "domainVerifyPending": "DNS verification is not ready yet.",
+        "domainVerifyError": "Failed to verify domain.",
+        "domainDeletedInfo": "Custom domain has been removed.",
+        "domainDeleteError": "Failed to remove domain.",
+        "networkError": "Network connection error.",
+        "savedSuccess": "Settings saved successfully",
+        "saveError": "Failed to save SEO settings",
+        "close": "Close",
+        "saving": "Saving...",
+        "saveSettings": "Save Settings"
+      },
+      "delete": {
+        "title": "Delete Landing Page?",
+        "description": "Are you sure you want to permanently delete \"{title}\"?",
+        "warning": "This action cannot be undone. All site data and leads will be permanently removed from the database.",
+        "cancel": "Cancel",
+        "deleting": "Deleting...",
+        "confirmBtn": "Yes, Delete Permanently"
+      }
+    },
+    "toasts": {
+      "sitePublished": "Landing page published successfully!",
+      "siteUnpublished": "Landing page unpublished.",
+      "seoSaved": "SEO settings saved successfully!",
+      "siteCreated": "New landing page created successfully!",
+      "siteCreateFailed": "Failed to create landing page",
+      "siteCreateConnectionError": "Connection error while creating landing page",
+      "siteDeleted": "Landing page has been deleted",
+      "siteDeleteFailed": "Failed to delete site",
+      "siteDeleteNetworkError": "Network error while deleting site",
+      "siteDuplicated": "Landing page duplicated successfully!",
+      "siteDuplicateFailed": "Failed to duplicate site",
+      "siteDuplicateConnectionError": "Connection error while duplicating site",
+      "siteArchived": "Landing page archived successfully!",
+      "siteArchiveFailed": "Failed to archive site",
+      "siteArchiveNetworkError": "Network error while archiving site",
+      "leadStatusUpdated": "Lead status updated!",
+      "leadStatusUpdateFailed": "Failed to update lead status",
+      "leadDeleted": "Lead deleted",
+      "leadDeleteFailed": "Failed to delete lead",
+      "networkError": "Network error occurred",
+      "dataLoadFailed": "Failed to load data"
     }
   },
   "Admin": {
@@ -1163,27 +1730,27 @@
     "confirmInvoiceTitle": "Confirm Invoice Status Change",
     "confirmCancelTitle": "Confirm Payment/Plan Cancellation",
     "confirmCancelMessage": "WARNING: Cancelling this payment will disable the related subscription and mark the invoice as CANCELLED. Continue?",
-    "yesConfirm": "Confirm"
-    ,"accessDenied": "Access Denied"
-    ,"accessDeniedDescription": "This page is restricted to users with the Superadmin role."
-    ,"actionFailed": "Failed to apply the change"
-    ,"networkError": "A network error occurred"
-    ,"deleteWarning": "CRITICAL WARNING: Delete user"
-    ,"deleteFailed": "Failed to delete user"
-    ,"settingsLoading": "Loading platform settings..."
-    ,"suspendFailed": "Failed to suspend site"
-    ,"unsuspendConfirm": "Cancel this site's suspension?"
-    ,"unsuspendFailed": "Failed to unsuspend site"
-    ,"takedownWarning": "WARNING: Perform an instant takedown on site"
-    ,"takedownFailed": "Failed to take down site"
-    ,"cacheSuccess": "Cache cleared for target:"
-    ,"cacheFailed": "Failed to clear cache"
-    ,"maintenanceChanged": "Maintenance Mode has been {status}"
-    ,"enabled": "enabled"
-    ,"disabled": "disabled"
-    ,"confirmSubscriptionMessage": "Are you sure you want to change user \"{user}\" to the {plan} plan with {status} status?"
-    ,"confirmInvoiceMessage": "Are you sure you want to change this invoice status to '{status}'?"
-    ,"updatePlanFailed": "Failed to update plan"
-    ,"updateInvoiceFailed": "Failed to update invoice"
+    "yesConfirm": "Confirm",
+    "accessDenied": "Access Denied",
+    "accessDeniedDescription": "This page is restricted to users with the Superadmin role.",
+    "actionFailed": "Failed to apply the change",
+    "networkError": "A network error occurred",
+    "deleteWarning": "CRITICAL WARNING: Delete user",
+    "deleteFailed": "Failed to delete user",
+    "settingsLoading": "Loading platform settings...",
+    "suspendFailed": "Failed to suspend site",
+    "unsuspendConfirm": "Cancel this site's suspension?",
+    "unsuspendFailed": "Failed to unsuspend site",
+    "takedownWarning": "WARNING: Perform an instant takedown on site",
+    "takedownFailed": "Failed to take down site",
+    "cacheSuccess": "Cache cleared for target:",
+    "cacheFailed": "Failed to clear cache",
+    "maintenanceChanged": "Maintenance Mode has been {status}",
+    "enabled": "enabled",
+    "disabled": "disabled",
+    "confirmSubscriptionMessage": "Are you sure you want to change user \"{user}\" to the {plan} plan with {status} status?",
+    "confirmInvoiceMessage": "Are you sure you want to change this invoice status to '{status}'?",
+    "updatePlanFailed": "Failed to update plan",
+    "updateInvoiceFailed": "Failed to update invoice"
   }
 }

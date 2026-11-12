@@ -87,7 +87,7 @@ export default function OverviewSection({
           <div className="space-y-1">
             <div className="flex items-center gap-2 text-amber-800 dark:text-amber-300 font-black text-sm">
               <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
-              <span>You don't have an active plan yet.</span>
+              <span>{t("noPlanBannerTitle")}</span>
             </div>
             <p className="text-xs text-[var(--muted)] leading-relaxed">
               {locale === "en"
@@ -100,7 +100,7 @@ export default function OverviewSection({
             className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-xs transition flex items-center justify-center gap-2 shrink-0 cursor-pointer"
           >
             <Sparkles className="w-4 h-4" />
-            <span>Choose a Plan</span>
+            <span>{t("choosePlanBtn")}</span>
           </Link>
         </div>
       )}
@@ -188,7 +188,7 @@ export default function OverviewSection({
                 href="/choose-plan"
                 className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 hover:underline inline-flex items-center gap-1 cursor-pointer mt-0.5"
               >
-                Choose a Plan &rarr;
+                {t("choosePlanBtn")} &rarr;
               </Link>
             ) : (
               <button
@@ -281,13 +281,13 @@ export default function OverviewSection({
                           title={locale === "en" ? "View Performance Insights" : "Lihat Detail Insight Performa"}
                         >
                           <BarChart2 className="w-3 h-3" />
-                          <span>Detail</span>
+                          <span>{t("detail")}</span>
                         </Link>
                       </div>
                     ) : (
                       <div className="flex items-center gap-1.5 mt-1.5 text-[10px] text-[var(--muted)]">
                         <Lock className="w-3 h-3 text-purple-500 shrink-0" />
-                        <span>Insight ({displayPlanName})</span>
+                        <span>{t("insightLocked", { plan: displayPlanName })}</span>
                       </div>
                     )}
                   </div>

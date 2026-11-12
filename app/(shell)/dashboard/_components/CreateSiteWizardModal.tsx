@@ -416,8 +416,32 @@ export default function CreateSiteWizardModal({
   const businessLabel = (id: string, fallback: string) => safeT(`business.${id}.name`, fallback);
   const businessDescription = (id: string, fallback: string) => safeT(`business.${id}.description`, fallback);
   const businessBadge = (id: string, fallback: string) => safeT(`business.${id}.badge`, fallback);
-  const versionLabel = (id: string, fallback: string) => safeT(`versions.${id}.name`, fallback);
-  const versionDescription = (id: string, fallback: string) => safeT(`versions.${id}.description`, fallback);
+  const templateName = (layoutId: string, versionId: string, fallback: string) =>
+    safeT(`templateByLayout.${layoutId}.name`, safeT(`versions.${versionId}.name`, fallback));
+  const templateBadge = (layoutId: string, versionId: string, fallback: string) =>
+    safeT(`templateByLayout.${layoutId}.badge`, safeT(`versions.${versionId}.badge`, fallback));
+  const templateDescription = (layoutId: string, versionId: string, fallback: string) =>
+    safeT(`templateByLayout.${layoutId}.description`, safeT(`versions.${versionId}.description`, fallback));
+  const templateTags = (layoutId: string, fallback: string[]): string[] => {
+    try {
+      const raw = t.has(`templateByLayout.${layoutId}.tags`)
+        ? t.raw(`templateByLayout.${layoutId}.tags`)
+        : null;
+      return Array.isArray(raw) ? (raw as string[]) : fallback;
+    } catch {
+      return fallback;
+    }
+  };
+  const templateFeatures = (layoutId: string, fallback: string[]): string[] => {
+    try {
+      const raw = t.has(`templateByLayout.${layoutId}.features`)
+        ? t.raw(`templateByLayout.${layoutId}.features`)
+        : null;
+      return Array.isArray(raw) ? (raw as string[]) : fallback;
+    } catch {
+      return fallback;
+    }
+  };
 
   // Wizard state
   const [currentStep, setCurrentStep] = useState<1 | 2 | 3>(1);
@@ -488,17 +512,24 @@ export default function CreateSiteWizardModal({
     if (
       !siteTitle ||
       siteTitle.startsWith("Klinik") ||
+      siteTitle.startsWith("Sahabat") ||
+      siteTitle.startsWith("Healthy") ||
       siteTitle.startsWith("Lumière") ||
       siteTitle.startsWith("MODE.") ||
       siteTitle.startsWith("Readly") ||
       siteTitle.startsWith("WebiTalk")
     ) {
-      if (bizId === "klinik-hewan") setSiteTitle("Klinik Hewan Sahabat");
-      else if (bizId === "klinik-gigi") setSiteTitle("Klinik Gigi Sehat");
-      else if (bizId === "kuliner") setSiteTitle("Lumière Café & Resto");
-      else if (bizId === "fashion") setSiteTitle("MODE. Atelier Boutique");
-      else if (bizId === "ebook") setSiteTitle("Readly Ebooks");
-      else if (bizId === "webinar") setSiteTitle("WebiTalk Masterclass");
+      const fallbacks: Record<string, string> = {
+        "klinik-hewan": "Klinik Hewan Sahabat",
+        "klinik-gigi": "Klinik Gigi Sehat",
+        kuliner: "Lumière Café & Resto",
+        fashion: "MODE. Atelier Boutique",
+        ebook: "Readly Ebooks",
+        webinar: "WebiTalk Masterclass",
+      };
+      if (fallbacks[bizId]) {
+        setSiteTitle(safeT(`defaultSiteTitles.${bizId}`, fallbacks[bizId]));
+      }
     }
   };
 
@@ -507,21 +538,21 @@ export default function CreateSiteWizardModal({
     setIsSubmitting(true);
     setSubmitError(null);
 
+    const fallbackTitles: Record<string, string> = {
+      "klinik-hewan": "Klinik Hewan Sahabat",
+      "klinik-gigi": "Klinik Gigi Sehat",
+      kuliner: "Lumière Café & Resto",
+      fashion: "MODE. Atelier Boutique",
+      ebook: "Readly Ebooks",
+      webinar: "WebiTalk Masterclass",
+    };
+
     const titleToUse =
       siteTitle.trim() ||
-      (businessType === "klinik-hewan"
-        ? "Klinik Hewan Sahabat"
-        : businessType === "klinik-gigi"
-        ? "Klinik Gigi Sehat"
-        : businessType === "kuliner"
-        ? "Lumière Café & Resto"
-        : businessType === "fashion"
-        ? "MODE. Atelier Boutique"
-        : businessType === "ebook"
-        ? "Readly Ebooks"
-        : businessType === "webinar"
-        ? "WebiTalk Masterclass"
-        : "Situs Saya");
+      safeT(
+        `defaultSiteTitles.${businessType}`,
+        fallbackTitles[businessType] || safeT("defaultSiteTitle", "Situs Saya")
+      );
 
     const layoutIdToUse = currentVersionObj.layoutId || "petcare";
 
@@ -551,7 +582,7 @@ export default function CreateSiteWizardModal({
           router.push("/choose-plan");
           return;
         }
-        throw new Error(json.error?.message || "Gagal membuat landing page");
+        throw new Error(json.error?.message || safeT("createFailed", "Gagal membuat landing page"));
       }
 
       if (onSuccess) onSuccess();
@@ -559,7 +590,7 @@ export default function CreateSiteWizardModal({
       router.push(`/editor/${json.data.id}`);
     } catch (err: any) {
       console.error("Create site wizard error:", err);
-      setSubmitError(err.message || "Terjadi kesalahan saat membuat landing page.");
+      setSubmitError(err.message || safeT("createError", "Terjadi kesalahan saat membuat landing page."));
       setIsSubmitting(false);
     }
   };
@@ -809,7 +840,7 @@ export default function CreateSiteWizardModal({
                             <div className="relative w-full aspect-16/10 overflow-hidden bg-slate-900 border-b border-[var(--line)]">
                               <img
                                 src={ver.previewImage}
-                                alt={versionLabel(ver.versionId, ver.name)}
+                                alt={templateName(ver.layoutId, ver.versionId, ver.name)}
                                 className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
                                 onError={(e) => {
                                   (e.target as HTMLImageElement).src =
@@ -820,7 +851,7 @@ export default function CreateSiteWizardModal({
                               {/* Version Badge */}
                               <div className="absolute top-2.5 left-2.5 z-10">
                                 <span className="px-2.5 py-0.5 text-[10px] font-black rounded-full bg-black/75 text-white backdrop-blur-md border border-white/20">
-                                  {safeT(`versions.${ver.versionId}.badge`, ver.badge)}
+                                  {templateBadge(ver.layoutId, ver.versionId, ver.badge)}
                                 </span>
                               </div>
 
@@ -851,20 +882,20 @@ export default function CreateSiteWizardModal({
                             {/* Card Body */}
                             <div className="p-4 space-y-2.5 flex-1 flex flex-col justify-between">
                               <div className="space-y-1.5">
-                                <h4 className="text-xs font-black text-[var(--ink)]">{versionLabel(ver.versionId, ver.name)}</h4>
+                                <h4 className="text-xs font-black text-[var(--ink)]">{templateName(ver.layoutId, ver.versionId, ver.name)}</h4>
                                 <p className="text-[11px] text-[var(--muted)] leading-relaxed line-clamp-2">
-                                  {versionDescription(ver.versionId, ver.description)}
+                                  {templateDescription(ver.layoutId, ver.versionId, ver.description)}
                                 </p>
                               </div>
 
                               {/* Tags */}
                               <div className="flex flex-wrap gap-1 pt-1">
-                                {ver.tags.slice(0, 3).map((t) => (
+                                {templateTags(ver.layoutId, ver.tags).slice(0, 3).map((tagItem) => (
                                   <span
-                                    key={t}
+                                    key={tagItem}
                                     className="text-[9px] font-semibold px-2 py-0.5 rounded-md bg-[var(--surface-soft)] text-[var(--muted)] border border-[var(--line)]"
                                   >
-                                    {t}
+                                    {tagItem}
                                   </span>
                                 ))}
                               </div>
@@ -879,7 +910,7 @@ export default function CreateSiteWizardModal({
                                   }}
                                   className="text-[11px] font-bold text-emerald-600 hover:text-emerald-700 hover:underline flex items-center gap-1"
                                 >
-                                  <Eye className="w-3 h-3" /> Preview
+                                  <Eye className="w-3 h-3" /> {safeT("preview", "Preview")}
                                 </button>
                                 <span
                                   className={`text-[11px] font-bold ${
@@ -1015,11 +1046,21 @@ export default function CreateSiteWizardModal({
                   <div className="flex items-center justify-between">
                     <span className="text-[11px] font-black uppercase tracking-wider text-[var(--muted)] flex items-center gap-1.5">
                       <Sparkles className="w-3.5 h-3.5 text-emerald-500" />
-                      Live Preview Tata Letak ({selectedLayoutAlignment === "left" ? "Gambar di Kiri" : selectedLayoutAlignment === "center" ? "Gambar di Tengah" : "Gambar di Kanan"})
+                      {(() => {
+                        const alignmentText =
+                          selectedLayoutAlignment === "left"
+                            ? safeT("alignmentLeft", "Gambar di Kiri")
+                            : selectedLayoutAlignment === "center"
+                            ? safeT("alignmentCenter", "Gambar di Tengah")
+                            : safeT("alignmentRight", "Gambar di Kanan");
+                        return t.has("liveLayoutPreview")
+                          ? t("liveLayoutPreview", { alignment: alignmentText })
+                          : `Live Preview Tata Letak (${alignmentText})`;
+                      })()}
                     </span>
                     <span className="text-[10px] text-[var(--muted)] font-medium">
-                      Layout: <strong className="capitalize">{selectedLayoutAlignment}</strong> · Template:{" "}
-                      <strong>{currentVersionObj.name}</strong>
+                      {safeT("layoutLabel", "Layout")}: <strong className="capitalize">{selectedLayoutAlignment}</strong> · {safeT("templateLabel", "Template")}:{" "}
+                      <strong>{templateName(currentVersionObj.layoutId, currentVersionObj.versionId, currentVersionObj.name)}</strong>
                     </span>
                   </div>
 
@@ -1045,10 +1086,10 @@ export default function CreateSiteWizardModal({
                 <div>
                   <h3 className="text-xs font-black uppercase tracking-wider text-[var(--muted)] mb-1 flex items-center gap-2">
                     <Palette className="w-3.5 h-3.5 text-emerald-500" />
-                    Pilih Skema Warna Brand
+                    {safeT("colorSchemeModalLabel", "Pilih Skema Warna Brand")}
                   </h3>
                   <p className="text-xs text-[var(--muted)]">
-                    Pilih palet warna siap pakai atau kustomisasi warna Primary (tombol/aksen), Secondary (badge), dan Background (latar).
+                    {safeT("colorSchemeModalHint", "Pilih palet warna siap pakai atau kustomisasi warna Primary (tombol/aksen), Secondary (badge), dan Background (latar).")}
                   </p>
                 </div>
 
@@ -1117,12 +1158,12 @@ export default function CreateSiteWizardModal({
                         htmlFor="customColorToggle"
                         className="text-xs font-black text-[var(--ink)] cursor-pointer"
                       >
-                        Gunakan Kustom Warna Sendiri (Custom Color Picker)
+                        {safeT("customColorsModal", "Gunakan Kustom Warna Sendiri (Custom Color Picker)")}
                       </label>
                     </div>
                     {isCustomColor && (
                       <span className="text-[10px] font-bold text-emerald-600 uppercase tracking-wider">
-                        Mode Kustom Aktif
+                        {safeT("customModeActive", "Mode Kustom Aktif")}
                       </span>
                     )}
                   </div>
@@ -1153,7 +1194,7 @@ export default function CreateSiteWizardModal({
                       {/* Secondary Color Picker */}
                       <div className="p-3 rounded-xl border border-[var(--line)] bg-[var(--surface)] space-y-1.5">
                         <label className="text-[11px] font-bold text-[var(--ink)] block">
-                          Warna Pendukung (Secondary)
+                          {safeT("secondaryColor", "Warna Pendukung (Secondary)")}
                         </label>
                         <div className="flex items-center gap-2">
                           <input
@@ -1174,7 +1215,7 @@ export default function CreateSiteWizardModal({
                       {/* Background Color Picker */}
                       <div className="p-3 rounded-xl border border-[var(--line)] bg-[var(--surface)] space-y-1.5">
                         <label className="text-[11px] font-bold text-[var(--ink)] block">
-                          Latar Belakang (BG)
+                          {safeT("backgroundColor", "Latar Belakang (BG)")}
                         </label>
                         <div className="flex items-center gap-2">
                           <input
@@ -1200,11 +1241,11 @@ export default function CreateSiteWizardModal({
                   <div className="flex items-center justify-between">
                     <span className="text-[11px] font-black uppercase tracking-wider text-[var(--muted)] flex items-center gap-1.5">
                       <Sparkles className="w-3.5 h-3.5 text-emerald-500" />
-                      Live Preview Template Sesuai Pilihan Anda
+                      {safeT("livePreviewSelected", "Live Preview Template Sesuai Pilihan Anda")}
                     </span>
                     <span className="text-[10px] text-[var(--muted)] font-medium">
-                      Layout: <strong className="capitalize">{selectedLayoutAlignment}</strong> · Template:{" "}
-                      <strong>{currentVersionObj.name}</strong>
+                      {safeT("layoutLabel", "Layout")}: <strong className="capitalize">{selectedLayoutAlignment}</strong> · {safeT("templateLabel", "Template")}:{" "}
+                      <strong>{templateName(currentVersionObj.layoutId, currentVersionObj.versionId, currentVersionObj.name)}</strong>
                     </span>
                   </div>
 
@@ -1291,9 +1332,11 @@ export default function CreateSiteWizardModal({
             <div className="px-4 sm:px-6 py-3 sm:py-4 border-b border-[var(--line)] flex items-center justify-between shrink-0 bg-[var(--surface-soft)]">
               <div>
                 <span className="text-[10px] font-extrabold tracking-widest text-emerald-600 uppercase block">
-                  {previewVersion.badge}
+                  {templateBadge(previewVersion.layoutId, previewVersion.versionId, previewVersion.badge)}
                 </span>
-                <h3 className="text-base sm:text-lg font-black text-[var(--ink)]">{previewVersion.name}</h3>
+                <h3 className="text-base sm:text-lg font-black text-[var(--ink)]">
+                  {templateName(previewVersion.layoutId, previewVersion.versionId, previewVersion.name)}
+                </h3>
               </div>
 
               <button
@@ -1310,7 +1353,7 @@ export default function CreateSiteWizardModal({
               <div className="relative w-full rounded-2xl overflow-hidden border border-[var(--line)] bg-slate-950 shadow-inner">
                 <img
                   src={previewVersion.previewImage}
-                  alt={previewVersion.name}
+                  alt={templateName(previewVersion.layoutId, previewVersion.versionId, previewVersion.name)}
                   className="w-full h-auto object-contain max-h-[45vh] sm:max-h-[55vh] mx-auto"
                 />
               </div>
@@ -1320,7 +1363,7 @@ export default function CreateSiteWizardModal({
                   {safeT("templateDescription", "Deskripsi Template")}
                 </h4>
                 <p className="text-xs text-[var(--ink)] leading-relaxed">
-                  {previewVersion.description}
+                  {templateDescription(previewVersion.layoutId, previewVersion.versionId, previewVersion.description)}
                 </p>
               </div>
 
@@ -1329,7 +1372,7 @@ export default function CreateSiteWizardModal({
                   {safeT("featuresAndComponents", "Fitur & Komponen Siap Pakai")}
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  {previewVersion.features.map((feat) => (
+                  {templateFeatures(previewVersion.layoutId, previewVersion.features).map((feat) => (
                     <div
                       key={feat}
                       className="p-2.5 rounded-xl border border-[var(--line)] bg-[var(--surface-soft)] text-xs font-semibold text-[var(--ink)] flex items-center gap-2"

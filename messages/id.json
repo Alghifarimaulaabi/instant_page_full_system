@@ -38,7 +38,8 @@
     "tryNowArrow": "Coba Sekarang →",
     "selectPlan": "Pilih Paket",
     "viewTemplates": "Lihat Template",
-    "viewTemplatesArrow": "Lihat Template →"
+    "viewTemplatesArrow": "Lihat Template →",
+    "closeModal": "Tutup modal"
   },
   "Auth": {
     "login": "Masuk",
@@ -181,36 +182,326 @@
     "chooseThisTemplate": "Pilih Template Ini",
     "templateVersionsBadge": "Versi Template",
     "business": {
-      "klinik-hewan": { "name": "Klinik Hewan & Pet Care", "badge": "3 Versi Template", "description": "Untuk klinik hewan, dokter hewan, pet shop, salon grooming, dan rawat inap anabul." },
-      "klinik-gigi": { "name": "Klinik Gigi & Dental Care", "badge": "1 Versi Template", "description": "Untuk klinik gigi spesialis, ortodonti, scaling, penambalan, dan perawatan estetik gigi." },
-      "kuliner": { "name": "Restoran & Artisan Cafe", "badge": "1 Versi Template", "description": "Katalog menu hidangan estetik dan pemesanan meja WhatsApp." },
-      "fashion": { "name": "Fashion & Lifestyle Boutique", "badge": "1 Versi Template", "description": "Lookbook outfit modern, katalog New Drops, dan order WhatsApp." },
-      "ebook": { "name": "Produk Digital & Ebook", "badge": "1 Versi Template", "description": "Template konversi tinggi untuk promosi buku, panduan PDF, & produk digital." },
-      "webinar": { "name": "Webinar & Kelas Online", "badge": "Segera Hadir", "description": "Pendaftaran bootcamp, workshop, dan kelas online." }
+      "klinik-hewan": {
+        "name": "Klinik Hewan & Pet Care",
+        "badge": "3 Versi Template",
+        "description": "Untuk klinik hewan, dokter hewan, pet shop, salon grooming, dan rawat inap anabul."
+      },
+      "klinik-gigi": {
+        "name": "Klinik Gigi & Dental Care",
+        "badge": "2 Versi Template",
+        "description": "Untuk klinik gigi spesialis, ortodonti, scaling, penambalan, dan perawatan estetik gigi."
+      },
+      "kuliner": {
+        "name": "Restoran & Artisan Cafe",
+        "badge": "1 Versi Template",
+        "description": "Katalog menu hidangan estetik dan pemesanan meja WhatsApp."
+      },
+      "fashion": {
+        "name": "Fashion & Lifestyle Boutique",
+        "badge": "1 Versi Template",
+        "description": "Lookbook outfit modern, katalog New Drops, dan order WhatsApp."
+      },
+      "ebook": {
+        "name": "Produk Digital & Ebook",
+        "badge": "1 Versi Template",
+        "description": "Template konversi tinggi untuk promosi buku, panduan PDF, & produk digital."
+      },
+      "webinar": {
+        "name": "Webinar & Kelas Online",
+        "badge": "Segera Hadir",
+        "description": "Pendaftaran bootcamp, workshop, dan kelas online."
+      }
     },
     "versions": {
-      "v1": { "name": "Versi 1: Petcare Modern", "badge": "Ceria & Ramah", "description": "Desain hangat dan playful untuk petshop, salon grooming, dan praktik dokter hewan harian." },
-      "v2": { "name": "Versi 2: Vetcare Pro", "badge": "Medis & Elegan", "description": "Desain profesional dan kredibel untuk klinik spesialis dokter hewan dan rumah sakit hewan terpadu." },
-      "v3": { "name": "Versi 3: Anabul Clinic & Hospital", "badge": "Layanan 24 Jam", "description": "Desain komprehensif fokus pada unit darurat 24 jam, rawat inap, paket vaksinasi & operasi, serta reservasi WhatsApp cepat." },
-      "kuliner-v1": { "name": "Versi 1: Lumière Café & Resto", "badge": "Elegan & Cozy", "description": "Desain dark-elegant bergaya artisan cafe dengan hero foto imersif, menu signature, galeri suasana, dan reservasi meja WhatsApp." },
-      "fashion-v1": { "name": "Versi 1: MODE. Atelier & Lookbook", "badge": "Editorial Luxury", "description": "Desain editorial fashion mewah dengan hero model portrait, circular badge, katalog produk New Drop, lookbook majalah, dan order WhatsApp." },
-      "ebook-v1": { "name": "Versi 1: Readly Ebook & Promo", "badge": "Modern Editorial", "description": "Desain modern editorial dengan hero 3D ebook mockup, silabus bab terstruktur, preview halaman, dan checkout WhatsApp." }
+      "v1": {
+        "name": "Versi 1: Petcare Modern",
+        "badge": "Ceria & Ramah",
+        "description": "Desain hangat dan playful untuk petshop, salon grooming, dan praktik dokter hewan harian."
+      },
+      "v2": {
+        "name": "Versi 2: Vetcare Pro",
+        "badge": "Medis & Elegan",
+        "description": "Desain profesional dan kredibel untuk klinik spesialis dokter hewan dan rumah sakit hewan terpadu."
+      },
+      "v3": {
+        "name": "Versi 3: Anabul Clinic & Hospital",
+        "badge": "Layanan 24 Jam",
+        "description": "Desain komprehensif fokus pada unit darurat 24 jam, rawat inap, paket vaksinasi & operasi, serta reservasi WhatsApp cepat."
+      },
+      "kuliner-v1": {
+        "name": "Versi 1: Lumière Café & Resto",
+        "badge": "Elegan & Cozy",
+        "description": "Desain dark-elegant bergaya artisan cafe dengan hero foto imersif, menu signature, galeri suasana, dan reservasi meja WhatsApp."
+      },
+      "fashion-v1": {
+        "name": "Versi 1: MODE. Atelier & Lookbook",
+        "badge": "Editorial Luxury",
+        "description": "Desain editorial fashion mewah dengan hero model portrait, circular badge, katalog produk New Drop, lookbook majalah, dan order WhatsApp."
+      },
+      "ebook-v1": {
+        "name": "Versi 1: Readly Ebook & Promo",
+        "badge": "Modern Editorial",
+        "description": "Desain modern editorial dengan hero 3D ebook mockup, silabus bab terstruktur, preview halaman, dan checkout WhatsApp."
+      }
     },
     "colors": {
-      "modern-indigo": { "name": "Modern Indigo", "badge": "Ebook & Digital" },
-      "editorial-camel": { "name": "Editorial Camel", "badge": "Fashion & Boutique" },
-      "artisan-gold": { "name": "Artisan Gold", "badge": "Café & Kuliner" },
-      "emerald-fresh": { "name": "Emerald Fresh", "badge": "Klinik & Medis" },
-      "warm-terracotta": { "name": "Warm Terracotta", "badge": "Pet Care & Warmth" },
-      "forest-nature": { "name": "Forest Nature", "badge": "Natural & Terpercaya" },
-      "ocean-blue": { "name": "Ocean Blue", "badge": "Kredibel & Modern" },
-      "royal-purple": { "name": "Royal Purple", "badge": "Premium & Elegan" },
-      "modern-slate": { "name": "Modern Slate", "badge": "Monokrom Bersih" }
+      "modern-indigo": {
+        "name": "Modern Indigo",
+        "badge": "Ebook & Digital"
+      },
+      "editorial-camel": {
+        "name": "Editorial Camel",
+        "badge": "Fashion & Boutique"
+      },
+      "artisan-gold": {
+        "name": "Artisan Gold",
+        "badge": "Café & Kuliner"
+      },
+      "emerald-fresh": {
+        "name": "Emerald Fresh",
+        "badge": "Klinik & Medis"
+      },
+      "warm-terracotta": {
+        "name": "Warm Terracotta",
+        "badge": "Pet Care & Warmth"
+      },
+      "forest-nature": {
+        "name": "Forest Nature",
+        "badge": "Natural & Terpercaya"
+      },
+      "ocean-blue": {
+        "name": "Ocean Blue",
+        "badge": "Kredibel & Modern"
+      },
+      "royal-purple": {
+        "name": "Royal Purple",
+        "badge": "Premium & Elegan"
+      },
+      "modern-slate": {
+        "name": "Modern Slate",
+        "badge": "Monokrom Bersih"
+      }
     },
     "layouts": {
-      "right": { "name": "Gambar di Kanan", "badge": "Paling Populer", "description": "Teks dan tombol aksi di kiri; gambar visual di kanan. Alur baca natural." },
-      "center": { "name": "Gambar di Tengah", "badge": "Simetris & Fokus", "description": "Headline, subjudul, foto visual, dan CTA terpusat di tengah secara simetris." },
-      "left": { "name": "Gambar di Kiri", "badge": "Visual First", "description": "Menonjolkan foto visual di kiri sebelum mengajak pengunjung mengambil aksi di kanan." }
+      "right": {
+        "name": "Gambar di Kanan",
+        "badge": "Paling Populer",
+        "description": "Teks dan tombol aksi di kiri; gambar visual di kanan. Alur baca natural."
+      },
+      "center": {
+        "name": "Gambar di Tengah",
+        "badge": "Simetris & Fokus",
+        "description": "Headline, subjudul, foto visual, dan CTA terpusat di tengah secara simetris."
+      },
+      "left": {
+        "name": "Gambar di Kiri",
+        "badge": "Visual First",
+        "description": "Menonjolkan foto visual di kiri sebelum mengajak pengunjung mengambil aksi di kanan."
+      }
+    },
+    "cafeTitlePlaceholder": "Contoh: Lumière Café & Resto",
+    "wizardTitle": "WIZARD PEMBUATAN LANDING PAGE",
+    "step1TitleModal": "Langkah 1: Pilih Jenis Bisnis & Template",
+    "step2TitleModal": "Langkah 2: Tentukan Pilihan Layout",
+    "step3TitleModal": "Langkah 3: Pilih Skema Warna & Gaya",
+    "closeWizard": "Tutup Wizard",
+    "pillBiz": "Bisnis",
+    "pillBizFull": "Jenis Bisnis",
+    "pillBizDesc": "Template & Versi",
+    "pillLayout": "Layout",
+    "pillLayoutFull": "Pilihan Layout",
+    "pillLayoutDesc": "Tata Letak Hero",
+    "pillColor": "Warna",
+    "pillColorFull": "Pilihan Warna",
+    "pillColorDesc": "Palet & Preview",
+    "siteTitleHint": "Nama ini akan menjadi judul utama halaman dan dapat diubah kapan saja di editor.",
+    "chooseTemplateVersion": "Pilih Versi Template",
+    "choices": "Pilihan",
+    "chooseOneToStart": "Pilih salah satu versi untuk mulai",
+    "preview": "Preview",
+    "layoutAlignmentLabel": "Susunan Tata Letak (Hero & Konten Utama)",
+    "layoutAlignmentHint": "Pilih penataan visual dan posisi konten headline yang paling cocok untuk gaya promosi Anda.",
+    "colorSchemeLabel": "Pilih Skema Warna Brand",
+    "colorSchemeHint": "Pilih palet warna siap pakai atau kustomisasi warna Primary (tombol/aksen), Secondary (badge), dan Background (latar).",
+    "cancel": "Batal",
+    "previousFull": "Sebelumnya",
+    "next": "Lanjut",
+    "preparingFull": "Menyiapkan Editor...",
+    "createSite": "Buat Situs →",
+    "liveLayoutPreview": "Live Preview Tata Letak ({alignment})",
+    "alignmentLeft": "Gambar di Kiri",
+    "alignmentCenter": "Gambar di Tengah",
+    "alignmentRight": "Gambar di Kanan",
+    "colorSchemeModalLabel": "Pilih Skema Warna Brand",
+    "colorSchemeModalHint": "Pilih palet warna siap pakai atau kustomisasi warna Primary (tombol/aksen), Secondary (badge), dan Background (latar).",
+    "customColorsModal": "Gunakan Kustom Warna Sendiri (Custom Color Picker)",
+    "livePreviewSelected": "Live Preview Template Sesuai Pilihan Anda",
+    "createFailed": "Gagal membuat landing page",
+    "createError": "Terjadi kesalahan saat membuat landing page.",
+    "defaultSiteTitle": "Situs Saya",
+    "defaultSiteTitles": {
+      "klinik-hewan": "Klinik Hewan Sahabat",
+      "klinik-gigi": "Klinik Gigi Sehat",
+      "kuliner": "Lumière Café & Resto",
+      "fashion": "MODE. Atelier Boutique",
+      "ebook": "Readly Ebooks",
+      "webinar": "WebiTalk Masterclass"
+    },
+    "templateByLayout": {
+      "petcare": {
+        "name": "Versi 1: Petcare Modern",
+        "badge": "Ceria & Ramah",
+        "description": "Desain hangat dan playful sangat cocok untuk petshop, salon grooming, dan praktik dokter hewan harian.",
+        "tags": [
+          "Booking Grooming",
+          "Konsultasi Online",
+          "Ulasan Pemilik",
+          "Dokter Slider"
+        ],
+        "features": [
+          "Form janji temu jadwal dokter hewan & grooming WA",
+          "Daftar paket perawatan & vaksinasi berkala",
+          "Review & testimoni pemilik anabul nyata",
+          "Cek jangkauan area home visit dokter"
+        ]
+      },
+      "vetcare": {
+        "name": "Versi 2: Vetcare Pro",
+        "badge": "Medis & Elegan",
+        "description": "Desain profesional dan kredibel khusus untuk klinik spesialis dokter hewan & rumah sakit hewan terpadu.",
+        "tags": [
+          "Dokter Spesialis",
+          "Fasilitas Medis",
+          "Video Showcase",
+          "Galeri Klinik"
+        ],
+        "features": [
+          "Video showcase & profil tim dokter spesialis",
+          "Carousel galeri fasilitas bedah & rawat inap",
+          "Tabel jam praktik dokter & konsultasi medis",
+          "Hotline kontak darurat terhubung langsung"
+        ]
+      },
+      "anabul": {
+        "name": "Versi 3: Anabul Clinic & Hospital",
+        "badge": "Layanan 24 Jam",
+        "description": "Desain komprehensif fokus pada unit darurat 24 jam, rawat inap, paket vaksinasi & operasi, serta reservasi WhatsApp cepat.",
+        "tags": [
+          "Darurat 24 Jam",
+          "Paket Rawat Inap",
+          "Showcase Medis",
+          "Booking Cepat"
+        ],
+        "features": [
+          "Banner Hotline darurat 24 jam respons instan",
+          "Paket lengkap sterilisasi, vaksin, & rawat inap",
+          "Showcase keunggulan & sertifikasi tenaga medis",
+          "Integrasi formulir pendaftaran konsultasi WhatsApp"
+        ]
+      },
+      "classic": {
+        "name": "Versi 1: Klinik Gigi Promo & Estetik",
+        "badge": "Medis & Higienis",
+        "description": "Desain bersih & higienis untuk promosi perawatan behel, scaling, penambalan, dan reservasi jadwal pasien.",
+        "tags": [
+          "Form WA Booking",
+          "Jadwal Dokter",
+          "Before-After",
+          "Katalog Layanan"
+        ],
+        "features": [
+          "Form reservasi konsultasi & janji temu dokter gigi",
+          "Katalog layanan estetik, behel, scaling & implan",
+          "Profil dokter gigi bersertifikat & jadwal praktik",
+          "Galeri ulasan & testimoni pasien nyata"
+        ]
+      },
+      "smilecare": {
+        "name": "Versi 2: SmileCare Dental Premium",
+        "badge": "Bento Grid & Estetik",
+        "description": "Desain modern berbasis bento grid, showcase dokter spesialis, galeri fasilitas klinik, review pasien bintang 5, & booking instan.",
+        "tags": [
+          "Bento Grid",
+          "Showcase Spesialis",
+          "Galeri Interior",
+          "Rating 4.9/5"
+        ],
+        "features": [
+          "Bento grid keunggulan & sterilisasi klinik modern",
+          "Katalog estetik, whitening, veneer, & pediatrik",
+          "Showcase profil dokter spesialis & galeri foto klinik",
+          "Ulasan pasien bintang 5 & formulir booking instan"
+        ]
+      },
+      "lumiere": {
+        "name": "Versi 1: Lumière Café & Resto",
+        "badge": "Elegan & Cozy",
+        "description": "Desain dark-elegant bergaya artisan cafe dengan hero foto imersif, menu signature, galeri suasana, dan reservasi meja WhatsApp.",
+        "tags": [
+          "Reservasi Meja",
+          "Signature Menu",
+          "Galeri Suasana",
+          "Dark Elegant"
+        ],
+        "features": [
+          "Hero foto imersif dengan overlay sinematik & scroll hint",
+          "Katalog menu signature lengkap foto, deskripsi & harga",
+          "Galeri suasana cafe & testimoni tamu bintang 5",
+          "Reservasi meja instan via WhatsApp & form booking online"
+        ]
+      },
+      "mode": {
+        "name": "Versi 1: MODE. Atelier & Lookbook",
+        "badge": "Editorial Luxury",
+        "description": "Desain editorial fashion mewah dengan hero model portrait, circular badge, katalog produk New Drop, lookbook majalah, dan order WhatsApp.",
+        "tags": [
+          "Lookbook Majalah",
+          "Katalog New Drop",
+          "WhatsApp Order",
+          "Editorial Luxury"
+        ],
+        "features": [
+          "Hero editorial berkelas dengan stempel lencana berputar & tipografi serif",
+          "Katalog New Drop lengkap harga Rupiah, status badge, & varian warna",
+          "Spread editorial lookbook asimetris ala majalah mode Vogue",
+          "Promo seasonal drop countdown & order instan WhatsApp"
+        ]
+      },
+      "readly": {
+        "name": "Versi 1: Readly Ebook & Digital Promo",
+        "badge": "Modern Editorial",
+        "description": "Desain modern editorial dengan hero 3D ebook mockup, silabus bab terstruktur, preview halaman, profil penulis, dan checkout WhatsApp.",
+        "tags": [
+          "Ebook Mockup 3D",
+          "Silabus Bab",
+          "WhatsApp Order",
+          "Modern Editorial"
+        ],
+        "features": [
+          "Hero mockup 3D buku berdimensi realistis & pedestal platform",
+          "Silabus bab terstruktur & estimasi waktu baca",
+          "Preview komposisi layout halaman buku berformat PDF & ePub",
+          "Box penawaran harga promo focal point & garansi 30 hari"
+        ]
+      },
+      "webitalk": {
+        "name": "Versi 1: WebiTalk — Live Webinar & Kelas Online",
+        "badge": "High Conversion",
+        "description": "Desain modern edukasi dengan hero grup pembicara, live badge, silabus 6 modul, rundown acara, bundle benefit, dan registrasi Early Bird.",
+        "tags": [
+          "Live Zoom",
+          "Grup Pembicara",
+          "Silabus 6 Modul",
+          "Early Bird Pass"
+        ],
+        "features": [
+          "Hero komposisi 3 instruktur profesional dengan live badge & floating depth cards",
+          "Silabus materi 6 modul terstruktur lengkap durasi & key takeaway",
+          "Timeline agenda rundown acara interaktif & profil instruktur terverifikasi",
+          "Box penawaran tiket Early Bird focal point & garansi 100% kepuasan"
+        ]
+      }
     }
   },
   "HomePage": {
@@ -741,7 +1032,11 @@
         "loading": "Memuat data...",
         "emptyTitle": "Belum ada lead di periode ini",
         "emptyDesc": "Lead akan muncul saat ada yang mengisi form di landing page kamu"
-      }
+      },
+      "noPlanBannerTitle": "Anda belum memiliki paket aktif.",
+      "choosePlanBtn": "Pilih Paket",
+      "detail": "Detail",
+      "insightLocked": "Insight ({plan})"
     },
     "pages": {
       "title": "Daftar Landing Page",
@@ -833,7 +1128,21 @@
       "otherRegions": "Wilayah Lainnya",
       "gatedTitle": "Fitur Insight Terkunci",
       "gatedDesc": "Upgrade ke paket Growth atau Pro untuk mengakses grafik analitik lengkap, sumber trafik, dan sebaran wilayah.",
-      "upgradeButton": "Upgrade Paket Sekarang"
+      "upgradeButton": "Upgrade Paket Sekarang",
+      "trafficTooltipHeader": "Trafik",
+      "tooltipVisitors": "Pengunjung",
+      "tooltipViews": "Tayangan",
+      "updatedAt": "Diperbarui {date}",
+      "todayBadge": "+{count} hari ini",
+      "conversionBadge": "{rate}% Konversi",
+      "bounceLabel": "Pantulan:",
+      "noTrafficSources": "Belum ada data sumber trafik untuk periode ini.",
+      "noRegions": "Belum ada data lokasi untuk periode ini.",
+      "userUnit": "user",
+      "quickActionsSubtitle": "Kelola leads, buka editor visual, atau uji langsung responsivitas halaman landing page.",
+      "loadError": "Gagal memuat analitik situs.",
+      "networkError": "Terjadi kesalahan jaringan saat mengambil data analitik.",
+      "trafficOther": "Lainnya / Referral"
     },
     "leads": {
       "title": "Data Leads & WhatsApp",
@@ -856,7 +1165,41 @@
       "statusContacted": "Sudah Dihubungi",
       "statusClosed": "Selesai",
       "anonymous": "Anonim",
-      "whatsapp": "WA"
+      "whatsapp": "WA",
+      "cancel": "Batal",
+      "refreshTitle": "Refresh data",
+      "refreshAria": "Refresh data prospek",
+      "deleteTitle": "Hapus prospek",
+      "deleteAria": "Hapus prospek dari {name}",
+      "deleteModalTitle": "Hapus Prospek / Lead?",
+      "deleteModalDesc": "Apakah Anda yakin ingin menghapus data prospek dari \"{name}\"?",
+      "deleteModalWarning": "Data kontak dan pesan prospek ini akan dihapus secara permanen dari database.",
+      "deleteConfirmBtn": "Hapus Permanen",
+      "backToDashboard": "Kembali ke Dashboard",
+      "siteLeadsTitle": "Data Leads & Kontak",
+      "siteLeadsSubtitle": "Daftar pengunjung yang mengirimkan pesan atau kontak pada situs ini.",
+      "exportCsvUpgrade": "Export CSV (Upgrade)",
+      "exportCsvUpgradeTitle": "Tersedia di paket Growth & Pro",
+      "loadingLeads": "Memuat data prospek...",
+      "siteEmptyTitle": "Belum Ada Leads",
+      "siteEmptyDesc": "Belum ada pengunjung yang mengisi form kontak pada halaman ini. Bagikan landing page Anda ke calon pelanggan.",
+      "colWhatsapp": "Kontak WhatsApp",
+      "colSubmittedAt": "Waktu Kirim",
+      "csvHeaderId": "ID",
+      "csvHeaderName": "Nama",
+      "csvHeaderPhone": "Telepon",
+      "csvHeaderMessage": "Pesan",
+      "csvHeaderStatus": "Status",
+      "csvHeaderDate": "Tanggal",
+      "csvExportedToast": "Data leads (CSV) berhasil diekspor!",
+      "loadError": "Gagal memuat data leads",
+      "networkError": "Terjadi kesalahan jaringan",
+      "statusUpdatedToast": "Status prospek berhasil diperbarui!",
+      "statusUpdateFailedToast": "Gagal memperbarui status prospek.",
+      "statusUpdateNetworkToast": "Terjadi kesalahan koneksi saat memperbarui status.",
+      "leadDeletedToast": "Prospek berhasil dihapus!",
+      "leadDeleteFailedToast": "Gagal menghapus prospek.",
+      "leadDeleteNetworkToast": "Terjadi kesalahan koneksi saat menghapus."
     },
     "templates": {
       "title": "Pustaka Template Landing Page",
@@ -913,7 +1256,88 @@
       "deletePoint3": "File media, gambar, dan aset yang telah diunggah",
       "deletePoint4": "Langganan, riwayat tagihan, dan sesi akun Anda",
       "deletePostConfirmPassword": "Setelah Anda mengonfirmasi, akun akan langsung dihapus dan Anda akan dialihkan ke halaman login.",
-      "deletePostConfirmGoogle": "Akun login Google Anda akan diputus dan seluruh data dihapus secara permanen."
+      "deletePostConfirmGoogle": "Akun login Google Anda akan diputus dan seluruh data dihapus secara permanen.",
+      "headerSubtitle": "Kelola informasi profil, keamanan kata sandi, dan preferensi akun Anda dalam satu tempat.",
+      "defaultUserName": "Pengguna",
+      "statusActive": "Aktif",
+      "tabProfileSecurity": "Informasi Profil & Keamanan",
+      "tabProfileSecurityDesc": "Data diri, email, dan kata sandi",
+      "tabNotifications": "Preferensi Notifikasi",
+      "tabNotificationsDesc": "Pengaturan notifikasi email & leads",
+      "tabPrivacy": "Privasi & Ekspor Data (UU PDP)",
+      "tabPrivacyDesc": "Portabilitas data & zona bahaya",
+      "profileInfoTitle": "Informasi Profil",
+      "profileInfoDesc": "Perbarui nama lengkap dan alamat email Anda.",
+      "namePlaceholder": "Nama Anda",
+      "saveChanges": "Simpan Perubahan",
+      "profilePhotoTitle": "Foto Profil",
+      "profilePhotoDesc": "Gambar avatar profil Anda.",
+      "avatarFallback": "Avatar Pengguna",
+      "avatarLimitHint": "JPG, PNG maks. 2MB",
+      "avatarComingSoon": "Fitur unggah foto profil akan tersedia di pembaruan berikutnya.",
+      "changeProfilePhoto": "Ubah Foto Profil",
+      "securityPasswordTitle": "Keamanan & Ubah Kata Sandi",
+      "securityPasswordDesc": "Pastikan kata sandi Anda kuat dan tidak mudah ditebak.",
+      "googleSetPasswordHint": "Anda login via Google. Atur kata sandi baru jika ingin bisa login dengan email & password manual.",
+      "oldPasswordPlaceholder": "Masukkan kata sandi lama",
+      "newPasswordPlaceholder": "Minimal 8 karakter",
+      "confirmPasswordLabel": "Konfirmasi Kata Sandi Baru",
+      "confirmPasswordPlaceholder": "Ulangi kata sandi baru",
+      "securitySummaryTitle": "Ringkasan Keamanan",
+      "securitySummaryDesc": "Status proteksi akun Anda.",
+      "passwordStatusLabel": "Status Kata Sandi",
+      "passwordStrong": "Kuat",
+      "emailVerificationLabel": "Verifikasi Email",
+      "emailVerified": "Terverifikasi",
+      "loginSessionLabel": "Sesi Login",
+      "sessionActiveNow": "Aktif saat ini",
+      "securityStatusLabel": "Status Keamanan",
+      "securityProtected": "Aman & Terlindungi",
+      "securityEncryptionNote": "Kredensial akun Anda dilindungi enkripsi standar industri.",
+      "notifPrefTitle": "Preferensi Notifikasi",
+      "notifPrefDesc": "Pilih jenis notifikasi yang ingin Anda terima di email.",
+      "leadNotifTitle": "Notifikasi Email Prospek",
+      "leadNotifDesc": "Terima pemberitahuan langsung saat ada leads baru masuk dari landing page Anda",
+      "productUpdateTitle": "Update Produk & Fitur Baru",
+      "productUpdateDesc": "Dapatkan info pembaruan editor, template baru, dan optimasi sistem",
+      "newsletterTitle": "Newsletter & Tips Konversi",
+      "newsletterDesc": "Tips copywriting, panduan iklan, dan inspirasi desain landing page",
+      "realtimeNotifTitle": "Pemberitahuan Real-time",
+      "realtimeNotifDesc": "Bantu Anda merespons calon pelanggan lebih cepat.",
+      "realtimeNotifBody1": "Notifikasi email dikirimkan secara otomatis setiap kali ada pengunjung mengisi formulir prospek pada situs landing page Anda.",
+      "realtimeNotifBody2Prefix": "Anda juga dapat memantau seluruh riwayat prospek secara langsung pada tab",
+      "realtimeNotifBody2Tab": "Leads & WA",
+      "realtimeNotifBody2Suffix": "di menu dashboard utama.",
+      "notifActive247": "Pengiriman email notifikasi aktif 24/7.",
+      "privacyPortabilityTitle": "Privasi & Portabilitas Data (Sesuai Regulasi UU PDP)",
+      "privacyPortabilityDesc": "Hak portabilitas data Anda — unduh salinan data profil dan prospek kapan saja secara independen.",
+      "exportJsonDesc": "Unduh salinan arsip data akun, situs, media, dan riwayat tagihan Anda (JSON format).",
+      "exportCsvDesc": "Ekspor seluruh daftar kontak prospek / leads dari semua halaman landing page Anda ke CSV.",
+      "dangerZoneTitle": "Zona Bahaya — Penghapusan Akun Permanen",
+      "dangerZoneDesc": "Tindakan ini akan menghapus akun dan seluruh data terkait selamanya.",
+      "deletePasswordPlaceholder": "Masukkan kata sandi Anda",
+      "enterPasswordAlert": "Silakan masukkan kata sandi Anda terlebih dahulu.",
+      "toastNameEmpty": "Nama tidak boleh kosong",
+      "toastNameUpdated": "Nama berhasil diperbarui!",
+      "toastNameUpdateFailed": "Gagal memperbarui nama",
+      "toastConnectionError": "Terjadi kesalahan koneksi",
+      "statusOldPasswordRequired": "Gagal: Password lama wajib diisi",
+      "statusPasswordSetSuccess": "Kata sandi email berhasil diatur!",
+      "statusPasswordUpdatedSuccess": "Kata sandi berhasil diperbarui!",
+      "statusPasswordUpdateFailed": "Gagal memperbarui kata sandi",
+      "statusPrefixFailed": "Gagal: {message}",
+      "toastNotifEnabled": "Notifikasi lead diaktifkan",
+      "toastNotifDisabled": "Notifikasi lead dinonaktifkan",
+      "toastNotifUpdateFailed": "Gagal memperbarui pengaturan notifikasi",
+      "toastExportJsonSuccess": "Data pribadi (JSON) berhasil diekspor!",
+      "toastExportJsonFailed": "Gagal mengekspor data",
+      "toastExportConnectionError": "Terjadi kesalahan koneksi saat mengekspor data",
+      "toastExportCsvSuccess": "Data prospek (CSV) berhasil diekspor!",
+      "toastAccountDeleted": "Akun berhasil dihapus. Mengalihkan ke halaman login...",
+      "accountDeletedRedirectMsg": "Akun Anda telah berhasil dihapus.",
+      "toastDeleteFailed": "Gagal menghapus akun: {message}",
+      "toastDeleteConnectionError": "Terjadi kesalahan koneksi saat menghapus akun",
+      "wrongPasswordFallback": "Kata sandi salah."
     },
     "billing": {
       "badge": "Paket & Billing",
@@ -963,7 +1387,18 @@
       "cancelling": "Membatalkan...",
       "processing": "Memproses...",
       "selectPlan": "Pilih Paket {name}",
-      "loadingData": "Memuat data tagihan & langganan..."
+      "loadingData": "Memuat data tagihan & langganan...",
+      "checkoutFailed": "Gagal memproses checkout",
+      "paymentSuccessPlan": "Pembayaran paket {plan} berhasil!",
+      "paymentPending": "Pembayaran pending. Silakan selesaikan pembayaran Anda.",
+      "paymentFailed": "Pembayaran gagal atau dibatalkan.",
+      "connectionError": "Terjadi kesalahan koneksi",
+      "downgradeSuccess": "Berhasil mengubah paket ke {plan}",
+      "downgradeFailed": "Gagal memproses downgrade",
+      "genericError": "Terjadi kesalahan",
+      "paymentSuccess": "Pembayaran berhasil!",
+      "downgradeSelectionSuccess": "Berhasil memperbarui paket! {online} situs tetap online dan {offline} situs diubah ke offline.",
+      "downgradeSelectionFailed": "Gagal menyimpan pilihan situs"
     },
     "logs": {
       "title": "Activity Logs",
@@ -1001,6 +1436,168 @@
       "archiveDesc": "Apakah Anda yakin ingin mengarsipkan situs \"{title}\"?",
       "archiveNotice": "Situs yang diarsipkan tidak akan tampil di publik dan statusnya menjadi nonaktif. Anda dapat mengaktifkannya kembali kapan saja.",
       "archiveConfirm": "Arsipkan Sekarang"
+    },
+    "editorModals": {
+      "publish": {
+        "titleSuccess": "Situs Berhasil Dipublikasikan!",
+        "titleConfirm": "Konfirmasi Publikasi Situs",
+        "titleEdit": "Pengaturan Pre-Publish",
+        "descSuccess": "Situs Anda kini siap dibagikan dan dapat diakses publik.",
+        "descConfirm": "Periksa URL publik sebelum Anda mengirimkan situs ke live.",
+        "descEdit": "Tentukan slug publik yang rapi dan mudah diingat.",
+        "errorTitle": "Tidak dapat mempublikasikan situs",
+        "slugEmpty": "Slug tidak boleh kosong",
+        "slugMinLength": "Slug minimal 3 karakter",
+        "slugMaxLength": "Slug maksimal 63 karakter",
+        "slugInvalidChars": "Slug hanya boleh huruf kecil, angka, dan strip",
+        "slugNeedsLetter": "Slug harus mengandung minimal satu huruf, tidak boleh hanya angka atau strip saja",
+        "slugTaken": "Slug sudah digunakan",
+        "slugCheckFailed": "Gagal memeriksa slug",
+        "slugCheckNetworkError": "Kesalahan koneksi saat memeriksa slug",
+        "publishFailed": "Gagal mempublikasikan situs. Silakan coba lagi.",
+        "publishNetworkError": "Terjadi kesalahan jaringan saat mempublikasikan situs.",
+        "siteTitleLabel": "Judul Situs",
+        "untitledSite": "Tanpa Judul",
+        "publicSlugLabel": "URL / Slug Publik",
+        "checking": "Memeriksa...",
+        "slugAvailable": "Slug tersedia",
+        "slugUnavailable": "Slug tidak tersedia",
+        "slugPlaceholder": "slug-situs-anda",
+        "slugHintPrefix": "Hanya huruf kecil, angka, dan tanda hubung (-). Contoh:",
+        "slugHintExample": "klinik-gigi-permata",
+        "previewUrlLabel": "Preview URL Publik",
+        "cancel": "Batal",
+        "continueConfirm": "Lanjutkan Konfirmasi",
+        "readyBadge": "Situs Siap Dipublikasikan",
+        "confirmText": "Situs Anda \"{title}\" akan dapat diakses publik secara online melalui alamat URL berikut.",
+        "afterPublishNote": "Setelah dipublikasikan, pengunjung internet dapat melihat konten terbaru dari draft situs Anda. Anda dapat melakukan pembaruan konten kapan saja di editor.",
+        "freeBrandingTitle": "Mark “Made with InstanPage” akan tampil di pojok kanan atas untuk Paket Free.",
+        "freeBrandingDesc": "Mark ini tidak dapat dihapus pada paket Free.",
+        "upgradePlan": "Upgrade ke paket berbayar",
+        "freeBrandingSuffix": "untuk menghapus mark branding secara otomatis.",
+        "publishingStatus": "Memproses publikasi, harap tunggu...",
+        "backToEditSlug": "Kembali Edit Slug",
+        "publishingBtn": "Mempublikasikan...",
+        "publishNowBtn": "Ya, Publikasikan Sekarang",
+        "liveTitle": "Selamat! Situs Anda Telah Live",
+        "liveDesc": "Situs \"{title}\" sekarang aktif dan siap dikunjungi.",
+        "urlReadyNote": "URL siap dibagikan dan dapat diakses publik sekarang.",
+        "viewLiveSite": "Lihat Situs Live",
+        "closeModal": "Tutup Modal"
+      },
+      "unpublish": {
+        "title": "Membatalkan Publikasi Situs",
+        "description": "Situs Anda akan dinonaktifkan dan tidak dapat diakses publik.",
+        "confirmTitle": "Konfirmasi Unpublish",
+        "confirmQuestion": "Anda yakin ingin membatalkan publikasi situs \"{title}\"?",
+        "publicUrlPrefix": "URL Publik:",
+        "explanationPrefix": "Setelah publikasi dibatalkan, halaman publik situs Anda tidak akan dapat diakses lagi oleh pengunjung internet (akan menampilkan pesan",
+        "explanationNotFound": "404 Not Found",
+        "explanationSuffix": "). Data draft Anda tetap aman dan dapat dipublikasikan kembali kapan saja.",
+        "cancel": "Batal",
+        "unpublishing": "Membatalkan...",
+        "confirmBtn": "Ya, Unpublish Situs",
+        "errorDefault": "Gagal membatalkan publikasi situs. Silakan coba lagi.",
+        "errorNetwork": "Terjadi kesalahan jaringan saat membatalkan publikasi situs."
+      },
+      "settings": {
+        "title": "Pengaturan Situs & SEO",
+        "tabSeo": "SEO & Metadata",
+        "tabSocial": "Media Sosial",
+        "tabDomain": "Domain Kustom",
+        "seoIncompleteTitle": "SEO Belum Lengkap",
+        "seoIncompleteBoth": "Judul SEO dan Deskripsi Meta belum diisi.",
+        "seoIncompleteTitleOnly": "Judul SEO (SEO Title) belum diisi.",
+        "seoIncompleteDescOnly": "Deskripsi Meta belum diisi.",
+        "seoIncompleteHint": "Lengkapi agar situs Anda muncul optimal di hasil pencarian Google.",
+        "seoTitleLabel": "SEO Title",
+        "seoTitleHintPrefix": "Kosongkan untuk menggunakan judul situs:",
+        "metaDescLabel": "Meta Description",
+        "metaDescPlaceholder": "Deskripsi singkat yang muncul di hasil pencarian Google...",
+        "keywordsLabel": "Keywords",
+        "keywordsPlaceholder": "klinik gigi, dokter gigi, scaling gigi, Jakarta...",
+        "keywordsHint": "Pisahkan dengan koma. Contoh: restoran, makanan sehat, delivery",
+        "ogImageLabel": "Open Graph Image (Thumbnail Media Sosial)",
+        "ogImageHint": "Gambar yang muncul saat link dibagikan di WhatsApp, Facebook, Twitter. Rasio 1200×630px.",
+        "googlePreviewTitle": "Pratinjau di Google Search",
+        "googlePreviewFallbackTitle": "Judul Halaman Anda",
+        "googlePreviewFallbackDesc": "Deskripsi halaman akan muncul di sini...",
+        "defaultSiteDesc": "Landing page resmi {title}. Dibuat dan dipublikasikan dengan InstanPage.",
+        "waLabel": "Nomor WhatsApp Bisnis",
+        "waHintPrefix": "Masukkan nomor tanpa 0 atau +62 (contoh:",
+        "waHintHighlight": "8123456789",
+        "waHintSuffix": "). Nomor ini digunakan untuk tombol \"Hubungi via WhatsApp\" di halaman publik.",
+        "testWaLink": "Uji link WA",
+        "igLabel": "Username Instagram",
+        "igPlaceholder": "namausername",
+        "viewIgProfile": "Lihat profil Instagram",
+        "tipsTitle": "Tips Integrasi",
+        "tipsDesc": "Data WhatsApp dan Instagram yang Anda isi akan otomatis tersedia di komponen tombol CTA Puck Editor sehingga halaman publik dapat menampilkan link kontak yang benar.",
+        "gatedTitle": "Fitur Khusus Paket Growth & Pro",
+        "gatedDesc": "Paket Starter Anda saat ini tidak mendukung fitur Custom Domain. Silakan upgrade ke paket Growth atau Pro untuk menghubungkan domain kustom milik Anda.",
+        "upgradePlan": "Upgrade Paket Langganan",
+        "domainActiveBadge": "Domain aktif dan terverifikasi",
+        "domainPendingBadge": "Menunggu verifikasi DNS",
+        "customDomainLabel": "Custom Domain",
+        "domainPlaceholder": "bisnis-saya.com",
+        "save": "Simpan",
+        "domainHint": "Masukkan domain tanpa http:// atau www. Contoh: bisnis-saya.com",
+        "dnsConfigTitle": "Konfigurasi DNS",
+        "dnsConfigDesc": "Buka panel DNS di penyedia domain Anda dan buat salah satu (atau kedua) record berikut:",
+        "cnameOptionTitle": "Opsi 1: CNAME Record",
+        "copyTitle": "Salin",
+        "txtOptionTitle": "Opsi 2: TXT Record (Verifikasi Kepemilikan)",
+        "hostLabel": "Host:",
+        "valueLabel": "Value:",
+        "verifyNow": "Verifikasi Sekarang",
+        "deleteDomain": "Hapus Domain",
+        "open": "Buka",
+        "confirmDeleteDomain": "Yakin ingin menghapus custom domain ini?",
+        "domainSavedSuccess": "Domain berhasil didaftarkan! Silakan konfigurasi DNS lalu klik Verifikasi.",
+        "domainSaveError": "Gagal menyimpan domain.",
+        "domainVerifySuccess": "Domain berhasil diverifikasi dan sekarang aktif!",
+        "domainVerifyPending": "Verifikasi DNS belum berhasil.",
+        "domainVerifyError": "Gagal memverifikasi domain.",
+        "domainDeletedInfo": "Custom domain telah dihapus.",
+        "domainDeleteError": "Gagal menghapus domain.",
+        "networkError": "Kesalahan koneksi jaringan.",
+        "savedSuccess": "Pengaturan berhasil disimpan",
+        "saveError": "Gagal menyimpan pengaturan SEO",
+        "close": "Tutup",
+        "saving": "Menyimpan...",
+        "saveSettings": "Simpan Pengaturan"
+      },
+      "delete": {
+        "title": "Hapus Landing Page?",
+        "description": "Anda yakin ingin menghapus situs \"{title}\" secara permanen?",
+        "warning": "Tindakan ini tidak dapat dibatalkan. Semua data & prospek situs ini akan dihapus dari database.",
+        "cancel": "Batal",
+        "deleting": "Menghapus...",
+        "confirmBtn": "Ya, Hapus Permanen"
+      }
+    },
+    "toasts": {
+      "sitePublished": "Landing page berhasil dipublikasikan!",
+      "siteUnpublished": "Publikasi landing page telah dibatalkan.",
+      "seoSaved": "Pengaturan SEO berhasil disimpan!",
+      "siteCreated": "Landing page baru berhasil dibuat!",
+      "siteCreateFailed": "Gagal membuat landing page",
+      "siteCreateConnectionError": "Terjadi kesalahan koneksi saat membuat landing page",
+      "siteDeleted": "Landing page telah dihapus",
+      "siteDeleteFailed": "Gagal menghapus situs",
+      "siteDeleteNetworkError": "Terjadi kesalahan jaringan saat menghapus situs",
+      "siteDuplicated": "Landing page berhasil diduplikat!",
+      "siteDuplicateFailed": "Gagal menduplikat situs",
+      "siteDuplicateConnectionError": "Terjadi kesalahan koneksi saat menduplikat situs",
+      "siteArchived": "Landing page berhasil diarsipkan!",
+      "siteArchiveFailed": "Gagal mengarsipkan situs",
+      "siteArchiveNetworkError": "Terjadi kesalahan jaringan saat mengarsipkan situs",
+      "leadStatusUpdated": "Status prospek berhasil diperbarui!",
+      "leadStatusUpdateFailed": "Gagal memperbarui status prospek",
+      "leadDeleted": "Prospek berhasil dihapus",
+      "leadDeleteFailed": "Gagal menghapus prospek",
+      "networkError": "Terjadi kesalahan jaringan",
+      "dataLoadFailed": "Gagal memuat data"
     }
   },
   "Admin": {
@@ -1133,27 +1730,27 @@
     "confirmInvoiceTitle": "Konfirmasi Ubah Status Invoice",
     "confirmCancelTitle": "Konfirmasi Batalkan Pembayaran/Paket",
     "confirmCancelMessage": "PERINGATAN: Membatalkan pembayaran ini akan menonaktifkan langganan terkait dan menandai invoice sebagai DIBATALKAN. Lanjutkan?",
-    "yesConfirm": "Ya, Konfirmasi"
-    ,"accessDenied": "Akses Ditolak"
-    ,"accessDeniedDescription": "Halaman ini khusus untuk pengguna dengan peran Superadmin."
-    ,"actionFailed": "Gagal melakukan perubahan"
-    ,"networkError": "Terjadi kesalahan jaringan"
-    ,"deleteWarning": "PERINGATAN SANGAT PENTING: Hapus pengguna"
-    ,"deleteFailed": "Gagal menghapus pengguna"
-    ,"settingsLoading": "Memuat pengaturan platform..."
-    ,"suspendFailed": "Gagal menangguhkan situs"
-    ,"unsuspendConfirm": "Batalkan penangguhan situs ini?"
-    ,"unsuspendFailed": "Gagal membatalkan penangguhan"
-    ,"takedownWarning": "PERINGATAN: Lakukan instant takedown pada situs"
-    ,"takedownFailed": "Gagal takedown situs"
-    ,"cacheSuccess": "Cache berhasil dibersihkan untuk target:"
-    ,"cacheFailed": "Gagal membersihkan cache"
-    ,"maintenanceChanged": "Mode Pemeliharaan telah {status}"
-    ,"enabled": "Diaktifkan"
-    ,"disabled": "Dinonaktifkan"
-    ,"confirmSubscriptionMessage": "Apakah Anda yakin ingin mengubah paket pengguna \"{user}\" menjadi {plan} dengan status {status}?"
-    ,"confirmInvoiceMessage": "Apakah Anda yakin ingin mengubah status invoice ini menjadi '{status}'?"
-    ,"updatePlanFailed": "Gagal memperbarui paket"
-    ,"updateInvoiceFailed": "Gagal memperbarui invoice"
+    "yesConfirm": "Ya, Konfirmasi",
+    "accessDenied": "Akses Ditolak",
+    "accessDeniedDescription": "Halaman ini khusus untuk pengguna dengan peran Superadmin.",
+    "actionFailed": "Gagal melakukan perubahan",
+    "networkError": "Terjadi kesalahan jaringan",
+    "deleteWarning": "PERINGATAN SANGAT PENTING: Hapus pengguna",
+    "deleteFailed": "Gagal menghapus pengguna",
+    "settingsLoading": "Memuat pengaturan platform...",
+    "suspendFailed": "Gagal menangguhkan situs",
+    "unsuspendConfirm": "Batalkan penangguhan situs ini?",
+    "unsuspendFailed": "Gagal membatalkan penangguhan",
+    "takedownWarning": "PERINGATAN: Lakukan instant takedown pada situs",
+    "takedownFailed": "Gagal takedown situs",
+    "cacheSuccess": "Cache berhasil dibersihkan untuk target:",
+    "cacheFailed": "Gagal membersihkan cache",
+    "maintenanceChanged": "Mode Pemeliharaan telah {status}",
+    "enabled": "Diaktifkan",
+    "disabled": "Dinonaktifkan",
+    "confirmSubscriptionMessage": "Apakah Anda yakin ingin mengubah paket pengguna \"{user}\" menjadi {plan} dengan status {status}?",
+    "confirmInvoiceMessage": "Apakah Anda yakin ingin mengubah status invoice ini menjadi '{status}'?",
+    "updatePlanFailed": "Gagal memperbarui paket",
+    "updateInvoiceFailed": "Gagal memperbarui invoice"
   }
 }

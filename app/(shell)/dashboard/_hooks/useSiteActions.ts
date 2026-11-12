@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { Site } from "../_types";
 
 interface UseSiteActionsProps {
@@ -11,6 +12,7 @@ interface UseSiteActionsProps {
 
 export function useSiteActions({ fetchSites, showToast }: UseSiteActionsProps) {
   const router = useRouter();
+  const t = useTranslations("Dashboard.toasts");
 
   // Modal states
   const [siteToPublish, setSiteToPublish] = useState<Site | null>(null);
@@ -52,14 +54,14 @@ export function useSiteActions({ fetchSites, showToast }: UseSiteActionsProps) {
         setIsCreateModalOpen(false);
         setNewTitle("");
         fetchSites();
-        showToast("Landing page baru berhasil dibuat!");
+        showToast(t("siteCreated"));
         router.push(`/editor/${data.data.id}`);
       } else {
-        setCreateError(data.error?.message || "Gagal membuat landing page");
+        setCreateError(data.error?.message || t("siteCreateFailed"));
       }
     } catch (err) {
       console.error(err);
-      setCreateError("Terjadi kesalahan koneksi saat membuat landing page");
+      setCreateError(t("siteCreateConnectionError"));
     } finally {
       setCreating(false);
     }
@@ -76,13 +78,13 @@ export function useSiteActions({ fetchSites, showToast }: UseSiteActionsProps) {
       if (res.ok && data.success) {
         setSiteToDelete(null);
         fetchSites();
-        showToast("Landing page telah dihapus");
+        showToast(t("siteDeleted"));
       } else {
-        showToast(data.error?.message || "Gagal menghapus situs");
+        showToast(data.error?.message || t("siteDeleteFailed"));
       }
     } catch (err) {
       console.error(err);
-      showToast("Terjadi kesalahan jaringan saat menghapus situs");
+      showToast(t("siteDeleteNetworkError"));
     } finally {
       setActionLoading(false);
     }
@@ -99,13 +101,13 @@ export function useSiteActions({ fetchSites, showToast }: UseSiteActionsProps) {
       if (res.ok && data.success) {
         setSiteToDuplicate(null);
         fetchSites();
-        showToast("Landing page berhasil diduplikat!");
+        showToast(t("siteDuplicated"));
       } else {
-        showToast(data.error?.message || "Gagal menduplikat situs");
+        showToast(data.error?.message || t("siteDuplicateFailed"));
       }
     } catch (err) {
       console.error(err);
-      showToast("Terjadi kesalahan koneksi saat menduplikat situs");
+      showToast(t("siteDuplicateConnectionError"));
     } finally {
       setActionLoading(false);
     }
@@ -122,13 +124,13 @@ export function useSiteActions({ fetchSites, showToast }: UseSiteActionsProps) {
       if (res.ok && data.success) {
         setSiteToArchive(null);
         fetchSites();
-        showToast("Landing page berhasil diarsipkan!");
+        showToast(t("siteArchived"));
       } else {
-        showToast(data.error?.message || "Gagal mengarsipkan situs");
+        showToast(data.error?.message || t("siteArchiveFailed"));
       }
     } catch (err) {
       console.error(err);
-      showToast("Terjadi kesalahan jaringan saat mengarsipkan situs");
+      showToast(t("siteArchiveNetworkError"));
     } finally {
       setActionLoading(false);
     }

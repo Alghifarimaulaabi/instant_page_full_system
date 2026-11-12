@@ -3,6 +3,7 @@
 import { useState, useMemo } from "react";
 import { useSession } from "next-auth/react";
 import useSWR from "swr";
+import { useTranslations } from "next-intl";
 import { Site, Lead, ActivityLogItem, ActivePlan } from "../_types";
 
 interface DashboardOverviewData {
@@ -13,6 +14,7 @@ interface DashboardOverviewData {
 }
 
 export function useDashboardData() {
+  const t = useTranslations("Dashboard.toasts");
   const { data: session, status } = useSession();
 
   // Lead filter state
@@ -116,7 +118,7 @@ export function useDashboardData() {
     activityLogs,
     loading: loadingOverview,
     loadingLogs,
-    error: overviewError ? overviewError.message || "Gagal memuat data" : null,
+    error: overviewError ? overviewError.message || t("dataLoadFailed") : null,
     activePlan,
     hasActivePlan: overviewData ? (overviewData.hasActivePlan ?? false) : undefined,
     leadStatusFilter,

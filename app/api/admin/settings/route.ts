@@ -1,7 +1,9 @@
-import { NextRequest } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth/require-admin";
 import { successResponse, errorResponse } from "@/lib/api-response";
+import { isSmtpConfigured } from "@/lib/email";
+
+export const runtime = "nodejs";
 
 export async function GET() {
   try {
@@ -20,8 +22,11 @@ export async function GET() {
 
     const isStorageOperational = Boolean(
       (process.env.CLOUDINARY_CLOUD_NAME && process.env.CLOUDINARY_API_KEY) ||
-      (process.env.MINIO_ENDPOINT && (process.env.MINIO_ACCESS_KEY || process.env.MINIO_ROOT_USER))
+        (process.env.MINIO_ENDPOINT &&
+          (process.env.MINIO_ACCESS_KEY || process.env.MINIO_ROOT_USER))
     );
+
+    const mailerOperational = isSmtpConfigured();
 
     return successResponse({
       system: {
@@ -33,7 +38,7 @@ export async function GET() {
       health: {
         database: dbStatus,
         storage: isStorageOperational ? "operational" : "not_configured",
-        mailer: process.env.SMTP_HOST ? "operational" : "mock_active",
+        mailer: mailerOperational ? "operational" : "not_configured",
         paymentGateway: process.env.MIDTRANS_SERVER_KEY ? "operational" : "sandbox_active",
       },
     });

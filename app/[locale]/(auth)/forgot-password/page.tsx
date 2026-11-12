@@ -24,8 +24,17 @@ export default function ForgotPasswordPage() {
   const [devResetPath, setDevResetPath] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [resending, setResending] = useState(false);
+  const [resendCooldown, setResendCooldown] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [infoMessage, setInfoMessage] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (resendCooldown <= 0) return;
+    const timer = setTimeout(() => {
+      setResendCooldown((prev) => Math.max(0, prev - 1));
+    }, 1000);
+    return () => clearTimeout(timer);
+  }, [resendCooldown]);
 
   useEffect(() => {
     if (status === "authenticated" && session?.user) {
@@ -68,8 +77,14 @@ export default function ForgotPasswordPage() {
     const data = await res.json();
 
     if (!res.ok || !data.success) {
+      const retryAfter = Number(data.error?.details?.retryAfterSeconds);
+      if (res.status === 429 && Number.isFinite(retryAfter) && retryAfter > 0) {
+        setResendCooldown(Math.ceil(retryAfter));
+      }
       throw new Error(data.error?.message || t("forgot.errRequestFailed"));
     }
+
+    setResendCooldown(60);
 
     if (data.data?.deliveryMode === "dev" && data.data?.devOtp) {
       setDevOtp(data.data.devOtp);
@@ -115,7 +130,7 @@ export default function ForgotPasswordPage() {
 
   const handleResendOtp = async () => {
     const trimmedEmail = email.trim().toLowerCase();
-    if (!trimmedEmail || resending) return;
+    if (!trimmedEmail || resending || resendCooldown > 0) return;
 
     setResending(true);
     setError(null);
@@ -363,10 +378,15 @@ export default function ForgotPasswordPage() {
             <button
               type="button"
               onClick={handleResendOtp}
-              disabled={resending}
+              disabled={resending || resendCooldown > 0}
               className="auth-guest !mt-0"
+              style={resendCooldown > 0 ? { opacity: 0.6, cursor: "not-allowed" } : undefined}
             >
-              {resending ? t("forgot.sending") : t("forgot.resendCode")}
+              {resending
+                ? t("forgot.sending")
+                : resendCooldown > 0
+                  ? `${t("forgot.resendCode")} (${resendCooldown}s)`
+                  : t("forgot.resendCode")}
             </button>
             <button
               type="button"
