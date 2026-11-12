@@ -3,6 +3,8 @@
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
+import { useSiteSocial } from "@/lib/puckeditor/SiteSocialContext";
+import { resolveWhatsAppHref } from "@/lib/social-links";
 import { MapPin, Clock, Phone } from "lucide-react";
 
 // ==========================================================================
@@ -82,6 +84,12 @@ export const reservationComponents: Config["components"] = {
       id,
     }: any) => {
       const componentId = id || puck?.id;
+      const { socialWhatsapp } = useSiteSocial();
+      const resolvedWhatsappHref = resolveWhatsAppHref({
+        siteWhatsapp: socialWhatsapp,
+        propHref: whatsappHref,
+        fallbackPhone: "6281288992145",
+      });
 
       const renderMultiline = (text: string) =>
         (text || "").split("\n").map((line, li, arr) => (
@@ -311,7 +319,7 @@ export const reservationComponents: Config["components"] = {
                 </a>
 
                 <a
-                  href={whatsappHref || "#"}
+                  href={resolvedWhatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="lm-btn-outline"

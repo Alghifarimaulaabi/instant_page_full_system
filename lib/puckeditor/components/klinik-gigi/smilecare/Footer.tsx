@@ -3,7 +3,35 @@
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
+import { useSiteSocial } from "@/lib/puckeditor/SiteSocialContext";
+import { buildInstagramUrl, cleanInstagramUsername, resolveWhatsAppHref } from "@/lib/social-links";
 import { MapPin, Clock, MessageSquare, Phone, Mail, ShieldCheck } from "lucide-react";
+
+function InstagramIcon({
+  className = "w-3.5 h-3.5",
+  style,
+}: {
+  className?: string;
+  style?: React.CSSProperties;
+}) {
+  return (
+    <svg
+      className={className}
+      style={style}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  );
+}
 
 type FooterLink = {
   label: string;
@@ -85,6 +113,14 @@ export const footerComponents: Config["components"] = {
       id,
     }: any) => {
       const componentId = id || puck?.id;
+      const { socialWhatsapp, socialInstagram } = useSiteSocial();
+      const resolvedWhatsappHref = resolveWhatsAppHref({
+        siteWhatsapp: socialWhatsapp,
+        propHref: whatsappHref,
+        fallbackPhone: "6281234567890",
+      });
+      const resolvedInstagramUrl = buildInstagramUrl(socialInstagram);
+      const instagramHandle = cleanInstagramUsername(socialInstagram);
 
       return (
         <footer
@@ -171,7 +207,7 @@ export const footerComponents: Config["components"] = {
                 </h4>
                 <div className="space-y-2 text-[11px]">
                   <a
-                    href={whatsappHref || "https://wa.me/6281234567890"}
+                    href={resolvedWhatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#25D366]/20 text-[#25D366] font-semibold hover:bg-[#25D366]/30 transition"
@@ -180,6 +216,20 @@ export const footerComponents: Config["components"] = {
                     <MessageSquare className="w-3.5 h-3.5" style={{ color: "#25D366" }} />
                     <InlineText id={componentId} propName="whatsappText" value={whatsappText} tag="span" style={{ color: "#25D366" }} />
                   </a>
+                  {resolvedInstagramUrl && (
+                    <div>
+                      <a
+                        href={resolvedInstagramUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-pink-500/15 text-pink-300 font-semibold hover:bg-pink-500/25 transition"
+                        style={{ textDecoration: "none", color: "#f9a8d4" }}
+                      >
+                        <InstagramIcon className="w-3.5 h-3.5" style={{ color: "#f472b6" }} />
+                        <span>@{instagramHandle}</span>
+                      </a>
+                    </div>
+                  )}
                   {phoneText && (
                     <div className="flex items-center gap-2 text-slate-400" style={{ color: "#94a3b8" }}>
                       <Phone className="w-3.5 h-3.5 text-slate-500" />

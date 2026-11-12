@@ -5,6 +5,8 @@ import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
 import { InlineImage } from "@/lib/puckeditor/InlineImage";
 import { imageField } from "@/lib/puckeditor/fields";
+import { useSiteSocial } from "@/lib/puckeditor/SiteSocialContext";
+import { resolveWhatsAppHref } from "@/lib/social-links";
 import { ShoppingBag, ArrowUpRight } from "lucide-react";
 
 type ProductItem = {
@@ -121,7 +123,7 @@ export const productsComponents: Config["components"] = {
       id,
     }: any) => {
       const componentId = id || puck?.id;
-      const cleanWa = (whatsappNumber || "6281234567890").replace(/\D/g, "");
+      const { socialWhatsapp } = useSiteSocial();
 
       return (
         <section
@@ -163,7 +165,12 @@ export const productsComponents: Config["components"] = {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
               {products.map((item: ProductItem, idx: number) => {
                 const prefilledMsg = `Halo MODE., saya tertarik memesan produk "${item.name}" (${item.price}). Apakah stok masih tersedia?`;
-                const orderWaLink = `https://wa.me/${cleanWa}?text=${encodeURIComponent(prefilledMsg)}`;
+                const orderWaLink = resolveWhatsAppHref({
+                  siteWhatsapp: socialWhatsapp,
+                  propPhone: whatsappNumber,
+                  fallbackPhone: "6281234567890",
+                  prefillText: prefilledMsg,
+                });
 
                 return (
                   <div

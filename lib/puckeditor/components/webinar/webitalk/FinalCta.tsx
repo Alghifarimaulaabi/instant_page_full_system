@@ -3,6 +3,8 @@
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
+import { useSiteSocial } from "@/lib/puckeditor/SiteSocialContext";
+import { isExternalHttpUrl, resolveWhatsAppHref } from "@/lib/social-links";
 import { ArrowRight, Sparkles, CheckCircle2, ShieldCheck, Zap } from "lucide-react";
 
 export type WebitalkFinalCtaProps = {
@@ -61,6 +63,13 @@ export const finalCtaComponents: Config["components"] = {
       id,
     }: any) => {
       const componentId = id || puck?.id;
+      const { socialWhatsapp } = useSiteSocial();
+      const resolvedSecondaryHref = resolveWhatsAppHref({
+        siteWhatsapp: socialWhatsapp,
+        propHref: secondaryCtaHref,
+        fallbackPhone: "6281234567890",
+      });
+      const isSecondaryExternal = isExternalHttpUrl(resolvedSecondaryHref);
 
       return (
         <section className="py-20 md:py-28 relative overflow-hidden text-white select-none"
@@ -119,7 +128,9 @@ export const finalCtaComponents: Config["components"] = {
               </a>
 
               <a
-                href={secondaryCtaHref}
+                href={resolvedSecondaryHref}
+                target={isSecondaryExternal ? "_blank" : undefined}
+                rel={isSecondaryExternal ? "noopener noreferrer" : undefined}
                 className="wb-btn-secondary py-4 px-7 text-base font-bold"
                 style={{ color: "#FFFFFF" }}
               >

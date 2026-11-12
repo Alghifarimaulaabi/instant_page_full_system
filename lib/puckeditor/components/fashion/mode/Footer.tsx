@@ -3,6 +3,14 @@
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
+import { useEditorContext } from "@/lib/puckeditor/EditorContext";
+import { useSiteSocial } from "@/lib/puckeditor/SiteSocialContext";
+import {
+  formatWhatsAppDisplay,
+  normalizeWhatsAppDigits,
+  resolveInstagramHref,
+  resolveWhatsAppHref,
+} from "@/lib/social-links";
 import { ArrowUpRight, Mail, Phone, MapPin } from "lucide-react";
 
 function InstagramIcon({ className = "w-4 h-4" }: { className?: string }) {
@@ -74,8 +82,19 @@ export const footerComponents: Config["components"] = {
       id,
     }: any) => {
       const componentId = id || puck?.id;
-      const cleanWa = (whatsappNumber || "6281234567890").replace(/\D/g, "");
-      const waLink = `https://wa.me/${cleanWa}?text=Halo%20MODE.%20saya%20ingin%20berkonsultasi%20dengan%20stylist.`;
+      const { isEditing } = useEditorContext();
+      const { socialWhatsapp, socialInstagram } = useSiteSocial();
+      const waLink = resolveWhatsAppHref({
+        siteWhatsapp: socialWhatsapp,
+        propPhone: whatsappNumber,
+        fallbackPhone: "6281234567890",
+        prefillText: "Halo MODE. saya ingin berkonsultasi dengan stylist.",
+      });
+      const resolvedInstagramHref = resolveInstagramHref({
+        siteInstagram: socialInstagram,
+        fallbackHref: "https://instagram.com",
+      });
+      const hasSiteWa = Boolean(normalizeWhatsAppDigits(socialWhatsapp));
 
       return (
         <footer
@@ -159,7 +178,7 @@ export const footerComponents: Config["components"] = {
                 </p>
                 <div className="pt-2 flex items-center gap-3">
                   <a
-                    href="https://instagram.com"
+                    href={resolvedInstagramHref}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-9 h-9 rounded-full border flex items-center justify-center transition-opacity hover:opacity-80"
@@ -239,7 +258,11 @@ export const footerComponents: Config["components"] = {
                   <div className="flex items-center gap-2 pt-1">
                     <Phone className="w-3.5 h-3.5 shrink-0" style={{ color: "var(--mode-primary, #B38B6D)" }} />
                     <a href={waLink} target="_blank" rel="noopener noreferrer" className="font-medium hover:underline">
-                      <InlineText id={componentId} propName="whatsappNumber" value={whatsappNumber} tag="span" />
+                      {!isEditing && hasSiteWa ? (
+                        <span>{formatWhatsAppDisplay(socialWhatsapp)}</span>
+                      ) : (
+                        <InlineText id={componentId} propName="whatsappNumber" value={whatsappNumber} tag="span" />
+                      )}
                     </a>
                   </div>
                   <p className="text-[11px] pt-1" style={{ color: "var(--mode-text-subtle, rgba(26,25,24,0.50))" }}>

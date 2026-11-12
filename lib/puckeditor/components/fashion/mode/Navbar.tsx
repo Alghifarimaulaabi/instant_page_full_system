@@ -3,6 +3,8 @@
 import React, { useState, useEffect } from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
+import { useSiteSocial } from "@/lib/puckeditor/SiteSocialContext";
+import { resolveWhatsAppHref } from "@/lib/social-links";
 import { Search, User, ShoppingBag, Menu, X } from "lucide-react";
 
 type NavLinkItem = {
@@ -74,8 +76,13 @@ export const navbarComponents: Config["components"] = {
         return () => window.removeEventListener("scroll", handleScroll);
       }, []);
 
-      const cleanWa = (whatsappNumber || "6281234567890").replace(/\D/g, "");
-      const waLink = `https://wa.me/${cleanWa}?text=${encodeURIComponent(whatsappPrefillText || "Halo MODE.")}`;
+      const { socialWhatsapp } = useSiteSocial();
+      const waLink = resolveWhatsAppHref({
+        siteWhatsapp: socialWhatsapp,
+        propPhone: whatsappNumber,
+        fallbackPhone: "6281234567890",
+        prefillText: whatsappPrefillText || "Halo MODE.",
+      });
 
       return (
         <header

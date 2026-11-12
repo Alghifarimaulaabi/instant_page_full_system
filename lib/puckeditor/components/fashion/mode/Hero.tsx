@@ -5,6 +5,8 @@ import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
 import { InlineImage } from "@/lib/puckeditor/InlineImage";
 import { imageField } from "@/lib/puckeditor/fields";
+import { useSiteSocial } from "@/lib/puckeditor/SiteSocialContext";
+import { resolveInstagramHref } from "@/lib/social-links";
 import { ArrowUpRight, ArrowDown } from "lucide-react";
 
 function InstagramIcon({ className = "w-3.5 h-3.5 stroke-[1.75]" }: { className?: string }) {
@@ -138,6 +140,12 @@ export const heroComponents: Config["components"] = {
       id,
     }: any) => {
       const componentId = id || puck?.id;
+      const { socialInstagram } = useSiteSocial();
+      const resolvedInstagramHref = resolveInstagramHref({
+        siteInstagram: socialInstagram,
+        propHref: instagramUrl,
+        fallbackHref: "#",
+      });
       const effectiveAlignment = layoutAlignment || imagePosition || "right";
       const isCenter = effectiveAlignment === "center";
       const isLeft = effectiveAlignment === "left";
@@ -264,7 +272,7 @@ export const heroComponents: Config["components"] = {
                   {/* Social Icons */}
                   <div className="flex items-center gap-3">
                     <a
-                      href={instagramUrl || "#"}
+                      href={resolvedInstagramHref}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="p-1 transition-opacity hover:opacity-75"

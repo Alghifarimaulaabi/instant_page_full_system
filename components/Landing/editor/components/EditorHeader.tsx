@@ -12,6 +12,7 @@ import {
   ArrowLeft,
   Loader2,
   Search,
+  Share2,
   MoreHorizontal,
 } from "lucide-react";
 import type { SaveStatus } from "../types";
@@ -21,9 +22,11 @@ interface EditorHeaderProps {
   status: string;
   saveStatus: SaveStatus;
   isSeoIncomplete: boolean;
+  hasSocialConfigured?: boolean;
   onTitleChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   onManualSave: () => void;
   onOpenSeoModal: () => void;
+  onOpenSocialModal?: () => void;
   onOpenDeleteModal: () => void;
   onOpenPublishModal: () => void;
   onOpenUnpublishModal: () => void;
@@ -35,9 +38,11 @@ export function EditorHeader({
   status,
   saveStatus,
   isSeoIncomplete,
+  hasSocialConfigured = false,
   onTitleChange,
   onManualSave,
   onOpenSeoModal,
+  onOpenSocialModal,
   onOpenDeleteModal,
   onOpenPublishModal,
   onOpenUnpublishModal,
@@ -119,6 +124,36 @@ export function EditorHeader({
 
       {/* ── Right: Action buttons (desktop only) ── */}
       <div className="hidden sm:flex items-center gap-1.5 sm:gap-2">
+        {/* Social Media Button */}
+        {onOpenSocialModal && (
+          <button
+            type="button"
+            onClick={onOpenSocialModal}
+            className={`relative group flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 cursor-pointer shadow-2xs ${
+              hasSocialConfigured
+                ? "text-emerald-700 bg-emerald-50/80 hover:bg-emerald-100/80 border border-emerald-200/90"
+                : "text-slate-700 bg-white hover:bg-slate-50 border border-slate-200/80"
+            }`}
+            title={
+              hasSocialConfigured
+                ? "WhatsApp & Instagram sudah terhubung — klik untuk ubah"
+                : "Hubungkan WhatsApp & Instagram"
+            }
+          >
+            <Share2
+              className={`w-3.5 h-3.5 ${
+                hasSocialConfigured
+                  ? "text-emerald-600"
+                  : "text-slate-500 group-hover:text-slate-700"
+              }`}
+            />
+            <span>Media Sosial</span>
+            {hasSocialConfigured && (
+              <span className="w-2 h-2 bg-emerald-500 rounded-full shrink-0" />
+            )}
+          </button>
+        )}
+
         {/* SEO Settings Button */}
         <button
           onClick={onOpenSeoModal}

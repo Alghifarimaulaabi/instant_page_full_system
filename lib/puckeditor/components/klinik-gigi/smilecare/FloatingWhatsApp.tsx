@@ -3,6 +3,8 @@
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { MessageCircle } from "lucide-react";
+import { useSiteSocial } from "@/lib/puckeditor/SiteSocialContext";
+import { resolveWhatsAppHref } from "@/lib/social-links";
 
 export type SmilecareFloatingWhatsAppProps = {
   phoneNumber: string;
@@ -28,9 +30,13 @@ export const floatingWhatsAppComponents: Config["components"] = {
       defaultMessage,
       tooltipText,
     }: any) => {
-      const cleanPhone = (phoneNumber || "6281234567890").replace(/\D/g, "");
-      const encodedMsg = encodeURIComponent(defaultMessage || "Halo SmileCare Dental");
-      const waUrl = `https://wa.me/${cleanPhone}?text=${encodedMsg}`;
+      const { socialWhatsapp } = useSiteSocial();
+      const waUrl = resolveWhatsAppHref({
+        siteWhatsapp: socialWhatsapp,
+        propPhone: phoneNumber,
+        fallbackPhone: "6281234567890",
+        prefillText: defaultMessage || "Halo SmileCare Dental",
+      });
 
       return (
         <aside aria-label="WhatsApp Floating Action" className="fixed bottom-6 right-6 z-50 flex items-center gap-2 group">

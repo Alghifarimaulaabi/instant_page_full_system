@@ -3,6 +3,8 @@
 import React, { useState, useEffect } from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
+import { useSiteSocial } from "@/lib/puckeditor/SiteSocialContext";
+import { resolveWhatsAppHref } from "@/lib/social-links";
 import { ArrowUpRight, Tag, Clock } from "lucide-react";
 
 export type ModePromoBannerProps = {
@@ -52,9 +54,14 @@ export const promoBannerComponents: Config["components"] = {
       id,
     }: any) => {
       const componentId = id || puck?.id;
-      const cleanWa = (whatsappNumber || "6281234567890").replace(/\D/g, "");
+      const { socialWhatsapp } = useSiteSocial();
       const waMsg = `Halo MODE., saya ingin klaim voucher VIP "${promoCode}" untuk pesanan koleksi terbaru.`;
-      const waLink = `https://wa.me/${cleanWa}?text=${encodeURIComponent(waMsg)}`;
+      const waLink = resolveWhatsAppHref({
+        siteWhatsapp: socialWhatsapp,
+        propPhone: whatsappNumber,
+        fallbackPhone: "6281234567890",
+        prefillText: waMsg,
+      });
 
       return (
         <section

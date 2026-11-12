@@ -23,6 +23,15 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import Modal from "@/components/ui/Modal";
+import {
+  cleanWhatsAppDisplayNumber,
+  buildWhatsAppUrl,
+  buildInstagramUrl,
+  cleanInstagramUsername,
+  normalizeInstagramInput,
+} from "@/lib/social-links";
+
+export { cleanWhatsAppDisplayNumber, buildWhatsAppUrl };
 
 interface SiteSettingsModalProps {
   site: {
@@ -39,31 +48,7 @@ interface SiteSettingsModalProps {
   open: boolean;
   onClose: () => void;
   onSaved?: () => void;
-}
-
-export function cleanWhatsAppDisplayNumber(val?: string | null): string {
-  if (!val) return "";
-  let digits = val.replace(/\D/g, "");
-  if (digits.startsWith("62")) {
-    digits = digits.slice(2);
-  }
-  while (digits.startsWith("0")) {
-    digits = digits.slice(1);
-  }
-  return digits;
-}
-
-export function buildWhatsAppUrl(val?: string | null): string {
-  if (!val) return "";
-  let digits = val.replace(/\D/g, "");
-  if (!digits) return "";
-  if (digits.startsWith("62")) {
-    return `https://wa.me/${digits}`;
-  }
-  while (digits.startsWith("0")) {
-    digits = digits.slice(1);
-  }
-  return digits ? `https://wa.me/62${digits}` : "";
+  initialTab?: "seo" | "social" | "domain";
 }
 
 export default function SiteSettingsModal({
@@ -71,6 +56,7 @@ export default function SiteSettingsModal({
   open,
   onClose,
   onSaved,
+  initialTab = "seo",
 }: SiteSettingsModalProps) {
   const t = useTranslations("Dashboard.editorModals.settings");
   const [seoTitle, setSeoTitle] = useState(site.seoTitle || "");
@@ -78,12 +64,12 @@ export default function SiteSettingsModal({
   const [seoKeywords, setSeoKeywords] = useState(site.seoKeywords || "");
   const [seoOgImage, setSeoOgImage] = useState(site.seoOgImage || "");
   const [socialWhatsapp, setSocialWhatsapp] = useState(cleanWhatsAppDisplayNumber(site.socialWhatsapp));
-  const [socialInstagram, setSocialInstagram] = useState(site.socialInstagram || "");
+  const [socialInstagram, setSocialInstagram] = useState(cleanInstagramUsername(site.socialInstagram));
 
   const [saving, setSaving] = useState(false);
   const [saveStatus, setSaveStatus] = useState<"idle" | "success" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [activeTab, setActiveTab] = useState<"seo" | "social" | "domain">("seo");
+  const [activeTab, setActiveTab] = useState<"seo" | "social" | "domain">(initialTab);
 
   // === Custom Domain & Plan State ===
   const [domainInput, setDomainInput] = useState("");
@@ -200,17 +186,30 @@ export default function SiteSettingsModal({
     setTimeout(() => setCopied(null), 2000);
   };
 
-  // Sync state when site changes
+  // Sync state when site changes or modal opens
   useEffect(() => {
     setSeoTitle(site.seoTitle || "");
     setSeoDescription(site.seoDescription || "");
     setSeoKeywords(site.seoKeywords || "");
     setSeoOgImage(site.seoOgImage || "");
     setSocialWhatsapp(cleanWhatsAppDisplayNumber(site.socialWhatsapp));
-    setSocialInstagram(site.socialInstagram || "");
+    setSocialInstagram(cleanInstagramUsername(site.socialInstagram));
     setSaveStatus("idle");
     setErrorMsg(null);
-  }, [site.id, open]);
+    if (open) {
+      setActiveTab(initialTab);
+    }
+  }, [
+    site.id,
+    site.seoTitle,
+    site.seoDescription,
+    site.seoKeywords,
+    site.seoOgImage,
+    site.socialWhatsapp,
+    site.socialInstagram,
+    initialTab,
+    open,
+  ]);
 
   if (!open) return null;
 
@@ -225,6 +224,7 @@ export default function SiteSettingsModal({
 
     const cleanWa = cleanWhatsAppDisplayNumber(socialWhatsapp);
     const normalizedWhatsapp = cleanWa ? `62${cleanWa}` : null;
+    const normalizedInstagram = cleanInstagramUsername(socialInstagram) || null;
 
     try {
       const res = await fetch(`/api/sites/${site.id}`, {
@@ -236,7 +236,7 @@ export default function SiteSettingsModal({
           seoKeywords: seoKeywords || null,
           seoOgImage: seoOgImage || null,
           socialWhatsapp: normalizedWhatsapp,
-          socialInstagram: socialInstagram || null,
+          socialInstagram: normalizedInstagram,
         }),
       });
 
@@ -271,35 +271,38 @@ export default function SiteSettingsModal({
       maxWidth="2xl"
     >
       {/* Tab Navigation */}
-      <div className="-mx-6 -mt-2 px-6 pb-4 border-b border-[var(--line)] flex gap-1 bg-[var(--surface-soft)]">
+      <div className="-mx-6 -mt-2 px-6 py-2.5 border-b border-[var(--line)] flex gap-1.5 bg-[var(--surface-soft)]">
         <button
+          type="button"
           onClick={() => setActiveTab("seo")}
-          className={`px-4 py-2.5 text-xs font-bold rounded-t-xl border-b-2 transition flex items-center gap-2 cursor-pointer ${
+          className={`px-3.5 py-2 text-xs font-bold rounded-lg transition flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${
             activeTab === "seo"
-              ? "border-emerald-600 text-emerald-700 bg-[var(--surface)]"
-              : "border-transparent text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface)]"
+              ? "bg-[var(--surface)] text-emerald-700 dark:text-emerald-300 shadow-xs ring-1 ring-[var(--line)]"
+              : "text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface)]/70"
           }`}
         >
           <Search className="w-3.5 h-3.5" />
           <span>{t("tabSeo")}</span>
         </button>
         <button
+          type="button"
           onClick={() => setActiveTab("social")}
-          className={`px-4 py-2.5 text-xs font-bold rounded-t-xl border-b-2 transition flex items-center gap-2 cursor-pointer ${
+          className={`px-3.5 py-2 text-xs font-bold rounded-lg transition flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${
             activeTab === "social"
-              ? "border-emerald-600 text-emerald-700 bg-[var(--surface)]"
-              : "border-transparent text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface)]"
+              ? "bg-[var(--surface)] text-emerald-700 dark:text-emerald-300 shadow-xs ring-1 ring-[var(--line)]"
+              : "text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface)]/70"
           }`}
         >
           <Share2 className="w-3.5 h-3.5" />
           <span>{t("tabSocial")}</span>
         </button>
         <button
+          type="button"
           onClick={() => setActiveTab("domain")}
-          className={`px-4 py-2.5 text-xs font-bold rounded-t-xl border-b-2 transition flex items-center gap-2 cursor-pointer ${
+          className={`px-3.5 py-2 text-xs font-bold rounded-lg transition flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${
             activeTab === "domain"
-              ? "border-emerald-600 text-emerald-700 bg-[var(--surface)]"
-              : "border-transparent text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface)]"
+              ? "bg-[var(--surface)] text-emerald-700 dark:text-emerald-300 shadow-xs ring-1 ring-[var(--line)]"
+              : "text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface)]/70"
           }`}
         >
           <Globe className="w-3.5 h-3.5" />
@@ -308,7 +311,7 @@ export default function SiteSettingsModal({
       </div>
 
       {/* Content */}
-      <div className="space-y-5 max-h-[60vh] overflow-y-auto pr-1">
+      <div className="space-y-5 max-h-[60vh] overflow-y-auto pr-1 pt-4">
           {activeTab === "seo" && (
             <>
               {/* SEO Incomplete Warning */}
@@ -491,16 +494,16 @@ export default function SiteSettingsModal({
                   <input
                     type="text"
                     value={socialInstagram}
-                    onChange={(e) => setSocialInstagram(e.target.value.replace(/^@/, ""))}
+                    onChange={(e) => setSocialInstagram(normalizeInstagramInput(e.target.value))}
                     placeholder={t("igPlaceholder")}
                 className="w-full pl-8 pr-3.5 py-2.5 text-xs font-medium border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition placeholder:text-[var(--muted)]"
                   />
                 </div>
-                {socialInstagram && (
+                {cleanInstagramUsername(socialInstagram) && (
                   <a
-                    href={`https://instagram.com/${socialInstagram}`}
+                    href={buildInstagramUrl(socialInstagram)}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="mt-2 inline-flex items-center gap-1 text-xs text-pink-600 dark:text-pink-400 font-bold hover:underline"
                   >
                     <ExternalLink className="w-3 h-3" />

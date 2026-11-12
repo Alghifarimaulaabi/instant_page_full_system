@@ -126,6 +126,7 @@ function DashboardPageInner() {
           onDelete={siteActions.setSiteToDelete}
           onDuplicate={siteActions.setSiteToDuplicate}
           onSettings={siteActions.setSiteToSettings}
+          onSocialMedia={siteActions.setSiteToSocial}
           onArchive={siteActions.setSiteToArchive}
           onViewChange={handleViewChange}
         />
@@ -232,11 +233,28 @@ function DashboardPageInner() {
           showToast(tToasts("siteUnpublished"));
         }}
         // Settings/SEO
-        siteToSettings={siteActions.siteToSettings}
+        siteToSettings={
+          sites.find((s) => s.id === siteActions.siteToSettings?.id) ??
+          siteActions.siteToSettings
+        }
         onCloseSettings={() => siteActions.setSiteToSettings(null)}
         onSettingsSaved={() => {
           fetchSites();
           showToast(tToasts("seoSaved"));
+        }}
+        // Social Media
+        siteToSocial={
+          sites.find((s) => s.id === siteActions.siteToSocial?.id) ??
+          siteActions.siteToSocial
+        }
+        onCloseSocial={() => siteActions.setSiteToSocial(null)}
+        onSocialSaved={() => {
+          fetchSites();
+          showToast(tToasts("socialSaved"));
+        }}
+        onOpenFullSettingsFromSocial={(s) => {
+          siteActions.setSiteToSocial(null);
+          siteActions.setSiteToSettings(s);
         }}
         showBrandingMark={!activePlan?.noBranding}
       />

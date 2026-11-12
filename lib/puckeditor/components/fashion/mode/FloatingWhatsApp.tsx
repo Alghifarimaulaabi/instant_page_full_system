@@ -3,6 +3,8 @@
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { MessageCircle } from "lucide-react";
+import { useSiteSocial } from "@/lib/puckeditor/SiteSocialContext";
+import { resolveWhatsAppHref } from "@/lib/social-links";
 
 export type ModeFloatingWhatsAppProps = {
   whatsappNumber: string;
@@ -39,8 +41,13 @@ export const floatingWhatsAppComponents: Config["components"] = {
       prefillText = "Halo MODE.",
       enableBadge = true,
     }: any) => {
-      const cleanNumber = (whatsappNumber || "6281234567890").replace(/\D/g, "");
-      const waLink = `https://wa.me/${cleanNumber}?text=${encodeURIComponent(prefillText || "Halo MODE.")}`;
+      const { socialWhatsapp } = useSiteSocial();
+      const waLink = resolveWhatsAppHref({
+        siteWhatsapp: socialWhatsapp,
+        propPhone: whatsappNumber,
+        fallbackPhone: "6281234567890",
+        prefillText: prefillText || "Halo MODE.",
+      });
 
       return (
         <aside

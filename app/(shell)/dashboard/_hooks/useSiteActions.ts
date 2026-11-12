@@ -19,6 +19,7 @@ export function useSiteActions({ fetchSites, showToast }: UseSiteActionsProps) {
   const [siteToUnpublish, setSiteToUnpublish] = useState<Site | null>(null);
   const [siteToDelete, setSiteToDelete] = useState<Site | null>(null);
   const [siteToSettings, setSiteToSettings] = useState<Site | null>(null);
+  const [siteToSocial, setSiteToSocial] = useState<Site | null>(null);
   const [siteToDuplicate, setSiteToDuplicate] = useState<Site | null>(null);
   const [siteToArchive, setSiteToArchive] = useState<Site | null>(null);
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
@@ -142,6 +143,7 @@ export function useSiteActions({ fetchSites, showToast }: UseSiteActionsProps) {
     siteToUnpublish, setSiteToUnpublish,
     siteToDelete, setSiteToDelete,
     siteToSettings, setSiteToSettings,
+    siteToSocial, setSiteToSocial,
     siteToDuplicate, setSiteToDuplicate,
     siteToArchive, setSiteToArchive,
     isCreateModalOpen, setIsCreateModalOpen,

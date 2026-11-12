@@ -1,5 +1,16 @@
-﻿import type { Config } from "@puckeditor/core";
+"use client";
+
+import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
+import { useEditorContext } from "@/lib/puckeditor/EditorContext";
+import { useSiteSocial } from "@/lib/puckeditor/SiteSocialContext";
+import {
+  formatWhatsAppDisplay,
+  isExternalHttpUrl,
+  normalizeWhatsAppDigits,
+  resolveInstagramHref,
+  resolveWhatsAppHref,
+} from "@/lib/social-links";
 
 export const layoutSections: Config["components"] = {
     Header: {
@@ -250,6 +261,20 @@ export const layoutSections: Config["components"] = {
         id,
       }: any) => {
         const componentId = id || puck?.id;
+        const { isEditing } = useEditorContext();
+        const { socialWhatsapp, socialInstagram } = useSiteSocial();
+        const hasSiteWa = Boolean(normalizeWhatsAppDigits(socialWhatsapp));
+        const resolvedWhatsappUrl = resolveWhatsAppHref({
+          siteWhatsapp: socialWhatsapp,
+          propHref: whatsappUrl,
+        });
+        const resolvedInstagramUrl = resolveInstagramHref({
+          siteInstagram: socialInstagram,
+          propHref: instagramUrl,
+          fallbackHref: "#",
+        });
+        const isWaExternal = isExternalHttpUrl(resolvedWhatsappUrl);
+        const isIgExternal = isExternalHttpUrl(resolvedInstagramUrl);
         return (
           <footer className="footer" id="contact">
             <div className="container">
@@ -263,7 +288,18 @@ export const layoutSections: Config["components"] = {
                     <InlineText id={componentId} propName="address" value={address} tag="span" multiline />
                   </p>
                   <p className="footer-contact">
-                    <InlineText id={componentId} propName="phone" value={phone} tag="span" />
+                    {!isEditing && hasSiteWa ? (
+                      <a
+                        href={resolvedWhatsappUrl}
+                        target={isWaExternal ? "_blank" : undefined}
+                        rel={isWaExternal ? "noopener noreferrer" : undefined}
+                        style={{ color: "inherit", textDecoration: "none" }}
+                      >
+                        {formatWhatsAppDisplay(socialWhatsapp)}
+                      </a>
+                    ) : (
+                      <InlineText id={componentId} propName="phone" value={phone} tag="span" />
+                    )}
                   </p>
                   <p className="footer-contact">
                     <InlineText id={componentId} propName="email" value={email} tag="span" />
@@ -272,8 +308,24 @@ export const layoutSections: Config["components"] = {
                   <div className="footer-socials">
                     <a href={facebookUrl} className="social-icon" aria-label="Facebook"><i className="fa-brands fa-facebook-f" /></a>
                     <a href={twitterUrl} className="social-icon" aria-label="Twitter"><i className="fa-brands fa-twitter" /></a>
-                    <a href={whatsappUrl} className="social-icon" aria-label="WhatsApp"><i className="fa-brands fa-whatsapp" /></a>
-                    <a href={instagramUrl} className="social-icon" aria-label="Instagram"><i className="fa-brands fa-instagram" /></a>
+                    <a
+                      href={resolvedWhatsappUrl}
+                      target={isWaExternal ? "_blank" : undefined}
+                      rel={isWaExternal ? "noopener noreferrer" : undefined}
+                      className="social-icon"
+                      aria-label="WhatsApp"
+                    >
+                      <i className="fa-brands fa-whatsapp" />
+                    </a>
+                    <a
+                      href={resolvedInstagramUrl}
+                      target={isIgExternal ? "_blank" : undefined}
+                      rel={isIgExternal ? "noopener noreferrer" : undefined}
+                      className="social-icon"
+                      aria-label="Instagram"
+                    >
+                      <i className="fa-brands fa-instagram" />
+                    </a>
                     <a href={youtubeUrl} className="social-icon" aria-label="YouTube"><i className="fa-brands fa-youtube" /></a>
                   </div>
                 </div>
@@ -347,6 +399,11 @@ export const layoutSections: Config["components"] = {
       },
       render: ({ logoText, tagline, copyright, puck, id }: any) => {
         const componentId = id || puck?.id;
+        const { socialWhatsapp, socialInstagram } = useSiteSocial();
+        const waHref = resolveWhatsAppHref({ siteWhatsapp: socialWhatsapp });
+        const igHref = resolveInstagramHref({ siteInstagram: socialInstagram, fallbackHref: "#" });
+        const isWaExternal = isExternalHttpUrl(waHref);
+        const isIgExternal = isExternalHttpUrl(igHref);
         return (
           <footer style={{ background: "var(--dark-footer)", color: "#fff", padding: "40px 0 20px" }}>
             <div className="container" style={{ textAlign: "center" }}>
@@ -358,9 +415,25 @@ export const layoutSections: Config["components"] = {
                 <InlineText id={componentId} propName="tagline" value={tagline} tag="span" multiline />
               </p>
               <div className="footer-socials" style={{ justifyContent: "center", marginBottom: 24 }}>
-                <a href="#" className="social-icon"><i className="fa-brands fa-facebook-f" /></a>
-                <a href="#" className="social-icon"><i className="fa-brands fa-instagram" /></a>
-                <a href="#" className="social-icon"><i className="fa-brands fa-whatsapp" /></a>
+                <a href="#" className="social-icon" aria-label="Facebook"><i className="fa-brands fa-facebook-f" /></a>
+                <a
+                  href={igHref}
+                  target={isIgExternal ? "_blank" : undefined}
+                  rel={isIgExternal ? "noopener noreferrer" : undefined}
+                  className="social-icon"
+                  aria-label="Instagram"
+                >
+                  <i className="fa-brands fa-instagram" />
+                </a>
+                <a
+                  href={waHref}
+                  target={isWaExternal ? "_blank" : undefined}
+                  rel={isWaExternal ? "noopener noreferrer" : undefined}
+                  className="social-icon"
+                  aria-label="WhatsApp"
+                >
+                  <i className="fa-brands fa-whatsapp" />
+                </a>
               </div>
               <div style={{ borderTop: "1px solid rgba(255,255,255,0.1)", paddingTop: 16, fontSize: "0.85rem", color: "#8C7D75" }}>
                 <InlineText id={componentId} propName="copyright" value={copyright} tag="span" />

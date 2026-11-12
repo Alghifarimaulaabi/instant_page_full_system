@@ -7,6 +7,7 @@ import Modal from "@/components/ui/Modal";
 import PublishModal from "@/components/Landing/editor/PublishModal";
 import UnpublishModal from "@/components/Landing/editor/UnpublishModal";
 import SiteSettingsModal from "@/components/Landing/editor/SiteSettingsModal";
+import SocialMediaModal from "@/components/Landing/editor/SocialMediaModal";
 import CreateSiteWizardModal from "./CreateSiteWizardModal";
 import { Site } from "../_types";
 
@@ -55,6 +56,12 @@ interface SiteModalsProps {
   onCloseSettings: () => void;
   onSettingsSaved: () => void;
 
+  // Social media popup modal
+  siteToSocial?: Site | null;
+  onCloseSocial?: () => void;
+  onSocialSaved?: () => void;
+  onOpenFullSettingsFromSocial?: (site: Site) => void;
+
   // Plan branding flag
   showBrandingMark?: boolean;
 }
@@ -68,6 +75,7 @@ export default function SiteModals({
   siteToPublish, onClosePublish, onPublished,
   siteToUnpublish, onCloseUnpublish, onUnpublished,
   siteToSettings, onCloseSettings, onSettingsSaved,
+  siteToSocial, onCloseSocial, onSocialSaved, onOpenFullSettingsFromSocial,
   showBrandingMark = true,
 }: SiteModalsProps) {
   const t = useTranslations("Dashboard.modals");
@@ -215,6 +223,21 @@ export default function SiteModals({
           open={!!siteToSettings}
           onClose={onCloseSettings}
           onSaved={onSettingsSaved}
+        />
+      )}
+
+      {/* SOCIAL MEDIA QUICK POPUP */}
+      {siteToSocial && onCloseSocial && (
+        <SocialMediaModal
+          site={siteToSocial}
+          open={!!siteToSocial}
+          onClose={onCloseSocial}
+          onSaved={onSocialSaved}
+          onOpenSeoSettings={
+            onOpenFullSettingsFromSocial
+              ? () => onOpenFullSettingsFromSocial(siteToSocial)
+              : undefined
+          }
         />
       )}
     </>

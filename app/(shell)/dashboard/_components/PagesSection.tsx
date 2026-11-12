@@ -12,6 +12,7 @@ import {
   Archive,
   ExternalLink,
   Settings,
+  Share2,
   Square,
   Rocket,
   AlertTriangle,
@@ -39,6 +40,7 @@ interface PagesSectionProps {
   onDelete: (site: Site) => void;
   onDuplicate: (site: Site) => void;
   onSettings: (site: Site) => void;
+  onSocialMedia?: (site: Site) => void;
   onArchive: (site: Site) => void;
   onViewChange?: (view: DashboardView) => void;
 }
@@ -53,6 +55,7 @@ export default function PagesSection({
   onDelete,
   onDuplicate,
   onSettings,
+  onSocialMedia,
   onArchive,
   onViewChange,
 }: PagesSectionProps) {
@@ -262,6 +265,20 @@ export default function PagesSection({
                               <span>{t("viewLeads")}</span>
                             </Link>
 
+                            {onSocialMedia && (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setOpenMenuSiteId(null);
+                                  onSocialMedia(site);
+                                }}
+                                className="w-full flex items-center gap-2 px-3 py-2 text-xs font-semibold text-[var(--ink)] hover:bg-[var(--surface-soft)] transition text-left cursor-pointer"
+                              >
+                                <Share2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                                <span>{t("socialMedia")}</span>
+                              </button>
+                            )}
+
                             <button
                               type="button"
                               onClick={() => {
@@ -409,6 +426,41 @@ export default function PagesSection({
                       </div>
                     </div>
                   )}
+
+                  {/* Social Media Quick Access Pill */}
+                  {onSocialMedia && (() => {
+                    const hasSocial = Boolean(site.socialWhatsapp || site.socialInstagram);
+                    const parts: string[] = [];
+                    if (site.socialWhatsapp) parts.push("WA");
+                    if (site.socialInstagram) parts.push(`@${site.socialInstagram.replace(/^@+/, "")}`);
+                    return (
+                      <button
+                        type="button"
+                        onClick={() => onSocialMedia(site)}
+                        className={`w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl border text-[11px] font-medium transition cursor-pointer ${
+                          hasSocial
+                            ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-500/15"
+                            : "border-[var(--line)] bg-[var(--surface-soft)] text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface)]"
+                        }`}
+                      >
+                        <span className="flex items-center gap-2 min-w-0">
+                          <Share2
+                            className={`w-3.5 h-3.5 shrink-0 ${
+                              hasSocial ? "text-emerald-600 dark:text-emerald-400" : "text-[var(--muted)]"
+                            }`}
+                          />
+                          <span className="truncate font-semibold">
+                            {hasSocial ? t("socialConfigured") : t("socialNotSet")}
+                          </span>
+                        </span>
+                        {hasSocial && (
+                          <span className="font-mono text-[10px] font-bold truncate max-w-[140px] opacity-85">
+                            {parts.join(" · ")}
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })()}
 
                   {/* SEO Alert Badge (only if missing) */}
                   {(!site.seoTitle || !site.seoDescription) && (

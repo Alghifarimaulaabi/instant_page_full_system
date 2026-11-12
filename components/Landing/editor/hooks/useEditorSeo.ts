@@ -11,7 +11,7 @@ interface UseEditorSeoParams {
   initialSeoOgImage?: string | null;
   socialWhatsapp?: string | null;
   socialInstagram?: string | null;
-  onSaveCompleted?: (updatedSite: any) => void;
+  onSaveCompleted?: (updatedSite: Record<string, unknown>) => void;
 }
 
 export function useEditorSeo({
@@ -34,9 +34,13 @@ export function useEditorSeo({
   });
 
   const [showSeoModal, setShowSeoModal] = useState(false);
+  const [showSocialModal, setShowSocialModal] = useState(false);
   const [seoBannerDismissed, setSeoBannerDismissed] = useState(false);
 
   const isSeoIncomplete = !seoData.seoTitle || !seoData.seoDescription;
+  const hasSocialConfigured = Boolean(
+    seoData.socialWhatsapp?.trim() || seoData.socialInstagram?.trim()
+  );
 
   const handleSeoSaved = async () => {
     try {
@@ -59,14 +63,30 @@ export function useEditorSeo({
     }
   };
 
+  const handleSocialSaved = async (updated: {
+    socialWhatsapp: string | null;
+    socialInstagram: string | null;
+  }) => {
+    setSeoData((prev) => ({
+      ...prev,
+      socialWhatsapp: updated.socialWhatsapp || "",
+      socialInstagram: updated.socialInstagram || "",
+    }));
+    await handleSeoSaved();
+  };
+
   return {
     seoData,
     setSeoData,
     showSeoModal,
     setShowSeoModal,
+    showSocialModal,
+    setShowSocialModal,
     seoBannerDismissed,
     setSeoBannerDismissed,
     isSeoIncomplete,
+    hasSocialConfigured,
     handleSeoSaved,
+    handleSocialSaved,
   };
 }

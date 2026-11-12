@@ -3,6 +3,8 @@
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
+import { useSiteSocial } from "@/lib/puckeditor/SiteSocialContext";
+import { resolveWhatsAppHref } from "@/lib/social-links";
 import { MessageCircle } from "lucide-react";
 
 export type WebitalkFloatingWhatsAppProps = {
@@ -32,8 +34,13 @@ export const floatingWhatsAppComponents: Config["components"] = {
       id,
     }: any) => {
       const componentId = id || puck?.id;
-      const cleanPhone = (phoneNumber || "").replace(/[^0-9]/g, "");
-      const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(defaultMessage)}`;
+      const { socialWhatsapp } = useSiteSocial();
+      const waUrl = resolveWhatsAppHref({
+        siteWhatsapp: socialWhatsapp,
+        propPhone: phoneNumber,
+        fallbackPhone: "6281234567890",
+        prefillText: defaultMessage,
+      });
 
       return (
         <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 select-none group">

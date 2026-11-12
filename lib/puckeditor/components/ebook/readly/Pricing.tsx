@@ -3,6 +3,8 @@
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
+import { useSiteSocial } from "@/lib/puckeditor/SiteSocialContext";
+import { resolveWhatsAppHref } from "@/lib/social-links";
 import { Check, ShieldCheck, Zap, Lock, ShoppingBag, MessageSquare } from "lucide-react";
 
 export type ReadlyPricingProps = {
@@ -110,8 +112,13 @@ export const pricingComponents: Config["components"] = {
       id,
     }: any) => {
       const componentId = id || puck?.id;
-      const cleanWa = (whatsappNumber || "6281234567890").replace(/\D/g, "");
-      const waLink = `https://wa.me/${cleanWa}?text=${encodeURIComponent(whatsappMessage || "Halo Readly Books")}`;
+      const { socialWhatsapp } = useSiteSocial();
+      const waLink = resolveWhatsAppHref({
+        siteWhatsapp: socialWhatsapp,
+        propPhone: whatsappNumber,
+        fallbackPhone: "6281234567890",
+        prefillText: whatsappMessage || "Halo Readly Books",
+      });
 
       const featuresList = [feature1, feature2, feature3, feature4, feature5, feature6].filter(Boolean);
 

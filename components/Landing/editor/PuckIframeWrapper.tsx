@@ -2,15 +2,19 @@
 
 import React from "react";
 import { useIframeInteractions } from "./hooks/useIframeInteractions";
-import { getThemeWrapperClasses } from "@/lib/puckeditor/theme-utils";
+import { getThemeWrapperClasses, type ThemeOverridesInput } from "@/lib/puckeditor/theme-utils";
 import InstanPageMark from "@/components/public/InstanPageMark";
+import FloatingSocialButtons from "@/components/public/FloatingSocialButtons";
 
 interface PuckIframeWrapperProps {
-  children: React.ReactNode;
+  children?: React.ReactNode;
   document?: Document;
   layoutId?: string;
-  themeOverrides?: any;
+  themeOverrides?: ThemeOverridesInput | null;
   showBrandingMark?: boolean;
+  socialWhatsapp?: string | null;
+  socialInstagram?: string | null;
+  hasFloatingWhatsAppBlock?: boolean;
 }
 
 /**
@@ -24,6 +28,9 @@ export function PuckIframeWrapper({
   layoutId,
   themeOverrides,
   showBrandingMark = true,
+  socialWhatsapp = null,
+  socialInstagram = null,
+  hasFloatingWhatsAppBlock = false,
 }: PuckIframeWrapperProps) {
   useIframeInteractions({
     iframeDoc,
@@ -39,6 +46,12 @@ export function PuckIframeWrapper({
       style={{ minHeight: "100vh", overflow: "visible" }}
     >
       {children}
+      <FloatingSocialButtons
+        socialWhatsapp={socialWhatsapp}
+        socialInstagram={socialInstagram}
+        hasFloatingWhatsAppBlock={hasFloatingWhatsAppBlock}
+        isEditor
+      />
       {showBrandingMark && <InstanPageMark isEditor variant="floating" />}
     </div>
   );

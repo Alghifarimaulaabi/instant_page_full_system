@@ -3,6 +3,8 @@
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
+import { useSiteSocial } from "@/lib/puckeditor/SiteSocialContext";
+import { resolveWhatsAppHref } from "@/lib/social-links";
 import { Calendar, PhoneCall, CheckCircle2, Sparkles } from "lucide-react";
 
 export type SmilecareCtaBannerProps = {
@@ -49,6 +51,12 @@ export const ctaBannerComponents: Config["components"] = {
       id,
     }: any) => {
       const componentId = id || puck?.id;
+      const { socialWhatsapp } = useSiteSocial();
+      const resolvedSecondaryHref = resolveWhatsAppHref({
+        siteWhatsapp: socialWhatsapp,
+        propHref: secondaryHref,
+        fallbackPhone: "6281234567890",
+      });
 
       return (
         <section
@@ -170,7 +178,7 @@ export const ctaBannerComponents: Config["components"] = {
 
                   {secondaryLabel && (
                     <a
-                      href={secondaryHref || "https://wa.me/6281234567890"}
+                      href={resolvedSecondaryHref}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs sm:text-sm font-bold text-white border border-white/30 hover:bg-white/10 transition"

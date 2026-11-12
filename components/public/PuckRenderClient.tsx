@@ -5,25 +5,48 @@ import React, { useMemo } from "react";
 import { Render } from "@puckeditor/core";
 import type { Data } from "@puckeditor/core";
 import { getConfig } from "@/lib/puckeditor/config";
-import { getThemeHref, getThemeWrapperClasses, THEME_GOOGLE_FONTS_URL, FONT_AWESOME_CSS_URL, generateCustomThemeCss } from "@/lib/puckeditor/theme-utils";
+import {
+  getThemeHref,
+  getThemeWrapperClasses,
+  THEME_GOOGLE_FONTS_URL,
+  FONT_AWESOME_CSS_URL,
+  generateCustomThemeCss,
+  type ThemeOverridesInput,
+} from "@/lib/puckeditor/theme-utils";
 import InstanPageMark from "@/components/public/InstanPageMark";
+import FloatingSocialButtons from "@/components/public/FloatingSocialButtons";
+import { SiteSocialProvider } from "@/lib/puckeditor/SiteSocialContext";
 
 interface PuckRenderClientProps {
   data: Data;
   layoutId?: string;
-  themeOverrides?: any;
+  themeOverrides?: ThemeOverridesInput | unknown;
   showBrandingMark?: boolean;
+  socialWhatsapp?: string | null;
+  socialInstagram?: string | null;
 }
 
 export default function PuckRenderClient({
   data,
   layoutId,
-  themeOverrides,
+  themeOverrides: rawThemeOverrides,
   showBrandingMark = true,
+  socialWhatsapp = null,
+  socialInstagram = null,
 }: PuckRenderClientProps) {
   const config = useMemo(() => getConfig(layoutId), [layoutId]);
 
-  const rootProps = data?.root?.props as any;
+  const themeOverrides = (
+    rawThemeOverrides &&
+    typeof rawThemeOverrides === "object" &&
+    !Array.isArray(rawThemeOverrides)
+      ? rawThemeOverrides
+      : undefined
+  ) as ThemeOverridesInput | undefined;
+
+  const rootProps = (data?.root?.props || undefined) as
+    | Record<string, string | undefined>
+    | undefined;
   const primary =
     themeOverrides?.primary ||
     themeOverrides?.primaryColor ||
@@ -99,8 +122,15 @@ export default function PuckRenderClient({
     content: hydratedContent,
   };
 
+  const hasFloatingWhatsAppBlock = hydratedContent.some(
+    (item) => typeof item?.type === "string" && item.type.endsWith("_FloatingWhatsApp")
+  );
+
   return (
-    <>
+    <SiteSocialProvider
+      socialWhatsapp={socialWhatsapp}
+      socialInstagram={socialInstagram}
+    >
       <link rel="stylesheet" href={THEME_GOOGLE_FONTS_URL} />
       <link rel="stylesheet" href={FONT_AWESOME_CSS_URL} />
       <link rel="stylesheet" href={getThemeHref(layoutId)} />
@@ -154,8 +184,13 @@ export default function PuckRenderClient({
       `}</style>
       <div className={`puck-site-render public-page min-h-screen bg-white ${getThemeWrapperClasses(layoutId)}`}>
         <Render config={config} data={hydratedData} />
+        <FloatingSocialButtons
+          socialWhatsapp={socialWhatsapp}
+          socialInstagram={socialInstagram}
+          hasFloatingWhatsAppBlock={hasFloatingWhatsAppBlock}
+        />
         {showBrandingMark && <InstanPageMark />}
       </div>
-    </>
+    </SiteSocialProvider>
   );
 }

@@ -5,14 +5,16 @@ import { Puck } from "@puckeditor/core";
 import "@puckeditor/core/dist/index.css";
 import { getConfig } from "@/lib/puckeditor/config";
 import { EditorContextProvider } from "@/lib/puckeditor/EditorContext";
+import { SiteSocialProvider } from "@/lib/puckeditor/SiteSocialContext";
 import PublishModal from "./PublishModal";
 import UnpublishModal from "./UnpublishModal";
 import SiteSettingsModal from "./SiteSettingsModal";
+import SocialMediaModal from "./SocialMediaModal";
 import { ColorPickerField } from "./ColorPickerField";
 import { ImageUploadField } from "./ImageUploadField";
 import { PuckIframeWrapper } from "./PuckIframeWrapper";
 import { MobilePuckInitializer } from "./MobilePuckInitializer";
-import { PUCK_VIEWPORTS } from "@/lib/puckeditor/theme-utils";
+import { PUCK_VIEWPORTS, type ThemeOverridesInput } from "@/lib/puckeditor/theme-utils";
 
 import { useEditorTheme } from "./hooks/useEditorTheme";
 import { useEditorSave } from "./hooks/useEditorSave";
@@ -28,14 +30,20 @@ import type { PuckEditorClientProps } from "./types";
 
 interface EditorIframeMeta {
   layoutId?: string;
-  themeOverrides?: any;
+  themeOverrides?: ThemeOverridesInput | null;
   showBrandingMark: boolean;
+  socialWhatsapp?: string | null;
+  socialInstagram?: string | null;
+  hasFloatingWhatsAppBlock?: boolean;
 }
 
 const EditorIframeMetaContext = createContext<EditorIframeMeta>({
   layoutId: undefined,
   themeOverrides: undefined,
   showBrandingMark: true,
+  socialWhatsapp: null,
+  socialInstagram: null,
+  hasFloatingWhatsAppBlock: false,
 });
 
 function StableIframeFrame({
@@ -45,13 +53,23 @@ function StableIframeFrame({
   children: React.ReactNode;
   document?: Document;
 }) {
-  const { layoutId, themeOverrides, showBrandingMark } = useContext(EditorIframeMetaContext);
+  const {
+    layoutId,
+    themeOverrides,
+    showBrandingMark,
+    socialWhatsapp,
+    socialInstagram,
+    hasFloatingWhatsAppBlock,
+  } = useContext(EditorIframeMetaContext);
   return (
     <PuckIframeWrapper
       document={document}
       layoutId={layoutId}
       themeOverrides={themeOverrides}
       showBrandingMark={showBrandingMark}
+      socialWhatsapp={socialWhatsapp}
+      socialInstagram={socialInstagram}
+      hasFloatingWhatsAppBlock={hasFloatingWhatsAppBlock}
     >
       {children}
     </PuckIframeWrapper>
@@ -121,15 +139,19 @@ export default function PuckEditorClient({
     };
   }, [data?.root?.props, themeOverrides]);
 
-  // 3. SEO state and modal management
+  // 3. SEO & Social Media state and modal management
   const {
     seoData,
     showSeoModal,
     setShowSeoModal,
+    showSocialModal,
+    setShowSocialModal,
     seoBannerDismissed,
     setSeoBannerDismissed,
     isSeoIncomplete,
+    hasSocialConfigured,
     handleSeoSaved,
+    handleSocialSaved,
   } = useEditorSeo({
     siteId,
     initialSeoTitle,
@@ -160,13 +182,34 @@ export default function PuckEditorClient({
     initialSlug: slug,
   });
 
+  const hasFloatingWhatsAppBlock = useMemo(() => {
+    const content = data?.content;
+    return (
+      Array.isArray(content) &&
+      content.some(
+        (item: { type?: unknown }) =>
+          typeof item?.type === "string" && item.type.endsWith("_FloatingWhatsApp")
+      )
+    );
+  }, [data]);
+
   const iframeMeta = useMemo<EditorIframeMeta>(
     () => ({
       layoutId: layoutId || undefined,
       themeOverrides: currentThemeOverrides,
       showBrandingMark,
+      socialWhatsapp: seoData.socialWhatsapp || null,
+      socialInstagram: seoData.socialInstagram || null,
+      hasFloatingWhatsAppBlock,
     }),
-    [layoutId, currentThemeOverrides, showBrandingMark]
+    [
+      layoutId,
+      currentThemeOverrides,
+      showBrandingMark,
+      seoData.socialWhatsapp,
+      seoData.socialInstagram,
+      hasFloatingWhatsAppBlock,
+    ]
   );
 
   // Memoize overrides so Puck's <Frame> keeps a stable component identity and never
@@ -215,6 +258,10 @@ export default function PuckEditorClient({
 
   return (
     <EditorContextProvider siteId={siteId}>
+      <SiteSocialProvider
+        socialWhatsapp={seoData.socialWhatsapp || null}
+        socialInstagram={seoData.socialInstagram || null}
+      >
       <EditorIframeMetaContext.Provider value={iframeMeta}>
       <div className="flex flex-col overflow-hidden bg-slate-50" style={{ height: "100dvh" }}>
         {/* ── Top Header Navigation ── */}
@@ -223,9 +270,11 @@ export default function PuckEditorClient({
           status={status}
           saveStatus={saveStatus}
           isSeoIncomplete={isSeoIncomplete}
+          hasSocialConfigured={hasSocialConfigured}
           onTitleChange={handleTitleChange}
           onManualSave={handleManualSave}
           onOpenSeoModal={() => setShowSeoModal(true)}
+          onOpenSocialModal={() => setShowSocialModal(true)}
           onOpenDeleteModal={() => setShowDeleteModal(true)}
           onOpenPublishModal={() => setShowPublishModal(true)}
           onOpenUnpublishModal={() => setShowUnpublishModal(true)}
@@ -238,11 +287,13 @@ export default function PuckEditorClient({
           status={status}
           saveStatus={saveStatus}
           isSeoIncomplete={isSeoIncomplete}
+          hasSocialConfigured={hasSocialConfigured}
           onClose={() => setMobileMoreOpen(false)}
           onManualSave={handleManualSave}
           onOpenPublishModal={() => setShowPublishModal(true)}
           onOpenUnpublishModal={() => setShowUnpublishModal(true)}
           onOpenSeoModal={() => setShowSeoModal(true)}
+          onOpenSocialModal={() => setShowSocialModal(true)}
           onOpenDeleteModal={() => setShowDeleteModal(true)}
         />
 
@@ -368,8 +419,27 @@ export default function PuckEditorClient({
             onSaved={handleSeoSaved}
           />
         )}
+
+        {/* Modal 5: Social Media Quick Popup (WhatsApp & Instagram) */}
+        {showSocialModal && (
+          <SocialMediaModal
+            site={{
+              id: siteId,
+              title: title,
+              slug: currentSlug,
+              status: status,
+              socialWhatsapp: seoData.socialWhatsapp || null,
+              socialInstagram: seoData.socialInstagram || null,
+            }}
+            open={showSocialModal}
+            onClose={() => setShowSocialModal(false)}
+            onSaved={handleSocialSaved}
+            onOpenSeoSettings={() => setShowSeoModal(true)}
+          />
+        )}
       </div>
       </EditorIframeMetaContext.Provider>
+      </SiteSocialProvider>
     </EditorContextProvider>
   );
 }

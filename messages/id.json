@@ -1070,6 +1070,9 @@
       "viewPublic": "Lihat Halaman Publik",
       "viewLeads": "Lihat Kontak & Leads",
       "settingsSeo": "Pengaturan & SEO",
+      "socialMedia": "Media Sosial (WA & IG)",
+      "socialConfigured": "WA / IG terhubung",
+      "socialNotSet": "Atur WA & IG",
       "archivePage": "Arsipkan Halaman"
     },
     "insights": {
@@ -1567,6 +1570,30 @@
         "saving": "Menyimpan...",
         "saveSettings": "Simpan Pengaturan"
       },
+      "social": {
+        "title": "Hubungkan Media Sosial",
+        "subtitle": "Atur nomor WhatsApp dan username Instagram untuk tombol di website \"{title}\".",
+        "waLabel": "Nomor WhatsApp Bisnis",
+        "waPlaceholder": "81234567890",
+        "waHint": "Cukup masukkan angka setelah +62 (atau tempel nomor 08... / link wa.me). Mengosongkan kolom akan menonaktifkan override WhatsApp.",
+        "waLengthHint": "Nomor terlihat terlalu pendek — pastikan terdiri dari minimal 8 digit.",
+        "clearWa": "Hapus nomor WhatsApp",
+        "previewWa": "Uji link WhatsApp",
+        "igLabel": "Username Instagram",
+        "igPlaceholder": "namabisnis",
+        "igHint": "Masukkan username tanpa @ atau tempel langsung URL profil Instagram Anda.",
+        "clearIg": "Hapus username Instagram",
+        "previewIg": "Lihat profil Instagram",
+        "liveStatusNote": "Website ini sedang tayang (Live). Setiap perubahan langsung mengarahkan tombol WhatsApp & Instagram di halaman publik.",
+        "draftStatusNote": "Perubahan akan tersimpan dan otomatis aktif begitu website ini dipublikasikan.",
+        "openFullSettings": "Buka SEO & Pengaturan Lengkap",
+        "cancel": "Batal",
+        "save": "Simpan Media Sosial",
+        "saving": "Menyimpan...",
+        "savedSuccess": "Media sosial berhasil disimpan dan aktif!",
+        "saveError": "Gagal menyimpan pengaturan media sosial",
+        "networkError": "Terjadi kesalahan koneksi jaringan."
+      },
       "delete": {
         "title": "Hapus Landing Page?",
         "description": "Anda yakin ingin menghapus situs \"{title}\" secara permanen?",
@@ -1580,6 +1607,7 @@
       "sitePublished": "Landing page berhasil dipublikasikan!",
       "siteUnpublished": "Publikasi landing page telah dibatalkan.",
       "seoSaved": "Pengaturan SEO berhasil disimpan!",
+      "socialSaved": "Pengaturan WhatsApp & Instagram berhasil disimpan!",
       "siteCreated": "Landing page baru berhasil dibuat!",
       "siteCreateFailed": "Gagal membuat landing page",
       "siteCreateConnectionError": "Terjadi kesalahan koneksi saat membuat landing page",

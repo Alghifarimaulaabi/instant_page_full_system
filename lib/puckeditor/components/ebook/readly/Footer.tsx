@@ -3,6 +3,12 @@
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
+import { useSiteSocial } from "@/lib/puckeditor/SiteSocialContext";
+import {
+  buildInstagramUrl,
+  buildWhatsAppUrl,
+  cleanInstagramUsername,
+} from "@/lib/social-links";
 import { BookOpen, Heart } from "lucide-react";
 
 export type ReadlyFooterProps = {
@@ -37,6 +43,10 @@ export const footerComponents: Config["components"] = {
       id,
     }: any) => {
       const componentId = id || puck?.id;
+      const { socialWhatsapp, socialInstagram } = useSiteSocial();
+      const waUrl = buildWhatsAppUrl(socialWhatsapp);
+      const igUrl = buildInstagramUrl(socialInstagram);
+      const igHandle = cleanInstagramUsername(socialInstagram);
 
       return (
         <footer className="bg-slate-900 text-slate-400 py-14 border-t border-slate-800">
@@ -103,6 +113,30 @@ export const footerComponents: Config["components"] = {
                       <InlineText id={componentId} propName="supportEmail" value={supportEmail} tag="span" />
                     </a>
                   </li>
+                  {waUrl && (
+                    <li>
+                      <a
+                        href={waUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-emerald-400 transition-colors"
+                      >
+                        WhatsApp Support
+                      </a>
+                    </li>
+                  )}
+                  {igUrl && (
+                    <li>
+                      <a
+                        href={igUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-pink-400 transition-colors"
+                      >
+                        Instagram @{igHandle}
+                      </a>
+                    </li>
+                  )}
                   <li className="pt-2 text-xs text-slate-500">
                     Format resmi PDF & ePub untuk semua perangkat.
                   </li>

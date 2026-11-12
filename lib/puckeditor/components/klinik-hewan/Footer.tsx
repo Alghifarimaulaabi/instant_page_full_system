@@ -1,8 +1,14 @@
-﻿// @ts-nocheck
+// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
+import { useSiteSocial } from "@/lib/puckeditor/SiteSocialContext";
+import {
+  buildWhatsAppUrl,
+  formatWhatsAppDisplay,
+  isExternalHttpUrl,
+} from "@/lib/social-links";
 
 // ==========================================================================
 // FooterBar — logo + a repeatable grid of info items (address, hours,
@@ -89,6 +95,8 @@ export const footerComponents: Config["components"] = {
     },
     render: ({ logoTextDark, logoTextHighlight, infoItems = [], puck, id }: any) => {
       const componentId = id || puck?.id;
+      const { socialWhatsapp } = useSiteSocial();
+      const waHref = buildWhatsAppUrl(socialWhatsapp);
       return (
         <footer className="footer-bar" id="footer">
           <div className="footer-container">
@@ -110,7 +118,14 @@ export const footerComponents: Config["components"] = {
 
             <div className="footer-info-grid">
               {infoItems.map((item, i) => {
-                const valueNode = item.value.split("\n").map((line, li, arr) => (
+                const isPhoneWaOverride = item.icon === "phone" && Boolean(waHref);
+                const resolvedValue = isPhoneWaOverride
+                  ? formatWhatsAppDisplay(socialWhatsapp)
+                  : item.value || "";
+                const resolvedHref = isPhoneWaOverride ? waHref : item.href;
+                const isExternal = isExternalHttpUrl(resolvedHref);
+
+                const valueNode = resolvedValue.split("\n").map((line, li, arr) => (
                   <React.Fragment key={li}>
                     {line}
                     {li < arr.length - 1 && <br />}
@@ -120,7 +135,17 @@ export const footerComponents: Config["components"] = {
                   <p>
                     {item.label && <strong>{item.label}</strong>}
                     {item.label && <br />}
-                    {item.href ? <a href={item.href}>{valueNode}</a> : valueNode}
+                    {resolvedHref ? (
+                      <a
+                        href={resolvedHref}
+                        target={isExternal ? "_blank" : undefined}
+                        rel={isExternal ? "noopener noreferrer" : undefined}
+                      >
+                        {valueNode}
+                      </a>
+                    ) : (
+                      valueNode
+                    )}
                   </p>
                 );
                 return (

@@ -2,6 +2,8 @@
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
+import { useSiteSocial } from "@/lib/puckeditor/SiteSocialContext";
+import { resolveWhatsAppHref } from "@/lib/social-links";
 
 export type ReadlyFloatingWhatsAppProps = {
   phoneNumber: string;
@@ -23,11 +25,14 @@ export const floatingWhatsAppComponents: Config["components"] = {
       tooltipText: "Tanya seputar ebook ini?",
     },
     render: ({ phoneNumber, defaultMessage, tooltipText }: any) => {
-      const cleanPhone = (phoneNumber || "6281234567890").replace(/\D/g, "");
-      const encodedMsg = encodeURIComponent(
-        defaultMessage || "Halo Readly Books, saya ingin tanya seputar materi Ebook."
-      );
-      const waUrl = `https://wa.me/${cleanPhone}?text=${encodedMsg}`;
+      const { socialWhatsapp } = useSiteSocial();
+      const waUrl = resolveWhatsAppHref({
+        siteWhatsapp: socialWhatsapp,
+        propPhone: phoneNumber,
+        fallbackPhone: "6281234567890",
+        prefillText:
+          defaultMessage || "Halo Readly Books, saya ingin tanya seputar materi Ebook.",
+      });
 
       return (
         <a

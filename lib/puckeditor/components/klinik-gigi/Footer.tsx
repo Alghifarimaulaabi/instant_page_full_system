@@ -3,6 +3,13 @@
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
+import { useSiteSocial } from "@/lib/puckeditor/SiteSocialContext";
+import {
+  buildInstagramUrl,
+  buildWhatsAppUrl,
+  cleanInstagramUsername,
+  formatWhatsAppDisplay,
+} from "@/lib/social-links";
 
 export type KlinikGigiFooterProps = {
   clinicName: string;
@@ -37,6 +44,10 @@ export const footerComponents: Config["components"] = {
     },
     render: ({ clinicName, tagline, address, phone, email, hours, copyrightText, puck, id }: any) => {
       const componentId = id || puck?.id;
+      const { socialWhatsapp, socialInstagram } = useSiteSocial();
+      const waHref = buildWhatsAppUrl(socialWhatsapp);
+      const igHref = buildInstagramUrl(socialInstagram);
+      const igHandle = cleanInstagramUsername(socialInstagram);
       return (
       <footer style={{
         backgroundColor: "var(--theme-text, #065f46)", color: "var(--theme-surface, #d1fae5)",
@@ -56,9 +67,34 @@ export const footerComponents: Config["components"] = {
             <h4 style={{ fontSize: "14px", fontWeight: 700, color: "var(--theme-primary, #6ee7b7)", textTransform: "uppercase", letterSpacing: "1px", margin: "0 0 16px" }}>Kontak</h4>
             <p style={{ fontSize: "14px", lineHeight: 1.9, margin: 0, opacity: 0.85, color: "var(--theme-surface, #d1fae5)" }}>
               📍 {address}<br />
-              📞 {phone}<br />
+              📞 {waHref ? (
+                <a
+                  href={waHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: "inherit", textDecoration: "underline" }}
+                >
+                  {formatWhatsAppDisplay(socialWhatsapp)}
+                </a>
+              ) : (
+                phone
+              )}<br />
               ✉️ {email}<br />
               🕐 {hours}
+              {igHref && (
+                <>
+                  <br />
+                  📸{" "}
+                  <a
+                    href={igHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ color: "inherit", textDecoration: "underline" }}
+                  >
+                    @{igHandle}
+                  </a>
+                </>
+              )}
             </p>
           </div>
         </div>

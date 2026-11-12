@@ -2,6 +2,8 @@
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
+import { useSiteSocial } from "@/lib/puckeditor/SiteSocialContext";
+import { resolveWhatsAppHref } from "@/lib/social-links";
 
 // ==========================================================================
 // Lumiere_FloatingWhatsApp — fixed bottom-right WhatsApp quick-chat button.
@@ -28,11 +30,14 @@ export const floatingWhatsAppComponents: Config["components"] = {
       tooltipText: "Reservasi Meja via WhatsApp",
     },
     render: ({ phoneNumber, defaultMessage, tooltipText }: any) => {
-      const cleanPhone = (phoneNumber || "6281288992145").replace(/\D/g, "");
-      const encodedMsg = encodeURIComponent(
-        defaultMessage || "Halo Lumière Café & Resto, saya ingin reservasi meja."
-      );
-      const waUrl = `https://wa.me/${cleanPhone}?text=${encodedMsg}`;
+      const { socialWhatsapp } = useSiteSocial();
+      const waUrl = resolveWhatsAppHref({
+        siteWhatsapp: socialWhatsapp,
+        propPhone: phoneNumber,
+        fallbackPhone: "6281288992145",
+        prefillText:
+          defaultMessage || "Halo Lumière Café & Resto, saya ingin reservasi meja.",
+      });
 
       return (
         <a

@@ -5,6 +5,8 @@ import { requireSiteOwner } from "@/lib/auth/require-site-owner";
 import { successResponse, errorResponse, NO_STORE_HEADERS } from "@/lib/api-response";
 import { logActivity } from "@/lib/activity-logger";
 import { getUserActivePlan, shouldShowBrandingMark } from "@/lib/domain/plans";
+import { revalidateSiteCache } from "@/lib/cache-revalidation";
+import { normalizeWhatsAppDigits, cleanInstagramUsername } from "@/lib/social-links";
 
 export const dynamic = "force-dynamic";
 
@@ -94,13 +96,40 @@ export async function PUT(
     if (seoDescription !== undefined) updateData.seoDescription = seoDescription;
     if (seoKeywords !== undefined) updateData.seoKeywords = seoKeywords;
     if (seoOgImage !== undefined) updateData.seoOgImage = seoOgImage || null;
-    if (socialWhatsapp !== undefined) updateData.socialWhatsapp = socialWhatsapp;
-    if (socialInstagram !== undefined) updateData.socialInstagram = socialInstagram;
+    if (socialWhatsapp !== undefined) {
+      updateData.socialWhatsapp = socialWhatsapp
+        ? normalizeWhatsAppDigits(socialWhatsapp) || null
+        : null;
+    }
+    if (socialInstagram !== undefined) {
+      updateData.socialInstagram = socialInstagram
+        ? cleanInstagramUsername(socialInstagram) || null
+        : null;
+    }
 
     const updatedSite = await prisma.site.update({
       where: { id },
       data: updateData,
     });
+
+    const resolvedStatus = updatedSite?.status || authCheck.site?.status;
+    const resolvedSlug = updatedSite?.slug || authCheck.site?.slug;
+    const shouldRevalidatePublic =
+      resolvedStatus === "published" &&
+      Boolean(resolvedSlug) &&
+      (socialWhatsapp !== undefined ||
+        socialInstagram !== undefined ||
+        seoTitle !== undefined ||
+        seoDescription !== undefined ||
+        seoKeywords !== undefined ||
+        seoOgImage !== undefined ||
+        title !== undefined ||
+        themeId !== undefined ||
+        themeOverrides !== undefined);
+
+    if (shouldRevalidatePublic && resolvedSlug) {
+      revalidateSiteCache(resolvedSlug);
+    }
 
     return successResponse(updatedSite);
   } catch (error) {

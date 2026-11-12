@@ -1070,6 +1070,9 @@
       "viewPublic": "View Public Page",
       "viewLeads": "View Contacts & Leads",
       "settingsSeo": "Settings & SEO",
+      "socialMedia": "Social Media (WA & IG)",
+      "socialConfigured": "WA / IG connected",
+      "socialNotSet": "Set WA & IG",
       "archivePage": "Archive Page"
     },
     "insights": {
@@ -1567,6 +1570,30 @@
         "saving": "Saving...",
         "saveSettings": "Save Settings"
       },
+      "social": {
+        "title": "Connect Social Media",
+        "subtitle": "Set your WhatsApp number and Instagram username for buttons on \"{title}\".",
+        "waLabel": "Business WhatsApp Number",
+        "waPlaceholder": "81234567890",
+        "waHint": "Enter digits after +62 (or paste 08... / a wa.me link). Leave blank to clear the WhatsApp override.",
+        "waLengthHint": "Number looks too short — please make sure it has at least 8 digits.",
+        "clearWa": "Clear WhatsApp number",
+        "previewWa": "Test WhatsApp link",
+        "igLabel": "Instagram Username",
+        "igPlaceholder": "businesshandle",
+        "igHint": "Enter username without @ or paste your Instagram profile URL.",
+        "clearIg": "Clear Instagram username",
+        "previewIg": "View Instagram profile",
+        "liveStatusNote": "This website is currently Live. Changes immediately update all WhatsApp & Instagram links on the published page.",
+        "draftStatusNote": "Changes are saved now and will activate as soon as this website is published.",
+        "openFullSettings": "Open SEO & Full Settings",
+        "cancel": "Cancel",
+        "save": "Save Social Media",
+        "saving": "Saving...",
+        "savedSuccess": "Social media settings saved!",
+        "saveError": "Failed to save social media settings",
+        "networkError": "Network connection error."
+      },
       "delete": {
         "title": "Delete Landing Page?",
         "description": "Are you sure you want to permanently delete \"{title}\"?",
@@ -1580,6 +1607,7 @@
       "sitePublished": "Landing page published successfully!",
       "siteUnpublished": "Landing page unpublished.",
       "seoSaved": "SEO settings saved successfully!",
+      "socialSaved": "WhatsApp & Instagram settings saved successfully!",
       "siteCreated": "New landing page created successfully!",
       "siteCreateFailed": "Failed to create landing page",
       "siteCreateConnectionError": "Connection error while creating landing page",

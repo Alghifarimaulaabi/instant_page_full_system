@@ -42,6 +42,8 @@ const getPublicSiteBySlug = async (slug: string) => {
         seoDescription: true,
         seoKeywords: true,
         seoOgImage: true,
+        socialWhatsapp: true,
+        socialInstagram: true,
       },
     });
   }
@@ -67,6 +69,8 @@ const getPublicSiteBySlug = async (slug: string) => {
           seoDescription: true,
           seoKeywords: true,
           seoOgImage: true,
+          socialWhatsapp: true,
+          socialInstagram: true,
         },
       });
     },
@@ -205,6 +209,8 @@ export default async function PublicSlugPage({ params }: PublicPageProps) {
         layoutId={layoutId}
         themeOverrides={site.themeOverrides}
         showBrandingMark={showBrandingMark}
+        socialWhatsapp={site.socialWhatsapp ?? null}
+        socialInstagram={site.socialInstagram ?? null}
       />
       <GlobalLeadModal siteId={site.id} />
       <SiteAnalyticsTracker siteId={site.id} />

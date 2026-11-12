@@ -3,6 +3,14 @@
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
+import { useSiteSocial } from "@/lib/puckeditor/SiteSocialContext";
+import { buildWhatsAppUrl, resolveInstagramHref } from "@/lib/social-links";
+
+const WhatsAppIcon = () => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4" aria-hidden="true">
+    <path d="M12.031 2C6.506 2 2.012 6.494 2.012 12.019c0 1.766.461 3.49 1.337 5.011L2 22l5.092-1.335a9.97 9.97 0 0 0 4.939 1.307h.004c5.524 0 10.017-4.494 10.017-10.019C22.052 6.494 17.556 2 12.031 2Zm5.833 14.23c-.246.693-1.43 1.326-1.99 1.409-.506.075-1.148.107-1.855-.118-.429-.136-.979-.318-1.685-.622-2.963-1.279-4.897-4.262-5.045-4.459-.147-.197-1.204-1.601-1.204-3.054 0-1.454.763-2.169 1.033-2.464.27-.295.59-.369.786-.369.196 0 .393.002.565.011.181.009.424-.069.664.508.246.591.836 2.044.91 2.192.074.148.123.32.025.517-.098.197-.148.32-.295.492-.148.172-.31.384-.443.516-.148.148-.301.309-.13.604.172.295.764 1.261 1.64 2.043 1.127 1.005 2.078 1.317 2.373 1.464.295.148.467.123.639-.074.172-.197.737-.861.934-1.156.197-.295.394-.246.664-.148.271.098 1.722.812 2.017.96.295.147.492.221.566.344.073.123.073.713-.173 1.406Z" />
+  </svg>
+);
 
 const InstagramIcon = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-4 h-4" aria-hidden="true">
@@ -126,6 +134,13 @@ export const footerComponents: Config["components"] = {
       id,
     }: any) => {
       const componentId = id || puck?.id;
+      const { socialWhatsapp, socialInstagram } = useSiteSocial();
+      const resolvedInstagramHref = resolveInstagramHref({
+        siteInstagram: socialInstagram,
+        propHref: instagramHref,
+        fallbackHref: "https://instagram.com",
+      });
+      const resolvedWaHref = buildWhatsAppUrl(socialWhatsapp);
 
       const renderMultiline = (text: string) =>
         (text || "").split("\n").map((line, li, arr) => (
@@ -136,7 +151,10 @@ export const footerComponents: Config["components"] = {
         ));
 
       const socials = [
-        { icon: <InstagramIcon />, href: instagramHref, label: "Instagram" },
+        ...(resolvedWaHref
+          ? [{ icon: <WhatsAppIcon />, href: resolvedWaHref, label: "WhatsApp" }]
+          : []),
+        { icon: <InstagramIcon />, href: resolvedInstagramHref, label: "Instagram" },
         { icon: <FacebookIcon />, href: facebookHref, label: "Facebook" },
         { icon: <TwitterIcon />, href: twitterHref, label: "Twitter" },
       ].filter((s) => s.href);
