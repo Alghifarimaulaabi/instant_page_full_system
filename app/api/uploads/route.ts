@@ -4,16 +4,13 @@ import { prisma } from "@/lib/prisma";
 import { uploadFile } from "@/lib/storage";
 import { logActivity } from "@/lib/activity-logger";
 import { checkStorageQuota } from "@/lib/domain/plans";
+import {
+  MAX_SERVER_UPLOAD_SIZE,
+  isAllowedUploadMimeType,
+  resolveUploadMimeType,
+} from "@/lib/upload-constants";
 
-const MAX_SIZE = 5 * 1024 * 1024; // 5MB
-const ALLOWED_MIME = [
-  "image/png",
-  "image/jpeg",
-  "image/jpg",
-  "image/webp",
-  "image/gif",
-  "image/svg+xml",
-];
+const MAX_SIZE = MAX_SERVER_UPLOAD_SIZE;
 
 export async function POST(req: NextRequest) {
   try {
@@ -36,8 +33,8 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const mime = file.type || "image/jpeg";
-    if (file.type && !ALLOWED_MIME.includes(file.type)) {
+    const mime = resolveUploadMimeType(file.type, file.name);
+    if (file.type && !isAllowedUploadMimeType(mime)) {
       return NextResponse.json(
         { success: false, data: null, error: { code: "UNSUPPORTED_TYPE", message: "Tipe file tidak didukung (gunakan PNG, JPG, WEBP, GIF, SVG)" } },
         { status: 400 }
@@ -119,15 +116,16 @@ export async function POST(req: NextRequest) {
     }
 
     return NextResponse.json({ success: true, data: { url, filename } }, { status: 200 });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Upload API route error:", error);
+    const message = error instanceof Error ? error.message : "Gagal memproses upload gambar";
     return NextResponse.json(
       {
         success: false,
         data: null,
         error: {
           code: "SERVER_ERROR",
-          message: error?.message || "Gagal memproses upload gambar",
+          message,
         },
       },
       { status: 500 }

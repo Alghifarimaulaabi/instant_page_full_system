@@ -109,6 +109,7 @@ export const servicesComponents: Config["components"] = {
                       alt={service.title}
                       arrayPropName="services"
                       arrayIndex={i}
+                      style={{ width: "100%", height: "100%", objectFit: "contain", objectPosition: "bottom right" }}
                     />
                   </div>
                 </div>

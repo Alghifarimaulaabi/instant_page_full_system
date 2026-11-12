@@ -382,10 +382,13 @@ export const heroComponents: Config["components"] = {
                       {coverImageUrl ? (
                         /* Custom Cover Image with 3D sheen overlay */
                         <div className="absolute inset-0 z-0">
-                          <img
+                          <InlineImage
+                            id={componentId}
+                            propName="coverImageUrl"
                             src={coverImageUrl}
                             alt="Book Cover"
                             className="w-full h-full object-cover"
+                            style={{ width: "100%", height: "100%" }}
                           />
                           {/* Book spine lighting overlay */}
                           <div

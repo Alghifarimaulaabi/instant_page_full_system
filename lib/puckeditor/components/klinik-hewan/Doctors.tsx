@@ -97,6 +97,7 @@ export const doctorsComponents: Config["components"] = {
                         alt={doctor.name}
                         arrayPropName="doctors"
                         arrayIndex={i}
+                        style={{ width: "100%", height: "100%", objectFit: "cover" }}
                       />
                     </div>
                     <h3>{doctor.name}</h3>

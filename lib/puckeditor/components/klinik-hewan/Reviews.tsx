@@ -1,8 +1,10 @@
-﻿// @ts-nocheck
+// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
+import { InlineImage } from "@/lib/puckeditor/InlineImage";
+import { imageField } from "@/lib/puckeditor/fields";
 
 // ==========================================================================
 // ReviewsSection — decorative side image + heading + a repeatable grid of
@@ -34,7 +36,7 @@ export const reviewsComponents: Config["components"] = {
   ReviewsSection: {
     label: "Reviews",
     fields: {
-      sideImageUrl: { type: "text", label: "Side Illustration Image URL" },
+      sideImageUrl: imageField("Gambar Ilustrasi Samping"),
       title: { type: "text", label: "Title" },
       subtitle: { type: "textarea", label: "Subtitle" },
       reviews: {
@@ -51,7 +53,7 @@ export const reviewsComponents: Config["components"] = {
             ],
           },
           text: { type: "textarea", label: "Review Text" },
-          avatarUrl: { type: "text", label: "Avatar Image URL" },
+          avatarUrl: imageField("Foto Avatar Reviewer"),
           name: { type: "text", label: "Reviewer Name" },
           role: { type: "text", label: "Reviewer Role / Location" },
         },
@@ -101,7 +103,14 @@ export const reviewsComponents: Config["components"] = {
         <section className="reviews-section" id="reviews">
           <div className="reviews-wrapper">
             <div className="reviews-dogs-container">
-              <img loading="lazy" decoding="async" src={sideImageUrl} alt="Reviews illustration" className="reviews-dogs-img" />
+              <InlineImage
+                id={componentId}
+                propName="sideImageUrl"
+                src={sideImageUrl}
+                alt="Reviews illustration"
+                className="reviews-dogs-img"
+                style={{ width: "100%", height: "100%", objectFit: "contain" }}
+              />
             </div>
             <div className="reviews-card-container">
               <InlineText id={componentId} propName="title" value={title} tag="h2" className="reviews-title" />
@@ -117,7 +126,16 @@ export const reviewsComponents: Config["components"] = {
                     </div>
                     <p className="review-text">{review.text}</p>
                     <div className="reviewer-info">
-                      <img loading="lazy" decoding="async" src={review.avatarUrl} alt={review.name} className="reviewer-avatar" />
+                      <InlineImage
+                        id={componentId}
+                        propName="avatarUrl"
+                        arrayPropName="reviews"
+                        arrayIndex={i}
+                        src={review.avatarUrl}
+                        alt={review.name}
+                        className="reviewer-avatar"
+                        style={{ width: 60, height: 60, borderRadius: "50%" }}
+                      />
                       <div className="reviewer-details">
                         <h4>{review.name}</h4>
                         <p>{review.role}</p>

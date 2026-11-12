@@ -3,6 +3,7 @@
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
+import { InlineImage } from "@/lib/puckeditor/InlineImage";
 import { imageField } from "@/lib/puckeditor/fields";
 import {
   Calendar,
@@ -393,32 +394,41 @@ export const heroComponents: Config["components"] = {
                 <div className="relative w-full max-w-[460px] h-[440px] sm:h-[500px] flex items-end justify-center px-4 overflow-visible">
                   {/* Speaker 2 (Left Background) */}
                   <div className="absolute left-2 sm:left-6 bottom-10 w-[140px] sm:w-[170px] aspect-[3/4] rounded-2xl overflow-hidden shadow-xl border-2 border-white/30 transform -rotate-3 z-10 transition-transform duration-300 hover:rotate-0">
-                    <img
+                    <InlineImage
+                      id={componentId}
+                      propName="speaker2Image"
                       src={defaultSpeaker2}
                       alt="Co-speaker 1"
                       className="w-full h-full object-cover object-top"
+                      style={{ width: "100%", height: "100%" }}
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#07349C]/80 via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#07349C]/80 via-transparent to-transparent pointer-events-none" />
                   </div>
 
                   {/* Speaker 3 (Right Background) */}
                   <div className="absolute right-2 sm:right-6 bottom-10 w-[140px] sm:w-[170px] aspect-[3/4] rounded-2xl overflow-hidden shadow-xl border-2 border-white/30 transform rotate-3 z-10 transition-transform duration-300 hover:rotate-0">
-                    <img
+                    <InlineImage
+                      id={componentId}
+                      propName="speaker3Image"
                       src={defaultSpeaker3}
                       alt="Co-speaker 2"
                       className="w-full h-full object-cover object-top"
+                      style={{ width: "100%", height: "100%" }}
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#07349C]/80 via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#07349C]/80 via-transparent to-transparent pointer-events-none" />
                   </div>
 
                   {/* Speaker 1 (Center Foreground - Key Host) */}
                   <div className="relative w-[180px] sm:w-[220px] aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl border-2 border-white/50 z-20 transition-transform duration-300 hover:scale-[1.02]">
-                    <img
+                    <InlineImage
+                      id={componentId}
+                      propName="speaker1Image"
                       src={defaultSpeaker1}
                       alt="Main Speaker"
                       className="w-full h-full object-cover object-top"
+                      style={{ width: "100%", height: "100%" }}
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#07349C]/80 via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#07349C]/80 via-transparent to-transparent pointer-events-none" />
                   </div>
                 </div>
 

@@ -3,6 +3,7 @@
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
+import { InlineImage } from "@/lib/puckeditor/InlineImage";
 import { imageField } from "@/lib/puckeditor/fields";
 import { Award, Calendar, GraduationCap, Clock, Stethoscope } from "lucide-react";
 
@@ -165,15 +166,18 @@ export const doctorsComponents: Config["components"] = {
                   className="sc-doctor-card flex flex-col justify-between"
                 >
                   <div className="aspect-4/3 sm:aspect-1/1 overflow-hidden relative" style={{ height: "250px", backgroundColor: "var(--sc-bg-alt, #f1f5f9)" }}>
-                    <img
+                    <InlineImage
+                      id={componentId}
+                      propName="imageUrl"
+                      arrayPropName="doctors"
+                      arrayIndex={idx}
                       src={doc.imageUrl}
                       alt={doc.name}
-                      loading="lazy"
-                      decoding="async"
                       className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
+                      style={{ width: "100%", height: "100%" }}
                     />
                     {doc.badge && (
-                      <span className="absolute top-3 right-3 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-slate-900/85 text-white shadow-xs">
+                      <span className="absolute top-3 right-3 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-slate-900/85 text-white shadow-xs pointer-events-none">
                         {doc.badge}
                       </span>
                     )}

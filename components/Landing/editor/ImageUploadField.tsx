@@ -2,6 +2,7 @@
 
 import React, { useRef, useState, useCallback } from "react";
 import { useEditorContext } from "@/lib/puckeditor/EditorContext";
+import { uploadImageFile } from "@/lib/upload-client";
 
 interface ImageUploadFieldProps {
   /** Current image URL value from Puck */
@@ -24,25 +25,28 @@ export function ImageUploadField({
   value,
   onChange,
   label,
-  id,
   readOnly,
 }: ImageUploadFieldProps) {
   const { siteId: ctxSiteId } = useEditorContext();
 
-  const getSiteId = () => {
+  const getSiteId = useCallback(() => {
     if (ctxSiteId) return ctxSiteId;
     if (typeof window !== "undefined") {
       const match = window.location.pathname.match(/\/editor\/([^\/]+)/);
       if (match) return match[1];
     }
     return "";
-  };
+  }, [ctxSiteId]);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
-  const [urlInput, setUrlInput] = useState(value || "");
+  const [draftUrl, setDraftUrl] = useState<{ baseValue: string; text: string } | null>(null);
   const [tab, setTab] = useState<"upload" | "url">("upload");
   const [error, setError] = useState<string | null>(null);
+
+  const normalizedValue = value || "";
+  const urlInput =
+    draftUrl && draftUrl.baseValue === normalizedValue ? draftUrl.text : normalizedValue;
 
   const doUpload = useCallback(
     async (file: File) => {
@@ -51,31 +55,18 @@ export function ImageUploadField({
       setError(null);
       try {
         const siteId = getSiteId();
-        const form = new FormData();
-        form.append("file", file);
-        if (siteId) form.append("siteId", siteId);
-
-        const res = await fetch("/api/uploads", { method: "POST", body: form });
-        const json = await res.json().catch(() => null);
-
-        if (!res.ok || !json?.success) {
-          const errMsg =
-            json?.error?.message ||
-            `Upload gagal (Status ${res.status}: ${res.statusText || "Server error"})`;
-          setError(errMsg);
-          return;
-        }
-
-        const newUrl: string = json.data.url;
-        setUrlInput(newUrl);
-        onChange(newUrl);
-      } catch (err: any) {
-        setError(`Terjadi kesalahan saat upload: ${err?.message || "Koneksi terputus"}`);
+        const uploaded = await uploadImageFile(file, siteId);
+        setDraftUrl(null);
+        onChange(uploaded.url);
+      } catch (err: unknown) {
+        const message =
+          err instanceof Error ? err.message : "Terjadi kesalahan saat upload gambar";
+        setError(message);
       } finally {
         setUploading(false);
       }
     },
-    [ctxSiteId, uploading, onChange]
+    [getSiteId, uploading, onChange]
   );
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -85,7 +76,11 @@ export function ImageUploadField({
   };
 
   const handleUrlApply = () => {
-    if (urlInput.trim()) onChange(urlInput.trim());
+    const trimmed = urlInput.trim();
+    if (trimmed) {
+      setDraftUrl(null);
+      onChange(trimmed);
+    }
   };
 
   return (
@@ -227,7 +222,7 @@ export function ImageUploadField({
             )}
           </button>
           <p style={{ fontSize: 10, color: "#9ca3af", marginTop: 4, textAlign: "center" }}>
-            PNG, JPG, WEBP, GIF — maks 5 MB
+            PNG, JPG, WEBP, GIF, SVG — maks 10 MB
           </p>
         </div>
       )}
@@ -238,7 +233,7 @@ export function ImageUploadField({
           <input
             type="text"
             value={urlInput}
-            onChange={(e) => setUrlInput(e.target.value)}
+            onChange={(e) => setDraftUrl({ baseValue: normalizedValue, text: e.target.value })}
             onKeyDown={(e) => e.key === "Enter" && handleUrlApply()}
             placeholder="https://…"
             readOnly={readOnly}
@@ -277,8 +272,8 @@ export function ImageUploadField({
         <button
           type="button"
           onClick={() => {
+            setDraftUrl(null);
             onChange("");
-            setUrlInput("");
           }}
           style={{
             marginTop: 6,

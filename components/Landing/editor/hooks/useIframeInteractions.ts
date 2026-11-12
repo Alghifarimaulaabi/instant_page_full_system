@@ -8,7 +8,7 @@ import { createIframeHeadOrderGuard, ensureThemeAnchorsOrder } from "@/lib/pucke
 interface UseIframeInteractionsParams {
   iframeDoc?: Document;
   layoutId?: string;
-  themeOverrides?: any;
+  themeOverrides?: Parameters<typeof generateCustomThemeCss>[0];
 }
 
 export function useIframeInteractions({
@@ -367,11 +367,11 @@ export function useIframeInteractions({
       a, button, [role="button"], input[type="submit"] {
         cursor: default !important;
       }
-      [contenteditable="true"], input, textarea {
+      [contenteditable="true"], input:not([type="file"]), textarea {
         cursor: text !important;
         pointer-events: auto !important;
       }
-      .inline-image-overlay {
+      .inline-image-wrapper, .inline-image-overlay {
         cursor: pointer !important;
         pointer-events: auto !important;
       }
@@ -384,8 +384,13 @@ export function useIframeInteractions({
     if (!iframeDoc) return;
 
     const handleIframeClick = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
+      const target = e.target as HTMLElement | null;
       if (!target) return;
+
+      // Always allow native file picker triggers (cross-realm safe: avoid instanceof HTMLInputElement across iframe)
+      if (target.tagName === "INPUT" && (target as HTMLInputElement).type === "file") {
+        return;
+      }
 
       // 1. ALWAYS prevent navigation for any click on or inside an anchor tag
       const anchor = target.closest("a");
@@ -404,6 +409,7 @@ export function useIframeInteractions({
       // 3. Allow inline editing and input focusing to work without navigation
       if (
         target.closest('[contenteditable="true"]') ||
+        target.closest(".inline-image-wrapper") ||
         target.closest(".inline-image-overlay") ||
         target.tagName === "INPUT" ||
         target.tagName === "TEXTAREA"
@@ -438,6 +444,10 @@ export function useIframeInteractions({
           link.dataset.puckLinkHandled = "true";
           link.setAttribute("draggable", "false");
           link.onclick = (e) => {
+            const clickTarget = e.target as HTMLElement | null;
+            if (clickTarget?.tagName === "INPUT" && (clickTarget as HTMLInputElement).type === "file") {
+              return true;
+            }
             e.preventDefault();
             e.stopPropagation();
             return false;
@@ -457,8 +467,8 @@ export function useIframeInteractions({
     const iframeWin = iframeDoc.defaultView;
     if (iframeWin) {
       try {
-        iframeWin.open = () => null;
-      } catch (err) {}
+        Reflect.set(iframeWin, "open", () => null);
+      } catch {}
     }
 
     return () => {

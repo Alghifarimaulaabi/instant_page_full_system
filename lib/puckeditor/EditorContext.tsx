@@ -4,19 +4,25 @@ import React, { createContext, useContext } from "react";
 
 interface EditorContextValue {
   siteId: string;
+  isEditing: boolean;
 }
 
-const EditorContext = createContext<EditorContextValue>({ siteId: "" });
+const EditorContext = createContext<EditorContextValue>({
+  siteId: "",
+  isEditing: false,
+});
 
 export function EditorContextProvider({
   siteId,
+  isEditing = true,
   children,
 }: {
   siteId: string;
-  children: React.ReactNode;
+  isEditing?: boolean;
+  children?: React.ReactNode;
 }) {
   return (
-    <EditorContext.Provider value={{ siteId }}>
+    <EditorContext.Provider value={{ siteId, isEditing }}>
       {children}
     </EditorContext.Provider>
   );

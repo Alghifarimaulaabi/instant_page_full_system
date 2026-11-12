@@ -112,7 +112,7 @@ export const aboutComponents: Config["components"] = {
                 className="about-full-img"
                 style={{ display: "block", width: "100%", height: "100%", objectFit: "cover" }}
               />
-              <div className="about-card-overlay">
+              <div className="about-card-overlay" style={{ pointerEvents: "none" }}>
                 <div className="overlay-top">
                   <ul className="overlay-feature-list">
                     {leftFeatures.map((f, i) => (
@@ -131,7 +131,7 @@ export const aboutComponents: Config["components"] = {
 
                 <div className="overlay-bottom">
                   <InlineText id={componentId} propName="leftOverlayHeading" value={leftOverlayHeading} tag="h3" className="overlay-heading" />
-                  <a className="btn-primary-orange overlay-cta open-booking-modal" href={leftCtaHref}>
+                  <a className="btn-primary-orange overlay-cta open-booking-modal" href={leftCtaHref} style={{ pointerEvents: "auto" }}>
                     <InlineText id={componentId} propName="leftCtaLabel" value={leftCtaLabel} tag="span" />
                   </a>
                 </div>
@@ -147,7 +147,7 @@ export const aboutComponents: Config["components"] = {
                 className="about-full-img"
                 style={{ display: "block", width: "100%", height: "100%", objectFit: "cover" }}
               />
-              <div className="about-card-overlay">
+              <div className="about-card-overlay" style={{ pointerEvents: "none" }}>
                 <div className="overlay-bottom-right">
                   <InlineText id={componentId} propName="rightOverlayDesc" value={rightOverlayDesc} tag="p" className="overlay-desc-text" multiline />
                 </div>

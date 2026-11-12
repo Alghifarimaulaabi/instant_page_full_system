@@ -3,6 +3,7 @@
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
+import { InlineImage } from "@/lib/puckeditor/InlineImage";
 import { imageField } from "@/lib/puckeditor/fields";
 import { Camera, Sparkles, Shield } from "lucide-react";
 
@@ -154,15 +155,18 @@ export const galleryComponents: Config["components"] = {
                   className="group relative rounded-2xl overflow-hidden shadow-card border aspect-4/3 sm:aspect-1/1 min-h-[220px] bg-slate-900"
                   style={{ borderColor: "var(--sc-border, #e2e8f0)" }}
                 >
-                  <img
+                  <InlineImage
+                    id={componentId}
+                    propName="imageUrl"
+                    arrayPropName="images"
+                    arrayIndex={idx}
                     src={item.imageUrl}
                     alt={item.title}
-                    loading="lazy"
-                    decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    style={{ width: "100%", height: "100%" }}
                   />
                   <div
-                    className="absolute inset-0 flex flex-col justify-end p-3.5 sm:p-4 bg-gradient-to-t from-black/90 via-black/40 to-transparent"
+                    className="absolute inset-0 flex flex-col justify-end p-3.5 sm:p-4 bg-gradient-to-t from-black/90 via-black/40 to-transparent pointer-events-none"
                   >
                     <span className="inline-block text-[9px] font-extrabold text-emerald-300 uppercase tracking-wider mb-1">
                       {item.category}

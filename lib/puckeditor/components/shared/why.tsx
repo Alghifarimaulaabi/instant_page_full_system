@@ -1,5 +1,7 @@
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
+import { InlineImage } from "@/lib/puckeditor/InlineImage";
+import { imageField } from "@/lib/puckeditor/fields";
 
 export const whySections: Config["components"] = {
     WhySection: {
@@ -21,7 +23,7 @@ export const whySections: Config["components"] = {
             { label: "Rata Tengah", value: "center" },
           ],
         },
-        dogCrownImgSrc: { type: "text", label: "Dog Crown Image URL" },
+        dogCrownImgSrc: imageField("Gambar Dog Crown"),
         subtitle: { type: "text", label: "Subtitle" },
         titleHtml: { type: "textarea", label: "Title (HTML)" },
         description: { type: "textarea", label: "Description" },
@@ -78,7 +80,13 @@ export const whySections: Config["components"] = {
             <div className="container">
               <div className="why-grid">
                 <div className="why-left" style={{ order: imgOrder }}>
-                  <img loading="lazy" decoding="async" src={dogCrownImgSrc} alt="Dog Crown VetPet" className="dog-crown-img" />
+                  <InlineImage
+                    id={componentId}
+                    propName="dogCrownImgSrc"
+                    src={dogCrownImgSrc}
+                    alt="Dog Crown VetPet"
+                    className="dog-crown-img"
+                  />
                 </div>
 
                 <div className="why-right" style={{ order: textOrder, textAlign: textAlign }}>

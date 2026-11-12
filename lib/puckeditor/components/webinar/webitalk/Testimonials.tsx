@@ -3,6 +3,8 @@
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
+import { InlineImage } from "@/lib/puckeditor/InlineImage";
+import { imageField } from "@/lib/puckeditor/fields";
 import { Sparkles, Star, Quote, CheckCircle2 } from "lucide-react";
 
 type TestimonialItem = {
@@ -34,7 +36,7 @@ export const testimonialsComponents: Config["components"] = {
         arrayFields: {
           name: { type: "text", label: "Nama Peserta" },
           role: { type: "text", label: "Posisi / Perusahaan" },
-          avatarUrl: { type: "text", label: "URL Foto Peserta" },
+          avatarUrl: imageField("Foto Peserta"),
           rating: { type: "number", label: "Rating Bintang (1-5)" },
           quote: { type: "textarea", label: "Isi Ulasan / Testimoni" },
           outcome: { type: "text", label: "Hasil Nyata (misal: Naik Gaji 40%)" },
@@ -147,10 +149,15 @@ export const testimonialsComponents: Config["components"] = {
 
                   {/* Profile Row */}
                   <div className="pt-5 border-t border-slate-200/80 flex items-center gap-3.5">
-                    <img
+                    <InlineImage
+                      id={componentId}
+                      propName="avatarUrl"
+                      arrayPropName="testimonials"
+                      arrayIndex={idx}
                       src={t.avatarUrl}
                       alt={t.name}
-                      className="w-11 h-11 rounded-full object-cover ring-2 ring-blue-500/20 shadow-xs"
+                      className="w-11 h-11 rounded-full object-cover ring-2 ring-blue-500/20 shadow-xs shrink-0"
+                      style={{ width: 44, height: 44, borderRadius: "9999px" }}
                     />
                     <div className="flex flex-col min-w-0">
                       <div className="text-sm font-black text-slate-900 leading-tight truncate">

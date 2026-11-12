@@ -165,6 +165,7 @@ export const heroComponents: Config["components"] = {
                           alt={current.videoTitle || "Video"}
                           arrayPropName="slides"
                           arrayIndex={0}
+                          style={{ width: "100%", height: "100%", objectFit: "cover" }}
                         />
                         {current?.videoUrl && (
                           <button

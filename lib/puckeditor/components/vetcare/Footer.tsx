@@ -3,6 +3,8 @@
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
+import { InlineImage } from "@/lib/puckeditor/InlineImage";
+import { imageField } from "@/lib/puckeditor/fields";
 
 type LinkItem = { label: string; href: string };
 type ServiceItem = { label: string };
@@ -56,7 +58,7 @@ export const footerComponents: Config["components"] = {
       phone: { type: "text", label: "Phone" },
       email: { type: "text", label: "Email" },
       hours: { type: "textarea", label: "Operating Hours" },
-      sideImageUrl: { type: "text", label: "Right Column Photo URL" },
+      sideImageUrl: imageField("Foto Kolom Kanan Footer"),
       features: {
         type: "array",
         label: "Bottom Feature Items",
@@ -228,7 +230,13 @@ export const footerComponents: Config["components"] = {
 
             <div className="footer-col col-image">
               <div className="footer-img-card">
-                <img loading="lazy" decoding="async" src={sideImageUrl} alt="VetCare" />
+                <InlineImage
+                  id={componentId}
+                  propName="sideImageUrl"
+                  src={sideImageUrl}
+                  alt="VetCare"
+                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                />
               </div>
             </div>
           </div>

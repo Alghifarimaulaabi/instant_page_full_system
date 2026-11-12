@@ -3,6 +3,7 @@
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
+import { InlineImage } from "@/lib/puckeditor/InlineImage";
 import { imageField } from "@/lib/puckeditor/fields";
 import { Star, CheckCircle2, MessageSquareQuote } from "lucide-react";
 
@@ -190,12 +191,15 @@ export const testimonialsComponents: Config["components"] = {
                     className="flex items-center gap-3 pt-3.5 mt-4 border-t"
                     style={{ borderColor: "var(--sc-border, #e2e8f0)" }}
                   >
-                    <img
+                    <InlineImage
+                      id={componentId}
+                      propName="avatarUrl"
+                      arrayPropName="testimonials"
+                      arrayIndex={idx}
                       src={item.avatarUrl}
                       alt={item.name}
-                      loading="lazy"
                       className="w-10 h-10 rounded-full object-cover shrink-0"
-                      style={{ border: "2px solid var(--sc-border, #e2e8f0)" }}
+                      style={{ width: 40, height: 40, borderRadius: "9999px", border: "2px solid var(--sc-border, #e2e8f0)" }}
                     />
                     <div className="min-w-0">
                       <h4

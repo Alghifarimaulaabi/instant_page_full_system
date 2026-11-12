@@ -144,6 +144,7 @@ export const categoriesComponents: Config["components"] = {
                 >
                   {/* Background Photo */}
                   <InlineImage
+                    id={componentId}
                     propName="imageUrl"
                     arrayPropName="categories"
                     arrayIndex={idx}
@@ -154,7 +155,7 @@ export const categoriesComponents: Config["components"] = {
 
                   {/* Gradient Shadow Overlay */}
                   <div
-                    className="absolute inset-0 transition-opacity duration-300 group-hover:opacity-95"
+                    className="absolute inset-0 transition-opacity duration-300 group-hover:opacity-95 pointer-events-none"
                     style={{
                       background:
                         "linear-gradient(180deg, rgba(26,25,24,0.15) 0%, rgba(26,25,24,0.05) 35%, rgba(26,25,24,0.92) 100%)",
@@ -162,7 +163,7 @@ export const categoriesComponents: Config["components"] = {
                   />
 
                   {/* Top Badge (Item count) */}
-                  <div className="relative z-10 p-6 flex items-center justify-between">
+                  <div className="relative z-10 p-6 flex items-center justify-between pointer-events-none">
                     <span
                       className="text-[9px] sm:text-[10px] font-bold tracking-[0.18em] uppercase px-3.5 py-1.5 rounded-none bg-white/95 backdrop-blur-md shadow-xs"
                       style={{ color: "var(--mode-text, #1A1918)" }}
@@ -175,7 +176,7 @@ export const categoriesComponents: Config["components"] = {
                   </div>
 
                   {/* Bottom Text */}
-                  <div className="relative z-10 p-6 space-y-1.5 text-white">
+                  <div className="relative z-10 p-6 space-y-1.5 text-white pointer-events-none">
                     <h3
                       className="mode-serif text-xl sm:text-2xl font-normal leading-snug"
                       style={{ fontFamily: "var(--mode-font-serif, 'Playfair Display', serif)" }}

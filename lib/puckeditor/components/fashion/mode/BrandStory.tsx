@@ -3,6 +3,7 @@
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
+import { InlineImage } from "@/lib/puckeditor/InlineImage";
 import { imageField } from "@/lib/puckeditor/fields";
 import { Sparkles, ShieldCheck, Feather } from "lucide-react";
 
@@ -95,14 +96,13 @@ export const brandStoryComponents: Config["components"] = {
                   className="rounded-3xl overflow-hidden aspect-4/5 shadow-2xl w-full"
                   style={{ backgroundColor: "var(--mode-surface-soft, #EFECE6)" }}
                 >
-                  <img
+                  <InlineImage
+                    id={componentId}
+                    propName="imageUrl"
                     src={imageUrl}
                     alt="MODE. Atelier craftsmanship and fabrics"
                     className="w-full h-full object-cover object-center filter contrast-[1.02]"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src =
-                        "https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=1000&q=85";
-                    }}
+                    style={{ width: "100%", height: "100%" }}
                   />
                 </div>
 

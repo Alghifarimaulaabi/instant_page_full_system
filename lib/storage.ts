@@ -113,6 +113,30 @@ export function getStorageProvider(): StorageProvider {
 
 // ─── Cloudinary Signed Upload Implementation ─────────────────────────────────
 
+export interface CloudinaryDirectUploadSignature {
+  uploadUrl: string;
+  cloudName: string;
+  apiKey: string;
+  timestamp: number;
+  signature: string;
+  publicId: string;
+  folder: string;
+}
+
+function getCloudinaryFolder(): string {
+  return (process.env.CLOUDINARY_FOLDER || "instanpage")
+    .trim()
+    .replace(/^["'/]+|["'/]+$/g, "");
+}
+
+function buildCloudinaryPublicId(originalName: string): string {
+  const safeName = (originalName || "image")
+    .replace(/\.[^/.]+$/, "")
+    .replace(/[^a-zA-Z0-9_-]/g, "_")
+    .slice(0, 50) || "upload";
+  return `${randomUUID()}-${safeName}`;
+}
+
 function configureCloudinary(): { cloudName: string; apiKey: string; apiSecret: string } {
   const { cloudName, apiKey, apiSecret } = getCleanCloudinaryCredentials();
 
@@ -133,6 +157,55 @@ function configureCloudinary(): { cloudName: string; apiKey: string; apiSecret: 
 }
 
 /**
+ * Generates a short-lived signed upload payload so the browser can upload
+ * directly to Cloudinary without routing large binaries through Vercel Serverless
+ * (preventing 413 Payload Too Large errors). API secret never leaves the server.
+ */
+export function createCloudinaryUploadSignature(
+  originalName: string
+): CloudinaryDirectUploadSignature {
+  const { cloudName, apiKey, apiSecret } = configureCloudinary();
+  const folder = getCloudinaryFolder();
+  const publicId = buildCloudinaryPublicId(originalName);
+  const timestamp = Math.floor(Date.now() / 1000);
+
+  const paramsToSign: Record<string, string | number> = {
+    public_id: publicId,
+    timestamp,
+    ...(folder ? { folder } : {}),
+  };
+
+  const signature = cloudinary.utils.api_sign_request(paramsToSign, apiSecret);
+
+  return {
+    uploadUrl: `https://api.cloudinary.com/v1_1/${cloudName}/image/upload`,
+    cloudName,
+    apiKey,
+    timestamp,
+    signature,
+    publicId,
+    folder,
+  };
+}
+
+/**
+ * Verifies that a completed direct upload URL points to the configured Cloudinary cloud.
+ */
+export function isValidCloudinaryAssetUrl(url: string): boolean {
+  const { cloudName } = getCleanCloudinaryCredentials();
+  if (!url || !cloudName) return false;
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol !== "https:") return false;
+    if (parsed.hostname !== "res.cloudinary.com") return false;
+    const expectedPrefix = `/${cloudName}/`;
+    return parsed.pathname.startsWith(expectedPrefix);
+  } catch {
+    return false;
+  }
+}
+
+/**
  * Upload buffer to Cloudinary using Signed Upload with the official Cloudinary SDK.
  * Kredensial (API Key & Secret) diproses 100% di server dan diinjeksi langsung ke options.
  */
@@ -143,20 +216,21 @@ export async function uploadToCloudinary(
 ): Promise<StorageUploadResult> {
   const { cloudName, apiKey, apiSecret } = configureCloudinary();
 
-  const safeName = (originalName || "image")
-    .replace(/\.[^/.]+$/, "")
-    .replace(/[^a-zA-Z0-9_-]/g, "_")
-    .slice(0, 50) || "upload";
-  const uuid = randomUUID();
-  const folder = (process.env.CLOUDINARY_FOLDER || "instanpage")
-    .trim()
-    .replace(/^["'/]+|["'/]+$/g, "");
-  const publicId = `${uuid}-${safeName}`;
+  const folder = getCloudinaryFolder();
+  const publicId = buildCloudinaryPublicId(originalName);
 
   // Convert buffer to Data URI for official signed upload
   const base64Data = `data:${mimeType};base64,${file.toString("base64")}`;
 
-  const uploadOptions: Record<string, any> = {
+  const uploadOptions: {
+    cloud_name: string;
+    api_key: string;
+    api_secret: string;
+    public_id: string;
+    resource_type: "auto";
+    overwrite: boolean;
+    folder?: string;
+  } = {
     cloud_name: cloudName,
     api_key: apiKey,
     api_secret: apiSecret,
@@ -175,11 +249,12 @@ export async function uploadToCloudinary(
       filename: result.public_id,
       url: result.secure_url || result.url,
     };
-  } catch (uploadErr: any) {
+  } catch (uploadErr: unknown) {
     console.error("Cloudinary Signed Upload error:", uploadErr);
 
-    const rawMsg = uploadErr?.message || String(uploadErr);
-    const httpCode = uploadErr?.http_code;
+    const errObj = uploadErr as { message?: string; http_code?: number } | null;
+    const rawMsg = errObj?.message || String(uploadErr);
+    const httpCode = errObj?.http_code;
 
     const is403 =
       httpCode === 403 ||
@@ -408,7 +483,7 @@ export async function deleteFromLocal(filename: string): Promise<void> {
   try {
     const localFilePath = path.join(process.cwd(), "public", filename);
     await fs.promises.unlink(localFilePath);
-  } catch (err) {
+  } catch {
     // Ignore error if file doesn't exist
   }
 }
@@ -435,11 +510,12 @@ export async function uploadFile(
   if (provider === "minio") {
     try {
       return await uploadToMinio(file, mimeType, originalName);
-    } catch (minioErr: any) {
+    } catch (minioErr: unknown) {
       if (isServerlessEnvironment()) {
         throw minioErr;
       }
-      console.warn("MinIO upload gagal atau service belum berjalan, beralih ke penyimpanan lokal /public/uploads:", minioErr?.message);
+      const minioMsg = minioErr instanceof Error ? minioErr.message : String(minioErr);
+      console.warn("MinIO upload gagal atau service belum berjalan, beralih ke penyimpanan lokal /public/uploads:", minioMsg);
       return uploadToLocal(file, mimeType, originalName);
     }
   }

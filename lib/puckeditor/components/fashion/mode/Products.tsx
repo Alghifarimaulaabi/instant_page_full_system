@@ -176,19 +176,20 @@ export const productsComponents: Config["components"] = {
                   >
                     {/* Visual Card Photo with Zoom & Badge */}
                     <div className="mode-img-zoom relative w-full aspect-3/4 overflow-hidden" style={{ backgroundColor: "var(--mode-surface-soft, #EFECE6)" }}>
-                      <img
+                      <InlineImage
+                        id={componentId}
+                        propName="imageUrl"
+                        arrayPropName="products"
+                        arrayIndex={idx}
                         src={item.imageUrl}
                         alt={item.name}
                         className="w-full h-full object-cover object-top filter contrast-[1.02]"
-                        onError={(e) => {
-                          (e.target as HTMLImageElement).src =
-                            "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=80";
-                        }}
+                        style={{ width: "100%", height: "100%" }}
                       />
 
                       {/* Status Badge */}
                       {item.badge && (
-                        <div className="absolute top-4 left-4 z-10">
+                        <div className="absolute top-4 left-4 z-10 pointer-events-none">
                           <span
                             className="text-[9px] sm:text-[10px] font-bold tracking-[0.2em] uppercase px-3.5 py-1.5 rounded-none bg-white/95 shadow-xs backdrop-blur-xs"
                             style={{ color: "var(--mode-text, #1A1918)" }}
@@ -199,12 +200,12 @@ export const productsComponents: Config["components"] = {
                       )}
 
                       {/* Quick Hover Action */}
-                      <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center p-4">
+                      <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center p-4 pointer-events-none">
                         <a
                           href={orderWaLink}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="px-5 py-3 rounded-none bg-white font-bold text-xs shadow-lg tracking-[0.16em] uppercase flex items-center gap-2 transition-colors"
+                          className="px-5 py-3 rounded-none bg-white font-bold text-xs shadow-lg tracking-[0.16em] uppercase flex items-center gap-2 transition-colors pointer-events-auto"
                           style={{ color: "var(--mode-text, #1A1918)" }}
                         >
                           <ShoppingBag className="w-3.5 h-3.5" />

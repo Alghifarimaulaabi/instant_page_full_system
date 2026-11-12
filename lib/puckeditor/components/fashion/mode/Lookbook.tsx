@@ -3,6 +3,7 @@
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
+import { InlineImage } from "@/lib/puckeditor/InlineImage";
 import { imageField } from "@/lib/puckeditor/fields";
 import { ArrowUpRight } from "lucide-react";
 
@@ -127,13 +128,16 @@ export const lookbookComponents: Config["components"] = {
                   className="mode-img-zoom relative rounded-2xl overflow-hidden aspect-4/5 lg:aspect-auto shadow-md group w-full h-full min-h-[440px] lg:min-h-[520px]"
                   style={{ backgroundColor: "var(--mode-surface-soft, #EFECE6)" }}
                 >
-                  <img
+                  <InlineImage
+                    id={componentId}
+                    propName="look1Image"
                     src={look1Image}
                     alt={look1Title}
                     className="w-full h-full object-cover object-center filter contrast-[1.02]"
+                    style={{ width: "100%", height: "100%" }}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
-                  <div className="absolute bottom-6 sm:bottom-8 left-6 sm:left-8 right-6 sm:right-8 z-10 flex items-center justify-between gap-4 text-white">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent pointer-events-none" />
+                  <div className="absolute bottom-6 sm:bottom-8 left-6 sm:left-8 right-6 sm:right-8 z-10 flex items-center justify-between gap-4 text-white pointer-events-none">
                     <div className="space-y-1">
                       <span className="text-[9px] sm:text-[10px] font-bold tracking-[0.22em] uppercase text-white/70 block">
                         EDITORIAL SPREAD
@@ -147,7 +151,7 @@ export const lookbookComponents: Config["components"] = {
                     </div>
                     <a
                       href={ctaHref || "#shop"}
-                      className="w-11 h-11 rounded-none bg-white/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-white hover:text-black transition-colors shrink-0"
+                      className="w-11 h-11 rounded-none bg-white/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-white hover:text-black transition-colors shrink-0 pointer-events-auto"
                     >
                       <ArrowUpRight className="w-5 h-5" />
                     </a>
@@ -162,13 +166,16 @@ export const lookbookComponents: Config["components"] = {
                   className="mode-img-zoom relative rounded-2xl overflow-hidden aspect-16/10 shadow-md group h-full"
                   style={{ backgroundColor: "var(--mode-surface-soft, #EFECE6)" }}
                 >
-                  <img
+                  <InlineImage
+                    id={componentId}
+                    propName="look2Image"
                     src={look2Image}
                     alt={look2Title}
                     className="w-full h-full object-cover object-center filter contrast-[1.02]"
+                    style={{ width: "100%", height: "100%" }}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
-                  <div className="absolute bottom-5 left-6 right-6 z-10 text-white space-y-1">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent pointer-events-none" />
+                  <div className="absolute bottom-5 left-6 right-6 z-10 text-white space-y-1 pointer-events-none">
                     <span className="text-[9px] font-bold tracking-[0.22em] uppercase text-white/70 block">
                       LOOK 02
                     </span>
@@ -186,13 +193,16 @@ export const lookbookComponents: Config["components"] = {
                   className="mode-img-zoom relative rounded-2xl overflow-hidden aspect-16/10 shadow-md group h-full"
                   style={{ backgroundColor: "var(--mode-surface-soft, #EFECE6)" }}
                 >
-                  <img
+                  <InlineImage
+                    id={componentId}
+                    propName="look3Image"
                     src={look3Image}
                     alt={look3Title}
                     className="w-full h-full object-cover object-center filter contrast-[1.02]"
+                    style={{ width: "100%", height: "100%" }}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
-                  <div className="absolute bottom-5 left-6 right-6 z-10 text-white space-y-1">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent pointer-events-none" />
+                  <div className="absolute bottom-5 left-6 right-6 z-10 text-white space-y-1 pointer-events-none">
                     <span className="text-[9px] font-bold tracking-[0.22em] uppercase text-white/70 block">
                       LOOK 03
                     </span>

@@ -1,8 +1,10 @@
-﻿// @ts-nocheck
+// @ts-nocheck
 "use client";
 import React, { useState } from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
+import { InlineImage } from "@/lib/puckeditor/InlineImage";
+import { imageField } from "@/lib/puckeditor/fields";
 
 // ==========================================================================
 // AreasWeServe — heading + description + a self-contained zip-code coverage
@@ -39,7 +41,7 @@ export const contactComponents: Config["components"] = {
         type: "text",
         label: "Error Message (use {zip} as placeholder)",
       },
-      mapImageUrl: { type: "text", label: "Map Image URL" },
+      mapImageUrl: imageField("Gambar Peta Area Layanan"),
       coverageZips: {
         type: "array",
         label: "Covered Zip Codes",
@@ -127,7 +129,13 @@ export const contactComponents: Config["components"] = {
           </div>
 
           <div className="map-image-wrapper">
-            <img loading="lazy" decoding="async" src={mapImageUrl} alt="Service area map" className="map-bg-image" />
+            <InlineImage
+              id={componentId}
+              propName="mapImageUrl"
+              src={mapImageUrl}
+              alt="Service area map"
+              className="map-bg-image"
+            />
           </div>
         </section>
       );

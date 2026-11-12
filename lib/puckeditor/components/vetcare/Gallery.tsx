@@ -167,6 +167,7 @@ export const galleryComponents: Config["components"] = {
                         alt={slide.cardTitle}
                         arrayPropName="slides"
                         arrayIndex={i}
+                        style={{ width: "100%", height: "100%", objectFit: "cover" }}
                       />
                     </div>
 

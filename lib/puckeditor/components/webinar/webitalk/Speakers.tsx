@@ -3,6 +3,8 @@
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
+import { InlineImage } from "@/lib/puckeditor/InlineImage";
+import { imageField } from "@/lib/puckeditor/fields";
 import { Sparkles, Award, Briefcase, ExternalLink } from "lucide-react";
 
 type SpeakerItem = {
@@ -37,7 +39,7 @@ export const speakersComponents: Config["components"] = {
           company: { type: "text", label: "Perusahaan / Instansi" },
           credentials: { type: "textarea", label: "Kredensial Singkat" },
           topicTitle: { type: "text", label: "Topik yang Dibawakan" },
-          imageUrl: { type: "text", label: "URL Foto Pembicara" },
+          imageUrl: imageField("Foto Pembicara"),
         },
         getItemSummary: (item: SpeakerItem) => item.name || "Pembicara",
         defaultItemProps: {
@@ -125,15 +127,20 @@ export const speakersComponents: Config["components"] = {
                 >
                   {/* Photo Container */}
                   <div className="relative aspect-[4/4.5] overflow-hidden bg-slate-900">
-                    <img
+                    <InlineImage
+                      id={componentId}
+                      propName="imageUrl"
+                      arrayPropName="speakers"
+                      arrayIndex={idx}
                       src={speaker.imageUrl}
                       alt={speaker.name}
                       className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                      style={{ width: "100%", height: "100%" }}
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#07132C]/80 via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#07132C]/80 via-transparent to-transparent pointer-events-none" />
 
                     {/* Topic Pill on photo */}
-                    <div className="absolute bottom-3 left-3 right-3">
+                    <div className="absolute bottom-3 left-3 right-3 pointer-events-none">
                       <span className="inline-block px-3 py-1 rounded-xl text-[11px] font-bold bg-white/95 text-blue-900 backdrop-blur-md shadow-md">
                         {speaker.topicTitle}
                       </span>
