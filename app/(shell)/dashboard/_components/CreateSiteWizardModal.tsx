@@ -452,7 +452,7 @@ export default function CreateSiteWizardModal({
   const [siteTitle, setSiteTitle] = useState<string>("");
 
   // Step 2: Layout
-  const [selectedLayoutAlignment, setSelectedLayoutAlignment] = useState<"left" | "center" | "right">("left");
+  const [selectedLayoutAlignment, setSelectedLayoutAlignment] = useState<"left" | "center" | "right">("right");
 
   // Step 3: Color Palette
   const [selectedPresetId, setSelectedPresetId] = useState<string>("warm-terracotta");
@@ -496,6 +496,8 @@ export default function CreateSiteWizardModal({
         ? "fashion-v1"
         : bizId === "ebook"
         ? "ebook-v1"
+        : bizId === "webinar"
+        ? "webinar-v1"
         : "v1"
     );
     if (bizId === "kuliner") {
@@ -504,6 +506,8 @@ export default function CreateSiteWizardModal({
       setSelectedPresetId("editorial-camel");
     } else if (bizId === "ebook") {
       setSelectedPresetId("modern-indigo");
+    } else if (bizId === "webinar") {
+      setSelectedPresetId("ocean-blue");
     } else if (bizId === "klinik-gigi") {
       setSelectedPresetId("emerald-fresh");
     } else {

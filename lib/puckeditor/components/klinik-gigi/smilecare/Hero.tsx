@@ -8,6 +8,8 @@ import { imageField } from "@/lib/puckeditor/fields";
 import { Star, Calendar, ArrowRight, ShieldCheck, CheckCircle2, UserCheck } from "lucide-react";
 
 export type SmilecareHeroProps = {
+  layoutAlignment?: "right" | "center" | "left";
+  imagePosition?: "right" | "center" | "left";
   badge: string;
   heading: string;
   headingHighlight: string;
@@ -32,6 +34,15 @@ export const heroComponents: Config["components"] = {
   Smilecare_Hero: {
     label: "🦷 Hero Section (SmileCare)",
     fields: {
+      layoutAlignment: {
+        type: "select",
+        label: "🖼️ Tata Letak & Posisi Gambar",
+        options: [
+          { label: "Gambar di Kanan (Teks Kiri)", value: "right" },
+          { label: "Gambar di Tengah (Simetris)", value: "center" },
+          { label: "Gambar di Kiri (Teks Kanan)", value: "left" },
+        ],
+      },
       badge: { type: "text", label: "Badge Tag" },
       heading: { type: "text", label: "Judul Utama (Baris 1)" },
       headingHighlight: { type: "text", label: "Judul Sorotan (Baris 2 Berwarna)" },
@@ -52,6 +63,7 @@ export const heroComponents: Config["components"] = {
       doctorOnDutySpecialty: { type: "text", label: "Spesialisasi Dokter On-Duty" },
     },
     defaultProps: {
+      layoutAlignment: "right",
       badge: "Klinik Gigi Spesialis & Estetik Terakreditasi",
       heading: "Perawatan Gigi Modern & Nyaman",
       headingHighlight: "Untuk Senyum Sehat & Percaya Diri",
@@ -74,6 +86,8 @@ export const heroComponents: Config["components"] = {
       doctorOnDutySpecialty: "Dokter Spesialis Praktik Hari Ini",
     },
     render: ({
+      layoutAlignment,
+      imagePosition,
       badge,
       heading,
       headingHighlight,
@@ -96,6 +110,9 @@ export const heroComponents: Config["components"] = {
       id,
     }: any) => {
       const componentId = id || puck?.id;
+      const effectiveAlignment = layoutAlignment || imagePosition || "right";
+      const isLeft = effectiveAlignment === "left";
+      const isCenter = effectiveAlignment === "center";
 
       return (
         <section
@@ -109,11 +126,30 @@ export const heroComponents: Config["components"] = {
           }}
         >
           <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
-            <div className="sc-hero-grid">
+            <div
+              className={
+                isCenter
+                  ? "grid grid-cols-1 gap-10 max-w-4xl mx-auto text-center"
+                  : "sc-hero-grid"
+              }
+            >
               {/* Left Column: Text & Value Proposition */}
-              <div className="space-y-6 text-left flex flex-col justify-center">
+              <div
+                className={`space-y-6 flex flex-col justify-center ${
+                  isCenter
+                    ? "items-center text-center"
+                    : "text-left"
+                }`}
+                style={
+                  isLeft
+                    ? { order: 2 }
+                    : isCenter
+                    ? { order: 1 }
+                    : { order: 1 }
+                }
+              >
                 {/* Live Clinic Badge */}
-                <div className="flex flex-wrap items-center gap-2">
+                <div className={`flex flex-wrap items-center gap-2 ${isCenter ? "justify-center" : ""}`}>
                   <div className="sc-badge">
                     <ShieldCheck className="w-3.5 h-3.5" style={{ color: "var(--sc-primary, #00685f)" }} />
                     <InlineText id={componentId} propName="badge" value={badge} tag="span" />
@@ -184,7 +220,7 @@ export const heroComponents: Config["components"] = {
                 </div>
 
                 {/* CTA Buttons */}
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+                <div className={`flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2 ${isCenter ? "justify-center" : ""}`}>
                   <a
                     href={primaryCtaHref || "#appointment"}
                     className="sc-btn-primary open-booking-modal"
@@ -258,7 +294,10 @@ export const heroComponents: Config["components"] = {
               </div>
 
               {/* Right Column: Imagery & Live On-Duty Badge */}
-              <div className="relative">
+              <div
+                className={`relative ${isCenter ? "max-w-xl mx-auto w-full" : ""}`}
+                style={isLeft ? { order: 1 } : { order: 2 }}
+              >
                 <div
                   className="relative rounded-2xl overflow-hidden shadow-card border-4"
                   style={{

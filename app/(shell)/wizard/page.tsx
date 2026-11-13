@@ -48,7 +48,7 @@ function WizardContent() {
   const [siteTitle, setSiteTitle] = useState<string>("");
 
   // Step 2: Layout
-  const [selectedLayoutAlignment, setSelectedLayoutAlignment] = useState<"left" | "center" | "right">("left");
+  const [selectedLayoutAlignment, setSelectedLayoutAlignment] = useState<"left" | "center" | "right">("right");
 
   // Step 3: Color Palette
   const [selectedPresetId, setSelectedPresetId] = useState<string>("warm-terracotta");
@@ -90,36 +90,70 @@ function WizardContent() {
     const templateParam = searchParams.get("template");
     const layoutParam = searchParams.get("layout");
 
-    if (typeParam && ["klinik-hewan", "klinik-gigi", "kuliner", "fashion", "ebook"].includes(typeParam)) {
+    if (
+      typeParam &&
+      ["klinik-hewan", "klinik-gigi", "kuliner", "fashion", "ebook", "webinar"].includes(typeParam)
+    ) {
       setBusinessType(typeParam);
-      if (typeParam === "kuliner") setSelectedVersionId("kuliner-v1");
-      if (typeParam === "fashion") setSelectedVersionId("fashion-v1");
-      if (typeParam === "ebook") setSelectedVersionId("ebook-v1");
+      if (typeParam === "kuliner") {
+        setSelectedVersionId("kuliner-v1");
+        setSelectedPresetId("artisan-gold");
+      } else if (typeParam === "fashion") {
+        setSelectedVersionId("fashion-v1");
+        setSelectedPresetId("editorial-camel");
+      } else if (typeParam === "ebook") {
+        setSelectedVersionId("ebook-v1");
+        setSelectedPresetId("modern-indigo");
+      } else if (typeParam === "webinar") {
+        setSelectedVersionId("webinar-v1");
+        setSelectedPresetId("ocean-blue");
+      } else if (typeParam === "klinik-gigi") {
+        setSelectedVersionId("v1");
+        setSelectedPresetId("emerald-fresh");
+      } else {
+        setSelectedVersionId("v1");
+        setSelectedPresetId("warm-terracotta");
+      }
     }
     if (templateParam === "vetcare") {
       setBusinessType("klinik-hewan");
       setSelectedVersionId("v2");
+      setSelectedPresetId("warm-terracotta");
     } else if (templateParam === "anabul") {
       setBusinessType("klinik-hewan");
       setSelectedVersionId("v3");
+      setSelectedPresetId("warm-terracotta");
     } else if (templateParam === "petcare") {
       setBusinessType("klinik-hewan");
       setSelectedVersionId("v1");
+      setSelectedPresetId("warm-terracotta");
     } else if (templateParam === "smilecare") {
       setBusinessType("klinik-gigi");
       setSelectedVersionId("v2");
+      setSelectedPresetId("emerald-fresh");
     } else if (templateParam === "lumiere") {
       setBusinessType("kuliner");
       setSelectedVersionId("kuliner-v1");
+      setSelectedPresetId("artisan-gold");
     } else if (templateParam === "mode" || templateParam === "fashion" || templateParam === "fashion-store") {
       setBusinessType("fashion");
       setSelectedVersionId("fashion-v1");
+      setSelectedPresetId("editorial-camel");
     } else if (templateParam === "readly" || templateParam === "ebook" || templateParam === "ebook-sales") {
       setBusinessType("ebook");
       setSelectedVersionId("ebook-v1");
+      setSelectedPresetId("modern-indigo");
+    } else if (templateParam === "webitalk" || templateParam === "webinar") {
+      setBusinessType("webinar");
+      setSelectedVersionId("webinar-v1");
+      setSelectedPresetId("ocean-blue");
     } else if (templateParam === "classic" || templateParam === "klinik-gigi") {
       setBusinessType("klinik-gigi");
       setSelectedVersionId("v1");
+      setSelectedPresetId("emerald-fresh");
+    }
+    if (layoutParam === "left" || layoutParam === "center" || layoutParam === "right") {
+      setSelectedLayoutAlignment(layoutParam);
     }
   }, [searchParams]);
 
@@ -179,6 +213,8 @@ function WizardContent() {
         ? "fashion-v1"
         : bizId === "ebook"
         ? "ebook-v1"
+        : bizId === "webinar"
+        ? "webinar-v1"
         : "v1"
     );
     if (bizId === "kuliner") {
@@ -187,6 +223,8 @@ function WizardContent() {
       setSelectedPresetId("editorial-camel");
     } else if (bizId === "ebook") {
       setSelectedPresetId("modern-indigo");
+    } else if (bizId === "webinar") {
+      setSelectedPresetId("ocean-blue");
     } else if (bizId === "klinik-gigi") {
       setSelectedPresetId("emerald-fresh");
     } else {
@@ -197,13 +235,15 @@ function WizardContent() {
       siteTitle.startsWith("Klinik") ||
       siteTitle.startsWith("Lumière") ||
       siteTitle.startsWith("MODE.") ||
-      siteTitle.startsWith("Readly")
+      siteTitle.startsWith("Readly") ||
+      siteTitle.startsWith("WebiTalk")
     ) {
       if (bizId === "klinik-hewan") setSiteTitle("Klinik Hewan Sahabat");
       else if (bizId === "klinik-gigi") setSiteTitle("Klinik Gigi Sehat");
       else if (bizId === "kuliner") setSiteTitle("Lumière Café & Resto");
       else if (bizId === "fashion") setSiteTitle("MODE. Atelier Boutique");
       else if (bizId === "ebook") setSiteTitle("Readly Ebooks");
+      else if (bizId === "webinar") setSiteTitle("WebiTalk Masterclass");
     }
   };
 
@@ -240,6 +280,12 @@ function WizardContent() {
         ? "Klinik Gigi Sehat"
         : businessType === "kuliner"
         ? "Lumière Café & Resto"
+        : businessType === "fashion"
+        ? "MODE. Atelier Boutique"
+        : businessType === "ebook"
+        ? "Readly Ebooks"
+        : businessType === "webinar"
+        ? "WebiTalk Masterclass"
         : "Situs Saya");
 
     const layoutIdToUse = currentVersionObj.layoutId || "petcare";
@@ -375,6 +421,12 @@ function WizardContent() {
                     ? t("petTitlePlaceholder")
                     : businessType === "kuliner"
                     ? safeT("kulinerTitlePlaceholder", "Contoh: Lumière Café & Resto")
+                    : businessType === "fashion"
+                    ? safeT("fashionTitlePlaceholder", "Contoh: MODE. Atelier Boutique")
+                    : businessType === "ebook"
+                    ? safeT("ebookTitlePlaceholder", "Contoh: Readly Ebooks")
+                    : businessType === "webinar"
+                    ? safeT("webinarTitlePlaceholder", "Contoh: WebiTalk Masterclass")
                     : t("dentalTitlePlaceholder")
                 }
                 className="w-full px-4 py-3 border border-[#DDE8E1] rounded-2xl text-sm font-semibold outline-hidden focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 transition"

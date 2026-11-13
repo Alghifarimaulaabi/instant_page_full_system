@@ -127,9 +127,13 @@ export function buildInitialPuckData(params: {
           item.type === "HeroSection" ||
           item.type === "HeroSplit" ||
           item.type === "HeroSlider" ||
+          item.type === "Vetcare_HeroSlider" ||
           item.type === "Vetcare_HeroSection" ||
+          item.type === "Smilecare_Hero" ||
           item.type === "Lumiere_Hero" ||
-          item.type === "Mode_Hero"
+          item.type === "Mode_Hero" ||
+          item.type === "Readly_Hero" ||
+          item.type === "Webitalk_Hero"
         ) {
           return {
             ...item,
