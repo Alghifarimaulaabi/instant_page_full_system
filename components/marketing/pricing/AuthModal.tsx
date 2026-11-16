@@ -20,10 +20,13 @@ interface AuthModalProps {
   showPassword: boolean;
   setShowPassword: (val: boolean) => void;
   formLoading: boolean;
+  googleAvailable?: boolean;
+  googleLoading?: boolean;
   errorMessage: string | null;
   setErrorMessage: (val: string | null) => void;
   onRegisterSubmit: (e: React.FormEvent) => void;
   onLoginSubmit: (e: React.FormEvent) => void;
+  onGoogleSignIn?: () => void;
   onSwitchMode: (mode: "REGISTER" | "LOGIN") => void;
   onClose: () => void;
 }
@@ -42,10 +45,13 @@ export function AuthModal({
   showPassword,
   setShowPassword,
   formLoading,
+  googleAvailable = true,
+  googleLoading = false,
   errorMessage,
   setErrorMessage,
   onRegisterSubmit,
   onLoginSubmit,
+  onGoogleSignIn,
   onSwitchMode,
   onClose,
 }: AuthModalProps) {
@@ -162,10 +168,14 @@ export function AuthModal({
               <input
                 type={showPassword ? "text" : "password"}
                 required
-                minLength={8}
+                minLength={mode === "REGISTER" ? 8 : undefined}
                 value={regPassword}
                 onChange={(e) => setRegPassword(e.target.value)}
-                placeholder={isEn ? "Minimum 8 characters" : "Minimal 8 karakter"}
+                placeholder={
+                  mode === "REGISTER"
+                    ? isEn ? "Minimum 8 characters" : "Minimal 8 karakter"
+                    : "••••••••"
+                }
                 className="w-full pl-10 pr-10 py-2.5 bg-[var(--surface-soft)] border border-[var(--line)] rounded-xl text-xs font-semibold outline-hidden focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/10 transition"
               />
               <button
@@ -180,7 +190,7 @@ export function AuthModal({
 
           <button
             type="submit"
-            disabled={formLoading}
+            disabled={formLoading || googleLoading}
             className="w-full mt-2 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl transition shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
           >
             {formLoading ? (
@@ -200,6 +210,63 @@ export function AuthModal({
             )}
           </button>
         </form>
+
+        {/* Google Sign-In Divider & Button */}
+        {onGoogleSignIn && (
+          <>
+            <div className="relative flex items-center py-0.5">
+              <div className="grow border-t border-[var(--line)]" />
+              <span className="shrink mx-3 text-[11px] font-semibold text-[var(--muted)]">
+                {isEn ? "or" : "atau"}
+              </span>
+              <div className="grow border-t border-[var(--line)]" />
+            </div>
+
+            {googleAvailable ? (
+              <button
+                type="button"
+                id="modal-auth-google"
+                onClick={onGoogleSignIn}
+                disabled={googleLoading || formLoading}
+                className="w-full py-2.5 px-4 rounded-xl border border-[var(--line)] bg-[var(--surface)] hover:bg-[var(--surface-soft)] text-[var(--ink)] font-bold text-xs transition flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-50"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill="currentColor"
+                    d="M21.6 12.2c0-.6-.1-1.2-.2-1.8H12v3.5h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.2Z"
+                  />
+                  <path
+                    fill="currentColor"
+                    d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.7-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22Z"
+                  />
+                  <path
+                    fill="currentColor"
+                    d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2L6.4 14Z"
+                  />
+                  <path
+                    fill="currentColor"
+                    d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.8-2.8A10 10 0 0 0 3.1 7.4L6.4 10c.8-2.4 3-4.1 5.6-4.1Z"
+                  />
+                </svg>
+                <span>
+                  {googleLoading
+                    ? isEn
+                      ? "Redirecting to Google..."
+                      : "Menghubungkan ke Google..."
+                    : isEn
+                    ? "Continue with Google"
+                    : "Lanjutkan dengan Google"}
+                </span>
+              </button>
+            ) : (
+              <p className="text-[11px] text-center text-[var(--muted)]">
+                {isEn
+                  ? "Google sign-in is currently unavailable."
+                  : "Login dengan Google belum dikonfigurasi."}
+              </p>
+            )}
+          </>
+        )}
 
         {/* Toggle Switch */}
         <div className="pt-2 text-center text-xs text-[var(--muted)] border-t border-[var(--line)]">

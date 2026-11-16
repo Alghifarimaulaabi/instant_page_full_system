@@ -29,6 +29,7 @@ interface OverviewSectionProps {
   leads: Lead[];
   loading: boolean;
   activePlan: ActivePlan;
+  pendingDraftTitle?: string | null;
   onCreateClick: () => void;
   onViewChange: (view: DashboardView) => void;
 }
@@ -39,6 +40,7 @@ export default function OverviewSection({
   leads,
   loading,
   activePlan,
+  pendingDraftTitle = null,
   onCreateClick,
   onViewChange,
 }: OverviewSectionProps) {
@@ -90,7 +92,11 @@ export default function OverviewSection({
               <span>{t("noPlanBannerTitle")}</span>
             </div>
             <p className="text-xs text-[var(--muted)] leading-relaxed">
-              {locale === "en"
+              {pendingDraftTitle
+                ? locale === "en"
+                  ? `Your landing page draft "${pendingDraftTitle}" from the wizard is ready! Choose a plan (Free, 14-day Free Trial, or Paid) to save it to your dashboard and open the Page Editor.`
+                  : `Draft landing page "${pendingDraftTitle}" dari wizard sudah siap! Pilih paket (Free, Free Trial 14 hari, atau Berbayar) untuk menyimpannya ke dashboard dan membukanya di Editor Page.`
+                : locale === "en"
                 ? "Choose a subscription plan or activate a 14-day Free Trial to start creating and publishing landing pages."
                 : "Pilih paket langganan atau aktifkan Free Trial 14 hari untuk mulai membuat dan mempublikasikan landing page Anda."}
             </p>

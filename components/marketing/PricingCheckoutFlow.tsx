@@ -37,8 +37,10 @@ export default function PricingCheckoutFlow({
     setModalStep,
     pendingDraft,
     createdSite,
-    countdown,
     isPreparingSite,
+    actionLoading,
+    authOrigin,
+    activeSubInfo,
     regName,
     setRegName,
     regEmail,
@@ -48,6 +50,8 @@ export default function PricingCheckoutFlow({
     showPassword,
     setShowPassword,
     formLoading,
+    googleLoading,
+    googleAvailable,
     paymentLoading,
     errorMessage,
     setErrorMessage,
@@ -56,8 +60,12 @@ export default function PricingCheckoutFlow({
     handleSelectPlan,
     handleRegisterSubmit,
     handleLoginSubmit,
+    handleGoogleSignIn,
     handleProceedToPayment,
+    handleContinueToEditor,
+    handleContinueToDashboard,
     handleOpenEditor,
+    handleOpenDashboard,
     handleCloseModal,
   } = usePricingCheckout({ initialCurrency });
 
@@ -176,25 +184,33 @@ export default function PricingCheckoutFlow({
           showPassword={showPassword}
           setShowPassword={setShowPassword}
           formLoading={formLoading}
+          googleAvailable={googleAvailable}
+          googleLoading={googleLoading}
           errorMessage={errorMessage}
           setErrorMessage={setErrorMessage}
           onRegisterSubmit={handleRegisterSubmit}
           onLoginSubmit={handleLoginSubmit}
+          onGoogleSignIn={handleGoogleSignIn}
           onSwitchMode={(mode) => setModalStep(mode)}
           onClose={handleCloseModal}
         />
       )}
 
-      {/* ── 5. Modal Step: Confirmation (Dashboard & Lanjutkan Pembayaran) ── */}
+      {/* ── 5. Modal Step: Confirmation (Dashboard / Editor & Lanjutkan Pembayaran) ── */}
       {modalStep === "CONFIRMATION" && selectedPlan && (
         <ConfirmationModal
           selectedPlan={selectedPlan}
           pendingDraft={pendingDraft}
           userEmail={session?.user?.email || regEmail}
+          authOrigin={authOrigin}
+          activeSubInfo={activeSubInfo}
           formatPrice={formatPrice}
           paymentLoading={paymentLoading}
+          actionLoading={actionLoading}
           errorMessage={errorMessage}
           onProceedToPayment={handleProceedToPayment}
+          onContinueToEditor={handleContinueToEditor}
+          onContinueToDashboard={handleContinueToDashboard}
           onClose={handleCloseModal}
         />
       )}
@@ -204,10 +220,11 @@ export default function PricingCheckoutFlow({
         <PaymentSuccessModal
           createdSite={createdSite}
           pendingDraft={pendingDraft}
-          countdown={countdown}
           isPreparing={isPreparingSite}
+          actionLoading={actionLoading}
+          errorMessage={errorMessage}
           onOpenEditor={handleOpenEditor}
-          onClose={handleCloseModal}
+          onOpenDashboard={handleOpenDashboard}
         />
       )}
     </div>

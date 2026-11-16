@@ -123,7 +123,7 @@ function WizardContent() {
       setBusinessType("klinik-hewan");
       setSelectedVersionId("v3");
       setSelectedPresetId("warm-terracotta");
-    } else if (templateParam === "petcare") {
+    } else if (templateParam === "petcare" || templateParam === "klinik-hewan") {
       setBusinessType("klinik-hewan");
       setSelectedVersionId("v1");
       setSelectedPresetId("warm-terracotta");
@@ -131,7 +131,7 @@ function WizardContent() {
       setBusinessType("klinik-gigi");
       setSelectedVersionId("v2");
       setSelectedPresetId("emerald-fresh");
-    } else if (templateParam === "lumiere") {
+    } else if (templateParam === "lumiere" || templateParam === "cafe" || templateParam === "kuliner") {
       setBusinessType("kuliner");
       setSelectedVersionId("kuliner-v1");
       setSelectedPresetId("artisan-gold");
@@ -157,21 +157,22 @@ function WizardContent() {
     }
   }, [searchParams]);
 
-  // Check if there was a pending draft after guest login
+  // Resume pending draft only when explicitly returning with ?resume=1
   useEffect(() => {
     if (authStatus === "authenticated" && typeof window !== "undefined") {
+      const shouldResume = searchParams.get("resume") === "1";
+      if (!shouldResume) return;
       const savedPending = localStorage.getItem("instanpage-pending-wizard-draft");
       if (savedPending) {
         try {
           const parsed = JSON.parse(savedPending);
-          localStorage.removeItem("instanpage-pending-wizard-draft");
-          handleCreateSiteDirect(parsed);
-        } catch (e) {
+          void handleCreateSiteDirect(parsed);
+        } catch {
           localStorage.removeItem("instanpage-pending-wizard-draft");
         }
       }
     }
-  }, [authStatus]);
+  }, [authStatus, searchParams]);
 
   // Active configurations
   const currentBusinessObj =
@@ -260,9 +261,16 @@ function WizardContent() {
 
       const json = await res.json();
       if (!res.ok || !json.success) {
+        if (res.status === 402 || json.error?.code === "QUOTA_EXCEEDED") {
+          router.push("/harga?from=wizard");
+          return;
+        }
         throw new Error(json.error?.message || "Gagal membuat situs");
       }
 
+      if (typeof window !== "undefined") {
+        localStorage.removeItem("instanpage-pending-wizard-draft");
+      }
       router.push(`/editor/${json.data.id}`);
     } catch (e: any) {
       setError(e.message || "Gagal membuat landing page. Silakan coba lagi.");

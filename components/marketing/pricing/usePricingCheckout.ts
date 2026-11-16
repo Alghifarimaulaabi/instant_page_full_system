@@ -6,14 +6,19 @@ import { useSession, signIn, getSession } from "next-auth/react";
 import { useSyncedLocalStorage } from "@/lib/use-local-storage-value";
 import {
   PricingPlan,
+  PRICING_PLANS,
   ModalStep,
   PendingWizardDraft,
   CreatedSiteData,
 } from "./types";
+import type { ActiveSubscriptionSummary } from "./ConfirmationModal";
 
 interface UsePricingCheckoutProps {
   initialCurrency?: "idr" | "usd";
 }
+
+const PENDING_DRAFT_KEY = "instanpage-pending-wizard-draft";
+const PENDING_CHECKOUT_PLAN_KEY = "instanpage-pending-checkout-plan";
 
 export function usePricingCheckout({
   initialCurrency = "idr",
@@ -24,9 +29,10 @@ export function usePricingCheckout({
   const [currency, setCurrency] = useState<"idr" | "usd">(initialCurrency);
   const [selectedPlan, setSelectedPlan] = useState<PricingPlan | null>(null);
   const [modalStep, setModalStep] = useState<ModalStep>(null);
+  const [authOrigin, setAuthOrigin] = useState<"register" | "login" | null>(null);
 
   const [pendingDraftRaw, setPendingDraftRaw] = useSyncedLocalStorage(
-    "instanpage-pending-wizard-draft",
+    PENDING_DRAFT_KEY,
     ""
   );
   const pendingDraft = useMemo<PendingWizardDraft | null>(() => {
@@ -37,13 +43,22 @@ export function usePricingCheckout({
       return null;
     }
   }, [pendingDraftRaw]);
+
   const [createdSite, setCreatedSite] = useState<CreatedSiteData | null>(null);
+  const createdSiteRef = useRef<CreatedSiteData | null>(null);
+  const createPromiseRef = useRef<Promise<CreatedSiteData | null> | null>(null);
   const [targetSiteId, setTargetSiteId] = useState<string | null>(null);
   const targetSiteIdRef = useRef<string | null>(null);
 
-  const [countdown, setCountdown] = useState<number>(4);
   const [isPreparingSite, setIsPreparingSite] = useState<boolean>(false);
-  const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const [actionLoading, setActionLoading] = useState<"editor" | "dashboard" | null>(null);
+
+  // Active subscription info (to allow existing users with active quota to jump straight to Editor/Dashboard)
+  const [activeSubInfo, setActiveSubInfo] = useState<ActiveSubscriptionSummary>({
+    hasActivePlan: false,
+    planName: null,
+    canCreateSite: false,
+  });
 
   // Form Fields
   const [regName, setRegName] = useState("");
@@ -53,17 +68,82 @@ export function usePricingCheckout({
 
   // Loading & Error States
   const [formLoading, setFormLoading] = useState(false);
+  const [googleLoading, setGoogleLoading] = useState(false);
+  const [googleAvailable, setGoogleAvailable] = useState(true);
   const [paymentLoading, setPaymentLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  // Cleanup timers on unmount
+  const oauthRestoredRef = useRef(false);
+
+  // Check Google OAuth availability (same as /login page)
   useEffect(() => {
-    return () => {
-      if (timerRef.current) {
-        clearInterval(timerRef.current);
-      }
-    };
+    fetch("/api/auth/oauth-status")
+      .then((r) => r.json())
+      .then((data) => {
+        if (data.success) setGoogleAvailable(Boolean(data.data?.google));
+      })
+      .catch(() => setGoogleAvailable(false));
   }, []);
+
+  // Fetch user's current active subscription & site quota
+  const fetchSubscriptionStatus = useCallback(async (): Promise<ActiveSubscriptionSummary> => {
+    try {
+      const res = await fetch("/api/billing/subscription", { cache: "no-store" });
+      if (!res.ok) {
+        const empty: ActiveSubscriptionSummary = {
+          hasActivePlan: false,
+          planName: null,
+          canCreateSite: false,
+        };
+        setActiveSubInfo(empty);
+        return empty;
+      }
+      const json = await res.json();
+      const plan = json?.data?.plan ?? null;
+      const canCreate = Boolean(plan && json?.data?.siteQuota?.allowed);
+      const summary: ActiveSubscriptionSummary = {
+        hasActivePlan: Boolean(plan),
+        planName: plan?.name ?? null,
+        canCreateSite: canCreate,
+      };
+      setActiveSubInfo(summary);
+      return summary;
+    } catch {
+      const empty: ActiveSubscriptionSummary = {
+        hasActivePlan: false,
+        planName: null,
+        canCreateSite: false,
+      };
+      setActiveSubInfo(empty);
+      return empty;
+    }
+  }, []);
+
+  useEffect(() => {
+    if (authStatus !== "authenticated") return;
+    let cancelled = false;
+    fetch("/api/billing/subscription", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json) => {
+        if (cancelled || !json) return;
+        const plan = json?.data?.plan ?? null;
+        const canCreate = Boolean(plan && json?.data?.siteQuota?.allowed);
+        setActiveSubInfo({
+          hasActivePlan: Boolean(plan),
+          planName: plan?.name ?? null,
+          canCreateSite: canCreate,
+        });
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [authStatus]);
+
+  const effectiveActiveSubInfo: ActiveSubscriptionSummary =
+    authStatus === "authenticated"
+      ? activeSubInfo
+      : { hasActivePlan: false, planName: null, canCreateSite: false };
 
   // Format currency helper
   const formatPrice = (plan: PricingPlan) => {
@@ -77,29 +157,71 @@ export function usePricingCheckout({
     return `$${plan.priceUsd}`;
   };
 
-  // Open Editor Handler (Immediate user click)
-  const handleOpenEditor = useCallback(() => {
-    if (timerRef.current) {
-      clearInterval(timerRef.current);
-      timerRef.current = null;
+  // Idempotent site creator from pending wizard draft
+  const createSiteFromPendingDraft = useCallback(async (): Promise<CreatedSiteData | null> => {
+    if (createdSiteRef.current?.id) {
+      return createdSiteRef.current;
     }
-    setPendingDraftRaw(null);
-    const destinationId = targetSiteIdRef.current || targetSiteId || createdSite?.id;
-    if (destinationId) {
-      router.push(`/editor/${destinationId}`);
-    } else {
-      router.push("/dashboard");
+    if (createPromiseRef.current) {
+      return createPromiseRef.current;
     }
-  }, [router, targetSiteId, createdSite, setPendingDraftRaw]);
 
-  // Payment Success Handler - Show success alert & auto redirect countdown
+    const savedDraftStr =
+      typeof window !== "undefined"
+        ? localStorage.getItem(PENDING_DRAFT_KEY)
+        : null;
+
+    if (!savedDraftStr) {
+      return null;
+    }
+
+    const run = async (): Promise<CreatedSiteData | null> => {
+      try {
+        const draftPayload = JSON.parse(savedDraftStr) as PendingWizardDraft;
+        const siteRes = await fetch("/api/sites", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(draftPayload),
+        });
+        const siteJson = await siteRes.json();
+        if (!siteRes.ok || !siteJson.success || !siteJson.data?.id) {
+          throw new Error(
+            siteJson?.error?.message || "Gagal membuat landing page dari template pilihan."
+          );
+        }
+
+        const created = siteJson.data as CreatedSiteData;
+        createdSiteRef.current = created;
+        setCreatedSite(created);
+        setTargetSiteId(created.id);
+        targetSiteIdRef.current = created.id;
+        setPendingDraftRaw(null);
+        return created;
+      } catch (e: unknown) {
+        const msg =
+          e instanceof Error
+            ? e.message
+            : "Gagal membuat landing page dari template pilihan.";
+        console.error("Gagal auto-create site dari draft:", e);
+        setErrorMessage(msg);
+        return null;
+      } finally {
+        createPromiseRef.current = null;
+      }
+    };
+
+    createPromiseRef.current = run();
+    return createPromiseRef.current;
+  }, [setPendingDraftRaw]);
+
+  // Payment Success Handler - Create site from draft and show Editor / Dashboard choice
   const handlePaymentSuccess = useCallback(
     async (orderId: string, callbackResult?: unknown) => {
       try {
         setPaymentLoading(false);
+        setErrorMessage(null);
         setModalStep("SUCCESS_EDIT");
         setIsPreparingSite(true);
-        setCountdown(4);
 
         if (orderId && orderId !== "latest") {
           try {
@@ -113,107 +235,147 @@ export function usePricingCheckout({
           }
         }
 
-        let resolvedSiteData: CreatedSiteData | null = null;
         const savedDraftStr =
           typeof window !== "undefined"
-            ? localStorage.getItem("instanpage-pending-wizard-draft")
+            ? localStorage.getItem(PENDING_DRAFT_KEY)
             : null;
 
-        if (savedDraftStr) {
-          try {
-            const draftPayload = JSON.parse(savedDraftStr);
-            const siteRes = await fetch("/api/sites", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify(draftPayload),
-            });
-            const siteJson = await siteRes.json();
-            if (siteRes.ok && siteJson.success && siteJson.data?.id) {
-              resolvedSiteData = siteJson.data;
-              setPendingDraftRaw(null);
-            }
-          } catch (e) {
-            console.error("Gagal auto-create site dari draft:", e);
-          }
-        }
-
-        // Jika tidak ada draft dari wizard flow, jangan buat situs default otomatis. Langsung arahkan ke dashboard!
-        if (!resolvedSiteData) {
+        if (!savedDraftStr && !createdSiteRef.current) {
           setIsPreparingSite(false);
-          setPaymentLoading(false);
           router.push("/dashboard");
           return;
         }
 
-        setCreatedSite(resolvedSiteData);
-        setTargetSiteId(resolvedSiteData.id);
-        targetSiteIdRef.current = resolvedSiteData.id;
-
+        await createSiteFromPendingDraft();
         setIsPreparingSite(false);
-
-        // Start countdown timer
-        let currentCount = 4;
-        setCountdown(currentCount);
-
-        if (timerRef.current) {
-          clearInterval(timerRef.current);
-        }
-
-        timerRef.current = setInterval(() => {
-          currentCount -= 1;
-          setCountdown(currentCount);
-
-          if (currentCount <= 0) {
-            if (timerRef.current) {
-              clearInterval(timerRef.current);
-              timerRef.current = null;
-            }
-            const destinationId = targetSiteIdRef.current || resolvedSiteData?.id;
-            if (destinationId) {
-              router.push(`/editor/${destinationId}`);
-            } else {
-              router.push("/dashboard");
-            }
-          }
-        }, 1000);
       } catch (err: unknown) {
         console.error("Error on payment success processing:", err);
         setIsPreparingSite(false);
         setPaymentLoading(false);
-        router.push("/dashboard");
+        setErrorMessage(
+          err instanceof Error ? err.message : "Terjadi kesalahan saat menyiapkan situs Anda."
+        );
       }
     },
-    [router, setPendingDraftRaw]
+    [createSiteFromPendingDraft, router]
   );
+
+  // Open Editor Handler (from PaymentSuccessModal)
+  const handleOpenEditor = useCallback(async () => {
+    setErrorMessage(null);
+    setActionLoading("editor");
+    const existingId =
+      createdSiteRef.current?.id || targetSiteIdRef.current || targetSiteId || createdSite?.id;
+
+    if (existingId) {
+      setPendingDraftRaw(null);
+      router.push(`/editor/${existingId}`);
+      return;
+    }
+
+    const created = await createSiteFromPendingDraft();
+    if (created?.id) {
+      router.push(`/editor/${created.id}`);
+    } else {
+      setActionLoading(null);
+    }
+  }, [createdSite, targetSiteId, createSiteFromPendingDraft, router, setPendingDraftRaw]);
+
+  // Open Dashboard Handler (from PaymentSuccessModal) — ensures site is saved in DB first
+  const handleOpenDashboard = useCallback(async () => {
+    setErrorMessage(null);
+    setActionLoading("dashboard");
+    const hasPending =
+      typeof window !== "undefined" && Boolean(localStorage.getItem(PENDING_DRAFT_KEY));
+
+    if (!createdSiteRef.current && hasPending) {
+      const created = await createSiteFromPendingDraft();
+      if (!created) {
+        setActionLoading(null);
+        return;
+      }
+    }
+
+    setPendingDraftRaw(null);
+    setModalStep(null);
+    router.push("/dashboard");
+  }, [createSiteFromPendingDraft, router, setPendingDraftRaw]);
 
   // Check redirect from Midtrans on mount
   useEffect(() => {
     if (typeof window === "undefined") return;
-    // Check if redirected back from Midtrans with payment status
     const urlParams = new URLSearchParams(window.location.search);
     const orderId = urlParams.get("order_id") || urlParams.get("orderId");
-    const status = urlParams.get("status") || urlParams.get("transaction_status");
+    const txStatus = urlParams.get("transaction_status") || urlParams.get("status");
     const statusCode = urlParams.get("status_code");
 
     if (
-      (orderId || status === "success" || statusCode === "200") &&
-      (status === "success" ||
-        status === "finish" ||
-        status === "settlement" ||
+      (orderId || txStatus === "success" || statusCode === "200") &&
+      (txStatus === "success" ||
+        txStatus === "finish" ||
+        txStatus === "settlement" ||
+        txStatus === "capture" ||
         statusCode === "200" ||
-        !status)
+        !txStatus)
     ) {
       window.history.replaceState({}, "", window.location.pathname);
       const timer = window.setTimeout(() => {
         void handlePaymentSuccess(orderId || "latest", {
           order_id: orderId,
-          transaction_status: status,
+          transaction_status: txStatus,
           status_code: statusCode,
         });
       }, 0);
       return () => window.clearTimeout(timer);
     }
   }, [handlePaymentSuccess]);
+
+  // Restore checkout flow after returning from Google OAuth inside AuthModal
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (authStatus !== "authenticated") return;
+    if (oauthRestoredRef.current) return;
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const isCheckoutReturn = urlParams.get("checkout") === "1";
+    const planFromUrl = urlParams.get("plan");
+    const storedPlanId = localStorage.getItem(PENDING_CHECKOUT_PLAN_KEY);
+
+    if (!isCheckoutReturn && !storedPlanId) return;
+
+    // Do not hijack if this is a Midtrans finish redirect
+    if (urlParams.get("order_id") || urlParams.get("transaction_status")) {
+      localStorage.removeItem(PENDING_CHECKOUT_PLAN_KEY);
+      return;
+    }
+
+    oauthRestoredRef.current = true;
+    const targetPlanId = planFromUrl || storedPlanId;
+    localStorage.removeItem(PENDING_CHECKOUT_PLAN_KEY);
+
+    if (isCheckoutReturn) {
+      urlParams.delete("checkout");
+      urlParams.delete("plan");
+      const remainingSearch = urlParams.toString();
+      const nextUrl = `${window.location.pathname}${
+        remainingSearch ? `?${remainingSearch}` : ""
+      }${window.location.hash || ""}`;
+      window.history.replaceState({}, "", nextUrl);
+    }
+
+    const matchedPlan =
+      PRICING_PLANS.find((p) => p.id === targetPlanId) || PRICING_PLANS[0];
+
+    const timer = window.setTimeout(() => {
+      setSelectedPlan(matchedPlan);
+      setAuthOrigin("login");
+      setErrorMessage(null);
+      void fetchSubscriptionStatus().then(() => {
+        setModalStep("CONFIRMATION");
+      });
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [authStatus, fetchSubscriptionStatus]);
 
   // Midtrans Snap Script Loader
   const loadSnapScript = async (): Promise<boolean> => {
@@ -275,6 +437,8 @@ export function usePricingCheckout({
     setErrorMessage(null);
 
     if (authStatus === "authenticated") {
+      setAuthOrigin("login");
+      await fetchSubscriptionStatus();
       setModalStep("CONFIRMATION");
       return;
     }
@@ -282,6 +446,8 @@ export function usePricingCheckout({
     if (authStatus === "loading") {
       const freshSession = await getSession();
       if (freshSession?.user) {
+        setAuthOrigin("login");
+        await fetchSubscriptionStatus();
         setModalStep("CONFIRMATION");
         return;
       }
@@ -294,6 +460,7 @@ export function usePricingCheckout({
   const handleRegisterSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (authStatus === "authenticated") {
+      await fetchSubscriptionStatus();
       setModalStep("CONFIRMATION");
       return;
     }
@@ -331,6 +498,8 @@ export function usePricingCheckout({
         throw new Error("Gagal login otomatis setelah mendaftar.");
       }
 
+      setAuthOrigin("register");
+      await fetchSubscriptionStatus();
       setModalStep("CONFIRMATION");
     } catch (err: unknown) {
       setErrorMessage(
@@ -345,6 +514,7 @@ export function usePricingCheckout({
   const handleLoginSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (authStatus === "authenticated") {
+      await fetchSubscriptionStatus();
       setModalStep("CONFIRMATION");
       return;
     }
@@ -367,6 +537,8 @@ export function usePricingCheckout({
         throw new Error("Email atau password tidak sesuai");
       }
 
+      setAuthOrigin("login");
+      await fetchSubscriptionStatus();
       setModalStep("CONFIRMATION");
     } catch (err: unknown) {
       setErrorMessage(
@@ -375,6 +547,70 @@ export function usePricingCheckout({
     } finally {
       setFormLoading(false);
     }
+  };
+
+  // Google Sign-In inside AuthModal (same pattern as /login page, preserving chosen plan & wizard draft)
+  const handleGoogleSignIn = async () => {
+    setGoogleLoading(true);
+    setErrorMessage(null);
+    try {
+      let callbackUrl = "/harga";
+      if (typeof window !== "undefined") {
+        if (selectedPlan?.id) {
+          localStorage.setItem(PENDING_CHECKOUT_PLAN_KEY, selectedPlan.id);
+        }
+        const params = new URLSearchParams(window.location.search);
+        if (selectedPlan?.id) {
+          params.set("plan", selectedPlan.id);
+        }
+        params.set("checkout", "1");
+        const queryStr = params.toString();
+        callbackUrl = `${window.location.pathname}${queryStr ? `?${queryStr}` : ""}${
+          window.location.hash || ""
+        }`;
+      }
+      await signIn("google", { callbackUrl });
+    } catch (err) {
+      console.error(err);
+      setErrorMessage("Gagal menghubungkan ke akun Google. Silakan coba lagi.");
+      setGoogleLoading(false);
+    }
+  };
+
+  // Direct Continue to Editor (for authenticated user who already has active plan & quota)
+  const handleContinueToEditor = async () => {
+    setErrorMessage(null);
+    setActionLoading("editor");
+
+    if (createdSiteRef.current?.id) {
+      setPendingDraftRaw(null);
+      router.push(`/editor/${createdSiteRef.current.id}`);
+      return;
+    }
+
+    const created = await createSiteFromPendingDraft();
+    if (created?.id) {
+      router.push(`/editor/${created.id}`);
+    } else {
+      setActionLoading(null);
+    }
+  };
+
+  // Continue to Dashboard from ConfirmationModal (saves LP first if user has active quota)
+  const handleContinueToDashboard = async () => {
+    setErrorMessage(null);
+    setActionLoading("dashboard");
+
+    if (effectiveActiveSubInfo.canCreateSite && pendingDraft) {
+      const created = await createSiteFromPendingDraft();
+      if (!created) {
+        setActionLoading(null);
+        return;
+      }
+    }
+
+    setModalStep(null);
+    router.push("/dashboard");
   };
 
   // Proceed to Payment (Midtrans Snap)
@@ -445,11 +681,7 @@ export function usePricingCheckout({
 
   // Close Modal Handler
   const handleCloseModal = () => {
-    if (paymentLoading || isPreparingSite) return;
-    if (timerRef.current) {
-      clearInterval(timerRef.current);
-      timerRef.current = null;
-    }
+    if (paymentLoading || isPreparingSite || actionLoading !== null) return;
     setModalStep(null);
     setErrorMessage(null);
   };
@@ -464,8 +696,10 @@ export function usePricingCheckout({
     pendingDraft,
     createdSite,
     targetSiteId,
-    countdown,
     isPreparingSite,
+    actionLoading,
+    authOrigin,
+    activeSubInfo: effectiveActiveSubInfo,
     regName,
     setRegName,
     regEmail,
@@ -475,6 +709,8 @@ export function usePricingCheckout({
     showPassword,
     setShowPassword,
     formLoading,
+    googleLoading,
+    googleAvailable,
     paymentLoading,
     errorMessage,
     setErrorMessage,
@@ -484,8 +720,12 @@ export function usePricingCheckout({
     handleSelectPlan,
     handleRegisterSubmit,
     handleLoginSubmit,
+    handleGoogleSignIn,
     handleProceedToPayment,
+    handleContinueToEditor,
+    handleContinueToDashboard,
     handleOpenEditor,
+    handleOpenDashboard,
     handleCloseModal,
   };
 }

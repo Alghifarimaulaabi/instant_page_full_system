@@ -1,37 +1,34 @@
 "use client";
 
 import React from "react";
-import { useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
-import { CheckCircle2, Sparkles, ArrowRight, LayoutDashboard, Globe, Clock, Loader2 } from "lucide-react";
+import { CheckCircle2, Sparkles, ArrowRight, LayoutDashboard, Globe, Loader2, AlertCircle } from "lucide-react";
 import Modal from "@/components/ui/Modal";
 import { PendingWizardDraft, CreatedSiteData } from "./types";
 
 interface PaymentSuccessModalProps {
   createdSite: CreatedSiteData | null;
   pendingDraft: PendingWizardDraft | null;
-  countdown?: number;
   isPreparing?: boolean;
+  actionLoading?: "editor" | "dashboard" | null;
+  errorMessage?: string | null;
   onOpenEditor: () => void;
-  onClose?: () => void;
+  onOpenDashboard: () => void;
 }
 
 export function PaymentSuccessModal({
   createdSite,
   pendingDraft,
-  countdown = 3,
   isPreparing = false,
+  actionLoading = null,
+  errorMessage = null,
   onOpenEditor,
-  onClose,
+  onOpenDashboard,
 }: PaymentSuccessModalProps) {
-  const router = useRouter();
   const locale = useLocale();
   const isEn = locale === "en";
 
-  const handleDashboardRedirect = () => {
-    if (onClose) onClose();
-    router.push("/dashboard");
-  };
+  const isBusy = isPreparing || actionLoading !== null;
 
   const siteTitle =
     createdSite?.title ||
@@ -42,7 +39,7 @@ export function PaymentSuccessModal({
   return (
     <Modal
       isOpen={true}
-      onClose={handleDashboardRedirect}
+      onClose={isBusy ? () => {} : onOpenDashboard}
       maxWidth="md"
       showCloseButton={false}
       title={
@@ -67,11 +64,24 @@ export function PaymentSuccessModal({
           </span>
         </div>
 
+        {errorMessage && (
+          <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-center gap-2 text-left">
+            <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
+            <span>{errorMessage}</span>
+          </div>
+        )}
+
         {/* Site Details Card */}
         <div className="p-4 rounded-2xl bg-[var(--surface-soft)] border border-[var(--line)] space-y-2 text-left">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-              {isEn ? "Site Ready to Edit" : "Situs Siap Diedit"}
+              {isPreparing
+                ? isEn
+                  ? "Saving Your Landing Page..."
+                  : "Menyimpan Landing Page..."
+                : isEn
+                ? "Saved & Ready to Edit"
+                : "Tersimpan & Siap Diedit"}
             </span>
             <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 bg-emerald-500/10 px-2 py-0.5 rounded-full">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
@@ -91,68 +101,56 @@ export function PaymentSuccessModal({
           ) : (
             <p className="text-xs text-[var(--muted)]">
               {isEn
-                ? "Your template has been set up and is ready to customize in the Editor."
-                : "Template telah disesuaikan dan siap Anda kustomisasi di Editor."}
+                ? "Your template is being prepared for the Page Editor and saved to your Client Dashboard."
+                : "Template pilihan Anda sedang disiapkan untuk Editor Page dan disimpan ke Dashboard Client."}
             </p>
           )}
         </div>
 
-        {/* Notice & Countdown Alert */}
-        <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-950 dark:text-emerald-100 text-left space-y-2">
+        {/* Status Info Box */}
+        <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-950 dark:text-emerald-100 text-left">
           <div className="flex items-start gap-2.5">
             {isPreparing ? (
               <Loader2 className="w-4 h-4 text-emerald-600 animate-spin shrink-0 mt-0.5" />
             ) : (
-              <Clock className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5 animate-bounce" />
+              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
             )}
             <div className="text-xs space-y-0.5">
               <p className="font-bold text-[var(--ink)]">
                 {isPreparing
                   ? isEn
-                    ? "Preparing your site editor session..."
-                    : "Menyiapkan sesi editor situs Anda..."
+                    ? "Saving your landing page to your account..."
+                    : "Menyimpan website landing page ke akun Anda..."
                   : isEn
-                  ? `Redirecting to the Site Editor in ${countdown} seconds...`
-                  : `Mengarahkan langsung ke Editor Situs dalam ${countdown} detik...`}
+                  ? "Your landing page has been saved to your dashboard!"
+                  : "Website landing page Anda telah tersimpan di dashboard!"}
               </p>
               <p className="text-[11px] text-[var(--muted)]">
                 {isEn
-                  ? "You can enter now or the system will redirect you automatically."
-                  : "Anda dapat langsung masuk sekarang atau sistem akan mengalihkan secara otomatis."}
+                  ? "Continue to the Page Editor to customize your template, or go to your Client Dashboard."
+                  : "Klik Lanjutkan ke Editor Page untuk langsung mengedit template, atau Lanjutkan ke Dashboard untuk melihatnya di dashboard client."}
               </p>
             </div>
           </div>
-
-          {/* Progress Bar */}
-          {!isPreparing && countdown >= 0 && (
-            <div className="w-full bg-emerald-200 dark:bg-emerald-950 rounded-full h-1.5 overflow-hidden">
-              <div
-                className="bg-emerald-600 h-full rounded-full transition-all duration-1000 ease-linear"
-                style={{
-                  width: `${Math.max(0, Math.min(100, ((4 - countdown) / 4) * 100))}%`,
-                }}
-              />
-            </div>
-          )}
         </div>
 
         {/* Action Buttons */}
-        <div className="space-y-2.5 pt-2">
+        <div className="space-y-2.5 pt-1">
           <button
             type="button"
             onClick={onOpenEditor}
-            disabled={isPreparing}
+            disabled={isBusy}
             className="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl transition shadow-xl flex items-center justify-center gap-2 cursor-pointer active:scale-95 disabled:opacity-60"
           >
-            {isPreparing ? (
+            {isPreparing || actionLoading === "editor" ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin" />
-                <span>{isEn ? "Preparing Editor..." : "Menyiapkan Editor..."}</span>
+                <span>{isEn ? "Opening Editor Page..." : "Menyiapkan Editor Page..."}</span>
               </>
             ) : (
               <>
                 <Sparkles className="w-4 h-4" />
-                <span>{isEn ? "Open Editor Now" : "Buka Editor Sekarang"}</span>
+                <span>{isEn ? "Continue to Editor Page" : "Lanjutkan ke Editor Page"}</span>
                 <ArrowRight className="w-4 h-4" />
               </>
             )}
@@ -160,11 +158,21 @@ export function PaymentSuccessModal({
 
           <button
             type="button"
-            onClick={handleDashboardRedirect}
-            className="w-full py-2.5 bg-transparent hover:bg-[var(--surface-soft)] text-[var(--ink)] font-bold text-xs rounded-xl border border-[var(--line)] transition flex items-center justify-center gap-1.5 cursor-pointer"
+            onClick={onOpenDashboard}
+            disabled={isBusy}
+            className="w-full py-2.5 bg-transparent hover:bg-[var(--surface-soft)] text-[var(--ink)] font-bold text-xs rounded-xl border border-[var(--line)] transition flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-60"
           >
-            <LayoutDashboard className="w-3.5 h-3.5 text-[var(--muted)]" />
-            <span>{isEn ? "Or Go to Dashboard" : "Atau Menuju ke Dashboard"}</span>
+            {actionLoading === "dashboard" ? (
+              <>
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                <span>{isEn ? "Opening Dashboard..." : "Membuka Dashboard..."}</span>
+              </>
+            ) : (
+              <>
+                <LayoutDashboard className="w-3.5 h-3.5 text-[var(--muted)]" />
+                <span>{isEn ? "Continue to Dashboard" : "Lanjutkan ke Dashboard"}</span>
+              </>
+            )}
           </button>
         </div>
       </div>

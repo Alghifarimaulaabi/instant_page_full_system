@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useState, useEffect, Suspense } from "react";
+import React, { useState, useEffect, useMemo, useRef, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import DashboardShell from "@/components/Layouts/DashboardShell";
 import Toast from "@/components/ui/Toast";
+import { useSyncedLocalStorage } from "@/lib/use-local-storage-value";
 
 import { DashboardView } from "./_types";
 import { useDashboardData } from "./_hooks/useDashboardData";
@@ -27,7 +28,28 @@ const validViews: DashboardView[] = ["overview", "pages", "leads", "templates", 
 function DashboardPageInner() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const locale = useLocale();
   const tToasts = useTranslations("Dashboard.toasts");
+
+  const [pendingDraftRaw, setPendingDraftRaw] = useSyncedLocalStorage(
+    "instanpage-pending-wizard-draft",
+    ""
+  );
+  const pendingDraft = useMemo<{
+    title?: string;
+    businessTypeId: string;
+    layoutId: string;
+    themeId: string;
+    themeOverrides?: Record<string, unknown>;
+  } | null>(() => {
+    if (!pendingDraftRaw) return null;
+    try {
+      return JSON.parse(pendingDraftRaw);
+    } catch {
+      return null;
+    }
+  }, [pendingDraftRaw]);
+  const autoSavedDraftRef = useRef(false);
 
   // Baca ?view= dari URL, fallback ke "overview"
   const viewFromUrl = searchParams.get("view") as DashboardView | null;
@@ -90,6 +112,58 @@ function DashboardPageInner() {
   const { updateLeadStatus, deleteLead } = useLeadActions({ setLeads, showToast });
   const settings = useSettings({ showToast });
 
+  // Auto-simpan draft wizard jika user sudah login dan memiliki kuota paket aktif
+  useEffect(() => {
+    if (
+      status !== "authenticated" ||
+      loading ||
+      !hasActivePlan ||
+      !pendingDraft ||
+      autoSavedDraftRef.current
+    ) {
+      return;
+    }
+
+    if (sites.length >= activePlan.maxSites) {
+      return;
+    }
+
+    autoSavedDraftRef.current = true;
+    fetch("/api/sites", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(pendingDraft),
+    })
+      .then((res) => res.json().then((json) => ({ ok: res.ok, json })))
+      .then(async ({ ok, json }) => {
+        if (ok && json?.success && json?.data?.id) {
+          setPendingDraftRaw(null);
+          await fetchSites();
+          const savedTitle = json.data.title || pendingDraft.title || "Landing Page";
+          showToast(
+            locale === "en"
+              ? `"${savedTitle}" has been saved to your dashboard!`
+              : `Website "${savedTitle}" berhasil disimpan ke dashboard Anda!`
+          );
+        } else {
+          autoSavedDraftRef.current = false;
+        }
+      })
+      .catch(() => {
+        autoSavedDraftRef.current = false;
+      });
+  }, [
+    status,
+    loading,
+    hasActivePlan,
+    pendingDraft,
+    sites.length,
+    activePlan.maxSites,
+    setPendingDraftRaw,
+    fetchSites,
+    locale,
+  ]);
+
   // Fetch logs saat pindah ke tab logs
   useEffect(() => {
     if (activeView === "logs" && status === "authenticated") {
@@ -110,6 +184,7 @@ function DashboardPageInner() {
           leads={leads}
           loading={loading}
           activePlan={activePlan}
+          pendingDraftTitle={pendingDraft?.title || null}
           onCreateClick={() => siteActions.setIsCreateModalOpen(true)}
           onViewChange={handleViewChange}
         />

@@ -78,6 +78,27 @@ export function useChoosePlan() {
     }
   };
 
+  const savePendingWizardDraftIfAny = async (): Promise<void> => {
+    if (typeof window === "undefined") return;
+    const savedDraftStr = localStorage.getItem("instanpage-pending-wizard-draft");
+    if (!savedDraftStr) return;
+
+    try {
+      const payload = JSON.parse(savedDraftStr);
+      const siteRes = await fetch("/api/sites", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const siteJson = await siteRes.json();
+      if (siteRes.ok && siteJson.success && siteJson.data?.id) {
+        localStorage.removeItem("instanpage-pending-wizard-draft");
+      }
+    } catch (e) {
+      console.warn("Gagal auto-save draft wizard di choose-plan:", e);
+    }
+  };
+
   // 1. Pilih Paket Free (Langsung ACTIVE)
   const handleSelectFree = async () => {
     try {
@@ -95,6 +116,7 @@ export function useChoosePlan() {
         throw new Error(json.error?.message || "Gagal mengaktifkan paket Free");
       }
 
+      await savePendingWizardDraftIfAny();
       setSuccessMessage("Paket Free berhasil diaktifkan!");
       setTimeout(() => {
         router.push("/dashboard");
@@ -123,6 +145,7 @@ export function useChoosePlan() {
         throw new Error(json.error?.message || "Gagal mengaktifkan Free Trial");
       }
 
+      await savePendingWizardDraftIfAny();
       setSuccessMessage("Free Trial berhasil diaktifkan! Anda mendapatkan akses penuh.");
       setTimeout(() => {
         router.push("/dashboard");
@@ -170,6 +193,7 @@ export function useChoosePlan() {
             } catch (e) {
               console.warn("Gagal sync status:", e);
             }
+            await savePendingWizardDraftIfAny();
             router.push("/dashboard?welcome=paid");
           },
           onPending: async (payResult: unknown) => {
