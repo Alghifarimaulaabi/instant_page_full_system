@@ -122,7 +122,7 @@ export async function syncMidtransTransactionStatus(orderId: string) {
     });
 
     if (!invoice) return null;
-    if (invoice.status === "paid") return invoice;
+    if (invoice.status !== "pending") return invoice;
 
     const snap = getMidtransSnap();
     const response = await snap.transaction.status(orderId);
@@ -134,6 +134,23 @@ export async function syncMidtransTransactionStatus(orderId: string) {
     const isSuccess =
       transactionStatus === "settlement" ||
       (transactionStatus === "capture" && fraudStatus === "accept");
+
+    const responseOrderId = response.order_id;
+    const responseAmount =
+      response.gross_amount !== undefined && response.gross_amount !== null
+        ? Math.round(Number(response.gross_amount))
+        : invoice.amount;
+    const isValidOrderAndAmount =
+      (!responseOrderId || responseOrderId === orderId) &&
+      !Number.isNaN(responseAmount) &&
+      responseAmount === invoice.amount;
+
+    if (isSuccess && !isValidOrderAndAmount) {
+      console.warn(
+        `[SYNC_MIDTRANS_STATUS] Mismatch order/amount untuk Order ID ${orderId}: expected ${invoice.amount}, got ${response.gross_amount}`
+      );
+      return invoice;
+    }
 
     if (isSuccess) {
       const paidDate = parseMidtransDate(settlementTime);

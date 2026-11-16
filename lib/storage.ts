@@ -6,6 +6,7 @@ import * as Minio from "minio";
 import { randomUUID } from "crypto";
 import fs from "fs";
 import path from "path";
+import { getSafeImageExtension } from "@/lib/upload-constants";
 
 export type StorageProvider = "cloudinary" | "minio" | "local";
 
@@ -363,17 +364,7 @@ export async function uploadToMinio(
     .replace(/[^a-zA-Z0-9_-]/g, "_")
     .slice(0, 50) || "upload";
 
-  const ext =
-    path.extname(originalName) ||
-    (mimeType.includes("png")
-      ? ".png"
-      : mimeType.includes("webp")
-      ? ".webp"
-      : mimeType.includes("gif")
-      ? ".gif"
-      : mimeType.includes("svg")
-      ? ".svg"
-      : ".jpg");
+  const ext = getSafeImageExtension(mimeType);
 
   const uuid = randomUUID();
   const objectName = `${uuid}-${safeName}${ext}`;
@@ -452,17 +443,7 @@ export async function uploadToLocal(
     .replace(/[^a-zA-Z0-9_-]/g, "_")
     .slice(0, 50) || "upload";
 
-  const ext =
-    path.extname(originalName) ||
-    (mimeType.includes("png")
-      ? ".png"
-      : mimeType.includes("webp")
-      ? ".webp"
-      : mimeType.includes("gif")
-      ? ".gif"
-      : mimeType.includes("svg")
-      ? ".svg"
-      : ".jpg");
+  const ext = getSafeImageExtension(mimeType);
 
   const uuid = randomUUID();
   const uploadsDir = path.join(process.cwd(), "public", "uploads");

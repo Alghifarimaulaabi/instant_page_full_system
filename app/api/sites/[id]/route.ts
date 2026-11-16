@@ -7,6 +7,7 @@ import { logActivity } from "@/lib/activity-logger";
 import { getUserActivePlan, shouldShowBrandingMark } from "@/lib/domain/plans";
 import { revalidateSiteCache } from "@/lib/cache-revalidation";
 import { normalizeWhatsAppDigits, cleanInstagramUsername } from "@/lib/social-links";
+import { sanitizePuckData } from "@/lib/puckeditor/sanitize";
 
 export const dynamic = "force-dynamic";
 
@@ -90,7 +91,7 @@ export async function PUT(
     if (themeOverrides !== undefined)
       updateData.themeOverrides = JSON.parse(JSON.stringify(themeOverrides));
     if (draftData !== undefined)
-      updateData.draftData = JSON.parse(JSON.stringify(draftData));
+      updateData.draftData = sanitizePuckData(JSON.parse(JSON.stringify(draftData)));
     // SEO fields
     if (seoTitle !== undefined) updateData.seoTitle = seoTitle;
     if (seoDescription !== undefined) updateData.seoDescription = seoDescription;

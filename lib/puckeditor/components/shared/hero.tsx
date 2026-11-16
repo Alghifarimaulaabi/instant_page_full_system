@@ -2,6 +2,7 @@ import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
 import { InlineImage } from "@/lib/puckeditor/InlineImage";
 import { imageField } from "@/lib/puckeditor/fields";
+import { sanitizeInlineHtml } from "@/lib/puckeditor/sanitize";
 
 
 export const heroSections: Config["components"] = {
@@ -175,7 +176,7 @@ export const heroSections: Config["components"] = {
                   <h1 className="hero-title-health">
                     <InlineText id={componentId} propName="titleHealth" value={titleHealth} tag="span" />
                   </h1>
-                  <div className="hero-banner-discount" dangerouslySetInnerHTML={{ __html: discountHtml }} />
+                  <div className="hero-banner-discount" dangerouslySetInnerHTML={{ __html: sanitizeInlineHtml(discountHtml) }} />
                 </div>
 
                 {imagePosition === "right" && (

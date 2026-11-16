@@ -7,6 +7,7 @@ import { logActivity } from "@/lib/activity-logger";
 import { RESERVED_SLUGS, slugSchema } from "@/lib/slug";
 import { checkPublishQuota } from "@/lib/domain/plans";
 import { revalidateSiteCache } from "@/lib/cache-revalidation";
+import { sanitizePuckData } from "@/lib/puckeditor/sanitize";
 
 const publishSchema = z.object({
   slug: slugSchema.optional(),
@@ -87,7 +88,7 @@ export async function POST(
     }
 
     // Copy draftData to publishedData & update status
-    const publishedData = JSON.parse(JSON.stringify(site.draftData));
+    const publishedData = sanitizePuckData(JSON.parse(JSON.stringify(site.draftData)));
     const now = new Date();
 
     const updatedSite = await prisma.site.update({

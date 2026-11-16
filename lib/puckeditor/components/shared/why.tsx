@@ -2,6 +2,7 @@ import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
 import { InlineImage } from "@/lib/puckeditor/InlineImage";
 import { imageField } from "@/lib/puckeditor/fields";
+import { sanitizeInlineHtml } from "@/lib/puckeditor/sanitize";
 
 export const whySections: Config["components"] = {
     WhySection: {
@@ -93,7 +94,7 @@ export const whySections: Config["components"] = {
                   <span className="section-subtitle">
                     <InlineText id={componentId} propName="subtitle" value={subtitle} tag="span" />
                   </span>
-                  <h2 className="section-title" dangerouslySetInnerHTML={{ __html: titleHtml }} />
+                  <h2 className="section-title" dangerouslySetInnerHTML={{ __html: sanitizeInlineHtml(titleHtml) }} />
                   <p className="passion-description">
                     <InlineText id={componentId} propName="description" value={description} tag="span" multiline />
                   </p>

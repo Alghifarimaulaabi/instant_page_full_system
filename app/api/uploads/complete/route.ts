@@ -75,7 +75,7 @@ export async function POST(req: NextRequest) {
           data: null,
           error: {
             code: "UNSUPPORTED_TYPE",
-            message: "Tipe file tidak didukung (gunakan PNG, JPG, WEBP, GIF, SVG)",
+            message: "Tipe file tidak didukung (gunakan PNG, JPG, WEBP, GIF)",
           },
         },
         { status: 400 }

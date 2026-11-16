@@ -1,5 +1,6 @@
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
+import { sanitizeInlineHtml } from "@/lib/puckeditor/sanitize";
 
 export const servicesSections: Config["components"] = {
     ServicesSection: {
@@ -77,7 +78,7 @@ export const servicesSections: Config["components"] = {
                   <span className="section-subtitle">
                     <InlineText id={componentId} propName="subtitle" value={subtitle} tag="span" />
                   </span>
-                  <h2 className="section-title" dangerouslySetInnerHTML={{ __html: titleHtml }} />
+                  <h2 className="section-title" dangerouslySetInnerHTML={{ __html: sanitizeInlineHtml(titleHtml) }} />
                 </div>
                 <button className="btn btn-outline">
                   <InlineText id={componentId} propName="seeAllLabel" value={seeAllLabel} tag="span" />

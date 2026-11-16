@@ -2,6 +2,7 @@ import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
 import { InlineImage } from "@/lib/puckeditor/InlineImage";
 import { imageField } from "@/lib/puckeditor/fields";
+import { sanitizeInlineHtml } from "@/lib/puckeditor/sanitize";
 
 
 export const doctorsSections: Config["components"] = {
@@ -56,7 +57,7 @@ export const doctorsSections: Config["components"] = {
           <section className="section doctors-section" id="doctors">
             <div className="container">
               <div className="doctors-header">
-                <h2 className="section-title" dangerouslySetInnerHTML={{ __html: titleHtml }} />
+                <h2 className="section-title" dangerouslySetInnerHTML={{ __html: sanitizeInlineHtml(titleHtml) }} />
               </div>
 
               <div className="doctors-grid">

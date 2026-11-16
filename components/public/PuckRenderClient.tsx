@@ -16,6 +16,7 @@ import {
 import InstanPageMark from "@/components/public/InstanPageMark";
 import FloatingSocialButtons from "@/components/public/FloatingSocialButtons";
 import { SiteSocialProvider } from "@/lib/puckeditor/SiteSocialContext";
+import { sanitizePuckData } from "@/lib/puckeditor/sanitize";
 
 interface PuckRenderClientProps {
   data: Data;
@@ -117,10 +118,10 @@ export default function PuckRenderClient({
     return item;
   });
 
-  const hydratedData = {
+  const hydratedData = sanitizePuckData({
     ...data,
     content: hydratedContent,
-  };
+  });
 
   const hasFloatingWhatsAppBlock = hydratedContent.some(
     (item) => typeof item?.type === "string" && item.type.endsWith("_FloatingWhatsApp")

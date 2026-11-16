@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { requireSiteOwner } from "@/lib/auth/require-site-owner";
 import { successResponse, errorResponse } from "@/lib/api-response";
 import { logActivity } from "@/lib/activity-logger";
+import { checkSiteQuota } from "@/lib/domain/plans";
 
 export async function POST(
   _req: NextRequest,
@@ -15,6 +16,16 @@ export async function POST(
 
     if (!authCheck.authorized || !authCheck.site || !authCheck.user) {
       return authCheck.response;
+    }
+
+    const quotaCheck = await checkSiteQuota(authCheck.user.id);
+    if (!quotaCheck.allowed) {
+      const planName = quotaCheck.plan?.name || "Belum Berlangganan";
+      return errorResponse(
+        "QUOTA_EXCEEDED",
+        `Batas jumlah pembuatan situs untuk paket Anda (${planName}) telah tercapai (maksimal ${quotaCheck.limit} situs). Silakan tingkatkan paket langganan Anda.`,
+        402
+      );
     }
 
     const sourceSite = authCheck.site;

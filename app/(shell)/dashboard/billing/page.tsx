@@ -282,17 +282,22 @@ export default function BillingDashboardPage() {
   const { mutate } = useSWRConfig();
 
   const syncStatusAndRefresh = async (orderId?: string, customSuccessMsg?: string, callbackResult?: any) => {
+    let syncOk = false;
+    let syncedStatus: string | undefined;
     try {
-      await fetch("/api/billing/sync-status", {
+      const res = await fetch("/api/billing/sync-status", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ orderId, callbackResult }),
       });
+      const json = await res.json().catch(() => null);
+      syncOk = Boolean(res.ok && json?.success);
+      syncedStatus = json?.data?.status;
     } catch (e) {
       console.error("Error syncing status:", e);
     } finally {
       await fetchBillingData();
-      if (customSuccessMsg) {
+      if (customSuccessMsg && syncOk && (!orderId || syncedStatus === "paid")) {
         setSuccessMessage(customSuccessMsg);
       }
     }

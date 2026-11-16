@@ -11,6 +11,7 @@ import {
   resolveInstagramHref,
   resolveWhatsAppHref,
 } from "@/lib/social-links";
+import { sanitizeHref, sanitizeInlineHtml } from "@/lib/puckeditor/sanitize";
 
 export const layoutSections: Config["components"] = {
     Header: {
@@ -76,11 +77,11 @@ export const layoutSections: Config["components"] = {
               </a>
 
               <ul className="nav-links" id="nav-menu">
-                <li><a href={navLink1Href} className="nav-link active"><InlineText id={componentId} propName="navLink1" value={navLink1} tag="span" /></a></li>
-                <li><a href={navLink2Href} className="nav-link"><InlineText id={componentId} propName="navLink2" value={navLink2} tag="span" /></a></li>
-                <li><a href={navLink3Href} className="nav-link"><InlineText id={componentId} propName="navLink3" value={navLink3} tag="span" /></a></li>
-                <li><a href={navLink4Href} className="nav-link"><InlineText id={componentId} propName="navLink4" value={navLink4} tag="span" /></a></li>
-                <li><a href={navLink5Href} className="nav-link"><InlineText id={componentId} propName="navLink5" value={navLink5} tag="span" /></a></li>
+                <li><a href={sanitizeHref(navLink1Href)} className="nav-link active"><InlineText id={componentId} propName="navLink1" value={navLink1} tag="span" /></a></li>
+                <li><a href={sanitizeHref(navLink2Href)} className="nav-link"><InlineText id={componentId} propName="navLink2" value={navLink2} tag="span" /></a></li>
+                <li><a href={sanitizeHref(navLink3Href)} className="nav-link"><InlineText id={componentId} propName="navLink3" value={navLink3} tag="span" /></a></li>
+                <li><a href={sanitizeHref(navLink4Href)} className="nav-link"><InlineText id={componentId} propName="navLink4" value={navLink4} tag="span" /></a></li>
+                <li><a href={sanitizeHref(navLink5Href)} className="nav-link"><InlineText id={componentId} propName="navLink5" value={navLink5} tag="span" /></a></li>
               </ul>
 
               <div className="nav-actions">
@@ -306,10 +307,10 @@ export const layoutSections: Config["components"] = {
                   </p>
 
                   <div className="footer-socials">
-                    <a href={facebookUrl} className="social-icon" aria-label="Facebook"><i className="fa-brands fa-facebook-f" /></a>
-                    <a href={twitterUrl} className="social-icon" aria-label="Twitter"><i className="fa-brands fa-twitter" /></a>
+                    <a href={sanitizeHref(facebookUrl)} className="social-icon" aria-label="Facebook"><i className="fa-brands fa-facebook-f" /></a>
+                    <a href={sanitizeHref(twitterUrl)} className="social-icon" aria-label="Twitter"><i className="fa-brands fa-twitter" /></a>
                     <a
-                      href={resolvedWhatsappUrl}
+                      href={sanitizeHref(resolvedWhatsappUrl)}
                       target={isWaExternal ? "_blank" : undefined}
                       rel={isWaExternal ? "noopener noreferrer" : undefined}
                       className="social-icon"
@@ -318,7 +319,7 @@ export const layoutSections: Config["components"] = {
                       <i className="fa-brands fa-whatsapp" />
                     </a>
                     <a
-                      href={resolvedInstagramUrl}
+                      href={sanitizeHref(resolvedInstagramUrl)}
                       target={isIgExternal ? "_blank" : undefined}
                       rel={isIgExternal ? "noopener noreferrer" : undefined}
                       className="social-icon"
@@ -326,7 +327,7 @@ export const layoutSections: Config["components"] = {
                     >
                       <i className="fa-brands fa-instagram" />
                     </a>
-                    <a href={youtubeUrl} className="social-icon" aria-label="YouTube"><i className="fa-brands fa-youtube" /></a>
+                    <a href={sanitizeHref(youtubeUrl)} className="social-icon" aria-label="YouTube"><i className="fa-brands fa-youtube" /></a>
                   </div>
                 </div>
 
@@ -360,7 +361,7 @@ export const layoutSections: Config["components"] = {
 
                 <div>
                   <div className="newsletter-box">
-                    <h4 className="newsletter-title" dangerouslySetInnerHTML={{ __html: newsletterTitleHtml }} />
+                    <h4 className="newsletter-title" dangerouslySetInnerHTML={{ __html: sanitizeInlineHtml(newsletterTitleHtml) }} />
                     <form className="newsletter-form" onSubmit={(e) => e.preventDefault()}>
                       <input type="email" className="newsletter-input" placeholder={newsletterPlaceholder} required />
                       <button type="submit" className="newsletter-btn">

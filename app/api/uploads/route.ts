@@ -6,6 +6,7 @@ import { logActivity } from "@/lib/activity-logger";
 import { checkStorageQuota } from "@/lib/domain/plans";
 import {
   MAX_SERVER_UPLOAD_SIZE,
+  detectImageMimeFromBuffer,
   isAllowedUploadMimeType,
   resolveUploadMimeType,
 } from "@/lib/upload-constants";
@@ -34,9 +35,9 @@ export async function POST(req: NextRequest) {
     }
 
     const mime = resolveUploadMimeType(file.type, file.name);
-    if (file.type && !isAllowedUploadMimeType(mime)) {
+    if (!isAllowedUploadMimeType(mime)) {
       return NextResponse.json(
-        { success: false, data: null, error: { code: "UNSUPPORTED_TYPE", message: "Tipe file tidak didukung (gunakan PNG, JPG, WEBP, GIF, SVG)" } },
+        { success: false, data: null, error: { code: "UNSUPPORTED_TYPE", message: "Tipe file tidak didukung (gunakan PNG, JPG, WEBP, GIF)" } },
         { status: 400 }
       );
     }
@@ -64,7 +65,15 @@ export async function POST(req: NextRequest) {
     }
 
     const buffer = Buffer.from(await file.arrayBuffer());
-    const { filename, url } = await uploadFile(buffer, mime, file.name);
+    const detectedMime = detectImageMimeFromBuffer(buffer);
+    if (!detectedMime || !isAllowedUploadMimeType(detectedMime)) {
+      return NextResponse.json(
+        { success: false, data: null, error: { code: "UNSUPPORTED_TYPE", message: "Konten file bukan gambar yang valid (gunakan PNG, JPG, WEBP, GIF)" } },
+        { status: 400 }
+      );
+    }
+
+    const { filename, url } = await uploadFile(buffer, detectedMime, file.name);
 
     // Save to Media table if valid site is found
     try {
@@ -93,7 +102,7 @@ export async function POST(req: NextRequest) {
             filename,
             originalName: file.name,
             url,
-            mimeType: mime,
+            mimeType: detectedMime,
             size: file.size,
           },
         });
