@@ -4,6 +4,7 @@ import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { useSession, signIn, getSession } from "next-auth/react";
 import { useSyncedLocalStorage } from "@/lib/use-local-storage-value";
+import { parseLoginRateLimitCode } from "@/lib/auth/login-rate-limit-shared";
 import {
   PricingPlan,
   PRICING_PLANS,
@@ -72,8 +73,17 @@ export function usePricingCheckout({
   const [googleAvailable, setGoogleAvailable] = useState(true);
   const [paymentLoading, setPaymentLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [loginBlockedSeconds, setLoginBlockedSeconds] = useState(0);
 
   const oauthRestoredRef = useRef(false);
+
+  useEffect(() => {
+    if (loginBlockedSeconds <= 0) return;
+    const timer = window.setInterval(() => {
+      setLoginBlockedSeconds((prev) => (prev <= 1 ? 0 : prev - 1));
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [loginBlockedSeconds]);
 
   // Check Google OAuth availability (same as /login page)
   useEffect(() => {
@@ -417,6 +427,23 @@ export function usePricingCheckout({
       ? "CONFIRMATION"
       : modalStep;
 
+  useEffect(() => {
+    if (effectiveModalStep !== "LOGIN") return;
+    let cancelled = false;
+    fetch("/api/auth/login-status", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((data) => {
+        if (cancelled) return;
+        if (data?.success && data.data?.blocked && data.data?.retryAfterSeconds > 0) {
+          setLoginBlockedSeconds(data.data.retryAfterSeconds);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [effectiveModalStep]);
+
   const updateModalStep = useCallback(
     (nextStep: ModalStep) => {
       if (
@@ -495,6 +522,12 @@ export function usePricingCheckout({
       });
 
       if (signInRes?.error) {
+        const rateLimitSec = parseLoginRateLimitCode(signInRes.code);
+        if (rateLimitSec !== null) {
+          setLoginBlockedSeconds(rateLimitSec);
+          setModalStep("LOGIN");
+          return;
+        }
         throw new Error("Gagal login otomatis setelah mendaftar.");
       }
 
@@ -513,6 +546,9 @@ export function usePricingCheckout({
   // Login Form Submission
   const handleLoginSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (loginBlockedSeconds > 0) {
+      return;
+    }
     if (authStatus === "authenticated") {
       await fetchSubscriptionStatus();
       setModalStep("CONFIRMATION");
@@ -534,9 +570,16 @@ export function usePricingCheckout({
       });
 
       if (signInRes?.error) {
+        const rateLimitSec = parseLoginRateLimitCode(signInRes.code);
+        if (rateLimitSec !== null) {
+          setLoginBlockedSeconds(rateLimitSec);
+          setErrorMessage(null);
+          return;
+        }
         throw new Error("Email atau password tidak sesuai");
       }
 
+      setLoginBlockedSeconds(0);
       setAuthOrigin("login");
       await fetchSubscriptionStatus();
       setModalStep("CONFIRMATION");
@@ -714,6 +757,7 @@ export function usePricingCheckout({
     paymentLoading,
     errorMessage,
     setErrorMessage,
+    loginBlockedSeconds,
     session,
     authStatus,
     formatPrice,

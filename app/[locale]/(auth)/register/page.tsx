@@ -7,6 +7,7 @@ import { Link } from "@/i18n/routing";
 import { signIn, useSession } from "next-auth/react";
 import { useTranslations } from "next-intl";
 import PasswordInput from "@/components/ui/PasswordInput";
+import { parseLoginRateLimitCode } from "@/lib/auth/login-rate-limit-shared";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -121,6 +122,12 @@ export default function RegisterPage() {
       });
 
       if (signInRes?.error) {
+        if (parseLoginRateLimitCode(signInRes.code) !== null && signInRes.code) {
+          router.push(
+            `/login?error=CredentialsSignin&code=${encodeURIComponent(signInRes.code)}`
+          );
+          return;
+        }
         router.push(`/login?message=${encodeURIComponent(t("registrationSuccess"))}`);
         return;
       }

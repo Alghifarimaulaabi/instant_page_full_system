@@ -24,6 +24,7 @@ interface AuthModalProps {
   googleLoading?: boolean;
   errorMessage: string | null;
   setErrorMessage: (val: string | null) => void;
+  loginBlockedSeconds?: number;
   onRegisterSubmit: (e: React.FormEvent) => void;
   onLoginSubmit: (e: React.FormEvent) => void;
   onGoogleSignIn?: () => void;
@@ -49,6 +50,7 @@ export function AuthModal({
   googleLoading = false,
   errorMessage,
   setErrorMessage,
+  loginBlockedSeconds = 0,
   onRegisterSubmit,
   onLoginSubmit,
   onGoogleSignIn,
@@ -57,6 +59,12 @@ export function AuthModal({
 }: AuthModalProps) {
   const locale = useLocale();
   const isEn = locale === "en";
+  const isLoginBlocked = mode === "LOGIN" && loginBlockedSeconds > 0;
+  const displayError = isLoginBlocked
+    ? isEn
+      ? `Too many failed login attempts. Your IP address is temporarily blocked for 2 minutes. Please try again in ${loginBlockedSeconds} seconds.`
+      : `Terlalu banyak percobaan login gagal. IP Anda diblokir sementara selama 2 menit. Silakan coba lagi dalam ${loginBlockedSeconds} detik.`
+    : errorMessage;
 
   return (
     <Modal
@@ -109,10 +117,13 @@ export function AuthModal({
         )}
 
         {/* Error Alert */}
-        {errorMessage && (
-          <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-center gap-2">
+        {displayError && (
+          <div
+            role="alert"
+            className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-center gap-2"
+          >
             <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
-            <span>{errorMessage}</span>
+            <span>{displayError}</span>
           </div>
         )}
 
@@ -190,10 +201,16 @@ export function AuthModal({
 
           <button
             type="submit"
-            disabled={formLoading || googleLoading}
+            disabled={formLoading || googleLoading || isLoginBlocked}
             className="w-full mt-2 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl transition shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
           >
-            {formLoading ? (
+            {isLoginBlocked ? (
+              <span>
+                {isEn
+                  ? `Blocked (${loginBlockedSeconds}s)`
+                  : `Diblokir (${loginBlockedSeconds}d)`}
+              </span>
+            ) : formLoading ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin" />
                 <span>{isEn ? "Processing..." : "Memproses Data..."}</span>

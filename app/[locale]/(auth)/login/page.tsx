@@ -7,15 +7,20 @@ import { Link } from "@/i18n/routing";
 import { signIn, useSession } from "next-auth/react";
 import { useTranslations } from "next-intl";
 import PasswordInput from "@/components/ui/PasswordInput";
+import { parseLoginRateLimitCode } from "@/lib/auth/login-rate-limit-shared";
 
 function getAuthErrorMessage(
   errorCode: string | null,
-  t: (key: string) => string,
+  t: (key: string, values?: Record<string, string | number>) => string,
   errorCodeDetail?: string | null
 ): string | null {
   if (!errorCode) return null;
 
   if (errorCode === "CredentialsSignin") {
+    const rateLimitSeconds = parseLoginRateLimitCode(errorCodeDetail);
+    if (rateLimitSeconds !== null) {
+      return t("errors.rateLimited", { seconds: rateLimitSeconds });
+    }
     if (errorCodeDetail === "no_password") {
       return t("errors.noPassword");
     }
@@ -61,6 +66,9 @@ function LoginFormContent() {
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [blockedSeconds, setBlockedSeconds] = useState<number>(
+    () => parseLoginRateLimitCode(searchParams.get("code")) ?? 0
+  );
 
   const [googleAvailable, setGoogleAvailable] = useState(true);
 
@@ -79,12 +87,43 @@ function LoginFormContent() {
       .catch(() => setGoogleAvailable(false));
   }, []);
 
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/auth/login-status", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((data) => {
+        if (cancelled) return;
+        if (data?.success && data.data?.blocked && data.data?.retryAfterSeconds > 0) {
+          setBlockedSeconds(data.data.retryAfterSeconds);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (blockedSeconds <= 0) return;
+    const timer = window.setInterval(() => {
+      setBlockedSeconds((prev) => (prev <= 1 ? 0 : prev - 1));
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [blockedSeconds]);
+
   const urlErrorCode = searchParams.get("error");
   const urlErrorDetail = searchParams.get("code");
-  const urlErrorMessage = getAuthErrorMessage(urlErrorCode, t, urlErrorDetail);
+  const urlErrorMessage =
+    parseLoginRateLimitCode(urlErrorDetail) !== null && blockedSeconds <= 0
+      ? null
+      : getAuthErrorMessage(urlErrorCode, t, urlErrorDetail);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (blockedSeconds > 0) {
+      return;
+    }
+
     const trimmedEmail = email.trim().toLowerCase();
 
     if (!trimmedEmail) {
@@ -119,6 +158,12 @@ function LoginFormContent() {
       }
 
       if (res.error || !res.url) {
+        const rateLimitSec = parseLoginRateLimitCode(res.code);
+        if (rateLimitSec !== null) {
+          setBlockedSeconds(rateLimitSec);
+          setError(null);
+          return;
+        }
         setError(
           getAuthErrorMessage(res.error ?? "CredentialsSignin", t, res.code) ||
             t("errors.invalidCredentials")
@@ -126,6 +171,7 @@ function LoginFormContent() {
         return;
       }
 
+      setBlockedSeconds(0);
       router.push(callbackUrl);
       router.refresh();
     } catch (err) {
@@ -150,7 +196,9 @@ function LoginFormContent() {
 
   const message = searchParams.get("message");
   const loggedOut = searchParams.get("loggedOut") === "1";
-  const displayError = error || urlErrorMessage;
+  const blockedMessage =
+    blockedSeconds > 0 ? t("errors.rateLimited", { seconds: blockedSeconds }) : null;
+  const displayError = blockedMessage || error || urlErrorMessage;
 
   if (status === "loading") {
     return (
@@ -273,9 +321,13 @@ function LoginFormContent() {
         <button
           type="submit"
           className="btn btn-primary auth-submit"
-          disabled={loading}
+          disabled={loading || blockedSeconds > 0}
         >
-          {loading ? t("processing") : t("login")}
+          {blockedSeconds > 0
+            ? t("blockedButton", { seconds: blockedSeconds })
+            : loading
+            ? t("processing")
+            : t("login")}
         </button>
       </form>
 

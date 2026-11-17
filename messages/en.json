@@ -55,6 +55,7 @@
     "loggedOut": "You have been logged out. Please log in again.",
     "forgotPassword": "Forgot password?",
     "processing": "Processing...",
+    "blockedButton": "Blocked ({seconds}s)",
     "or": "or",
     "redirectingGoogle": "Redirecting to Google...",
     "continueWithGoogle": "Continue with Google",
@@ -138,7 +139,8 @@
       "processLogin": "Unable to process login. Reload the page and try again.",
       "createSession": "An error occurred while creating your login session.",
       "createAccount": "Unable to create account.",
-      "registrationConnection": "A connection error occurred during registration."
+      "registrationConnection": "A connection error occurred during registration.",
+      "rateLimited": "Too many failed login attempts. Your IP address is temporarily blocked for 2 minutes. Please try again in {seconds} seconds."
     }
   },
   "Wizard": {

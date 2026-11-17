@@ -55,6 +55,7 @@ export default function PricingCheckoutFlow({
     paymentLoading,
     errorMessage,
     setErrorMessage,
+    loginBlockedSeconds,
     session,
     formatPrice,
     handleSelectPlan,
@@ -188,6 +189,7 @@ export default function PricingCheckoutFlow({
           googleLoading={googleLoading}
           errorMessage={errorMessage}
           setErrorMessage={setErrorMessage}
+          loginBlockedSeconds={loginBlockedSeconds}
           onRegisterSubmit={handleRegisterSubmit}
           onLoginSubmit={handleLoginSubmit}
           onGoogleSignIn={handleGoogleSignIn}

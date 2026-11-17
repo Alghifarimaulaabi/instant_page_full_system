@@ -55,6 +55,7 @@
     "loggedOut": "Anda telah keluar. Silakan masuk kembali.",
     "forgotPassword": "Lupa password?",
     "processing": "Memproses...",
+    "blockedButton": "Diblokir ({seconds}d)",
     "or": "atau",
     "redirectingGoogle": "Mengarahkan ke Google...",
     "continueWithGoogle": "Lanjut dengan Google",
@@ -138,7 +139,8 @@
       "processLogin": "Gagal memproses login. Silakan muat ulang halaman dan coba lagi.",
       "createSession": "Terjadi kesalahan saat membuat sesi login.",
       "createAccount": "Gagal membuat akun.",
-      "registrationConnection": "Terjadi kesalahan koneksi saat pendaftaran."
+      "registrationConnection": "Terjadi kesalahan koneksi saat pendaftaran.",
+      "rateLimited": "Terlalu banyak percobaan login gagal. IP Anda diblokir sementara selama 2 menit. Silakan coba lagi dalam {seconds} detik."
     }
   },
   "Wizard": {
