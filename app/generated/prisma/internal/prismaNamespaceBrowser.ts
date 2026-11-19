@@ -51,7 +51,21 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
-
+  User: 'User',
+  Account: 'Account',
+  Session: 'Session',
+  VerificationToken: 'VerificationToken',
+  Site: 'Site',
+  SiteAnalyticsDaily: 'SiteAnalyticsDaily',
+  SiteVisitorLog: 'SiteVisitorLog',
+  SiteAnalyticsEvent: 'SiteAnalyticsEvent',
+  Media: 'Media',
+  Lead: 'Lead',
+  Subscription: 'Subscription',
+  Invoice: 'Invoice',
+  CustomDomain: 'CustomDomain',
+  ActivityLog: 'ActivityLog',
+  AuthRateLimit: 'AuthRateLimit'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -68,4 +82,278 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 } as const)
 
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
+
+
+export const UserScalarFieldEnum = {
+  id: 'id',
+  email: 'email',
+  name: 'name',
+  phone: 'phone',
+  passwordHash: 'passwordHash',
+  role: 'role',
+  emailVerified: 'emailVerified',
+  deletionRequestedAt: 'deletionRequestedAt',
+  leadNotifEnabled: 'leadNotifEnabled',
+  createdAt: 'createdAt'
+} as const
+
+export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const AccountScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  type: 'type',
+  provider: 'provider',
+  providerAccountId: 'providerAccountId',
+  refresh_token: 'refresh_token',
+  access_token: 'access_token',
+  expires_at: 'expires_at',
+  token_type: 'token_type',
+  scope: 'scope',
+  id_token: 'id_token',
+  session_state: 'session_state'
+} as const
+
+export type AccountScalarFieldEnum = (typeof AccountScalarFieldEnum)[keyof typeof AccountScalarFieldEnum]
+
+
+export const SessionScalarFieldEnum = {
+  id: 'id',
+  sessionToken: 'sessionToken',
+  userId: 'userId',
+  expires: 'expires'
+} as const
+
+export type SessionScalarFieldEnum = (typeof SessionScalarFieldEnum)[keyof typeof SessionScalarFieldEnum]
+
+
+export const VerificationTokenScalarFieldEnum = {
+  identifier: 'identifier',
+  token: 'token',
+  expires: 'expires',
+  attempts: 'attempts',
+  createdAt: 'createdAt'
+} as const
+
+export type VerificationTokenScalarFieldEnum = (typeof VerificationTokenScalarFieldEnum)[keyof typeof VerificationTokenScalarFieldEnum]
+
+
+export const SiteScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  slug: 'slug',
+  title: 'title',
+  status: 'status',
+  suspendedReason: 'suspendedReason',
+  suspendedAt: 'suspendedAt',
+  businessTypeId: 'businessTypeId',
+  layoutId: 'layoutId',
+  themeId: 'themeId',
+  themeOverrides: 'themeOverrides',
+  draftData: 'draftData',
+  publishedData: 'publishedData',
+  publishedAt: 'publishedAt',
+  seoTitle: 'seoTitle',
+  seoDescription: 'seoDescription',
+  seoKeywords: 'seoKeywords',
+  seoOgImage: 'seoOgImage',
+  socialWhatsapp: 'socialWhatsapp',
+  socialInstagram: 'socialInstagram',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SiteScalarFieldEnum = (typeof SiteScalarFieldEnum)[keyof typeof SiteScalarFieldEnum]
+
+
+export const SiteAnalyticsDailyScalarFieldEnum = {
+  id: 'id',
+  siteId: 'siteId',
+  date: 'date',
+  views: 'views',
+  visitors: 'visitors'
+} as const
+
+export type SiteAnalyticsDailyScalarFieldEnum = (typeof SiteAnalyticsDailyScalarFieldEnum)[keyof typeof SiteAnalyticsDailyScalarFieldEnum]
+
+
+export const SiteVisitorLogScalarFieldEnum = {
+  id: 'id',
+  siteId: 'siteId',
+  visitorHash: 'visitorHash',
+  createdAt: 'createdAt'
+} as const
+
+export type SiteVisitorLogScalarFieldEnum = (typeof SiteVisitorLogScalarFieldEnum)[keyof typeof SiteVisitorLogScalarFieldEnum]
+
+
+export const SiteAnalyticsEventScalarFieldEnum = {
+  id: 'id',
+  siteId: 'siteId',
+  visitorHash: 'visitorHash',
+  eventType: 'eventType',
+  path: 'path',
+  referrer: 'referrer',
+  source: 'source',
+  sourceDomain: 'sourceDomain',
+  utmSource: 'utmSource',
+  utmMedium: 'utmMedium',
+  utmCampaign: 'utmCampaign',
+  utmTerm: 'utmTerm',
+  utmContent: 'utmContent',
+  deviceType: 'deviceType',
+  browser: 'browser',
+  os: 'os',
+  country: 'country',
+  countryName: 'countryName',
+  region: 'region',
+  city: 'city',
+  createdAt: 'createdAt'
+} as const
+
+export type SiteAnalyticsEventScalarFieldEnum = (typeof SiteAnalyticsEventScalarFieldEnum)[keyof typeof SiteAnalyticsEventScalarFieldEnum]
+
+
+export const MediaScalarFieldEnum = {
+  id: 'id',
+  siteId: 'siteId',
+  filename: 'filename',
+  originalName: 'originalName',
+  url: 'url',
+  mimeType: 'mimeType',
+  size: 'size',
+  uploadedAt: 'uploadedAt'
+} as const
+
+export type MediaScalarFieldEnum = (typeof MediaScalarFieldEnum)[keyof typeof MediaScalarFieldEnum]
+
+
+export const LeadScalarFieldEnum = {
+  id: 'id',
+  siteId: 'siteId',
+  name: 'name',
+  phone: 'phone',
+  message: 'message',
+  payload: 'payload',
+  status: 'status',
+  createdAt: 'createdAt'
+} as const
+
+export type LeadScalarFieldEnum = (typeof LeadScalarFieldEnum)[keyof typeof LeadScalarFieldEnum]
+
+
+export const SubscriptionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  plan: 'plan',
+  status: 'status',
+  currentPeriodEnd: 'currentPeriodEnd',
+  trialStartedAt: 'trialStartedAt',
+  trialEndsAt: 'trialEndsAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SubscriptionScalarFieldEnum = (typeof SubscriptionScalarFieldEnum)[keyof typeof SubscriptionScalarFieldEnum]
+
+
+export const InvoiceScalarFieldEnum = {
+  id: 'id',
+  subscriptionId: 'subscriptionId',
+  midtransOrderId: 'midtransOrderId',
+  amount: 'amount',
+  status: 'status',
+  snapToken: 'snapToken',
+  snapUrl: 'snapUrl',
+  paidAt: 'paidAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type InvoiceScalarFieldEnum = (typeof InvoiceScalarFieldEnum)[keyof typeof InvoiceScalarFieldEnum]
+
+
+export const CustomDomainScalarFieldEnum = {
+  id: 'id',
+  siteId: 'siteId',
+  domain: 'domain',
+  verifyToken: 'verifyToken',
+  status: 'status',
+  verifiedAt: 'verifiedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CustomDomainScalarFieldEnum = (typeof CustomDomainScalarFieldEnum)[keyof typeof CustomDomainScalarFieldEnum]
+
+
+export const ActivityLogScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  activity: 'activity',
+  details: 'details',
+  createdAt: 'createdAt'
+} as const
+
+export type ActivityLogScalarFieldEnum = (typeof ActivityLogScalarFieldEnum)[keyof typeof ActivityLogScalarFieldEnum]
+
+
+export const AuthRateLimitScalarFieldEnum = {
+  key: 'key',
+  count: 'count',
+  windowStart: 'windowStart',
+  lastHitAt: 'lastHitAt',
+  expiresAt: 'expiresAt'
+} as const
+
+export type AuthRateLimitScalarFieldEnum = (typeof AuthRateLimitScalarFieldEnum)[keyof typeof AuthRateLimitScalarFieldEnum]
+
+
+export const SortOrder = {
+  asc: 'asc',
+  desc: 'desc'
+} as const
+
+export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
+export const QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
+} as const
+
+export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 

@@ -13,7 +13,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { useChoosePlan } from "../_hooks/useChoosePlan";
-import { DEFAULT_TRIAL_DURATION_DAYS } from "@/lib/domain/plans";
+import { DEFAULT_TRIAL_DURATION_DAYS } from "@/lib/domain/plan-config";
 
 export default function ChoosePlanView() {
   const {

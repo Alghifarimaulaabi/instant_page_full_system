@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import useSWR from "swr";
-import { PlanConfig } from "@/lib/domain/plans";
+import type { PlanConfig } from "@/lib/domain/plan-config";
 
 export interface UserSubscriptionItem {
   id: string;

@@ -1,4 +1,4 @@
-FROM node:20-alpine AS base
+FROM node:26-alpine AS base
 
 # ─── Step 1: Install dependencies ────────────────────────────────────────────
 FROM base AS deps
@@ -7,7 +7,7 @@ WORKDIR /app
 
 ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 
-COPY package.json pnpm-lock.yaml* package-lock.json* pnpm-workspace.yaml* ./
+COPY package.json pnpm-lock.yaml* package-lock.json* pnpm-workspace.yaml* prisma.config.ts ./
 COPY prisma ./prisma/
 
 RUN \
@@ -68,9 +68,9 @@ COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 COPY --from=builder --chown=nextjs:nodejs /app/public ./public
 
-# Salin prisma schema & migrations agar bisa menjalankan prisma db push/migrate di runtime jika perlu
+# Salin prisma schema, config & migrations agar bisa menjalankan prisma db push/migrate di runtime jika perlu
 COPY --from=builder --chown=nextjs:nodejs /app/prisma ./prisma
-COPY --from=builder --chown=nextjs:nodejs /app/node_modules/.prisma ./node_modules/.prisma
+COPY --from=builder --chown=nextjs:nodejs /app/prisma.config.ts ./prisma.config.ts
 COPY --from=builder --chown=nextjs:nodejs /app/node_modules/@prisma ./node_modules/@prisma
 
 USER nextjs

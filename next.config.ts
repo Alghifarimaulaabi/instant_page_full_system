@@ -14,6 +14,8 @@ const nextConfig: NextConfig = {
   // Harus dibiarkan di-resolve dari node_modules di runtime, bukan di-bundle.
   serverExternalPackages: [
     "@prisma/client",
+    "@prisma/adapter-pg",
+    "pg",
     "prisma",
     "bcryptjs",
     "nodemailer",
