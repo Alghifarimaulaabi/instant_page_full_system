@@ -2,12 +2,14 @@
 // Di Vercel, GeoIP resolution dilakukan via x-vercel-ip-* headers (lihat resolveGeoLocation).
 // geoip-lite hanya digunakan sebagai fallback di lingkungan server tradisional (Docker/VPS).
 let geoip: typeof import("geoip-lite") | null = null;
-try {
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
-  geoip = require("geoip-lite");
-} catch {
-  // geoip-lite tidak tersedia (Vercel serverless / edge) — fallback ke CDN headers
-  geoip = null;
+if (!process.env.VERCEL) {
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    geoip = require("geoip-lite");
+  } catch {
+    // geoip-lite tidak tersedia — fallback ke CDN headers
+    geoip = null;
+  }
 }
 
 export interface GeoLocation {

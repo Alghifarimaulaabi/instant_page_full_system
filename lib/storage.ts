@@ -461,8 +461,10 @@ export async function uploadToLocal(
 
 export async function deleteFromLocal(filename: string): Promise<void> {
   if (isServerlessEnvironment()) return;
+  const safeBaseName = path.basename(filename);
+  if (!safeBaseName) return;
   try {
-    const localFilePath = path.join(process.cwd(), "public", filename);
+    const localFilePath = path.join(process.cwd(), "public", "uploads", safeBaseName);
     await fs.promises.unlink(localFilePath);
   } catch {
     // Ignore error if file doesn't exist

@@ -1,0 +1,14 @@
+# Non-runtime directories & dev artifacts (not needed for Vercel build/functions)
+temp_template3_revision/
+tests/
+docs/
+scripts/
+public/uploads/
+.claude/
+.impeccable/
+.vscode/
+check_users.sql
+docker-compose.yml
+Dockerfile
+Caddyfile
+vitest.config.ts
