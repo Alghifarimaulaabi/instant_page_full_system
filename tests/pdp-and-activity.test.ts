@@ -17,8 +17,8 @@ import { auth } from "@/auth";
 const mockAuth = auth as unknown as ReturnType<typeof vi.fn>;
 
 describe("Phase 2: Activity Logger & UU PDP User Management API", () => {
-  let testUser: any;
-  let otherUser: any;
+  let testUser: { id: string; email: string };
+  let otherUser: { id: string; email: string };
   const initialEmail = `pdp-user-${Date.now()}@example.com`;
   const otherEmail = `pdp-other-${Date.now()}@example.com`;
 

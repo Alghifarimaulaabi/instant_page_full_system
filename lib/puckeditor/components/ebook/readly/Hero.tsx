@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
@@ -6,7 +5,6 @@ import { InlineText } from "@/lib/puckeditor/InlineText";
 import { InlineImage } from "@/lib/puckeditor/InlineImage";
 import { imageField } from "@/lib/puckeditor/fields";
 import {
-  Sparkles,
   Star,
   ShoppingBag,
   Play,
@@ -14,7 +12,6 @@ import {
   Download,
   ShieldCheck,
   FileText,
-  CheckCircle2,
 } from "lucide-react";
 
 export type ReadlyHeroProps = {
@@ -143,7 +140,7 @@ export const heroComponents: Config["components"] = {
       coverImageUrl = "",
       puck,
       id,
-    }: any) => {
+    }: Partial<ReadlyHeroProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) => {
       const componentId = id || puck?.id;
       const isReverse = layoutAlignment === "left";
       const isCenter = layoutAlignment === "center";
@@ -283,16 +280,19 @@ export const heroComponents: Config["components"] = {
                 <div className="flex items-center gap-4 pt-2">
                   {/* Avatar Cluster */}
                   <div className="flex -space-x-2.5 overflow-hidden">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       className="inline-block h-9 w-9 rounded-full ring-2 ring-white object-cover"
                       src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&h=120&q=80"
                       alt="Reader Avatar 1"
                     />
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       className="inline-block h-9 w-9 rounded-full ring-2 ring-white object-cover"
                       src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&h=120&q=80"
                       alt="Reader Avatar 2"
                     />
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       className="inline-block h-9 w-9 rounded-full ring-2 ring-white object-cover"
                       src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=120&h=120&q=80"

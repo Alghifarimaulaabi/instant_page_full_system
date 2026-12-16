@@ -10,11 +10,9 @@ import {
   User,
   Trash2,
   Globe,
-  Loader2,
   RefreshCw,
   Eye,
 } from "lucide-react";
-import Badge from "@/components/ui/Badge";
 import LoadingState from "@/components/ui/LoadingState";
 import { useAdminUsers } from "../_hooks/useAdminUsers";
 import UserDetailModal from "./UserDetailModal";

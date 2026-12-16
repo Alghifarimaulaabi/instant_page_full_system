@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
@@ -25,11 +24,11 @@ export const floatingWhatsAppComponents: Config["components"] = {
       defaultMessage: "Halo SmileCare Dental Center, saya ingin reservasi jadwal konsultasi / info perawatan gigi.",
       tooltipText: "Chat Dokter & Reservasi",
     },
-    render: ({
+    render: function SmilecareFloatingWhatsAppRender({
       phoneNumber,
       defaultMessage,
       tooltipText,
-    }: any) => {
+    }: Partial<SmilecareFloatingWhatsAppProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) {
       const { socialWhatsapp } = useSiteSocial();
       const waUrl = resolveWhatsAppHref({
         siteWhatsapp: socialWhatsapp,

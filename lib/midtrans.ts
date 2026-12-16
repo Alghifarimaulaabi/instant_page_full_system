@@ -1,5 +1,6 @@
-// @ts-ignore midtrans-client does not provide complete built-in typescript declarations
+// @ts-expect-error midtrans-client does not provide complete built-in typescript declarations
 import midtransClient from "midtrans-client";
+import crypto from "crypto";
 import { prisma } from "@/lib/prisma";
 import { logActivity } from "@/lib/activity-logger";
 import { calculateSubscriptionPeriodEnd } from "@/lib/domain/plans";
@@ -93,7 +94,6 @@ export function verifyMidtransSignature(
   grossAmount: string,
   signatureKey: string
 ): boolean {
-  const crypto = require("crypto");
   const serverKey = process.env.MIDTRANS_SERVER_KEY || "";
   const rawString = `${orderId}${statusCode}${grossAmount}${serverKey}`;
   const computedHash = crypto.createHash("sha512").update(rawString).digest("hex");
@@ -106,7 +106,7 @@ export function parseMidtransDate(dateStr?: string | null): Date {
     const formattedStr = dateStr.includes(" ") ? dateStr.replace(" ", "T") : dateStr;
     const d = new Date(formattedStr);
     return isNaN(d.getTime()) ? new Date() : d;
-  } catch (e) {
+  } catch {
     return new Date();
   }
 }
@@ -221,14 +221,19 @@ export async function syncMidtransTransactionStatus(orderId: string) {
     }
 
     return invoice;
-  } catch (error: any) {
+  } catch (error: unknown) {
     // Handle 404 "Transaction doesn't exist" gracefully (umum di Sandbox)
-    const statusCode = error?.httpStatusCode || error?.ApiResponse?.status_code;
+    const err = error as {
+      httpStatusCode?: number | string;
+      ApiResponse?: { status_code?: number | string };
+      message?: string;
+    };
+    const statusCode = err?.httpStatusCode || err?.ApiResponse?.status_code;
     if (statusCode === 404 || statusCode === "404") {
       console.warn(`[SYNC_MIDTRANS_STATUS] Transaction not found at Midtrans for Order ID: ${orderId} (likely Sandbox behavior)`);
       return null;
     }
-    console.error(`[SYNC_MIDTRANS_STATUS_ERROR] Order ID ${orderId}:`, error?.message || error);
+    console.error(`[SYNC_MIDTRANS_STATUS_ERROR] Order ID ${orderId}:`, err?.message || error);
     return null;
   }
 }

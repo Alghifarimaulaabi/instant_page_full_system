@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
@@ -116,7 +115,14 @@ export const menuComponents: Config["components"] = {
         },
       ],
     },
-    render: ({ eyebrow, heading, subheading, items = [], puck, id }: any) => {
+    render: ({
+      eyebrow,
+      heading,
+      subheading,
+      items = [],
+      puck,
+      id,
+    }: LumiereMenuProps & { puck?: { id?: string }; id?: string }) => {
       const componentId = id || puck?.id;
 
       return (

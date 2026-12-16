@@ -1,9 +1,8 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
-import { Users, Award, BookOpenCheck } from "lucide-react";
+
 
 export type ReadlyTrustSocialProofProps = {
   heading: string;
@@ -46,7 +45,7 @@ export const trustSocialProofComponents: Config["components"] = {
       stat3Label = "Rating Ulasan",
       puck,
       id,
-    }: any) => {
+    }: Partial<ReadlyTrustSocialProofProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) => {
       const componentId = id || puck?.id;
 
       return (

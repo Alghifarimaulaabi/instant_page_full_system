@@ -4,7 +4,9 @@ import React, { useState, useEffect, use } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
+import type { Data } from "@puckeditor/core";
 import PuckEditorClient from "@/components/Landing/editor/PuckEditorClient";
+import type { ThemeOverridesInput } from "@/lib/puckeditor/theme-utils";
 
 interface Site {
   id: string;
@@ -14,8 +16,8 @@ interface Site {
   businessTypeId: string;
   layoutId: string;
   themeId: string;
-  themeOverrides?: any;
-  draftData: any;
+  themeOverrides?: ThemeOverridesInput | null;
+  draftData: Data;
   updatedAt: string;
   seoTitle?: string | null;
   seoDescription?: string | null;

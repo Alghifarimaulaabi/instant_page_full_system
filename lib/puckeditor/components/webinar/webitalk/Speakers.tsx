@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
@@ -98,7 +97,7 @@ export const speakersComponents: Config["components"] = {
       speakers = [],
       puck,
       id,
-    }: any) => {
+    }: WebitalkSpeakersProps & { puck?: { id?: string }; id?: string }) => {
       const componentId = id || puck?.id;
 
       return (

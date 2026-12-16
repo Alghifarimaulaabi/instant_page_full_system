@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
@@ -116,7 +115,7 @@ export const heroComponents: Config["components"] = {
       pinterestUrl: "https://pinterest.com",
       tiktokUrl: "https://tiktok.com",
     },
-    render: ({
+    render: function ModeHeroRender({
       layoutAlignment = "right",
       imagePosition,
       eyebrow = "NEW COLLECTION",
@@ -138,7 +137,7 @@ export const heroComponents: Config["components"] = {
       tiktokUrl = "#",
       puck,
       id,
-    }: any) => {
+    }: Partial<ModeHeroProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) {
       const componentId = id || puck?.id;
       const { socialInstagram } = useSiteSocial();
       const resolvedInstagramHref = resolveInstagramHref({

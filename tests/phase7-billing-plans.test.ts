@@ -22,6 +22,9 @@ vi.mock("@/lib/prisma", () => ({
 
 import { prisma } from "@/lib/prisma";
 
+const mockSubscriptionFindFirst = prisma.subscription.findFirst as unknown as ReturnType<typeof vi.fn>;
+const mockSiteCount = prisma.site.count as unknown as ReturnType<typeof vi.fn>;
+
 describe("Phase 7.1 — Subscription Plans & Quota Rules", () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -60,12 +63,12 @@ describe("Phase 7.1 — Subscription Plans & Quota Rules", () => {
 
   it("getUserActivePlan mengambil paket aktif dari DB dan mengembalikan null jika tidak ada paket aktif", async () => {
     // 1. Tanpa subscription -> null (Belum berlangganan)
-    (prisma.subscription.findFirst as any).mockResolvedValue(null);
+    mockSubscriptionFindFirst.mockResolvedValue(null);
     const plan1 = await getUserActivePlan("user-1");
     expect(plan1).toBeNull();
 
     // 2. Ada subscription 'growth' aktif -> growth
-    (prisma.subscription.findFirst as any).mockResolvedValue({
+    mockSubscriptionFindFirst.mockResolvedValue({
       id: "sub-1",
       userId: "user-1",
       plan: "growth",
@@ -78,21 +81,21 @@ describe("Phase 7.1 — Subscription Plans & Quota Rules", () => {
 
   it("checkSiteQuota membatasi pembuatan situs sesuai kuota paket (allowed false jika tanpa paket)", async () => {
     // User tanpa subscription -> plan = null
-    (prisma.subscription.findFirst as any).mockResolvedValue(null);
+    mockSubscriptionFindFirst.mockResolvedValue(null);
 
-    (prisma.site.count as any).mockResolvedValue(0);
+    mockSiteCount.mockResolvedValue(0);
     const res1 = await checkSiteQuota("user-1");
     expect(res1.allowed).toBe(false);
     expect(res1.limit).toBe(0);
 
     // User dengan subscription starter
-    (prisma.subscription.findFirst as any).mockResolvedValue({
+    mockSubscriptionFindFirst.mockResolvedValue({
       id: "sub-starter",
       userId: "user-1",
       plan: "starter",
       status: "active",
     });
-    (prisma.site.count as any).mockResolvedValue(0);
+    mockSiteCount.mockResolvedValue(0);
     const res2 = await checkSiteQuota("user-1");
     expect(res2.allowed).toBe(true);
     expect(res2.limit).toBe(1);
@@ -100,7 +103,7 @@ describe("Phase 7.1 — Subscription Plans & Quota Rules", () => {
 
   it("checkPublishQuota membatasi publikasi situs sesuai kuota paket", async () => {
     // User pada paket growth (max 5 published sites)
-    (prisma.subscription.findFirst as any).mockResolvedValue({
+    mockSubscriptionFindFirst.mockResolvedValue({
       id: "sub-2",
       userId: "user-2",
       plan: "growth",
@@ -108,13 +111,13 @@ describe("Phase 7.1 — Subscription Plans & Quota Rules", () => {
     });
 
     // Sudah ada 4 situs published -> allowed mem-publish situs ke-5
-    (prisma.site.count as any).mockResolvedValue(4);
+    mockSiteCount.mockResolvedValue(4);
     const res1 = await checkPublishQuota("user-2");
     expect(res1.allowed).toBe(true);
     expect(res1.limit).toBe(5);
 
     // Sudah ada 5 situs published -> not allowed
-    (prisma.site.count as any).mockResolvedValue(5);
+    mockSiteCount.mockResolvedValue(5);
     const res2 = await checkPublishQuota("user-2");
     expect(res2.allowed).toBe(false);
   });

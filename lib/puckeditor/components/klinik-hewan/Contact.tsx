@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React, { useState } from "react";
 import type { Config } from "@puckeditor/core";
@@ -70,17 +69,17 @@ export const contactComponents: Config["components"] = {
         { zip: "12345", area: "Paw City, California" },
       ],
     },
-    render: ({
-      heading,
-      description,
-      inputPlaceholder,
-      successMessage,
-      errorMessage,
-      mapImageUrl,
+    render: function AreasWeServeRender({
+      heading = "",
+      description = "",
+      inputPlaceholder = "",
+      successMessage = "",
+      errorMessage = "",
+      mapImageUrl = "",
       coverageZips = [],
       puck,
       id,
-    }: any) => {
+    }: Partial<AreasWeServeProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) {
       const componentId = id || puck?.id;
       const [zipInput, setZipInput] = useState("");
       const [result, setResult] = useState<{ status: "success" | "error"; message: string } | null>(null);

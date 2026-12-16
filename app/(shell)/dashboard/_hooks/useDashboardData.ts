@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useCallback } from "react";
 import { useSession } from "next-auth/react";
 import useSWR from "swr";
 import { useTranslations } from "next-intl";
@@ -51,7 +51,7 @@ export function useDashboardData() {
   );
 
   const sites = overviewData?.sites || [];
-  const rawLeads = overviewData?.leads || [];
+  const rawLeads = useMemo(() => overviewData?.leads || [], [overviewData?.leads]);
   const activePlan = overviewData?.activePlan || {
     name: "Starter",
     maxSites: 1,
@@ -98,15 +98,15 @@ export function useDashboardData() {
     );
   };
 
-  const fetchSites = async () => {
+  const fetchSites = useCallback(async () => {
     await mutateOverview();
-  };
-  const fetchLeads = async () => {
+  }, [mutateOverview]);
+  const fetchLeads = useCallback(async () => {
     await mutateOverview();
-  };
-  const fetchActivityLogs = async () => {
+  }, [mutateOverview]);
+  const fetchActivityLogs = useCallback(async () => {
     await mutateLogs();
-  };
+  }, [mutateLogs]);
 
   return {
     session,

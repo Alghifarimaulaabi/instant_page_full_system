@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
@@ -93,7 +92,7 @@ export const aboutComponents: Config["components"] = {
       stats = [],
       puck,
       id,
-    }: any) => {
+    }: AboutSectionProps & { puck?: { id?: string }; id?: string }) => {
       const componentId = id || puck?.id;
       return (
         <section className="about-section container" id="about">

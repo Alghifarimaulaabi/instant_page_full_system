@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
@@ -18,7 +17,7 @@ export const marqueeComponents: Config["components"] = {
         arrayFields: {
           text: { type: "text", label: "Teks Pengumuman / Highlight" },
         },
-        getItemSummary: (item: any) => item.text || "Item",
+        getItemSummary: (item: { text: string }) => item.text || "Item",
         defaultItemProps: { text: "NEW SEASON ARRIVALS" },
       },
       speedSeconds: {
@@ -39,7 +38,7 @@ export const marqueeComponents: Config["components"] = {
       ],
       speedSeconds: 26,
     },
-    render: ({ items = [], speedSeconds = 26 }: any) => {
+    render: ({ items = [], speedSeconds = 26 }: Partial<ModeMarqueeProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) => {
       const repeatedItems = [...items, ...items, ...items, ...items];
 
       return (

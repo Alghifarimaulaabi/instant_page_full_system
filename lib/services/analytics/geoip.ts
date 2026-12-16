@@ -144,7 +144,8 @@ export function resolveGeoLocation(
       if (typeof (headers as Headers).get === "function") {
         return (headers as Headers).get(key);
       }
-      const val = (headers as Record<string, any>)[key.toLowerCase()] || (headers as Record<string, any>)[key];
+      const headerMap = headers as Record<string, string | string[] | undefined>;
+      const val = headerMap[key.toLowerCase()] || headerMap[key];
       if (Array.isArray(val)) return val[0] || null;
       return typeof val === "string" ? val : null;
     };

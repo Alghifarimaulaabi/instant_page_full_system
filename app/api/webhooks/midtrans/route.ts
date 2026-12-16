@@ -162,7 +162,7 @@ export async function POST(req: NextRequest) {
       success: true,
       message: `Status transaksi '${transaction_status}' diterima`,
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("[MIDTRANS_WEBHOOK_ERROR]", error);
     return NextResponse.json(
       { success: false, error: { code: "INTERNAL_ERROR", message: "Terjadi kesalahan pada webhook handler" } },

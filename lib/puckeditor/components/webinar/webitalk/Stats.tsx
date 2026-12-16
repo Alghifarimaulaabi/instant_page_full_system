@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
@@ -54,7 +53,7 @@ export const statsComponents: Config["components"] = {
       partnerHeading = "Dipercaya oleh profesional dan talenta dari perusahaan teknologi terkemuka",
       puck,
       id,
-    }: any) => {
+    }: WebitalkStatsProps & { puck?: { id?: string }; id?: string }) => {
       const componentId = id || puck?.id;
 
       return (

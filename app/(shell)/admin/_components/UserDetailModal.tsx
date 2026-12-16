@@ -1,15 +1,13 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import useSWR from "swr";
 import {
   X,
-  User,
   Shield,
   CreditCard,
   Globe,
-  Calendar,
   CheckCircle2,
   AlertTriangle,
   XCircle,
@@ -18,7 +16,6 @@ import {
   RefreshCw,
   Loader2,
   Mail,
-  Phone,
 } from "lucide-react";
 import LoadingState from "@/components/ui/LoadingState";
 
@@ -78,9 +75,9 @@ export default function UserDetailModal({
     { revalidateOnFocus: false }
   );
 
-  // Form states for updating subscription
-  const [selectedPlan, setSelectedPlan] = useState<string>("Pro");
-  const [selectedSubStatus, setSelectedSubStatus] = useState<string>("active");
+  // Form states for updating subscription (user overrides over fetched defaults)
+  const [planOverride, setPlanOverride] = useState<{ userId: string | null; value: string } | null>(null);
+  const [subStatusOverride, setSubStatusOverride] = useState<{ userId: string | null; value: string } | null>(null);
   const [subActionLoading, setSubActionLoading] = useState(false);
 
   // Invoice action state
@@ -93,7 +90,7 @@ export default function UserDetailModal({
     message: string;
     type: "subscription" | "invoice_status" | "cancel_order";
     targetId?: string;
-    payload?: any;
+    payload?: Record<string, unknown>;
   }>({
     isOpen: false,
     title: "",
@@ -101,29 +98,26 @@ export default function UserDetailModal({
     type: "subscription",
   });
 
-  // Sync form states with current subscription data when loaded
-  useEffect(() => {
-    if (data?.subscriptions && data.subscriptions.length > 0) {
-      const sub = data.subscriptions[0];
-      const rawPlan = sub.plan ? sub.plan.toLowerCase() : "starter";
-      if (rawPlan === "growth") {
-        setSelectedPlan("Growth");
-      } else if (rawPlan === "pro" || rawPlan === "business" || rawPlan === "enterprise") {
-        setSelectedPlan("Pro");
-      } else {
-        setSelectedPlan("Starter");
-      }
-      if (sub.status) {
-        setSelectedSubStatus(sub.status);
-      }
-    }
-  }, [data]);
-
   if (!userId) return null;
 
   const user = data?.user;
   const currentSub = data?.subscriptions[0];
   const invoices = data?.invoices || [];
+
+  const derivedPlan = (() => {
+    if (!currentSub) return "Pro";
+    const rawPlan = currentSub.plan ? currentSub.plan.toLowerCase() : "starter";
+    if (rawPlan === "growth") return "Growth";
+    if (rawPlan === "pro" || rawPlan === "business" || rawPlan === "enterprise") return "Pro";
+    return "Starter";
+  })();
+
+  const selectedPlan = planOverride?.userId === userId ? planOverride.value : derivedPlan;
+  const selectedSubStatus =
+    subStatusOverride?.userId === userId ? subStatusOverride.value : currentSub?.status || "active";
+
+  const setSelectedPlan = (value: string) => setPlanOverride({ userId, value });
+  const setSelectedSubStatus = (value: string) => setSubStatusOverride({ userId, value });
 
   // Handle trigger subscription update confirmation
   const triggerUpdateSubscription = (e: React.FormEvent) => {

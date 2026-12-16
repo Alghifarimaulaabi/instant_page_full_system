@@ -1,9 +1,8 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
-import { ShoppingBag, ArrowRight, ShieldCheck, CheckCircle2 } from "lucide-react";
+import { ShoppingBag, ShieldCheck, CheckCircle2 } from "lucide-react";
 
 export type ReadlyFinalCtaProps = {
   eyebrow: string;
@@ -47,7 +46,7 @@ export const finalCtaComponents: Config["components"] = {
       reassurance2 = "100% Garansi kepuasan 30 hari tanpa risiko",
       puck,
       id,
-    }: any) => {
+    }: Partial<ReadlyFinalCtaProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) => {
       const componentId = id || puck?.id;
 
       return (

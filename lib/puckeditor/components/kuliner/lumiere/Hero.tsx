@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
@@ -96,7 +95,7 @@ export const heroComponents: Config["components"] = {
       overlayOpacity = 0.55,
       puck,
       id,
-    }: any) => {
+    }: LumiereHeroProps & { puck?: { id?: string }; id?: string }) => {
       const componentId = id || puck?.id;
       const effectiveAlignment = layoutAlignment || imagePosition || "left";
       const isCenter = effectiveAlignment === "center";

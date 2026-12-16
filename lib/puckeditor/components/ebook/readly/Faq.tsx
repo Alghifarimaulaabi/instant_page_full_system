@@ -1,9 +1,8 @@
-// @ts-nocheck
 "use client";
 import React, { useState } from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
-import { ChevronDown, HelpCircle } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 
 type FaqItem = {
   question: string;
@@ -66,14 +65,14 @@ export const faqComponents: Config["components"] = {
         },
       ],
     },
-    render: ({
+    render: function ReadlyFaqRender({
       eyebrow = "PERTANYAAN UMUM",
       title = "Kerap Ditanyakan Seputar Ebook Ini",
       subtitle = "Jawaban ringkas untuk membantu Anda.",
       faqs = [],
       puck,
       id,
-    }: any) => {
+    }: Partial<ReadlyFaqProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) {
       const componentId = id || puck?.id;
       const [openIndex, setOpenIndex] = useState<number | null>(0);
 

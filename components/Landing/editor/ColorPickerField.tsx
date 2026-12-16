@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useRef } from "react";
 
 export interface ColorPickerFieldProps {
   /** Current color value in HEX, e.g. #8BA88E */
@@ -118,27 +118,19 @@ export function ColorPickerField({
   readOnly = false,
 }: ColorPickerFieldProps) {
   const currentColor = normalizeHex(value || "") || defaultValue;
-  const [localInput, setLocalInput] = useState(value || currentColor);
+  const [draftInput, setDraftInput] = useState<string | null>(null);
+  const localInput = draftInput ?? (value || currentColor);
   const colorInputRef = useRef<HTMLInputElement>(null);
-  const isFocusedRef = useRef(false);
-
-  useEffect(() => {
-    // Do not overwrite user's active typing/backspacing while the hex input is focused
-    if (isFocusedRef.current) return;
-    if (value !== undefined) {
-      setLocalInput(value || defaultValue);
-    }
-  }, [value, defaultValue]);
 
   const handleNativePickerChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const nextVal = e.target.value.toUpperCase();
-    setLocalInput(nextVal);
+    setDraftInput(null);
     onChange(nextVal);
   };
 
   const handleTextInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const raw = e.target.value;
-    setLocalInput(raw);
+    setDraftInput(raw);
     // Only commit live when a full 6-digit hex code is entered so deleting/typing past 3 digits works freely
     const validFull = parseFullHexColor(raw);
     if (validFull) {
@@ -147,17 +139,11 @@ export function ColorPickerField({
   };
 
   const handleTextInputBlur = () => {
-    isFocusedRef.current = false;
     const valid = normalizeHex(localInput);
-    if (valid) {
-      setLocalInput(valid);
-      if (valid !== (value || "").toUpperCase()) {
-        onChange(valid);
-      }
-    } else {
-      // Revert to current valid value
-      setLocalInput(currentColor);
+    if (valid && valid !== (value || "").toUpperCase()) {
+      onChange(valid);
     }
+    setDraftInput(null);
   };
 
   const handleTextInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -167,24 +153,22 @@ export function ColorPickerField({
       e.preventDefault();
       const valid = normalizeHex(localInput);
       if (valid) {
-        setLocalInput(valid);
         onChange(valid);
       }
+      setDraftInput(null);
       e.currentTarget.blur();
     }
   };
 
   const handleSelectPreset = (hex: string) => {
     if (readOnly) return;
-    isFocusedRef.current = false;
-    setLocalInput(hex);
+    setDraftInput(null);
     onChange(hex);
   };
 
   const handleReset = () => {
     if (readOnly || !defaultValue) return;
-    isFocusedRef.current = false;
-    setLocalInput(defaultValue);
+    setDraftInput(null);
     onChange(defaultValue);
   };
 
@@ -365,7 +349,7 @@ export function ColorPickerField({
               transition: "border-color 0.15s ease, box-shadow 0.15s ease",
             }}
             onFocus={(e) => {
-              isFocusedRef.current = true;
+              setDraftInput(value || currentColor);
               if (!readOnly) {
                 e.target.style.borderColor = "#3b82f6";
                 e.target.style.boxShadow = "0 0 0 2px rgba(59, 130, 246, 0.15)";

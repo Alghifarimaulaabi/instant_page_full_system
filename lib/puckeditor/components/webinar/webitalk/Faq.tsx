@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React, { useState } from "react";
 import type { Config } from "@puckeditor/core";
@@ -76,14 +75,14 @@ export const faqComponents: Config["components"] = {
         },
       ],
     },
-    render: ({
+    render: function WebitalkFaqRender({
       eyebrow = "FREQUENTLY ASKED QUESTIONS",
       title = "Pertanyaan yang Sering Diajukan Peserta",
       subtitle = "Masih memiliki pertanyaan...",
       faqs = [],
       puck,
       id,
-    }: any) => {
+    }: WebitalkFaqProps & { puck?: { id?: string }; id?: string }) {
       const componentId = id || puck?.id;
       const [openIdx, setOpenIdx] = useState<number | null>(0);
 

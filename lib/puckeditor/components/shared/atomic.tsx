@@ -40,7 +40,16 @@ export const atomicSections: Config["components"] = {
         rightText: "Masukkan teks atau deskripsi bebas untuk kolom kanan di sini.",
         rightImgSrc: "/assets/cat-glasses3.png",
       },
-      render: ({ columnLayout, background, leftText, leftImgSrc, rightText, rightImgSrc, puck, id }: any) => {
+      render: ({ columnLayout, background, leftText, leftImgSrc, rightText, rightImgSrc, puck, id }: {
+        columnLayout: string;
+        background: string;
+        leftText: string;
+        leftImgSrc: string;
+        rightText: string;
+        rightImgSrc: string;
+        puck?: { id?: string };
+        id?: string;
+      }) => {
         const componentId = id || puck?.id;
         let gridCols = "1fr 1fr";
         if (columnLayout === "60-40") gridCols = "1.5fr 1fr";
@@ -125,7 +134,14 @@ export const atomicSections: Config["components"] = {
         fontSize: "2.2rem",
         color: "var(--theme-text, var(--dark-brown))",
       },
-      render: ({ text, textAlign, fontSize, color, puck, id }: any) => {
+      render: ({ text, textAlign, fontSize, color, puck, id }: {
+        text: string;
+        textAlign: "left" | "center" | "right";
+        fontSize: string;
+        color: string;
+        puck?: { id?: string };
+        id?: string;
+      }) => {
         const componentId = id || puck?.id;
         const finalColor = color === "var(--dark-brown)" ? "var(--theme-text, var(--dark-brown))" : color === "var(--primary-gold)" ? "var(--theme-primary, var(--primary-gold))" : (color || "var(--theme-text, inherit)");
         return (
@@ -156,7 +172,12 @@ export const atomicSections: Config["components"] = {
         content: "Tuliskan deskripsi atau konten paragraf bebas di sini untuk memberikan informasi tambahan pada tata letak halaman Anda.",
         textAlign: "left",
       },
-      render: ({ content, textAlign, puck, id }: any) => {
+      render: ({ content, textAlign, puck, id }: {
+        content: string;
+        textAlign: "left" | "center" | "right";
+        puck?: { id?: string };
+        id?: string;
+      }) => {
         const componentId = id || puck?.id;
         return (
           <div className="container" style={{ padding: "10px 0" }}>
@@ -197,7 +218,15 @@ export const atomicSections: Config["components"] = {
         maxHeight: "400",
         borderRadius: "24",
       },
-      render: ({ imgSrc, alt, alignment, maxHeight, borderRadius, puck, id }: any) => {
+      render: ({ imgSrc, alt, alignment, maxHeight, borderRadius, puck, id }: {
+        imgSrc: string;
+        alt: string;
+        alignment: string;
+        maxHeight: string;
+        borderRadius: string;
+        puck?: { id?: string };
+        id?: string;
+      }) => {
         const componentId = id || puck?.id;
         return (
           <div className="container" style={{ display: "flex", justifyContent: alignment, padding: "20px 0" }}>
@@ -240,7 +269,13 @@ export const atomicSections: Config["components"] = {
         variant: "btn-primary",
         alignment: "center",
       },
-      render: ({ text, variant, alignment, puck, id }: any) => {
+      render: ({ text, variant, alignment, puck, id }: {
+        text: string;
+        variant: string;
+        alignment: string;
+        puck?: { id?: string };
+        id?: string;
+      }) => {
         const componentId = id || puck?.id;
         return (
           <div className="container" style={{ display: "flex", justifyContent: alignment, padding: "16px 0" }}>

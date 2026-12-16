@@ -22,11 +22,11 @@ import { auth } from "@/auth";
 const mockAuth = auth as unknown as ReturnType<typeof vi.fn>;
 
 describe("Site Analytics System Tests", () => {
-  let testUser: any;
-  let otherUser: any;
-  let publishedSite: any;
-  let draftSite: any;
-  let testSub: any;
+  let testUser: { id: string };
+  let otherUser: { id: string };
+  let publishedSite: { id: string; slug: string };
+  let draftSite: { id: string };
+  let testSub: { id: string };
 
   beforeAll(async () => {
     // Create test users
@@ -443,7 +443,7 @@ describe("Site Analytics System Tests", () => {
       expect(json.data.sites.length).toBeGreaterThanOrEqual(2);
       expect(json.data.activePlan.analyticsAllowed).toBe(true);
 
-      const targetSite = json.data.sites.find((s: any) => s.id === publishedSite.id);
+      const targetSite = json.data.sites.find((s: { id: string }) => s.id === publishedSite.id);
       expect(targetSite).toBeDefined();
       expect(targetSite.analytics).toBeDefined();
       expect(targetSite.analytics.views).toBeGreaterThanOrEqual(2);

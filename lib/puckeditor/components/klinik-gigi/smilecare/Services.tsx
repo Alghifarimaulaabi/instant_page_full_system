@@ -1,9 +1,8 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
-import { ArrowRight, Clock, Tag, Sparkles, Activity, Check } from "lucide-react";
+import { Clock, Tag, Sparkles } from "lucide-react";
 
 type ServiceItem = {
   title: string;
@@ -136,13 +135,13 @@ export const servicesComponents: Config["components"] = {
       ],
     },
     render: ({
-      badge,
-      heading,
-      subheading,
+      badge = "",
+      heading = "",
+      subheading = "",
       services = [],
       puck,
       id,
-    }: any) => {
+    }: Partial<SmilecareServicesProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) => {
       const componentId = id || puck?.id;
 
       return (

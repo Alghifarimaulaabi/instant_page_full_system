@@ -1,4 +1,5 @@
 import { NextRequest } from "next/server";
+import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth/require-admin";
 import { successResponse, errorResponse } from "@/lib/api-response";
@@ -14,7 +15,7 @@ export async function GET(req: NextRequest) {
     const search = searchParams.get("search") || "";
     const role = searchParams.get("role") || "";
 
-    const where: any = {};
+    const where: Prisma.UserWhereInput = {};
 
     if (search) {
       where.OR = [

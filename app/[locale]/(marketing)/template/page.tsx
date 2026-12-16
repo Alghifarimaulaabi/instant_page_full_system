@@ -212,6 +212,7 @@ export default function TemplatesPage() {
             {filteredTemplates.map((tpl) => (
               <article key={tpl.id} className="catalog-card reveal" data-category={tpl.category}>
                 <Link className="catalog-card-image" href={`/wizard?type=${tpl.wizardType}`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={tpl.thumb}
                     alt={`Preview template ${tpl.name}`}

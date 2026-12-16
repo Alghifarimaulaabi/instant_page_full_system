@@ -1,4 +1,4 @@
-import { NextRequest } from "next/server";
+import { Prisma } from "@prisma/client";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { successResponse, errorResponse, NO_STORE_HEADERS } from "@/lib/api-response";
@@ -6,7 +6,7 @@ import { getUserActiveSubscriptionDetail } from "@/lib/domain/plans";
 
 export const dynamic = "force-dynamic";
 
-export async function GET(req: NextRequest) {
+export async function GET() {
   try {
     const session = await auth();
     if (!session?.user?.id) {
@@ -48,7 +48,9 @@ export async function GET(req: NextRequest) {
     const siteIds = sites.map((s) => s.id);
 
     // 2. Fetch leads (safely)
-    let leads: any[] = [];
+    let leads: Prisma.LeadGetPayload<{
+      include: { site: { select: { title: true; slug: true } } };
+    }>[] = [];
     if (siteIds.length > 0) {
       try {
         leads = await prisma.lead.findMany({

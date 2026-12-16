@@ -1,4 +1,3 @@
-// @ts-nocheck
 import type { Config } from "@puckeditor/core";
 
 import { navbarComponents } from "./Navbar";

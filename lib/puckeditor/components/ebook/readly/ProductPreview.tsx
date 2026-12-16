@@ -1,9 +1,8 @@
-// @ts-nocheck
 "use client";
 import React, { useState } from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
-import { Eye, Download, Check, Sparkles, LayoutTemplate } from "lucide-react";
+import { Download } from "lucide-react";
 
 export type ReadlyProductPreviewProps = {
   eyebrow: string;
@@ -31,7 +30,7 @@ export const productPreviewComponents: Config["components"] = {
       sampleDownloadLabel: "Unduh Sampel Bab 1 (Gratis PDF)",
       sampleDownloadHref: "#pricing",
     },
-    render: ({
+    render: function ReadlyProductPreviewRender({
       eyebrow = "DESAIN EDITORIAL PREMIUM",
       title = "Intip Halaman Pilihan Sebelum Membeli",
       subtitle = "Diformat secara presisi agar nyaman dibaca di layar iPad, laptop, maupun smartphone.",
@@ -39,7 +38,7 @@ export const productPreviewComponents: Config["components"] = {
       sampleDownloadHref = "#pricing",
       puck,
       id,
-    }: any) => {
+    }: Partial<ReadlyProductPreviewProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) {
       const componentId = id || puck?.id;
       const [selectedTab, setSelectedTab] = useState(0);
 

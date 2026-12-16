@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
@@ -113,7 +112,7 @@ export const footerComponents: Config["components"] = {
       ],
       copyrightText: "© 2026 VetCare. All Rights Reserved.",
     },
-    render: ({
+    render: function VetcareFooterRender({
       logoText,
       aboutText,
       facebookHref,
@@ -131,7 +130,7 @@ export const footerComponents: Config["components"] = {
       copyrightText,
       puck,
       id,
-    }: any) => {
+    }: FooterBarProps & { puck?: { id?: string }; id?: string }) {
       const componentId = id || puck?.id;
       const { socialWhatsapp, socialInstagram } = useSiteSocial();
       const resolvedInstagramHref = resolveInstagramHref({

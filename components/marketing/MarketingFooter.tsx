@@ -30,6 +30,7 @@ export function MarketingFooter() {
         <div className="footer-grid">
           <div className="footer-intro">
             <Link href="/" className="brand" aria-label={t("brandLabel")}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 className="brand-logo brand-logo-light"
                 src="/assets/logo/logo-dark.svg"
@@ -37,6 +38,7 @@ export function MarketingFooter() {
                 width="480"
                 height="107"
               />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 className="brand-logo brand-logo-dark"
                 src="/assets/logo/logo-light.svg"

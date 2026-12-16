@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
@@ -121,7 +120,7 @@ export const benefitsComponents: Config["components"] = {
       benefits = [],
       puck,
       id,
-    }: any) => {
+    }: WebitalkBenefitsProps & { puck?: { id?: string }; id?: string }) => {
       const componentId = id || puck?.id;
 
       const renderIcon = (type: string) => {

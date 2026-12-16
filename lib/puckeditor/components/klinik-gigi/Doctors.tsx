@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
@@ -45,7 +44,7 @@ export const doctorsComponents: Config["components"] = {
       subheading: "Berpengalaman, bersertifikat, dan berdedikasi untuk kesehatan gigi Anda.",
       doctors:    defaultDoctors,
     },
-    render: ({ heading = "Tim Dokter Gigi Kami", subheading = "", doctors = [], puck, id }: any) => {
+    render: ({ heading = "Tim Dokter Gigi Kami", subheading = "", doctors = [], puck, id }: Partial<KlinikGigiDoctorsProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) => {
       const componentId = id || puck?.id;
       return (
       <section style={{

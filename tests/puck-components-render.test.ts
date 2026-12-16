@@ -61,11 +61,12 @@ describe("Puck Editor & Components Comprehensive Audit", () => {
           ...(comp.defaultProps || {}),
           id: `test-${name}-1`,
         };
-        const element = React.createElement(comp.render as any, props);
+        const element = React.createElement(comp.render as unknown as React.ComponentType<Record<string, unknown>>, props);
         const html = renderToString(element);
         expect(typeof html).toBe("string");
-      } catch (err: any) {
-        throw new Error(`Component "${name}" failed to render with defaultProps: ${err.message}\n${err.stack}`);
+      } catch (err: unknown) {
+        const error = err instanceof Error ? err : new Error(String(err));
+        throw new Error(`Component "${name}" failed to render with defaultProps: ${error.message}\n${error.stack}`);
       }
     }
   });
@@ -76,11 +77,12 @@ describe("Puck Editor & Components Comprehensive Audit", () => {
         const props = {
           id: `test-${name}-empty`,
         };
-        const element = React.createElement(comp.render as any, props);
+        const element = React.createElement(comp.render as unknown as React.ComponentType<Record<string, unknown>>, props);
         const html = renderToString(element);
         expect(typeof html).toBe("string");
-      } catch (err: any) {
-        throw new Error(`Component "${name}" failed to render with empty props: ${err.message}\n${err.stack}`);
+      } catch (err: unknown) {
+        const error = err instanceof Error ? err : new Error(String(err));
+        throw new Error(`Component "${name}" failed to render with empty props: ${error.message}\n${error.stack}`);
       }
     }
   });
@@ -91,7 +93,7 @@ describe("Puck Editor & Components Comprehensive Audit", () => {
     const webitalkCta = getConfig("webitalk").components.Webitalk_FinalCta;
 
     const smilecareHtml = renderToString(
-      React.createElement(smilecareCta.render as any, {
+      React.createElement(smilecareCta.render as unknown as React.ComponentType<Record<string, unknown>>, {
         ...(smilecareCta.defaultProps || {}),
         id: "cta-smilecare",
       })
@@ -101,7 +103,7 @@ describe("Puck Editor & Components Comprehensive Audit", () => {
     expect(smilecareHtml).not.toContain('class="sc-cta-box rounded-2xl p-8 sm:p-12 text-center text-white');
 
     const readlyHtml = renderToString(
-      React.createElement(readlyCta.render as any, {
+      React.createElement(readlyCta.render as unknown as React.ComponentType<Record<string, unknown>>, {
         ...(readlyCta.defaultProps || {}),
         id: "cta-readly",
       })
@@ -110,7 +112,7 @@ describe("Puck Editor & Components Comprehensive Audit", () => {
     expect(readlyHtml).toContain("color:#1E1B4B");
 
     const webitalkHtml = renderToString(
-      React.createElement(webitalkCta.render as any, {
+      React.createElement(webitalkCta.render as unknown as React.ComponentType<Record<string, unknown>>, {
         ...(webitalkCta.defaultProps || {}),
         id: "cta-webitalk",
       })

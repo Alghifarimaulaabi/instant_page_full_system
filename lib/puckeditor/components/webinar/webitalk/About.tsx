@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
@@ -72,7 +71,7 @@ export const aboutComponents: Config["components"] = {
       quoteAuthor = "WebiTalk Instructor Council",
       puck,
       id,
-    }: any) => {
+    }: WebitalkAboutProps & { puck?: { id?: string }; id?: string }) => {
       const componentId = id || puck?.id;
 
       return (

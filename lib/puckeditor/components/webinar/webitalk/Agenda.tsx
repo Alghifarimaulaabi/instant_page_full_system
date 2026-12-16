@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
@@ -106,7 +105,7 @@ export const agendaComponents: Config["components"] = {
       agendaList = [],
       puck,
       id,
-    }: any) => {
+    }: WebitalkAgendaProps & { puck?: { id?: string }; id?: string }) => {
       const componentId = id || puck?.id;
 
       return (

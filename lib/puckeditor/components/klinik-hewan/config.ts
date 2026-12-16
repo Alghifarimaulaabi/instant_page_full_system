@@ -1,4 +1,3 @@
-﻿import { klinikHewanKeys } from "./index";
 import type { Config } from "@puckeditor/core";
 
 export const klinikHewanCategories: Config["categories"] = {

@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
@@ -65,16 +64,16 @@ export const servicesComponents: Config["components"] = {
       ],
     },
     render: ({
-      heading,
-      headingHighlight,
-      introTitle,
-      introDesc,
-      introButtonLabel,
-      introButtonHref,
+      heading = "",
+      headingHighlight = "",
+      introTitle = "",
+      introDesc = "",
+      introButtonLabel = "",
+      introButtonHref = "",
       services = [],
       puck,
       id,
-    }: any) => {
+    }: Partial<ServicesGridProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) => {
       const componentId = id || puck?.id;
       return (
         <section className="services-section" id="services">

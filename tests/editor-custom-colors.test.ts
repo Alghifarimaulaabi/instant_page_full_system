@@ -77,7 +77,7 @@ describe("Editor Custom Color Palette & Font Controls", () => {
     expect(root).toBeDefined();
     expect(root.fields).toBeDefined();
 
-    const fields = root.fields as Record<string, any>;
+    const fields = root.fields as Record<string, { type?: string }>;
     const fieldKeys = Object.keys(fields);
     expect(fieldKeys).toEqual([
       "title",
@@ -108,13 +108,13 @@ describe("Editor Custom Color Palette & Font Controls", () => {
   it("getConfig attaches root configuration to Puck config", () => {
     const config = getConfig("vetcare");
     expect(config.root).toBeDefined();
-    const rootFields = config.root?.fields as Record<string, any> | undefined;
+    const rootFields = config.root?.fields as Record<string, unknown> | undefined;
     expect(rootFields?.primaryColor).toBeDefined();
     expect(rootFields?.secondaryColor).toBeDefined();
     expect(rootFields?.bgColor).toBeDefined();
     expect(rootFields?.textColor).toBeDefined();
     expect(rootFields?.bodyTextColor).toBeDefined();
-    const defaultProps = config.root?.defaultProps as Record<string, any> | undefined;
+    const defaultProps = config.root?.defaultProps as Record<string, unknown> | undefined;
     expect(defaultProps?.primaryColor).toBe("#E5983B");
   });
 
@@ -124,7 +124,7 @@ describe("Editor Custom Color Palette & Font Controls", () => {
       description: "Test description",
       defaultValue: "#10B981",
       category: "primary",
-    }) as any;
+    }) as unknown as Record<string, unknown>;
 
     expect(field.type).toBe("custom");
     expect(field.label).toBe("🎨 Test Primary");

@@ -1,11 +1,10 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
 import { InlineImage } from "@/lib/puckeditor/InlineImage";
 import { imageField } from "@/lib/puckeditor/fields";
-import { Star, Calendar, ArrowRight, ShieldCheck, CheckCircle2, UserCheck } from "lucide-react";
+import { Calendar, ArrowRight, ShieldCheck, CheckCircle2, UserCheck } from "lucide-react";
 
 export type SmilecareHeroProps = {
   layoutAlignment?: "right" | "center" | "left";
@@ -88,27 +87,27 @@ export const heroComponents: Config["components"] = {
     render: ({
       layoutAlignment,
       imagePosition,
-      badge,
-      heading,
-      headingHighlight,
-      subtitle,
-      primaryCtaLabel,
-      primaryCtaHref,
-      secondaryCtaLabel,
-      secondaryCtaHref,
-      stat1Number,
-      stat1Label,
-      stat2Number,
-      stat2Label,
-      stat3Number,
-      stat3Label,
-      imageUrl,
-      imageAlt,
-      doctorOnDutyName,
-      doctorOnDutySpecialty,
+      badge = "",
+      heading = "",
+      headingHighlight = "",
+      subtitle = "",
+      primaryCtaLabel = "",
+      primaryCtaHref = "",
+      secondaryCtaLabel = "",
+      secondaryCtaHref = "",
+      stat1Number = "",
+      stat1Label = "",
+      stat2Number = "",
+      stat2Label = "",
+      stat3Number = "",
+      stat3Label = "",
+      imageUrl = "",
+      imageAlt = "",
+      doctorOnDutyName = "",
+      doctorOnDutySpecialty = "",
       puck,
       id,
-    }: any) => {
+    }: Partial<SmilecareHeroProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) => {
       const componentId = id || puck?.id;
       const effectiveAlignment = layoutAlignment || imagePosition || "right";
       const isLeft = effectiveAlignment === "left";

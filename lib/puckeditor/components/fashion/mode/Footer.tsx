@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
@@ -11,7 +10,7 @@ import {
   resolveInstagramHref,
   resolveWhatsAppHref,
 } from "@/lib/social-links";
-import { ArrowUpRight, Mail, Phone, MapPin } from "lucide-react";
+import { Mail, Phone, MapPin } from "lucide-react";
 
 function InstagramIcon({ className = "w-4 h-4" }: { className?: string }) {
   return (
@@ -68,7 +67,7 @@ export const footerComponents: Config["components"] = {
       newsletterHeading: "Join the Atelier Private Society",
       newsletterSubtext: "Dapatkan undangan eksklusif private viewing, rilis katalog rahasia, dan diskon drop perdana langsung ke inbox Anda.",
     },
-    render: ({
+    render: function ModeFooterRender({
       brandName = "MODE.",
       tagline = "Timeless style crafted...",
       atelierAddress = "Jl. Senopati No. 42...",
@@ -80,7 +79,7 @@ export const footerComponents: Config["components"] = {
       newsletterSubtext = "Dapatkan undangan eksklusif...",
       puck,
       id,
-    }: any) => {
+    }: Partial<ModeFooterProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) {
       const componentId = id || puck?.id;
       const { isEditing } = useEditorContext();
       const { socialWhatsapp, socialInstagram } = useSiteSocial();

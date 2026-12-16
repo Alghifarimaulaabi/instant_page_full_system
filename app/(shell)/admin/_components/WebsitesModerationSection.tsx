@@ -2,7 +2,6 @@
 
 import React from "react";
 import { useTranslations, useLocale } from "next-intl";
-import Link from "next/link";
 import {
   Globe,
   Search,
@@ -11,7 +10,6 @@ import {
   Check,
   AlertOctagon,
   ExternalLink,
-  Shield,
   Loader2,
 } from "lucide-react";
 import Badge, { BadgeVariant } from "@/components/ui/Badge";

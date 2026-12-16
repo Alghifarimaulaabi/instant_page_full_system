@@ -1,11 +1,10 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
 import { useSiteSocial } from "@/lib/puckeditor/SiteSocialContext";
 import { isExternalHttpUrl, resolveWhatsAppHref } from "@/lib/social-links";
-import { ArrowRight, Sparkles, CheckCircle2, ShieldCheck, Zap } from "lucide-react";
+import { ArrowRight, CheckCircle2, ShieldCheck, Zap } from "lucide-react";
 
 export type WebitalkFinalCtaProps = {
   eyebrow: string;
@@ -48,7 +47,7 @@ export const finalCtaComponents: Config["components"] = {
       point2: "Sertifikat Resmi Terverifikasi",
       point3: "Garansi 100% Kepuasan Belajar",
     },
-    render: ({
+    render: function WebitalkFinalCtaRender({
       eyebrow = "MULAI TRANSFORMASI KARIER ANDA HARI INI",
       title = "Siap Naik Level dan Raih Peluang Karier Impian?",
       subtitle = "Jangan tunda kesempatan belajar...",
@@ -61,7 +60,7 @@ export const finalCtaComponents: Config["components"] = {
       point3 = "Garansi 100% Kepuasan Belajar",
       puck,
       id,
-    }: any) => {
+    }: WebitalkFinalCtaProps & { puck?: { id?: string }; id?: string }) {
       const componentId = id || puck?.id;
       const { socialWhatsapp } = useSiteSocial();
       const resolvedSecondaryHref = resolveWhatsAppHref({

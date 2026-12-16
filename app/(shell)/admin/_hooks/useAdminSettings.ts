@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import useSWR from "swr";
 import { useTranslations } from "next-intl";
 import { AdminSettingsData } from "../_types";
@@ -15,17 +15,13 @@ export function useAdminSettings() {
     }
   );
 
-  const [maintenanceMode, setMaintenanceMode] = useState(false);
-
-  useEffect(() => {
-    if (settingsData?.system?.maintenanceMode !== undefined) {
-      setMaintenanceMode(settingsData.system.maintenanceMode);
-    }
-  }, [settingsData]);
+  const [maintenanceOverride, setMaintenanceOverride] = useState<boolean | null>(null);
+  const maintenanceMode = maintenanceOverride ?? settingsData?.system?.maintenanceMode ?? false;
 
   const toggleMaintenanceMode = () => {
-    setMaintenanceMode(!maintenanceMode);
-    alert(t("maintenanceChanged", { status: !maintenanceMode ? t("enabled") : t("disabled") }));
+    const nextValue = !maintenanceMode;
+    setMaintenanceOverride(nextValue);
+    alert(t("maintenanceChanged", { status: nextValue ? t("enabled") : t("disabled") }));
   };
 
   return {

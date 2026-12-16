@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { Link } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
 import { CtaButton } from "@/components/marketing/CtaButton";
 

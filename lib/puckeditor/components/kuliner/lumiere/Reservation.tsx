@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
@@ -65,7 +64,7 @@ export const reservationComponents: Config["components"] = {
       whatsappLabel: "CHAT WHATSAPP",
       whatsappHref: "https://wa.me/6281288992145?text=Halo%20Lumi%C3%A8re%2C%20saya%20ingin%20reservasi%20meja.",
     },
-    render: ({
+    render: function LumiereReservationRender({
       eyebrow,
       heading,
       description,
@@ -82,7 +81,7 @@ export const reservationComponents: Config["components"] = {
       whatsappHref,
       puck,
       id,
-    }: any) => {
+    }: LumiereReservationProps & { puck?: { id?: string }; id?: string }) {
       const componentId = id || puck?.id;
       const { socialWhatsapp } = useSiteSocial();
       const resolvedWhatsappHref = resolveWhatsAppHref({

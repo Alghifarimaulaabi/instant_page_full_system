@@ -2,14 +2,12 @@
 
 import React, { useState } from "react";
 import {
-  Shield,
   Zap,
   Sparkles,
   CheckCircle2,
   Heart,
   BookOpen,
   Video,
-  Ticket,
   Plus,
   Eye,
   Search,
@@ -266,6 +264,7 @@ export default function TemplatesSection({ onUseTemplate }: TemplatesSectionProp
           >
             {/* Image Preview Header */}
             <div className="relative w-full aspect-16/10 overflow-hidden bg-(--surface-soft) border-b border-(--line) group">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={tpl.imageSrc}
                 alt={tpl.name}
@@ -414,6 +413,7 @@ export default function TemplatesSection({ onUseTemplate }: TemplatesSectionProp
             {/* Modal Scrollable Content */}
             <div className="p-6 overflow-y-auto space-y-5 flex-1">
               <div className="relative w-full rounded-2xl overflow-hidden border border-(--line) bg-slate-900 shadow-inner">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={previewTemplate.imageSrc}
                   alt={previewTemplate.name}

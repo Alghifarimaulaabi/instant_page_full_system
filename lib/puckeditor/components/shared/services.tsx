@@ -68,7 +68,26 @@ export const servicesSections: Config["components"] = {
         service4Desc,
         puck,
         id,
-      }: any) => {
+      }: {
+        columnsCount: string;
+        subtitle: string;
+        titleHtml: string;
+        seeAllLabel: string;
+        service1Icon: string;
+        service1Title: string;
+        service1Desc: string;
+        service2Icon: string;
+        service2Title: string;
+        service2Desc: string;
+        service3Icon: string;
+        service3Title: string;
+        service3Desc: string;
+        service4Icon: string;
+        service4Title: string;
+        service4Desc: string;
+        puck?: { id?: string };
+        id?: string;
+      }) => {
         const componentId = id || puck?.id;
         return (
           <section className="section services-section" id="services">
@@ -156,7 +175,17 @@ export const servicesSections: Config["components"] = {
         service3Name: "Dental Checkup & Teeth Cleaning",
         service3Price: "$85",
       },
-      render: ({ title, service1Name, service1Price, service2Name, service2Price, service3Name, service3Price, puck, id }: any) => {
+      render: ({ title, service1Name, service1Price, service2Name, service2Price, service3Name, service3Price, puck, id }: {
+        title: string;
+        service1Name: string;
+        service1Price: string;
+        service2Name: string;
+        service2Price: string;
+        service3Name: string;
+        service3Price: string;
+        puck?: { id?: string };
+        id?: string;
+      }) => {
         const componentId = id || puck?.id;
         return (
           <section className="section" style={{ background: "var(--theme-surface, #ffffff)", padding: "70px 0" }}>
@@ -236,7 +265,17 @@ export const servicesSections: Config["components"] = {
         card3Title: "Pet Emergency Care",
         card3Price: "$80 / intake",
       },
-      render: ({ title, card1Title, card1Price, card2Title, card2Price, card3Title, card3Price, puck, id }: any) => {
+      render: ({ title, card1Title, card1Price, card2Title, card2Price, card3Title, card3Price, puck, id }: {
+        title: string;
+        card1Title: string;
+        card1Price: string;
+        card2Title: string;
+        card2Price: string;
+        card3Title: string;
+        card3Price: string;
+        puck?: { id?: string };
+        id?: string;
+      }) => {
         const componentId = id || puck?.id;
         return (
           <section className="section" style={{ background: "var(--theme-background, var(--bg-cream))", padding: "80px 0" }}>

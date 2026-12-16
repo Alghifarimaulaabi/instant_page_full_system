@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
@@ -84,13 +83,13 @@ export const testimonialsComponents: Config["components"] = {
       ],
     },
     render: ({
-      badge,
-      heading,
-      subheading,
+      badge = "",
+      heading = "",
+      subheading = "",
       testimonials = [],
       puck,
       id,
-    }: any) => {
+    }: Partial<SmilecareTestimonialsProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) => {
       const componentId = id || puck?.id;
 
       return (
@@ -182,7 +181,7 @@ export const testimonialsComponents: Config["components"] = {
                       className="text-xs sm:text-sm leading-relaxed italic"
                       style={{ color: "var(--sc-text-variant, #334155)", margin: 0 }}
                     >
-                      "{item.quote}"
+                      &quot;{item.quote}&quot;
                     </p>
                   </div>
 

@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
@@ -93,7 +92,7 @@ export const problemSolutionComponents: Config["components"] = {
       solution3Desc = "Bangun rutinitas kerja harian yang berjalan mulus.",
       puck,
       id,
-    }: any) => {
+    }: Partial<ReadlyProblemSolutionProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) => {
       const componentId = id || puck?.id;
 
       return (

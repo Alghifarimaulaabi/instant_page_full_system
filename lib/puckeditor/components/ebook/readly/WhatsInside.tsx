@@ -1,9 +1,8 @@
-// @ts-nocheck
 "use client";
 import React, { useState } from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
-import { Clock, CheckCircle2, ChevronRight, BookOpen } from "lucide-react";
+import { Clock, CheckCircle2, BookOpen } from "lucide-react";
 
 type ChapterItem = {
   number: string;
@@ -88,14 +87,14 @@ export const whatsInsideComponents: Config["components"] = {
         },
       ],
     },
-    render: ({
+    render: function ReadlyWhatsInsideRender({
       eyebrow = "STRUKTUR SILABUS SISTEMATIS",
       title = "Apa Saja yang Akan Anda Pelajari di Dalamnya?",
       subtitle = "Panduan 5 modul terstruktur dari fondasi psikologis hingga lembar kerja eksekusi.",
       chapters = [],
       puck,
       id,
-    }: any) => {
+    }: Partial<ReadlyWhatsInsideProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) {
       const componentId = id || puck?.id;
       const [activeIndex, setActiveIndex] = useState(0);
 

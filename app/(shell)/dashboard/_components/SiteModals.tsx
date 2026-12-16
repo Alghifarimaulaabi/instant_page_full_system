@@ -67,8 +67,7 @@ interface SiteModalsProps {
 }
 
 export default function SiteModals({
-  isCreateModalOpen, onCloseCreate, newTitle, newBusinessType, newLayout,
-  onNewTitleChange, onNewBusinessTypeChange, onNewLayoutChange, creating, createError, onCreateSubmit,
+  isCreateModalOpen, onCloseCreate, newBusinessType, newLayout,
   siteToDelete, onCloseDelete, onConfirmDelete, actionLoading,
   siteToDuplicate, onCloseDuplicate, onConfirmDuplicate,
   siteToArchive, onCloseArchive, onConfirmArchive,

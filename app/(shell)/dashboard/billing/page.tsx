@@ -1,8 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useSWRConfig } from "swr";
 import {
   CreditCard,
@@ -20,8 +18,6 @@ import {
   RefreshCw,
   X,
   XCircle,
-  CheckSquare,
-  Square,
 } from "lucide-react";
 import { useTranslations, useLocale } from "next-intl";
 import DashboardShell from "@/components/Layouts/DashboardShell";
@@ -141,9 +137,9 @@ declare global {
       pay: (
         token: string,
         options?: {
-          onSuccess?: (result: any) => void;
-          onPending?: (result: any) => void;
-          onError?: (result: any) => void;
+          onSuccess?: (result: unknown) => void;
+          onPending?: (result: unknown) => void;
+          onError?: (result: unknown) => void;
           onClose?: () => void;
         }
       ) => void;
@@ -155,7 +151,7 @@ export default function BillingDashboardPage() {
   const t = useTranslations("Dashboard.billing");
   const locale = useLocale();
   const ALL_PLANS = getAllPlans(locale);
-  const router = useRouter();
+  const { mutate } = useSWRConfig();
   const [data, setData] = useState<SubscriptionData | null>(null);
   const [invoices, setInvoices] = useState<InvoiceItem[]>([]);
   const [userSites, setUserSites] = useState<SiteItem[]>([]);
@@ -168,48 +164,102 @@ export default function BillingDashboardPage() {
   const [targetDowngradePlan, setTargetDowngradePlan] = useState<PlanConfig | null>(null);
   const [selectedSiteIds, setSelectedSiteIds] = useState<string[]>([]);
   const [downgradeSubmitting, setDowngradeSubmitting] = useState(false);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(() => {
+    if (typeof window === "undefined") return null;
+    const urlParams = new URLSearchParams(window.location.search);
+    const status = urlParams.get("status");
+    const notice = urlParams.get("notice");
+    if (notice === "no_plan") {
+      return locale === "en"
+        ? "You do not have an active subscription. Please choose a plan to access the dashboard and manage your sites."
+        : "Anda belum memiliki paket langganan aktif. Silakan pilih paket langganan untuk mulai menggunakan dashboard dan mengelola situs.";
+    }
+    if (status === "unfinish") {
+      return locale === "en"
+        ? "Payment has not been completed. Please proceed with your payment."
+        : "Pembayaran belum diselesaikan. Silakan lanjutkan pembayaran Anda.";
+    }
+    if (status === "error") {
+      return locale === "en"
+        ? "Payment failed or was cancelled."
+        : "Pembayaran gagal atau dibatalkan.";
+    }
+    return null;
+  });
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
   // State Pembatalan Order
   const [cancelModalInvoice, setCancelModalInvoice] = useState<InvoiceItem | null>(null);
   const [cancelLoading, setCancelLoading] = useState(false);
+  const didInitRef = useRef(false);
+
+  const fetchBillingData = useCallback(async () => {
+    try {
+      const [subRes, invRes, siteRes] = await Promise.all([
+        fetch("/api/billing/subscription"),
+        fetch("/api/billing/invoices"),
+        fetch("/api/sites"),
+      ]);
+
+      const subJson = await subRes.json();
+      const invJson = await invRes.json();
+      const siteJson = await siteRes.json();
+
+      if (subJson.success) setData(subJson.data);
+      if (invJson.success) setInvoices(invJson.data);
+      if (siteJson.success) setUserSites(siteJson.data);
+
+      // Revalidate global SWR caches so dashboard overview and shell sidebar update instantly
+      mutate("/api/dashboard/overview");
+      mutate("/api/billing/subscription");
+    } catch (err) {
+      console.error("Error fetching billing data:", err);
+    } finally {
+      setLoading(false);
+    }
+  }, [mutate]);
+
+  const syncStatusAndRefresh = useCallback(
+    async (orderId?: string, customSuccessMsg?: string, callbackResult?: unknown) => {
+      let syncOk = false;
+      let syncedStatus: string | undefined;
+      try {
+        const res = await fetch("/api/billing/sync-status", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ orderId, callbackResult }),
+        });
+        const json = await res.json().catch(() => null);
+        syncOk = Boolean(res.ok && json?.success);
+        syncedStatus = json?.data?.status;
+      } catch (e) {
+        console.error("Error syncing status:", e);
+      } finally {
+        await fetchBillingData();
+        if (customSuccessMsg && syncOk && (!orderId || syncedStatus === "paid")) {
+          setSuccessMessage(customSuccessMsg);
+        }
+      }
+    },
+    [fetchBillingData]
+  );
 
   useEffect(() => {
-    fetchBillingData();
+    if (didInitRef.current) return;
+    didInitRef.current = true;
+    void fetchBillingData();
 
     if (typeof window !== "undefined") {
       const urlParams = new URLSearchParams(window.location.search);
       const orderId = urlParams.get("order_id");
       const status = urlParams.get("status");
-      const notice = urlParams.get("notice");
-
-      if (notice === "no_plan") {
-        setErrorMessage(
-          locale === "en"
-            ? "You do not have an active subscription. Please choose a plan to access the dashboard and manage your sites."
-            : "Anda belum memiliki paket langganan aktif. Silakan pilih paket langganan untuk mulai menggunakan dashboard dan mengelola situs."
-        );
-      }
 
       if (orderId || status) {
-        if (status === "unfinish") {
-          syncStatusAndRefresh(orderId || undefined);
-          setErrorMessage(
-            locale === "en"
-              ? "Payment has not been completed. Please proceed with your payment."
-              : "Pembayaran belum diselesaikan. Silakan lanjutkan pembayaran Anda."
-          );
-        } else if (status === "error") {
-          syncStatusAndRefresh(orderId || undefined);
-          setErrorMessage(
-            locale === "en"
-              ? "Payment failed or was cancelled."
-              : "Pembayaran gagal atau dibatalkan."
-          );
+        if (status === "unfinish" || status === "error") {
+          void syncStatusAndRefresh(orderId || undefined);
         } else if (status === "success" || status === "finish" || status === "settlement" || orderId) {
           // Tetap berada di /dashboard/billing, segarkan data billing & status paket
-          syncStatusAndRefresh(
+          void syncStatusAndRefresh(
             orderId || undefined,
             locale === "en"
               ? "Payment successfully processed and subscription is now active!"
@@ -219,7 +269,7 @@ export default function BillingDashboardPage() {
         window.history.replaceState({}, "", window.location.pathname);
       }
     }
-  }, []);
+  }, [fetchBillingData, syncStatusAndRefresh, locale]);
 
   const handleConfirmCancelInvoice = async () => {
     if (!cancelModalInvoice) return;
@@ -240,8 +290,14 @@ export default function BillingDashboardPage() {
       );
       setCancelModalInvoice(null);
       await fetchBillingData();
-    } catch (e: any) {
-      setErrorMessage(e.message || (locale === "en" ? "An error occurred while cancelling order." : "Terjadi kesalahan saat membatalkan pesanan."));
+    } catch (e: unknown) {
+      setErrorMessage(
+        e instanceof Error
+          ? e.message
+          : locale === "en"
+          ? "An error occurred while cancelling order."
+          : "Terjadi kesalahan saat membatalkan pesanan."
+      );
     } finally {
       setCancelLoading(false);
     }
@@ -279,57 +335,6 @@ export default function BillingDashboardPage() {
     }
   };
 
-  const { mutate } = useSWRConfig();
-
-  const syncStatusAndRefresh = async (orderId?: string, customSuccessMsg?: string, callbackResult?: any) => {
-    let syncOk = false;
-    let syncedStatus: string | undefined;
-    try {
-      const res = await fetch("/api/billing/sync-status", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ orderId, callbackResult }),
-      });
-      const json = await res.json().catch(() => null);
-      syncOk = Boolean(res.ok && json?.success);
-      syncedStatus = json?.data?.status;
-    } catch (e) {
-      console.error("Error syncing status:", e);
-    } finally {
-      await fetchBillingData();
-      if (customSuccessMsg && syncOk && (!orderId || syncedStatus === "paid")) {
-        setSuccessMessage(customSuccessMsg);
-      }
-    }
-  };
-
-  const fetchBillingData = async () => {
-    try {
-      setLoading(true);
-      const [subRes, invRes, siteRes] = await Promise.all([
-        fetch("/api/billing/subscription"),
-        fetch("/api/billing/invoices"),
-        fetch("/api/sites"),
-      ]);
-
-      const subJson = await subRes.json();
-      const invJson = await invRes.json();
-      const siteJson = await siteRes.json();
-
-      if (subJson.success) setData(subJson.data);
-      if (invJson.success) setInvoices(invJson.data);
-      if (siteJson.success) setUserSites(siteJson.data);
-
-      // Revalidate global SWR caches so dashboard overview and shell sidebar update instantly
-      mutate("/api/dashboard/overview");
-      mutate("/api/billing/subscription");
-    } catch (err) {
-      console.error("Error fetching billing data:", err);
-    } finally {
-      setLoading(false);
-    }
-  };
-
   const handleSelectPlan = async (plan: PlanConfig) => {
     setErrorMessage(null);
 
@@ -358,14 +363,14 @@ export default function BillingDashboardPage() {
         if (scriptLoaded && window.snap && snapToken) {
           setShowPlanModal(false);
           window.snap.pay(snapToken, {
-            onSuccess: async (result: any) => {
+            onSuccess: async (result: unknown) => {
               await syncStatusAndRefresh(orderId, t("paymentSuccessPlan", { plan: plan.name }), result);
             },
-            onPending: async (result: any) => {
+            onPending: async (result: unknown) => {
               await syncStatusAndRefresh(orderId, undefined, result);
               setErrorMessage(t("paymentPending"));
             },
-            onError: async (result: any) => {
+            onError: async (result: unknown) => {
               await syncStatusAndRefresh(orderId, undefined, result);
               setErrorMessage(t("paymentFailed"));
             },
@@ -374,10 +379,10 @@ export default function BillingDashboardPage() {
             },
           });
         } else if (snapUrl) {
-          window.location.href = snapUrl;
+          window.location.assign(snapUrl);
         }
-      } catch (err: any) {
-        setErrorMessage(err.message || t("connectionError"));
+      } catch (err: unknown) {
+        setErrorMessage(err instanceof Error ? err.message : t("connectionError"));
       } finally {
         setCheckoutLoading(null);
       }
@@ -410,8 +415,8 @@ export default function BillingDashboardPage() {
         } else {
           setErrorMessage(result.error?.message || t("downgradeFailed"));
         }
-      } catch (err: any) {
-        setErrorMessage(err.message || t("genericError"));
+      } catch (err: unknown) {
+        setErrorMessage(err instanceof Error ? err.message : t("genericError"));
       } finally {
         setCheckoutLoading(null);
       }
@@ -423,13 +428,13 @@ export default function BillingDashboardPage() {
       const scriptLoaded = await loadSnapScript();
       if (scriptLoaded && window.snap) {
         window.snap.pay(inv.snapToken, {
-          onSuccess: async (result: any) => {
+          onSuccess: async (result: unknown) => {
             await syncStatusAndRefresh(inv.midtransOrderId, t("paymentSuccess"), result);
           },
-          onPending: async (result: any) => {
+          onPending: async (result: unknown) => {
             await syncStatusAndRefresh(inv.midtransOrderId, undefined, result);
           },
-          onError: async (result: any) => {
+          onError: async (result: unknown) => {
             await syncStatusAndRefresh(inv.midtransOrderId, undefined, result);
           },
           onClose: async () => {
@@ -440,7 +445,7 @@ export default function BillingDashboardPage() {
       }
     }
     if (inv.snapUrl) {
-      window.location.href = inv.snapUrl;
+      window.location.assign(inv.snapUrl);
     }
   };
 
@@ -469,8 +474,8 @@ export default function BillingDashboardPage() {
       } else {
         setErrorMessage(result.error?.message || t("downgradeSelectionFailed"));
       }
-    } catch (err: any) {
-      setErrorMessage(err.message || t("genericError"));
+    } catch (err: unknown) {
+      setErrorMessage(err instanceof Error ? err.message : t("genericError"));
     } finally {
       setDowngradeSubmitting(false);
     }

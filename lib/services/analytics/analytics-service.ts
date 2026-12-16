@@ -1,3 +1,4 @@
+import type { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { getTrafficSourceMeta, detectTrafficSource } from "./traffic-source";
 import { resolveGeoLocation } from "./geoip";
@@ -166,11 +167,12 @@ export async function getTrafficSources(
   startDate?: Date,
   endDate?: Date
 ): Promise<TrafficSourceResult[]> {
-  const where: any = { siteId };
+  const where: Prisma.SiteAnalyticsEventWhereInput = { siteId };
   if (startDate || endDate) {
-    where.createdAt = {};
-    if (startDate) where.createdAt.gte = startDate;
-    if (endDate) where.createdAt.lte = endDate;
+    where.createdAt = {
+      ...(startDate ? { gte: startDate } : {}),
+      ...(endDate ? { lte: endDate } : {}),
+    };
   }
 
   const rawGroups = await prisma.siteAnalyticsEvent.groupBy({
@@ -215,11 +217,12 @@ export async function getGeographicBreakdown(
   startDate?: Date,
   endDate?: Date
 ): Promise<RegionResult[]> {
-  const where: any = { siteId };
+  const where: Prisma.SiteAnalyticsEventWhereInput = { siteId };
   if (startDate || endDate) {
-    where.createdAt = {};
-    if (startDate) where.createdAt.gte = startDate;
-    if (endDate) where.createdAt.lte = endDate;
+    where.createdAt = {
+      ...(startDate ? { gte: startDate } : {}),
+      ...(endDate ? { lte: endDate } : {}),
+    };
   }
 
   const rawGroups = await prisma.siteAnalyticsEvent.groupBy({
@@ -282,11 +285,12 @@ export async function getDeviceContribution(
   startDate?: Date,
   endDate?: Date
 ): Promise<DeviceResult[]> {
-  const where: any = { siteId };
+  const where: Prisma.SiteAnalyticsEventWhereInput = { siteId };
   if (startDate || endDate) {
-    where.createdAt = {};
-    if (startDate) where.createdAt.gte = startDate;
-    if (endDate) where.createdAt.lte = endDate;
+    where.createdAt = {
+      ...(startDate ? { gte: startDate } : {}),
+      ...(endDate ? { lte: endDate } : {}),
+    };
   }
 
   const rawGroups = await prisma.siteAnalyticsEvent.groupBy({

@@ -26,7 +26,7 @@ export function useEditorModals({ siteId, initialSlug }: UseEditorModalsParams) 
         alert(json.error?.message || "Gagal menghapus situs");
         setIsDeleting(false);
       }
-    } catch (err) {
+    } catch {
       alert("Error koneksi jaringan saat menghapus situs");
       setIsDeleting(false);
     }

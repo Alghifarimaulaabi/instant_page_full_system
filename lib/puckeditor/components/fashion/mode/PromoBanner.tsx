@@ -1,11 +1,10 @@
-// @ts-nocheck
 "use client";
-import React, { useState, useEffect } from "react";
+import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
 import { useSiteSocial } from "@/lib/puckeditor/SiteSocialContext";
 import { resolveWhatsAppHref } from "@/lib/social-links";
-import { ArrowUpRight, Tag, Clock } from "lucide-react";
+import { ArrowUpRight, Tag } from "lucide-react";
 
 export type ModePromoBannerProps = {
   eyebrow: string;
@@ -41,7 +40,7 @@ export const promoBannerComponents: Config["components"] = {
       whatsappNumber: "6281234567890",
       daysRemaining: 3,
     },
-    render: ({
+    render: function ModePromoBannerRender({
       eyebrow = "EXCLUSIVE ATELIER DROP",
       heading = "Autumn / Winter VIP Private Access",
       subtext = "Dapatkan potongan 15%...",
@@ -52,7 +51,7 @@ export const promoBannerComponents: Config["components"] = {
       daysRemaining = 3,
       puck,
       id,
-    }: any) => {
+    }: Partial<ModePromoBannerProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) {
       const componentId = id || puck?.id;
       const { socialWhatsapp } = useSiteSocial();
       const waMsg = `Halo MODE., saya ingin klaim voucher VIP "${promoCode}" untuk pesanan koleksi terbaru.`;

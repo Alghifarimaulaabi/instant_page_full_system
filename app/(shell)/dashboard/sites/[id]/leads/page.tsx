@@ -1,11 +1,10 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { ArrowLeft, Download, Trash2, Phone, RefreshCw, AlertTriangle } from "lucide-react";
 import { useTranslations, useLocale } from "next-intl";
 import DashboardShell from "@/components/Layouts/DashboardShell";
-import Badge, { BadgeVariant } from "@/components/ui/Badge";
 import EmptyState from "@/components/ui/EmptyState";
 import LoadingState from "@/components/ui/LoadingState";
 import Toast from "@/components/ui/Toast";
@@ -34,28 +33,11 @@ export default function LeadsPage() {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [leadToDelete, setLeadToDelete] = useState<Lead | null>(null);
 
-  useEffect(() => {
-    fetchLeads();
-    fetchSubscription();
-  }, [siteId]);
-
   const showToast = (msg: string) => {
     setToastMessage(msg);
   };
 
-  const fetchSubscription = async () => {
-    try {
-      const res = await fetch("/api/billing/subscription");
-      const json = await res.json();
-      if (res.ok && json.data?.plan) {
-        setLeadExportAllowed(!!json.data.plan.leadExportAllowed);
-      }
-    } catch {
-      // fallback keep state
-    }
-  };
-
-  const fetchLeads = async () => {
+  const fetchLeads = useCallback(async () => {
     setLoading(true);
     try {
       const res = await fetch(`/api/sites/${siteId}/leads`);
@@ -70,7 +52,42 @@ export default function LeadsPage() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [siteId, t]);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`/api/sites/${siteId}/leads`)
+      .then((res) => res.json())
+      .then((json) => {
+        if (cancelled) return;
+        if (json.success) {
+          setLeads(json.data);
+        } else {
+          setError(json.error?.message || t("loadError"));
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setError(t("networkError"));
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    fetch("/api/billing/subscription")
+      .then((res) => res.json().then((json) => ({ ok: res.ok, json })))
+      .then(({ ok, json }) => {
+        if (!cancelled && ok && json.data?.plan) {
+          setLeadExportAllowed(!!json.data.plan.leadExportAllowed);
+        }
+      })
+      .catch(() => {
+        // fallback keep state
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [siteId, t]);
 
   const updateStatus = async (id: string, status: string) => {
     try {

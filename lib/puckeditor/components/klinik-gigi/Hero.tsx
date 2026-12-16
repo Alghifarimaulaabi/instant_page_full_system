@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
@@ -53,9 +52,9 @@ export const heroComponents: Config["components"] = {
     },
     render: ({
       imagePosition = "right",
-      badge, heading, headingHighlight, subtitle,
-      ctaLabel, ctaHref, imageUrl, imageAlt,
-      puck, id }: any) => {
+      badge = "", heading = "", headingHighlight = "", subtitle = "",
+      ctaLabel = "", ctaHref = "", imageUrl = "", imageAlt = "",
+      puck, id }: Partial<KlinikGigiHeroProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) => {
       const componentId = id || puck?.id;
 
       const isLeft = imagePosition === "left";

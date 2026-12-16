@@ -55,7 +55,16 @@ function isBot(userAgent: string): boolean {
 
 export async function POST(req: NextRequest) {
   try {
-    let body: any = {};
+    let body: {
+      siteId?: string;
+      path?: string;
+      referrer?: string;
+      utmSource?: string;
+      utmMedium?: string;
+      utmCampaign?: string;
+      utmTerm?: string;
+      utmContent?: string;
+    } = {};
     try {
       body = await req.json();
     } catch {

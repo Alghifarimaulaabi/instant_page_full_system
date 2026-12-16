@@ -1,5 +1,4 @@
-﻿// @ts-nocheck
-"use client";
+﻿"use client";
 import React, { useEffect, useState } from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
@@ -53,7 +52,14 @@ export const navbarComponents: Config["components"] = {
       contactLabel: "Contact Us",
       contactHref: "#contact",
     },
-    render: ({ logoText, navLinks = [], contactLabel, contactHref, puck, id }: any) => {
+    render: function VetcareNavbarRender({
+      logoText,
+      navLinks = [],
+      contactLabel,
+      contactHref,
+      puck,
+      id,
+    }: NavbarProps & { puck?: { id?: string }; id?: string }) {
       const componentId = id || puck?.id;
       const [scrolled, setScrolled] = useState(false);
       const [navOpen, setNavOpen] = useState(false);

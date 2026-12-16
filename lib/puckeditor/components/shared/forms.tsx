@@ -25,7 +25,14 @@ export const formSections: Config["components"] = {
       buttonText: "Kirim Pesan",
       successMessage: "Terima kasih! Pesan Anda telah terkirim.",
     },
-    render: ({ title, description, buttonText, successMessage, puck, id }: any) => {
+    render: function LeadFormRender({
+      title,
+      description,
+      buttonText,
+      successMessage,
+      puck,
+      id,
+    }: FormProps & { puck?: { id?: string }; id?: string }) {
       const componentId = id || puck?.id;
       const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
       const [errorMsg, setErrorMsg] = useState("");
@@ -62,7 +69,7 @@ export const formSections: Config["components"] = {
             setStatus("error");
             setErrorMsg(data.error?.message || "Gagal mengirim pesan.");
           }
-        } catch (err) {
+        } catch {
           setStatus("error");
           setErrorMsg("Terjadi kesalahan jaringan.");
         }

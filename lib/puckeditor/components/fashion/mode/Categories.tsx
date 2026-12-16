@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
@@ -91,7 +90,7 @@ export const categoriesComponents: Config["components"] = {
       categories = [],
       puck,
       id,
-    }: any) => {
+    }: Partial<ModeCategoriesProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) => {
       const componentId = id || puck?.id;
 
       return (

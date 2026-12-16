@@ -17,6 +17,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { useTranslations, useLocale } from "next-intl";
+import type { Session } from "next-auth";
 import Badge, { BadgeVariant } from "@/components/ui/Badge";
 import EmptyState from "@/components/ui/EmptyState";
 import LoadingState from "@/components/ui/LoadingState";
@@ -24,7 +25,7 @@ import LeadsAnalyticsChart from "./LeadsAnalyticsChart";
 import { Site, Lead, ActivePlan, DashboardView } from "../_types";
 
 interface OverviewSectionProps {
-  session: any;
+  session: Session | null;
   sites: Site[];
   leads: Lead[];
   loading: boolean;

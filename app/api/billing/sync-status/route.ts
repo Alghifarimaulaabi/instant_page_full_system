@@ -60,8 +60,12 @@ export async function POST(req: NextRequest) {
       synced: true,
       message: "Semua invoice pending milik user telah disinkronkan",
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("[POST_SYNC_STATUS_ERROR]", error);
-    return errorResponse("SERVER_ERROR", error.message || "Gagal menyinkronkan status", 500);
+    return errorResponse(
+      "SERVER_ERROR",
+      error instanceof Error ? error.message : "Gagal menyinkronkan status",
+      500
+    );
   }
 }

@@ -78,7 +78,7 @@ export async function POST(req: NextRequest) {
     if (originHeader) {
       try {
         originUrl = new URL(originHeader).origin;
-      } catch (e) {
+      } catch {
         /* ignore invalid url */
       }
     }
@@ -121,8 +121,12 @@ export async function POST(req: NextRequest) {
       amount: planConfig.price,
       plan: planConfig,
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("[POST_CHECKOUT_ERROR]", error);
-    return errorResponse("INTERNAL_ERROR", error.message || "Gagal membuat token pembayaran", 500);
+    return errorResponse(
+      "INTERNAL_ERROR",
+      error instanceof Error ? error.message : "Gagal membuat token pembayaran",
+      500
+    );
   }
 }

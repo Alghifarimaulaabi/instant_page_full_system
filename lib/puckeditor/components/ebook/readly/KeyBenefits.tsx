@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
@@ -67,7 +66,7 @@ export const keyBenefitsComponents: Config["components"] = {
       benefit4Desc = "Dapatkan akses tanpa batas waktu beserta revisi materi berkala.",
       puck,
       id,
-    }: any) => {
+    }: Partial<ReadlyKeyBenefitsProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) => {
       const componentId = id || puck?.id;
 
       return (

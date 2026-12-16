@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
@@ -43,7 +42,7 @@ export const footerComponents: Config["components"] = {
       whatsappNumber: "+62 812-3456-7890",
       copyrightText: "© 2026 WebiTalk Academy. Hak cipta dilindungi undang-undang.",
     },
-    render: ({
+    render: function WebitalkFooterRender({
       logoText = "Webi",
       logoHighlight = "Talk",
       tagline = "Platform live masterclass & webinar...",
@@ -52,7 +51,7 @@ export const footerComponents: Config["components"] = {
       copyrightText = "© 2026 WebiTalk Academy...",
       puck,
       id,
-    }: any) => {
+    }: WebitalkFooterProps & { puck?: { id?: string }; id?: string }) {
       const componentId = id || puck?.id;
       const { isEditing } = useEditorContext();
       const { socialWhatsapp, socialInstagram } = useSiteSocial();

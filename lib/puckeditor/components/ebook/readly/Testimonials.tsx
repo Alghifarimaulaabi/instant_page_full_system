@@ -1,11 +1,10 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
 import { InlineImage } from "@/lib/puckeditor/InlineImage";
 import { imageField } from "@/lib/puckeditor/fields";
-import { Star, CheckCircle2, Quote } from "lucide-react";
+import { Star, CheckCircle2 } from "lucide-react";
 
 type TestimonialItem = {
   name: string;
@@ -84,7 +83,7 @@ export const testimonialsComponents: Config["components"] = {
       testimonials = [],
       puck,
       id,
-    }: any) => {
+    }: Partial<ReadlyTestimonialsProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) => {
       const componentId = id || puck?.id;
 
       return (

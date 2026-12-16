@@ -113,6 +113,24 @@ interface AnalyticsData {
   devices: DeviceItem[];
 }
 
+interface ChartTooltipEntry {
+  dataKey?: string;
+  color?: string;
+  stroke?: string;
+  fill?: string;
+  value?: number;
+}
+
+interface CustomChartTooltipProps {
+  active?: boolean;
+  payload?: ChartTooltipEntry[];
+  label?: string;
+  locale: string;
+  headerLabel: string;
+  visitorsLabel: string;
+  viewsLabel: string;
+}
+
 // Custom Glassmorphism Recharts Tooltip
 const CustomChartTooltip = ({
   active,
@@ -122,7 +140,7 @@ const CustomChartTooltip = ({
   headerLabel,
   visitorsLabel,
   viewsLabel,
-}: any) => {
+}: CustomChartTooltipProps) => {
   if (active && payload && payload.length) {
     return (
       <div className="bg-[var(--surface)]/95 backdrop-blur-md border border-[var(--line)] rounded-2xl p-3.5 shadow-xl text-xs space-y-2 min-w-[170px] animate-in fade-in zoom-in-95 duration-100">
@@ -131,7 +149,7 @@ const CustomChartTooltip = ({
           <span className="text-[10px] font-normal text-[var(--muted)]">{headerLabel}</span>
         </p>
         <div className="space-y-1.5 pt-0.5">
-          {payload.map((entry: any, index: number) => {
+          {payload.map((entry, index: number) => {
             const isVisitor = entry.dataKey === "visitors";
             return (
               <div key={`tooltip-item-${index}`} className="flex items-center justify-between gap-3">
@@ -143,7 +161,7 @@ const CustomChartTooltip = ({
                   {isVisitor ? visitorsLabel : viewsLabel}
                 </span>
                 <strong className="text-[var(--ink)] font-black">
-                  {entry.value.toLocaleString(locale === "id" ? "id-ID" : "en-US")}
+                  {(entry.value ?? 0).toLocaleString(locale === "id" ? "id-ID" : "en-US")}
                 </strong>
               </div>
             );
@@ -192,12 +210,16 @@ export default function SiteInsightsPage({ params }: { params: Promise<{ id: str
   const [chartType, setChartType] = useState<ChartType>("area");
   const [metricFilter, setMetricFilter] = useState<MetricFilter>("both");
   const [data, setData] = useState<AnalyticsData | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loadedKey, setLoadedKey] = useState<string | null>(null);
+  const [manualLoading, setManualLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isGated, setIsGated] = useState(false);
 
+  const requestKey = `${siteId}:${period}`;
+  const loading = manualLoading || loadedKey !== requestKey;
+
   const fetchAnalytics = useCallback(async () => {
-    setLoading(true);
+    setManualLoading(true);
     setError(null);
     setIsGated(false);
 
@@ -216,18 +238,48 @@ export default function SiteInsightsPage({ params }: { params: Promise<{ id: str
       console.error(e);
       setError(t("networkError"));
     } finally {
-      setLoading(false);
+      setLoadedKey(requestKey);
+      setManualLoading(false);
     }
-  }, [siteId, period, t]);
+  }, [siteId, period, requestKey, t]);
 
   useEffect(() => {
-    fetchAnalytics();
-  }, [fetchAnalytics]);
+    let cancelled = false;
+    fetch(`/api/sites/${siteId}/analytics?period=${period}`)
+      .then((res) => res.json().then((json) => ({ status: res.status, ok: res.ok, json })))
+      .then(({ status, ok, json }) => {
+        if (cancelled) return;
+        if (status === 403 && json.error?.code === "FEATURE_GATED") {
+          setIsGated(true);
+          setError(null);
+        } else if (ok && json.success) {
+          setIsGated(false);
+          setError(null);
+          setData(json.data);
+        } else {
+          setIsGated(false);
+          setError(json.error?.message || t("loadError"));
+        }
+      })
+      .catch((e) => {
+        if (cancelled) return;
+        console.error(e);
+        setIsGated(false);
+        setError(t("networkError"));
+      })
+      .finally(() => {
+        if (!cancelled) setLoadedKey(requestKey);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [siteId, period, requestKey, t]);
 
+  const timeline = data?.timeline;
   const localizedTimeline = useMemo(() => {
-    if (!data?.timeline) return [];
+    if (!timeline) return [];
     const loc = locale === "id" ? "id-ID" : "en-US";
-    return data.timeline.map((pt) => {
+    return timeline.map((pt) => {
       const parsed = pt.date ? new Date(`${pt.date}T00:00:00Z`) : null;
       const formattedLabel =
         parsed && !Number.isNaN(parsed.getTime())
@@ -239,7 +291,7 @@ export default function SiteInsightsPage({ params }: { params: Promise<{ id: str
           : pt.label;
       return { ...pt, label: formattedLabel };
     });
-  }, [data?.timeline, locale]);
+  }, [timeline, locale]);
 
   const getLocalizedSourceName = (source: TrafficSourceItem) => {
     switch (source.key) {
