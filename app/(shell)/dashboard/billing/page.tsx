@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { useTranslations, useLocale } from "next-intl";
 import DashboardShell from "@/components/Layouts/DashboardShell";
+import { getBillingQueryErrorMessage } from "@/lib/billing/query-params";
 
 interface PlanConfig {
   id: "starter" | "growth" | "pro";
@@ -164,28 +165,7 @@ export default function BillingDashboardPage() {
   const [targetDowngradePlan, setTargetDowngradePlan] = useState<PlanConfig | null>(null);
   const [selectedSiteIds, setSelectedSiteIds] = useState<string[]>([]);
   const [downgradeSubmitting, setDowngradeSubmitting] = useState(false);
-  const [errorMessage, setErrorMessage] = useState<string | null>(() => {
-    if (typeof window === "undefined") return null;
-    const urlParams = new URLSearchParams(window.location.search);
-    const status = urlParams.get("status");
-    const notice = urlParams.get("notice");
-    if (notice === "no_plan") {
-      return locale === "en"
-        ? "You do not have an active subscription. Please choose a plan to access the dashboard and manage your sites."
-        : "Anda belum memiliki paket langganan aktif. Silakan pilih paket langganan untuk mulai menggunakan dashboard dan mengelola situs.";
-    }
-    if (status === "unfinish") {
-      return locale === "en"
-        ? "Payment has not been completed. Please proceed with your payment."
-        : "Pembayaran belum diselesaikan. Silakan lanjutkan pembayaran Anda.";
-    }
-    if (status === "error") {
-      return locale === "en"
-        ? "Payment failed or was cancelled."
-        : "Pembayaran gagal atau dibatalkan.";
-    }
-    return null;
-  });
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
   // State Pembatalan Order
@@ -253,6 +233,13 @@ export default function BillingDashboardPage() {
       const urlParams = new URLSearchParams(window.location.search);
       const orderId = urlParams.get("order_id");
       const status = urlParams.get("status");
+      const queryError = getBillingQueryErrorMessage(urlParams, locale);
+
+      if (queryError) {
+        queueMicrotask(() => {
+          setErrorMessage(queryError);
+        });
+      }
 
       if (orderId || status) {
         if (status === "unfinish" || status === "error") {
