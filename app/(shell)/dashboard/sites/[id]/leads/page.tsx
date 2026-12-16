@@ -37,46 +37,45 @@ export default function LeadsPage() {
     setToastMessage(msg);
   };
 
-  const fetchLeads = useCallback(async () => {
-    setLoading(true);
-    try {
-      const res = await fetch(`/api/sites/${siteId}/leads`);
-      const json = await res.json();
-      if (json.success) {
-        setLeads(json.data);
-      } else {
-        setError(json.error?.message || t("loadError"));
-      }
-    } catch {
-      setError(t("networkError"));
-    } finally {
-      setLoading(false);
-    }
-  }, [siteId, t]);
-
-  useEffect(() => {
-    let cancelled = false;
-    fetch(`/api/sites/${siteId}/leads`)
-      .then((res) => res.json())
-      .then((json) => {
-        if (cancelled) return;
+  const fetchLeads = useCallback(
+    async (signal?: AbortSignal) => {
+      setLoading(true);
+      setError("");
+      try {
+        const res = await fetch(`/api/sites/${siteId}/leads`, { signal });
+        const json = await res.json();
+        if (signal?.aborted) return;
         if (json.success) {
           setLeads(json.data);
         } else {
           setError(json.error?.message || t("loadError"));
         }
-      })
-      .catch(() => {
-        if (!cancelled) setError(t("networkError"));
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
-      });
+      } catch (err) {
+        if (signal?.aborted || (err instanceof Error && err.name === "AbortError")) {
+          return;
+        }
+        setError(t("networkError"));
+      } finally {
+        if (!signal?.aborted) {
+          setLoading(false);
+        }
+      }
+    },
+    [siteId, t]
+  );
 
-    fetch("/api/billing/subscription")
+  useEffect(() => {
+    const controller = new AbortController();
+    queueMicrotask(() => {
+      if (!controller.signal.aborted) {
+        void fetchLeads(controller.signal);
+      }
+    });
+
+    fetch("/api/billing/subscription", { signal: controller.signal })
       .then((res) => res.json().then((json) => ({ ok: res.ok, json })))
       .then(({ ok, json }) => {
-        if (!cancelled && ok && json.data?.plan) {
+        if (!controller.signal.aborted && ok && json.data?.plan) {
           setLeadExportAllowed(!!json.data.plan.leadExportAllowed);
         }
       })
@@ -85,9 +84,9 @@ export default function LeadsPage() {
       });
 
     return () => {
-      cancelled = true;
+      controller.abort();
     };
-  }, [siteId, t]);
+  }, [fetchLeads]);
 
   const updateStatus = async (id: string, status: string) => {
     try {
@@ -179,7 +178,7 @@ export default function LeadsPage() {
 
           <div className="flex items-center gap-2">
             <button
-              onClick={fetchLeads}
+              onClick={() => void fetchLeads()}
               className="p-2 border border-[var(--line)] rounded-xl hover:bg-[var(--surface-soft)] text-[var(--muted)] hover:text-[var(--ink)] transition cursor-pointer"
               title={t("refreshTitle")}
               aria-label={t("refreshAria")}
