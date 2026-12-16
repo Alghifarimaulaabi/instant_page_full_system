@@ -24,85 +24,7 @@ import {
   TemplateVersionOption,
 } from "@/app/(shell)/dashboard/_components/CreateSiteWizardModal";
 import WizardTemplatePreview from "@/components/Landing/WizardTemplatePreview";
-
-function getInitialWizardParams(searchParams: ReturnType<typeof useSearchParams>) {
-  let businessType = "klinik-hewan";
-  let selectedVersionId = "v1";
-  let selectedPresetId = "warm-terracotta";
-  let selectedLayoutAlignment: "left" | "center" | "right" = "right";
-
-  const typeParam = searchParams.get("type") || searchParams.get("niche");
-  const templateParam = searchParams.get("template");
-  const layoutParam = searchParams.get("layout");
-
-  if (
-    typeParam &&
-    ["klinik-hewan", "klinik-gigi", "kuliner", "fashion", "ebook", "webinar"].includes(typeParam)
-  ) {
-    businessType = typeParam;
-    if (typeParam === "kuliner") {
-      selectedVersionId = "kuliner-v1";
-      selectedPresetId = "artisan-gold";
-    } else if (typeParam === "fashion") {
-      selectedVersionId = "fashion-v1";
-      selectedPresetId = "editorial-camel";
-    } else if (typeParam === "ebook") {
-      selectedVersionId = "ebook-v1";
-      selectedPresetId = "modern-indigo";
-    } else if (typeParam === "webinar") {
-      selectedVersionId = "webinar-v1";
-      selectedPresetId = "ocean-blue";
-    } else if (typeParam === "klinik-gigi") {
-      selectedVersionId = "v1";
-      selectedPresetId = "emerald-fresh";
-    } else {
-      selectedVersionId = "v1";
-      selectedPresetId = "warm-terracotta";
-    }
-  }
-  if (templateParam === "vetcare") {
-    businessType = "klinik-hewan";
-    selectedVersionId = "v2";
-    selectedPresetId = "warm-terracotta";
-  } else if (templateParam === "anabul") {
-    businessType = "klinik-hewan";
-    selectedVersionId = "v3";
-    selectedPresetId = "warm-terracotta";
-  } else if (templateParam === "petcare" || templateParam === "klinik-hewan") {
-    businessType = "klinik-hewan";
-    selectedVersionId = "v1";
-    selectedPresetId = "warm-terracotta";
-  } else if (templateParam === "smilecare") {
-    businessType = "klinik-gigi";
-    selectedVersionId = "v2";
-    selectedPresetId = "emerald-fresh";
-  } else if (templateParam === "lumiere" || templateParam === "cafe" || templateParam === "kuliner") {
-    businessType = "kuliner";
-    selectedVersionId = "kuliner-v1";
-    selectedPresetId = "artisan-gold";
-  } else if (templateParam === "mode" || templateParam === "fashion" || templateParam === "fashion-store") {
-    businessType = "fashion";
-    selectedVersionId = "fashion-v1";
-    selectedPresetId = "editorial-camel";
-  } else if (templateParam === "readly" || templateParam === "ebook" || templateParam === "ebook-sales") {
-    businessType = "ebook";
-    selectedVersionId = "ebook-v1";
-    selectedPresetId = "modern-indigo";
-  } else if (templateParam === "webitalk" || templateParam === "webinar") {
-    businessType = "webinar";
-    selectedVersionId = "webinar-v1";
-    selectedPresetId = "ocean-blue";
-  } else if (templateParam === "classic" || templateParam === "klinik-gigi") {
-    businessType = "klinik-gigi";
-    selectedVersionId = "v1";
-    selectedPresetId = "emerald-fresh";
-  }
-  if (layoutParam === "left" || layoutParam === "center" || layoutParam === "right") {
-    selectedLayoutAlignment = layoutParam;
-  }
-
-  return { businessType, selectedVersionId, selectedPresetId, selectedLayoutAlignment };
-}
+import { getInitialWizardParams, parseWizardQueryParams } from "@/lib/wizard/query-params";
 
 function WizardContent() {
   const router = useRouter();
@@ -158,6 +80,33 @@ function WizardContent() {
       cancelled = true;
     };
   }, [authStatus]);
+
+  useEffect(() => {
+    const parsed = parseWizardQueryParams(searchParams);
+    if (
+      !parsed.businessType &&
+      !parsed.selectedVersionId &&
+      !parsed.selectedPresetId &&
+      !parsed.selectedLayoutAlignment
+    ) {
+      return;
+    }
+
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      if (parsed.businessType) setBusinessType(parsed.businessType);
+      if (parsed.selectedVersionId) setSelectedVersionId(parsed.selectedVersionId);
+      if (parsed.selectedPresetId) setSelectedPresetId(parsed.selectedPresetId);
+      if (parsed.selectedLayoutAlignment) {
+        setSelectedLayoutAlignment(parsed.selectedLayoutAlignment);
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [searchParams]);
 
   const handleCreateSiteDirect = useCallback(
     async (payload: Record<string, unknown>) => {
