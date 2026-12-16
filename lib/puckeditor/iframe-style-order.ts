@@ -9,8 +9,8 @@ export interface IframeStyleHeadElement {
 }
 
 export interface IframeStyleHead<TElement extends IframeStyleHeadElement = IframeStyleHeadElement> {
-  readonly children: ArrayLike<TElement>;
-  appendChild: (node: TElement) => unknown;
+  readonly children: ArrayLike<unknown>;
+  appendChild(node: TElement): unknown;
 }
 
 export interface IframeStyleDocument<

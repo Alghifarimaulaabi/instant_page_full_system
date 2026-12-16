@@ -76,28 +76,28 @@ export const heroSections: Config["components"] = {
         stat3Label: "Worldwide Branches",
       },
       render: ({
-        imagePosition,
-        textAlign,
-        showAchievementsCard,
-        titlePet,
-        titleHealth,
-        description,
-        petAddictLabel,
-        bookNowLabel,
-        catImgSrc,
-        squiggleImgSrc,
-        discountHtml,
-        achievementsTag,
-        achievementsTitle,
-        stat1Number,
-        stat1Label,
-        stat2Number,
-        stat2Label,
-        stat3Number,
-        stat3Label,
+        imagePosition = "",
+        textAlign = "left",
+        showAchievementsCard = "",
+        titlePet = "",
+        titleHealth = "",
+        description = "",
+        petAddictLabel = "",
+        bookNowLabel = "",
+        catImgSrc = "",
+        squiggleImgSrc = "",
+        discountHtml = "",
+        achievementsTag = "",
+        achievementsTitle = "",
+        stat1Number = "",
+        stat1Label = "",
+        stat2Number = "",
+        stat2Label = "",
+        stat3Number = "",
+        stat3Label = "",
         puck,
         id,
-      }: {
+      }: Partial<{
         imagePosition: string;
         textAlign: "left" | "center" | "right";
         showAchievementsCard: string;
@@ -117,9 +117,9 @@ export const heroSections: Config["components"] = {
         stat2Label: string;
         stat3Number: string;
         stat3Label: string;
-        puck?: { id?: string };
+        puck?: { id?: string; isEditing?: boolean };
         id?: string;
-      }) => {
+      }>) => {
         const componentId = id || puck?.id;
 
         let gridStyle: React.CSSProperties = { display: "grid", gridTemplateColumns: "var(--grid-cols, 1fr 1.1fr 1fr)", alignItems: "center", gap: 20 };
@@ -279,15 +279,15 @@ export const heroSections: Config["components"] = {
         btnPrimary: "Schedule Appointment",
         btnSecondary: "Explore Services",
       },
-      render: ({ badgePill, title, subtitle, btnPrimary, btnSecondary, puck, id }: {
+      render: ({ badgePill = "", title = "", subtitle = "", btnPrimary = "", btnSecondary = "", puck, id }: Partial<{
         badgePill: string;
         title: string;
         subtitle: string;
         btnPrimary: string;
         btnSecondary: string;
-        puck?: { id?: string };
+        puck?: { id?: string; isEditing?: boolean };
         id?: string;
-      }) => {
+      }>) => {
         const componentId = id || puck?.id;
         return (
           <section className="section" style={{ padding: "100px 0 60px", background: "linear-gradient(180deg, var(--bg-cream-darker) 0%, var(--bg-cream) 100%)", textAlign: "center" }}>
@@ -354,7 +354,7 @@ export const heroSections: Config["components"] = {
         btnText: "Book Consult Now",
         imgSrc: "/assets/dog-crown.png",
       },
-      render: ({ imagePosition = "right", textAlign, tagline, title, description, feature1, feature2, btnText, imgSrc, puck, id }: {
+      render: ({ imagePosition = "right", textAlign = "left", tagline = "", title = "", description = "", feature1 = "", feature2 = "", btnText = "", imgSrc = "", puck, id }: Partial<{
         imagePosition?: string;
         textAlign: "left" | "center" | "right";
         tagline: string;
@@ -364,9 +364,9 @@ export const heroSections: Config["components"] = {
         feature2: string;
         btnText: string;
         imgSrc: string;
-        puck?: { id?: string };
+        puck?: { id?: string; isEditing?: boolean };
         id?: string;
-      }) => {
+      }>) => {
         const componentId = id || puck?.id;
         const isCenter = imagePosition === "center";
         const isLeft = imagePosition === "left";
@@ -458,14 +458,14 @@ export const heroSections: Config["components"] = {
         btnText: "Book Emergency Appointment",
         phone: "+00 123 456 78 44",
       },
-      render: ({ title, subtitle, btnText, phone, puck, id }: {
+      render: ({ title = "", subtitle = "", btnText = "", phone = "", puck, id }: Partial<{
         title: string;
         subtitle: string;
         btnText: string;
         phone: string;
-        puck?: { id?: string };
+        puck?: { id?: string; isEditing?: boolean };
         id?: string;
-      }) => {
+      }>) => {
         const componentId = id || puck?.id;
         return (
           <section className="section" style={{ background: "var(--dark-brown)", color: "#ffffff", padding: "60px 0" }}>

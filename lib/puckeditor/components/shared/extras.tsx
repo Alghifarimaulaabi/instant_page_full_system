@@ -22,7 +22,7 @@ export const extrasSections: Config["components"] = {
         name2: "David Miller",
         pet2: "Owner of Luna (Dog)",
       },
-      render: ({ title, quote1, name1, pet1, quote2, name2, pet2, puck, id }: {
+      render: ({ title = "", quote1 = "", name1 = "", pet1 = "", quote2 = "", name2 = "", pet2 = "", puck, id }: Partial<{
         title: string;
         quote1: string;
         name1: string;
@@ -30,9 +30,9 @@ export const extrasSections: Config["components"] = {
         quote2: string;
         name2: string;
         pet2: string;
-        puck?: { id?: string };
+        puck?: { id?: string; isEditing?: boolean };
         id?: string;
-      }) => {
+      }>) => {
         const componentId = id || puck?.id;
         return (
           <section className="section" style={{ background: "var(--theme-surface, #ffffff)", padding: "80px 0" }}>
@@ -101,7 +101,7 @@ export const extrasSections: Config["components"] = {
         q3: "What vaccinations does my new puppy or kitten need?",
         a3: "Puppies and kittens require a series of core vaccinations starting at 6-8 weeks of age, followed by booster shots.",
       },
-      render: ({ title, q1, a1, q2, a2, q3, a3, puck, id }: {
+      render: ({ title = "", q1 = "", a1 = "", q2 = "", a2 = "", q3 = "", a3 = "", puck, id }: Partial<{
         title: string;
         q1: string;
         a1: string;
@@ -109,9 +109,9 @@ export const extrasSections: Config["components"] = {
         a2: string;
         q3: string;
         a3: string;
-        puck?: { id?: string };
+        puck?: { id?: string; isEditing?: boolean };
         id?: string;
-      }) => {
+      }>) => {
         const componentId = id || puck?.id;
         return (
           <section className="section" style={{ background: "var(--theme-background, var(--bg-cream-darker))", padding: "80px 0" }}>
@@ -164,7 +164,7 @@ export const extrasSections: Config["components"] = {
       defaultProps: {
         text: "BOOK FOR ONLINE APPOINTMENT",
       },
-      render: ({ text, puck, id }: { text: string; puck?: { id?: string }; id?: string }) => {
+      render: ({ text = "", puck, id }: Partial<{ text: string; puck?: { id?: string; isEditing?: boolean }; id?: string }>) => {
         const componentId = id || puck?.id;
         return (
           <div className="ticker-ribbon">

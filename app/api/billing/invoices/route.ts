@@ -1,8 +1,10 @@
+import type { NextRequest } from "next/server";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { successResponse, errorResponse } from "@/lib/api-response";
 
-export async function GET() {
+export async function GET(req?: NextRequest) {
+  void req;
   try {
     const session = await auth();
     if (!session?.user?.id) {

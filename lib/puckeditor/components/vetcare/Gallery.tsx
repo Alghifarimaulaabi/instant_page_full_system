@@ -122,7 +122,7 @@ export const galleryComponents: Config["components"] = {
       slides = [],
       puck,
       id,
-    }: GalleryCarouselProps & { puck?: { id?: string }; id?: string }) {
+    }: Partial<GalleryCarouselProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) {
       const [index, setIndex] = useState(0);
       const componentId = id || puck?.id;
 
@@ -133,7 +133,7 @@ export const galleryComponents: Config["components"] = {
       }, [autoplayMs, slides.length]);
 
       const s = slides[index];
-      if (!s) return null;
+      if (!s) return <></>;
 
       return (
         <section className="banner-section container" id="gallery">

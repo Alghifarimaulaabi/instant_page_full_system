@@ -58,14 +58,14 @@ export const navbarComponents: Config["components"] = {
       ctaHref: "#reservation",
     },
     render: function LumiereNavbarRender({
-      logoTitle,
-      logoSubtitle,
+      logoTitle = "",
+      logoSubtitle = "",
       navLinks = [],
-      ctaLabel,
-      ctaHref,
+      ctaLabel = "",
+      ctaHref = "",
       puck,
       id,
-    }: LumiereNavbarProps & { puck?: { id?: string }; id?: string }) {
+    }: Partial<LumiereNavbarProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) {
       const [scrolled, setScrolled] = useState(false);
       const [mobileOpen, setMobileOpen] = useState(false);
       const componentId = id || puck?.id;

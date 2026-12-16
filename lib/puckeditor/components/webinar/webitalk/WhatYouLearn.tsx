@@ -109,7 +109,7 @@ export const whatYouLearnComponents: Config["components"] = {
       topics = [],
       puck,
       id,
-    }: WebitalkWhatYouLearnProps & { puck?: { id?: string }; id?: string }) => {
+    }: Partial<WebitalkWhatYouLearnProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) => {
       const componentId = id || puck?.id;
 
       return (

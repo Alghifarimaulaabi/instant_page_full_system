@@ -105,7 +105,7 @@ export const agendaComponents: Config["components"] = {
       agendaList = [],
       puck,
       id,
-    }: WebitalkAgendaProps & { puck?: { id?: string }; id?: string }) => {
+    }: Partial<WebitalkAgendaProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) => {
       const componentId = id || puck?.id;
 
       return (

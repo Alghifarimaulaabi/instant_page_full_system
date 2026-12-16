@@ -55,23 +55,23 @@ export const whySections: Config["components"] = {
         feature4Desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
       },
       render: ({
-        imagePosition,
-        textAlign,
-        dogCrownImgSrc,
-        subtitle,
-        titleHtml,
-        description,
-        feature1Title,
-        feature1Desc,
-        feature2Title,
-        feature2Desc,
-        feature3Title,
-        feature3Desc,
-        feature4Title,
-        feature4Desc,
+        imagePosition = "",
+        textAlign = "left",
+        dogCrownImgSrc = "",
+        subtitle = "",
+        titleHtml = "",
+        description = "",
+        feature1Title = "",
+        feature1Desc = "",
+        feature2Title = "",
+        feature2Desc = "",
+        feature3Title = "",
+        feature3Desc = "",
+        feature4Title = "",
+        feature4Desc = "",
         puck,
         id,
-      }: {
+      }: Partial<{
         imagePosition: string;
         textAlign: "left" | "center" | "right";
         dogCrownImgSrc: string;
@@ -86,9 +86,9 @@ export const whySections: Config["components"] = {
         feature3Desc: string;
         feature4Title: string;
         feature4Desc: string;
-        puck?: { id?: string };
+        puck?: { id?: string; isEditing?: boolean };
         id?: string;
-      }) => {
+      }>) => {
         const componentId = id || puck?.id;
         const imgOrder = imagePosition === "left" ? 1 : 2;
         const textOrder = imagePosition === "left" ? 2 : 1;
@@ -189,15 +189,15 @@ export const whySections: Config["components"] = {
         box3Title: "Transparent Pricing",
         box4Title: "Loving Pet Handling",
       },
-      render: ({ title, box1Title, box2Title, box3Title, box4Title, puck, id }: {
+      render: ({ title = "", box1Title = "", box2Title = "", box3Title = "", box4Title = "", puck, id }: Partial<{
         title: string;
         box1Title: string;
         box2Title: string;
         box3Title: string;
         box4Title: string;
-        puck?: { id?: string };
+        puck?: { id?: string; isEditing?: boolean };
         id?: string;
-      }) => {
+      }>) => {
         const componentId = id || puck?.id;
         return (
           <section className="section" style={{ background: "var(--theme-surface, #ffffff)", color: "var(--theme-text, #111827)", padding: "80px 0" }}>

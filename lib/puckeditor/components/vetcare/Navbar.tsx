@@ -53,13 +53,13 @@ export const navbarComponents: Config["components"] = {
       contactHref: "#contact",
     },
     render: function VetcareNavbarRender({
-      logoText,
+      logoText = "",
       navLinks = [],
-      contactLabel,
-      contactHref,
+      contactLabel = "",
+      contactHref = "",
       puck,
       id,
-    }: NavbarProps & { puck?: { id?: string }; id?: string }) {
+    }: Partial<NavbarProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) {
       const componentId = id || puck?.id;
       const [scrolled, setScrolled] = useState(false);
       const [navOpen, setNavOpen] = useState(false);

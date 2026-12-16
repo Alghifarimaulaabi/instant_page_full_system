@@ -104,7 +104,7 @@ export const heroComponents: Config["components"] = {
       slides = [],
       puck,
       id,
-    }: HeroSliderProps & { puck?: { id?: string }; id?: string }) => {
+    }: Partial<HeroSliderProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) => {
       const componentId = id || puck?.id;
 
       const current = slides.length > 0 ? slides[0] : {

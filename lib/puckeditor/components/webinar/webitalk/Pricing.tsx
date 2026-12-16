@@ -95,7 +95,7 @@ export const pricingComponents: Config["components"] = {
       features = [],
       puck,
       id,
-    }: WebitalkPricingProps & { puck?: { id?: string }; id?: string }) => {
+    }: Partial<WebitalkPricingProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) => {
       const componentId = id || puck?.id;
 
       return (

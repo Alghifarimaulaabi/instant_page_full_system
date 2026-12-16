@@ -82,7 +82,7 @@ export const faqComponents: Config["components"] = {
       faqs = [],
       puck,
       id,
-    }: WebitalkFaqProps & { puck?: { id?: string }; id?: string }) {
+    }: Partial<WebitalkFaqProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) {
       const componentId = id || puck?.id;
       const [openIdx, setOpenIdx] = useState<number | null>(0);
 

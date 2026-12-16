@@ -59,7 +59,7 @@ export const navbarComponents: Config["components"] = {
       ctaHref = "#pricing",
       puck,
       id,
-    }: WebitalkNavbarProps & { puck?: { id?: string }; id?: string }) {
+    }: Partial<WebitalkNavbarProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) {
       const componentId = id || puck?.id;
       const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
       const [scrolled, setScrolled] = useState(false);

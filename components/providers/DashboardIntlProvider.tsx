@@ -8,8 +8,8 @@ import enMessages from "@/messages/en.json";
 export type LocaleType = "id" | "en";
 
 const messagesMap: Record<LocaleType, AbstractIntlMessages> = {
-  id: idMessages,
-  en: enMessages,
+  id: idMessages as unknown as AbstractIntlMessages,
+  en: enMessages as unknown as AbstractIntlMessages,
 };
 
 const localeListeners = new Set<() => void>();

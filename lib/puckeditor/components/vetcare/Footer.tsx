@@ -113,24 +113,24 @@ export const footerComponents: Config["components"] = {
       copyrightText: "© 2026 VetCare. All Rights Reserved.",
     },
     render: function VetcareFooterRender({
-      logoText,
-      aboutText,
-      facebookHref,
-      instagramHref,
-      youtubeHref,
-      linkedinHref,
+      logoText = "",
+      aboutText = "",
+      facebookHref = "",
+      instagramHref = "",
+      youtubeHref = "",
+      linkedinHref = "",
       quickLinks = [],
       services = [],
-      address,
-      phone,
-      email,
-      hours,
-      sideImageUrl,
+      address = "",
+      phone = "",
+      email = "",
+      hours = "",
+      sideImageUrl = "",
       features = [],
-      copyrightText,
+      copyrightText = "",
       puck,
       id,
-    }: FooterBarProps & { puck?: { id?: string }; id?: string }) {
+    }: Partial<FooterBarProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) {
       const componentId = id || puck?.id;
       const { socialWhatsapp, socialInstagram } = useSiteSocial();
       const resolvedInstagramHref = resolveInstagramHref({

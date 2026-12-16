@@ -65,13 +65,13 @@ export const doctorsComponents: Config["components"] = {
       ],
     },
     render: ({
-      badge,
-      headingMain,
-      headingMuted,
+      badge = "",
+      headingMain = "",
+      headingMuted = "",
       doctors = [],
       puck,
       id,
-    }: DoctorsGridProps & { puck?: { id?: string }; id?: string }) => {
+    }: Partial<DoctorsGridProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) => {
       const componentId = id || puck?.id;
       return (
         <section className="doctors-section container" id="service">

@@ -116,13 +116,13 @@ export const menuComponents: Config["components"] = {
       ],
     },
     render: ({
-      eyebrow,
-      heading,
-      subheading,
+      eyebrow = "",
+      heading = "",
+      subheading = "",
       items = [],
       puck,
       id,
-    }: LumiereMenuProps & { puck?: { id?: string }; id?: string }) => {
+    }: Partial<LumiereMenuProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) => {
       const componentId = id || puck?.id;
 
       return (

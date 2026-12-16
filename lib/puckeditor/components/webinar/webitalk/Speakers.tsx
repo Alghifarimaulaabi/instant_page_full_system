@@ -97,7 +97,7 @@ export const speakersComponents: Config["components"] = {
       speakers = [],
       puck,
       id,
-    }: WebitalkSpeakersProps & { puck?: { id?: string }; id?: string }) => {
+    }: Partial<WebitalkSpeakersProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) => {
       const componentId = id || puck?.id;
 
       return (

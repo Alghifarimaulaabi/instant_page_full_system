@@ -120,7 +120,7 @@ export const benefitsComponents: Config["components"] = {
       benefits = [],
       puck,
       id,
-    }: WebitalkBenefitsProps & { puck?: { id?: string }; id?: string }) => {
+    }: Partial<WebitalkBenefitsProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) => {
       const componentId = id || puck?.id;
 
       const renderIcon = (type: string) => {

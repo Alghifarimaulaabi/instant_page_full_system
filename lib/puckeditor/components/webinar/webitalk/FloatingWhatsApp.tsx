@@ -31,7 +31,7 @@ export const floatingWhatsAppComponents: Config["components"] = {
       badgeText = "Tanya CS Webinar",
       puck,
       id,
-    }: WebitalkFloatingWhatsAppProps & { puck?: { id?: string }; id?: string }) {
+    }: Partial<WebitalkFloatingWhatsAppProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) {
       const componentId = id || puck?.id;
       const { socialWhatsapp } = useSiteSocial();
       const waUrl = resolveWhatsAppHref({

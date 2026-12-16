@@ -50,20 +50,20 @@ export const aboutSections: Config["components"] = {
         ratingText: "4.0(1,567 Reviews)",
       },
       render: ({
-        imagePosition,
-        textAlign,
-        subtitle,
-        title,
-        dogImgSrc,
-        expYears,
-        expText,
-        expDesc,
-        description,
-        doctorName,
-        ratingText,
+        imagePosition = "",
+        textAlign = "left",
+        subtitle = "",
+        title = "",
+        dogImgSrc = "",
+        expYears = "",
+        expText = "",
+        expDesc = "",
+        description = "",
+        doctorName = "",
+        ratingText = "",
         puck,
         id,
-      }: {
+      }: Partial<{
         imagePosition: string;
         textAlign: "left" | "center" | "right";
         subtitle: string;
@@ -75,9 +75,9 @@ export const aboutSections: Config["components"] = {
         description: string;
         doctorName: string;
         ratingText: string;
-        puck?: { id?: string };
+        puck?: { id?: string; isEditing?: boolean };
         id?: string;
-      }) => {
+      }>) => {
         const componentId = id || puck?.id;
         const imgOrder = imagePosition === "left" ? 1 : 2;
         const textOrder = imagePosition === "left" ? 2 : 1;
@@ -176,7 +176,7 @@ export const aboutSections: Config["components"] = {
         stat2Val: "99.8%",
         stat2Lbl: "Satisfaction Rate",
       },
-      render: ({ subtitle, title, text, stat1Val, stat1Lbl, stat2Val, stat2Lbl, puck, id }: {
+      render: ({ subtitle = "", title = "", text = "", stat1Val = "", stat1Lbl = "", stat2Val = "", stat2Lbl = "", puck, id }: Partial<{
         subtitle: string;
         title: string;
         text: string;
@@ -184,9 +184,9 @@ export const aboutSections: Config["components"] = {
         stat1Lbl: string;
         stat2Val: string;
         stat2Lbl: string;
-        puck?: { id?: string };
+        puck?: { id?: string; isEditing?: boolean };
         id?: string;
-      }) => {
+      }>) => {
         const componentId = id || puck?.id;
         return (
           <section className="section" style={{ background: "var(--bg-cream-darker)", padding: "70px 0" }}>

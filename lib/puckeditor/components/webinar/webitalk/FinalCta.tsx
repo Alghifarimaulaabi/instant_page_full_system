@@ -60,7 +60,7 @@ export const finalCtaComponents: Config["components"] = {
       point3 = "Garansi 100% Kepuasan Belajar",
       puck,
       id,
-    }: WebitalkFinalCtaProps & { puck?: { id?: string }; id?: string }) {
+    }: Partial<WebitalkFinalCtaProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) {
       const componentId = id || puck?.id;
       const { socialWhatsapp } = useSiteSocial();
       const resolvedSecondaryHref = resolveWhatsAppHref({

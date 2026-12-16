@@ -149,7 +149,7 @@ export const heroComponents: Config["components"] = {
       speaker3Image,
       puck,
       id,
-    }: WebitalkHeroProps & { puck?: { id?: string }; id?: string }) => {
+    }: Partial<WebitalkHeroProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) => {
       const componentId = id || puck?.id;
       const isReverse = layoutAlignment === "left";
       const isCenter = layoutAlignment === "center";

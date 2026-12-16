@@ -1,4 +1,5 @@
-import { Prisma } from "@prisma/client";
+import type { NextRequest } from "next/server";
+import type { Prisma } from "@/app/generated/prisma/client";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { successResponse, errorResponse, NO_STORE_HEADERS } from "@/lib/api-response";
@@ -6,7 +7,8 @@ import { getUserActiveSubscriptionDetail } from "@/lib/domain/plans";
 
 export const dynamic = "force-dynamic";
 
-export async function GET() {
+export async function GET(req?: NextRequest) {
+  void req;
   try {
     const session = await auth();
     if (!session?.user?.id) {

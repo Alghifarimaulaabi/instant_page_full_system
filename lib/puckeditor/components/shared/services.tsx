@@ -50,25 +50,25 @@ export const servicesSections: Config["components"] = {
         service4Desc: "We will work with you to develop individualised care plans including",
       },
       render: ({
-        columnsCount,
-        subtitle,
-        titleHtml,
-        seeAllLabel,
-        service1Icon,
-        service1Title,
-        service1Desc,
-        service2Icon,
-        service2Title,
-        service2Desc,
-        service3Icon,
-        service3Title,
-        service3Desc,
-        service4Icon,
-        service4Title,
-        service4Desc,
+        columnsCount = "",
+        subtitle = "",
+        titleHtml = "",
+        seeAllLabel = "",
+        service1Icon = "",
+        service1Title = "",
+        service1Desc = "",
+        service2Icon = "",
+        service2Title = "",
+        service2Desc = "",
+        service3Icon = "",
+        service3Title = "",
+        service3Desc = "",
+        service4Icon = "",
+        service4Title = "",
+        service4Desc = "",
         puck,
         id,
-      }: {
+      }: Partial<{
         columnsCount: string;
         subtitle: string;
         titleHtml: string;
@@ -85,9 +85,9 @@ export const servicesSections: Config["components"] = {
         service4Icon: string;
         service4Title: string;
         service4Desc: string;
-        puck?: { id?: string };
+        puck?: { id?: string; isEditing?: boolean };
         id?: string;
-      }) => {
+      }>) => {
         const componentId = id || puck?.id;
         return (
           <section className="section services-section" id="services">
@@ -175,7 +175,7 @@ export const servicesSections: Config["components"] = {
         service3Name: "Dental Checkup & Teeth Cleaning",
         service3Price: "$85",
       },
-      render: ({ title, service1Name, service1Price, service2Name, service2Price, service3Name, service3Price, puck, id }: {
+      render: ({ title = "", service1Name = "", service1Price = "", service2Name = "", service2Price = "", service3Name = "", service3Price = "", puck, id }: Partial<{
         title: string;
         service1Name: string;
         service1Price: string;
@@ -183,9 +183,9 @@ export const servicesSections: Config["components"] = {
         service2Price: string;
         service3Name: string;
         service3Price: string;
-        puck?: { id?: string };
+        puck?: { id?: string; isEditing?: boolean };
         id?: string;
-      }) => {
+      }>) => {
         const componentId = id || puck?.id;
         return (
           <section className="section" style={{ background: "var(--theme-surface, #ffffff)", padding: "70px 0" }}>
@@ -265,7 +265,7 @@ export const servicesSections: Config["components"] = {
         card3Title: "Pet Emergency Care",
         card3Price: "$80 / intake",
       },
-      render: ({ title, card1Title, card1Price, card2Title, card2Price, card3Title, card3Price, puck, id }: {
+      render: ({ title = "", card1Title = "", card1Price = "", card2Title = "", card2Price = "", card3Title = "", card3Price = "", puck, id }: Partial<{
         title: string;
         card1Title: string;
         card1Price: string;
@@ -273,9 +273,9 @@ export const servicesSections: Config["components"] = {
         card2Price: string;
         card3Title: string;
         card3Price: string;
-        puck?: { id?: string };
+        puck?: { id?: string; isEditing?: boolean };
         id?: string;
-      }) => {
+      }>) => {
         const componentId = id || puck?.id;
         return (
           <section className="section" style={{ background: "var(--theme-background, var(--bg-cream))", padding: "80px 0" }}>

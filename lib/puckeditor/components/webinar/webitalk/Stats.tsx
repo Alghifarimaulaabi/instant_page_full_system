@@ -53,7 +53,7 @@ export const statsComponents: Config["components"] = {
       partnerHeading = "Dipercaya oleh profesional dan talenta dari perusahaan teknologi terkemuka",
       puck,
       id,
-    }: WebitalkStatsProps & { puck?: { id?: string }; id?: string }) => {
+    }: Partial<WebitalkStatsProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) => {
       const componentId = id || puck?.id;
 
       return (

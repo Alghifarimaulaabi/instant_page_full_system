@@ -65,23 +65,23 @@ export const reservationComponents: Config["components"] = {
       whatsappHref: "https://wa.me/6281288992145?text=Halo%20Lumi%C3%A8re%2C%20saya%20ingin%20reservasi%20meja.",
     },
     render: function LumiereReservationRender({
-      eyebrow,
-      heading,
-      description,
-      addressLabel,
-      address,
-      hoursLabel,
-      hours,
-      phoneLabel,
-      phone,
-      phoneHref,
-      ctaLabel,
-      ctaHref,
-      whatsappLabel,
-      whatsappHref,
+      eyebrow = "",
+      heading = "",
+      description = "",
+      addressLabel = "",
+      address = "",
+      hoursLabel = "",
+      hours = "",
+      phoneLabel = "",
+      phone = "",
+      phoneHref = "",
+      ctaLabel = "",
+      ctaHref = "",
+      whatsappLabel = "",
+      whatsappHref = "",
       puck,
       id,
-    }: LumiereReservationProps & { puck?: { id?: string }; id?: string }) {
+    }: Partial<LumiereReservationProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) {
       const componentId = id || puck?.id;
       const { socialWhatsapp } = useSiteSocial();
       const resolvedWhatsappHref = resolveWhatsAppHref({

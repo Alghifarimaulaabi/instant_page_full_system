@@ -37,21 +37,21 @@ export const doctorsSections: Config["components"] = {
         seeAllLabel: "See All Doctors →",
       },
       render: ({
-        titleHtml,
-        doctor1Img,
-        doctor1Name,
-        doctor1Role,
-        doctor2Img,
-        doctor2Name,
-        doctor2Role,
-        doctor3Img,
-        doctor3Name,
-        doctor3Role,
-        teamLink,
-        seeAllLabel,
+        titleHtml = "",
+        doctor1Img = "",
+        doctor1Name = "",
+        doctor1Role = "",
+        doctor2Img = "",
+        doctor2Name = "",
+        doctor2Role = "",
+        doctor3Img = "",
+        doctor3Name = "",
+        doctor3Role = "",
+        teamLink = "",
+        seeAllLabel = "",
         puck,
         id,
-      }: {
+      }: Partial<{
         titleHtml: string;
         doctor1Img: string;
         doctor1Name: string;
@@ -64,9 +64,9 @@ export const doctorsSections: Config["components"] = {
         doctor3Role: string;
         teamLink: string;
         seeAllLabel: string;
-        puck?: { id?: string };
+        puck?: { id?: string; isEditing?: boolean };
         id?: string;
-      }) => {
+      }>) => {
         const componentId = id || puck?.id;
         return (
           <section className="section doctors-section" id="doctors">
@@ -151,7 +151,7 @@ export const doctorsSections: Config["components"] = {
         doc4Name: "Dr. Sarah Jenkins",
         doc4Badge: "Feline Specialist",
       },
-      render: ({ title, doc1Name, doc1Badge, doc2Name, doc2Badge, doc3Name, doc3Badge, doc4Name, doc4Badge, puck, id }: {
+      render: ({ title = "", doc1Name = "", doc1Badge = "", doc2Name = "", doc2Badge = "", doc3Name = "", doc3Badge = "", doc4Name = "", doc4Badge = "", puck, id }: Partial<{
         title: string;
         doc1Name: string;
         doc1Badge: string;
@@ -161,9 +161,9 @@ export const doctorsSections: Config["components"] = {
         doc3Badge: string;
         doc4Name: string;
         doc4Badge: string;
-        puck?: { id?: string };
+        puck?: { id?: string; isEditing?: boolean };
         id?: string;
-      }) => {
+      }>) => {
         const componentId = id || puck?.id;
         return (
           <section className="section" style={{ background: "var(--bg-cream)", padding: "80px 0" }}>

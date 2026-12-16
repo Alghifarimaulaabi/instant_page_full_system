@@ -97,7 +97,7 @@ export const testimonialsComponents: Config["components"] = {
       testimonials = [],
       puck,
       id,
-    }: WebitalkTestimonialsProps & { puck?: { id?: string }; id?: string }) => {
+    }: Partial<WebitalkTestimonialsProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) => {
       const componentId = id || puck?.id;
 
       return (

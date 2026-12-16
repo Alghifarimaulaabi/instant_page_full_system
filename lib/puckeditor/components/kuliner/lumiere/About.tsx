@@ -63,22 +63,22 @@ export const aboutComponents: Config["components"] = {
       imageAlt: "Barista menyeduh kopi di Lumière Café",
     },
     render: ({
-      eyebrow,
-      heading,
-      paragraph1,
-      paragraph2,
-      signatureName,
-      stat1Value,
-      stat1Label,
-      stat2Value,
-      stat2Label,
-      stat3Value,
-      stat3Label,
-      imageUrl,
-      imageAlt,
+      eyebrow = "",
+      heading = "",
+      paragraph1 = "",
+      paragraph2 = "",
+      signatureName = "",
+      stat1Value = "",
+      stat1Label = "",
+      stat2Value = "",
+      stat2Label = "",
+      stat3Value = "",
+      stat3Label = "",
+      imageUrl = "",
+      imageAlt = "",
       puck,
       id,
-    }: LumiereAboutProps & { puck?: { id?: string }; id?: string }) => {
+    }: Partial<LumiereAboutProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) => {
       const componentId = id || puck?.id;
 
       return (

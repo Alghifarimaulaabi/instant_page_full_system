@@ -51,7 +51,7 @@ export const footerComponents: Config["components"] = {
       copyrightText = "© 2026 WebiTalk Academy...",
       puck,
       id,
-    }: WebitalkFooterProps & { puck?: { id?: string }; id?: string }) {
+    }: Partial<WebitalkFooterProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) {
       const componentId = id || puck?.id;
       const { isEditing } = useEditorContext();
       const { socialWhatsapp, socialInstagram } = useSiteSocial();

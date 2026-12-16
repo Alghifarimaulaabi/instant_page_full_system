@@ -84,13 +84,13 @@ export const testimonialsComponents: Config["components"] = {
       ],
     },
     render: ({
-      eyebrow,
-      heading,
-      subheading,
+      eyebrow = "",
+      heading = "",
+      subheading = "",
       testimonials = [],
       puck,
       id,
-    }: LumiereTestimonialsProps & { puck?: { id?: string }; id?: string }) => {
+    }: Partial<LumiereTestimonialsProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) => {
       const componentId = id || puck?.id;
 
       return (

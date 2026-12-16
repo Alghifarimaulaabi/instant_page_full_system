@@ -26,13 +26,13 @@ export const formSections: Config["components"] = {
       successMessage: "Terima kasih! Pesan Anda telah terkirim.",
     },
     render: function LeadFormRender({
-      title,
-      description,
-      buttonText,
-      successMessage,
+      title = "",
+      description = "",
+      buttonText = "",
+      successMessage = "",
       puck,
       id,
-    }: FormProps & { puck?: { id?: string }; id?: string }) {
+    }: Partial<FormProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) {
       const componentId = id || puck?.id;
       const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
       const [errorMsg, setErrorMsg] = useState("");

@@ -32,7 +32,7 @@ export const floatingWhatsAppComponents: Config["components"] = {
       phoneNumber,
       defaultMessage,
       tooltipText,
-    }: LumiereFloatingWhatsAppProps) {
+    }: Partial<LumiereFloatingWhatsAppProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) {
       const { socialWhatsapp } = useSiteSocial();
       const waUrl = resolveWhatsAppHref({
         siteWhatsapp: socialWhatsapp,

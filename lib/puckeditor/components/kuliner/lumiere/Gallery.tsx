@@ -79,13 +79,13 @@ export const galleryComponents: Config["components"] = {
       ],
     },
     render: ({
-      eyebrow,
-      heading,
-      subheading,
+      eyebrow = "",
+      heading = "",
+      subheading = "",
       images = [],
       puck,
       id,
-    }: LumiereGalleryProps & { puck?: { id?: string }; id?: string }) => {
+    }: Partial<LumiereGalleryProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) => {
       const componentId = id || puck?.id;
 
       return (

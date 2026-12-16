@@ -78,21 +78,21 @@ export const aboutComponents: Config["components"] = {
       ],
     },
     render: ({
-      badge,
-      headingMain,
-      headingMuted,
-      leftImageUrl,
+      badge = "",
+      headingMain = "",
+      headingMuted = "",
+      leftImageUrl = "",
       leftFeatures = [],
-      leftOverlayDesc,
-      leftOverlayHeading,
-      leftCtaLabel,
-      leftCtaHref,
-      rightImageUrl,
-      rightOverlayDesc,
+      leftOverlayDesc = "",
+      leftOverlayHeading = "",
+      leftCtaLabel = "",
+      leftCtaHref = "",
+      rightImageUrl = "",
+      rightOverlayDesc = "",
       stats = [],
       puck,
       id,
-    }: AboutSectionProps & { puck?: { id?: string }; id?: string }) => {
+    }: Partial<AboutSectionProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) => {
       const componentId = id || puck?.id;
       return (
         <section className="about-section container" id="about">
