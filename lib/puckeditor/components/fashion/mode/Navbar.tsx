@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React, { useState, useEffect } from "react";
 import type { Config } from "@puckeditor/core";
@@ -55,7 +54,7 @@ export const navbarComponents: Config["components"] = {
       whatsappNumber: "6281234567890",
       whatsappPrefillText: "Halo MODE., saya ingin bertanya ketersediaan koleksi terbaru.",
     },
-    render: ({
+    render: function ModeNavbarRender({
       logoText = "MODE.",
       navLinks = [],
       cartCount = 2,
@@ -63,7 +62,7 @@ export const navbarComponents: Config["components"] = {
       whatsappPrefillText = "Halo MODE.",
       puck,
       id,
-    }: any) => {
+    }: Partial<ModeNavbarProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) {
       const componentId = id || puck?.id;
       const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
       const [scrolled, setScrolled] = useState(false);

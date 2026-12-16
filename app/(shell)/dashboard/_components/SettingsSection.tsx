@@ -14,11 +14,9 @@ import {
   Download,
   FileSpreadsheet,
   FileJson,
-  KeyRound,
   CheckCircle2,
   Shield,
   Camera,
-  ChevronRight,
   Sparkles,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -64,7 +62,6 @@ export default function SettingsSection({
   notifToggleLoading,
   hasPassword,
   authProviders,
-  deletionRequestedAt,
   onProfileNameChange,
   onNewPasswordChange,
   onCurrentPasswordChange,

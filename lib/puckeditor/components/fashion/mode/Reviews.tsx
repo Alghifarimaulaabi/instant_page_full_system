@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
@@ -102,7 +101,7 @@ export const reviewsComponents: Config["components"] = {
       reviews = [],
       puck,
       id,
-    }: any) => {
+    }: Partial<ModeReviewsProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) => {
       const componentId = id || puck?.id;
 
       return (

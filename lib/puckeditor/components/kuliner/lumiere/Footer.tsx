@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
@@ -114,25 +113,25 @@ export const footerComponents: Config["components"] = {
       twitterHref: "https://twitter.com",
       copyrightText: "© 2026 Lumière Café & Resto. All rights reserved.",
     },
-    render: ({
-      logoTitle,
-      logoSubtitle,
-      brandDescription,
+    render: function LumiereFooterRender({
+      logoTitle = "",
+      logoSubtitle = "",
+      brandDescription = "",
       quickLinks = [],
-      addressLabel,
-      address,
-      contactLabel,
-      phone,
-      phoneHref,
-      email,
-      emailHref,
-      instagramHref,
-      facebookHref,
-      twitterHref,
-      copyrightText,
+      addressLabel = "",
+      address = "",
+      contactLabel = "",
+      phone = "",
+      phoneHref = "",
+      email = "",
+      emailHref = "",
+      instagramHref = "",
+      facebookHref = "",
+      twitterHref = "",
+      copyrightText = "",
       puck,
       id,
-    }: any) => {
+    }: Partial<LumiereFooterProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) {
       const componentId = id || puck?.id;
       const { socialWhatsapp, socialInstagram } = useSiteSocial();
       const resolvedInstagramHref = resolveInstagramHref({

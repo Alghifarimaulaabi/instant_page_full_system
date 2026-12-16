@@ -19,11 +19,11 @@ const mockCustomDomainFindFirst = vi.fn();
 vi.mock("@/lib/prisma", () => ({
   prisma: {
     site: {
-      findMany: (...args: any[]) => mockFindMany(...args),
-      findFirst: (...args: any[]) => mockSiteFindFirst(...args),
+      findMany: (...args: unknown[]) => mockFindMany(...args),
+      findFirst: (...args: unknown[]) => mockSiteFindFirst(...args),
     },
     customDomain: {
-      findFirst: (...args: any[]) => mockCustomDomainFindFirst(...args),
+      findFirst: (...args: unknown[]) => mockCustomDomainFindFirst(...args),
     },
   },
 }));

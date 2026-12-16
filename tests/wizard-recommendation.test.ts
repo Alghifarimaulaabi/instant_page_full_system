@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { getRecommendedTemplates, TEMPLATES, getTemplateById } from "@/lib/domain/templates";
+import { getRecommendedTemplates, getTemplateById } from "@/lib/domain/templates";
 
 describe("Wizard & Template Recommendation Engine", () => {
   it("harus merekomendasikan template klinik & webinar ketika kelas + booking dipilih", () => {

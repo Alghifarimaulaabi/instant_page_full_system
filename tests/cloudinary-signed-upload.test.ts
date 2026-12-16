@@ -25,7 +25,7 @@ describe("Cloudinary Signed Upload Audit & Security", () => {
       version: 1,
       format: "png",
       resource_type: "image",
-    } as any);
+    } as unknown as Awaited<ReturnType<typeof cloudinary.uploader.upload>>);
 
     const { uploadToCloudinary } = await import("@/lib/storage");
     const dummyBuffer = Buffer.from("fake-png-data");
@@ -33,7 +33,7 @@ describe("Cloudinary Signed Upload Audit & Security", () => {
     const result = await uploadToCloudinary(dummyBuffer, "image/png", "logo.png");
 
     expect(uploadSpy).toHaveBeenCalledTimes(1);
-    const [calledDataUri, calledOptions] = uploadSpy.mock.calls[0] as unknown as [string, Record<string, any>];
+    const [calledDataUri, calledOptions] = uploadSpy.mock.calls[0] as unknown as [string, Record<string, unknown>];
 
     // Data URI format
     expect(calledDataUri).toContain("data:image/png;base64,");
@@ -48,8 +48,8 @@ describe("Cloudinary Signed Upload Audit & Security", () => {
 
     // Ensure result does NOT expose API secret
     expect(result.url).toBe("https://res.cloudinary.com/demo-cloud/image/upload/v1/instanpage/test-uuid-logo.png");
-    expect((result as any).api_secret).toBeUndefined();
-    expect((result as any).apiKey).toBeUndefined();
+    expect((result as unknown as Record<string, unknown>).api_secret).toBeUndefined();
+    expect((result as unknown as Record<string, unknown>).apiKey).toBeUndefined();
   });
 
   it("2. Handles and reports Cloudinary 403 error transparently with masked key", async () => {
@@ -57,7 +57,7 @@ describe("Cloudinary Signed Upload Audit & Security", () => {
     process.env.CLOUDINARY_API_KEY = "987654321012345";
     process.env.CLOUDINARY_API_SECRET = "secret123";
 
-    const cldError: any = new Error("Invalid Signature 53ab87... String to sign - 'folder=instanpage&timestamp=1234'");
+    const cldError: Error & { http_code?: number } = new Error("Invalid Signature 53ab87... String to sign - 'folder=instanpage&timestamp=1234'");
     cldError.http_code = 403;
 
     vi.spyOn(cloudinary.uploader, "upload").mockRejectedValue(cldError);

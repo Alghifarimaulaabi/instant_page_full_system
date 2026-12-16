@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
@@ -93,7 +92,7 @@ export const footerComponents: Config["components"] = {
         { icon: "phone", label: "Call Us:", value: "+62 3213 2313 09", href: "tel:+623213231309" },
       ],
     },
-    render: ({ logoTextDark, logoTextHighlight, infoItems = [], puck, id }: any) => {
+    render: function FooterBarRender({ logoTextDark = "", logoTextHighlight = "", infoItems = [], puck, id }: Partial<FooterBarProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) {
       const componentId = id || puck?.id;
       const { socialWhatsapp } = useSiteSocial();
       const waHref = buildWhatsAppUrl(socialWhatsapp);

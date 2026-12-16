@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React, { useState, useEffect } from "react";
 import type { Config } from "@puckeditor/core";
@@ -58,15 +57,15 @@ export const navbarComponents: Config["components"] = {
       ctaLabel: "RESERVE A TABLE",
       ctaHref: "#reservation",
     },
-    render: ({
-      logoTitle,
-      logoSubtitle,
+    render: function LumiereNavbarRender({
+      logoTitle = "",
+      logoSubtitle = "",
       navLinks = [],
-      ctaLabel,
-      ctaHref,
+      ctaLabel = "",
+      ctaHref = "",
       puck,
       id,
-    }: any) => {
+    }: Partial<LumiereNavbarProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) {
       const [scrolled, setScrolled] = useState(false);
       const [mobileOpen, setMobileOpen] = useState(false);
       const componentId = id || puck?.id;

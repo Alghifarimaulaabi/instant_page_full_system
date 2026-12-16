@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
@@ -24,7 +23,7 @@ export const floatingWhatsAppComponents: Config["components"] = {
       defaultMessage: "Halo Readly Books, saya ingin tanya seputar materi Ebook Mindset Produktif.",
       tooltipText: "Tanya seputar ebook ini?",
     },
-    render: ({ phoneNumber, defaultMessage, tooltipText }: any) => {
+    render: function ReadlyFloatingWhatsAppRender({ phoneNumber, defaultMessage, tooltipText }: Partial<ReadlyFloatingWhatsAppProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) {
       const { socialWhatsapp } = useSiteSocial();
       const waUrl = resolveWhatsAppHref({
         siteWhatsapp: socialWhatsapp,

@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React, { useState, useEffect } from "react";
 import type { Config } from "@puckeditor/core";
@@ -52,7 +51,7 @@ export const navbarComponents: Config["components"] = {
       ctaLabel: "Daftar Sekarang",
       ctaHref: "#pricing",
     },
-    render: ({
+    render: function WebitalkNavbarRender({
       logoText = "Webi",
       logoHighlight = "Talk",
       navLinks = [],
@@ -60,7 +59,7 @@ export const navbarComponents: Config["components"] = {
       ctaHref = "#pricing",
       puck,
       id,
-    }: any) => {
+    }: Partial<WebitalkNavbarProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) {
       const componentId = id || puck?.id;
       const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
       const [scrolled, setScrolled] = useState(false);

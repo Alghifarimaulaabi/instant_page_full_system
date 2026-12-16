@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
@@ -79,21 +78,21 @@ export const aboutComponents: Config["components"] = {
       ],
     },
     render: ({
-      badge,
-      headingMain,
-      headingMuted,
-      leftImageUrl,
+      badge = "",
+      headingMain = "",
+      headingMuted = "",
+      leftImageUrl = "",
       leftFeatures = [],
-      leftOverlayDesc,
-      leftOverlayHeading,
-      leftCtaLabel,
-      leftCtaHref,
-      rightImageUrl,
-      rightOverlayDesc,
+      leftOverlayDesc = "",
+      leftOverlayHeading = "",
+      leftCtaLabel = "",
+      leftCtaHref = "",
+      rightImageUrl = "",
+      rightOverlayDesc = "",
       stats = [],
       puck,
       id,
-    }: any) => {
+    }: Partial<AboutSectionProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) => {
       const componentId = id || puck?.id;
       return (
         <section className="about-section container" id="about">

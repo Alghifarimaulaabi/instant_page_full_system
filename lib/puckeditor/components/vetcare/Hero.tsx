@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
@@ -105,7 +104,7 @@ export const heroComponents: Config["components"] = {
       slides = [],
       puck,
       id,
-    }: any) => {
+    }: Partial<HeroSliderProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) => {
       const componentId = id || puck?.id;
 
       const current = slides.length > 0 ? slides[0] : {
@@ -145,7 +144,7 @@ export const heroComponents: Config["components"] = {
             <div className="hero-left" style={isCenter ? { maxWidth: "800px", alignItems: "center", textAlign: "center" } : undefined}>
               {/* Slide dots */}
               <div className="hero-dots" style={isCenter ? { justifyContent: "center" } : undefined}>
-                {slides.map((_: any, i: number) => (
+                {slides.map((_, i: number) => (
                   <span key={i} className={`dot${i === 0 ? " active" : ""}`} title={`Slide ${i + 1}`} />
                 ))}
               </div>
@@ -214,7 +213,7 @@ export const heroComponents: Config["components"] = {
           {/* Bottom highlight bar */}
           <div className="hero-bottom-bar container" style={isCenter ? { justifyContent: "center" } : undefined}>
             <div className="hero-tags-pill">
-              {tagPills.map((pill: any, i: number) => (
+              {tagPills.map((pill, i: number) => (
                 <span key={i} className="tag-pill-item">
                   <svg className="pill-paw" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12 5.5A2.5 2.5 0 1 0 12 10.5 2.5 2.5 0 1 0 12 5.5Z" />

@@ -1,9 +1,8 @@
-// @ts-nocheck
 "use client";
 import React, { useState, useEffect } from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
-import { Calendar, Menu, X, PhoneCall, Clock, MapPin } from "lucide-react";
+import { Calendar, Menu, X, PhoneCall, MapPin } from "lucide-react";
 
 type NavLinkItem = {
   label: string;
@@ -58,17 +57,17 @@ export const navbarComponents: Config["components"] = {
       ctaLabel: "Reservasi Jadwal",
       ctaHref: "#appointment",
     },
-    render: ({
-      topbarText,
-      emergencyPhone,
-      logoTitle,
-      logoSubtitle,
+    render: function SmilecareNavbarRender({
+      topbarText = "",
+      emergencyPhone = "",
+      logoTitle = "",
+      logoSubtitle = "",
       navLinks = [],
-      ctaLabel,
-      ctaHref,
+      ctaLabel = "",
+      ctaHref = "",
       puck,
       id,
-    }: any) => {
+    }: Partial<SmilecareNavbarProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) {
       const [scrolled, setScrolled] = useState(false);
       const [mobileOpen, setMobileOpen] = useState(false);
       const componentId = id || puck?.id;

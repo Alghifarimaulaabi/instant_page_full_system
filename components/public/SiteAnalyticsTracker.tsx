@@ -55,11 +55,19 @@ export default function SiteAnalyticsTracker({ siteId }: SiteAnalyticsTrackerPro
     };
 
     // Non-blocking: execute after initial paint/idle
-    if (typeof window !== "undefined" && "requestIdleCallback" in window) {
-      const handle = (window as any).requestIdleCallback(trackVisit, { timeout: 2000 });
+    const idleWindow = window as Window & {
+      requestIdleCallback?: (
+        callback: IdleRequestCallback,
+        options?: IdleRequestOptions
+      ) => number;
+      cancelIdleCallback?: (handle: number) => void;
+    };
+
+    if (typeof idleWindow.requestIdleCallback === "function") {
+      const handle = idleWindow.requestIdleCallback(trackVisit, { timeout: 2000 });
       return () => {
-        if ("cancelIdleCallback" in window) {
-          (window as any).cancelIdleCallback(handle);
+        if (typeof idleWindow.cancelIdleCallback === "function") {
+          idleWindow.cancelIdleCallback(handle);
         }
       };
     } else {

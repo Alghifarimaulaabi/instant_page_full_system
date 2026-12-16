@@ -37,13 +37,19 @@ import { prisma } from "@/lib/prisma";
 import { POST } from "@/app/api/billing/checkout/route";
 import { NextRequest } from "next/server";
 
+const mockAuth = auth as unknown as ReturnType<typeof vi.fn>;
+const mockSubscriptionFindFirst = prisma.subscription.findFirst as unknown as ReturnType<typeof vi.fn>;
+const mockSubscriptionCreate = prisma.subscription.create as unknown as ReturnType<typeof vi.fn>;
+const mockInvoiceCreate = prisma.invoice.create as unknown as ReturnType<typeof vi.fn>;
+const mockInvoiceUpdate = prisma.invoice.update as unknown as ReturnType<typeof vi.fn>;
+
 describe("Phase 7.2 — POST /api/billing/checkout Endpoint", () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
 
   it("mengembalikan 401 jika pengguna belum terautentikasi", async () => {
-    (auth as any).mockResolvedValue(null);
+    mockAuth.mockResolvedValue(null);
 
     const req = new NextRequest("http://localhost:3000/api/billing/checkout", {
       method: "POST",
@@ -59,7 +65,7 @@ describe("Phase 7.2 — POST /api/billing/checkout Endpoint", () => {
   });
 
   it("mengembalikan 400 jika paket tidak valid (misal: 'unknown_plan')", async () => {
-    (auth as any).mockResolvedValue({
+    mockAuth.mockResolvedValue({
       user: { id: "user-123", email: "user@example.com" },
     });
 
@@ -77,19 +83,19 @@ describe("Phase 7.2 — POST /api/billing/checkout Endpoint", () => {
   });
 
   it("berhasil memproses checkout paket 'starter' (99rb/3bln) dan mengembalikan snapToken & snapUrl", async () => {
-    (auth as any).mockResolvedValue({
+    mockAuth.mockResolvedValue({
       user: { id: "user-123", name: "User Test", email: "user@example.com" },
     });
 
-    (prisma.subscription.findFirst as any).mockResolvedValue(null);
-    (prisma.subscription.create as any).mockResolvedValue({
+    mockSubscriptionFindFirst.mockResolvedValue(null);
+    mockSubscriptionCreate.mockResolvedValue({
       id: "sub-123",
       userId: "user-123",
       plan: "starter",
       status: "pending",
     });
 
-    (prisma.invoice.create as any).mockResolvedValue({
+    mockInvoiceCreate.mockResolvedValue({
       id: "inv-123",
       subscriptionId: "sub-123",
       midtransOrderId: "INV-123456",
@@ -97,7 +103,7 @@ describe("Phase 7.2 — POST /api/billing/checkout Endpoint", () => {
       status: "pending",
     });
 
-    (prisma.invoice.update as any).mockResolvedValue({
+    mockInvoiceUpdate.mockResolvedValue({
       id: "inv-123",
       snapToken: "mock-snap-token-12345",
       snapUrl: "https://app.sandbox.midtrans.com/snap/v1/transactions/mock-snap-token-12345",
@@ -120,19 +126,19 @@ describe("Phase 7.2 — POST /api/billing/checkout Endpoint", () => {
   });
 
   it("berhasil memproses checkout paket 'growth' (249rb/3bln) dan mengembalikan snapToken & snapUrl", async () => {
-    (auth as any).mockResolvedValue({
+    mockAuth.mockResolvedValue({
       user: { id: "user-123", name: "User Test", email: "user@example.com" },
     });
 
-    (prisma.subscription.findFirst as any).mockResolvedValue(null);
-    (prisma.subscription.create as any).mockResolvedValue({
+    mockSubscriptionFindFirst.mockResolvedValue(null);
+    mockSubscriptionCreate.mockResolvedValue({
       id: "sub-123",
       userId: "user-123",
       plan: "growth",
       status: "pending",
     });
 
-    (prisma.invoice.create as any).mockResolvedValue({
+    mockInvoiceCreate.mockResolvedValue({
       id: "inv-123",
       subscriptionId: "sub-123",
       midtransOrderId: "INV-123456",
@@ -140,7 +146,7 @@ describe("Phase 7.2 — POST /api/billing/checkout Endpoint", () => {
       status: "pending",
     });
 
-    (prisma.invoice.update as any).mockResolvedValue({
+    mockInvoiceUpdate.mockResolvedValue({
       id: "inv-123",
       snapToken: "mock-snap-token-12345",
       snapUrl: "https://app.sandbox.midtrans.com/snap/v1/transactions/mock-snap-token-12345",

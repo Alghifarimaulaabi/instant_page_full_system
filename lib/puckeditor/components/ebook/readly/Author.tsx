@@ -1,11 +1,10 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
 import { InlineImage } from "@/lib/puckeditor/InlineImage";
 import { imageField } from "@/lib/puckeditor/fields";
-import { Award, Users, BookOpen, Quote } from "lucide-react";
+import { Award } from "lucide-react";
 
 export type ReadlyAuthorProps = {
   eyebrow: string;
@@ -80,7 +79,7 @@ export const authorComponents: Config["components"] = {
       imageAlt = "Penulis Ebook",
       puck,
       id,
-    }: any) => {
+    }: Partial<ReadlyAuthorProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) => {
       const componentId = id || puck?.id;
 
       return (

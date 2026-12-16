@@ -22,7 +22,7 @@ export async function GET(req: NextRequest, { params }: RouteParams) {
 
     const { id: siteId } = await params;
     const userId = session.user.id;
-    const userRole = (session.user as any)?.role;
+    const userRole = (session.user as { role?: string })?.role;
 
     // Verify site ownership
     const site = await prisma.site.findUnique({

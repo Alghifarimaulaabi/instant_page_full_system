@@ -1,4 +1,5 @@
 import type { CustomField } from "@puckeditor/core";
+import type { ReactElement } from "react";
 
 /**
  * Returns a Puck `CustomField` config for image props.
@@ -11,7 +12,7 @@ export function imageField(label: string): CustomField<string> {
   return {
     type: "custom",
     label,
-    render: () => null as any, // actual render injected via overrides.fieldTypes
+    render: () => null as unknown as ReactElement, // actual render injected via overrides.fieldTypes
   };
 }
 
@@ -22,6 +23,13 @@ export interface ColorFieldOptions {
   category?: "primary" | "secondary" | "background" | "text" | string;
 }
 
+type ColorCustomField = CustomField<string> & {
+  customType: "color";
+  description?: string;
+  defaultValue?: string;
+  category?: string;
+};
+
 /**
  * Returns a Puck `CustomField` config for color props.
  * Delegates rendering to `ColorPickerField` registered in `overrides.fieldTypes`
@@ -29,13 +37,14 @@ export interface ColorFieldOptions {
  * hex input, curated category presets, and reset to default.
  */
 export function colorField(options: ColorFieldOptions): CustomField<string> {
-  return {
+  const field: ColorCustomField = {
     type: "custom",
     label: options.label,
     customType: "color",
     description: options.description,
     defaultValue: options.defaultValue,
     category: options.category,
-    render: () => null as any, // actual render injected via overrides.fieldTypes
-  } as any;
+    render: () => null as unknown as ReactElement, // actual render injected via overrides.fieldTypes
+  };
+  return field;
 }

@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
@@ -65,7 +64,14 @@ export const doctorsComponents: Config["components"] = {
         },
       ],
     },
-    render: ({ badge, headingMain, headingMuted, doctors = [], puck, id }: any) => {
+    render: ({
+      badge = "",
+      headingMain = "",
+      headingMuted = "",
+      doctors = [],
+      puck,
+      id,
+    }: Partial<DoctorsGridProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) => {
       const componentId = id || puck?.id;
       return (
         <section className="doctors-section container" id="service">

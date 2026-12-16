@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
@@ -42,7 +41,7 @@ export const footerComponents: Config["components"] = {
       hours:         "Senin – Sabtu: 08.00 – 20.00",
       copyrightText: "© 2026 Klinik Gigi Sehat. All rights reserved.",
     },
-    render: ({ clinicName, tagline, address, phone, email, hours, copyrightText, puck, id }: any) => {
+    render: function KlinikGigiFooterRender({ clinicName = "", tagline = "", address = "", phone = "", email = "", hours = "", copyrightText = "", puck, id }: Partial<KlinikGigiFooterProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) {
       const componentId = id || puck?.id;
       const { socialWhatsapp, socialInstagram } = useSiteSocial();
       const waHref = buildWhatsAppUrl(socialWhatsapp);

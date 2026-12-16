@@ -48,10 +48,10 @@ export async function POST(
       if (snap?.transaction?.cancel) {
         await snap.transaction.cancel(invoice.midtransOrderId);
       }
-    } catch (midtransErr: any) {
+    } catch (midtransErr: unknown) {
       console.warn(
         `[MIDTRANS_CANCEL_WARN] Tidak dapat membatalkan di Midtrans API untuk ${invoice.midtransOrderId}:`,
-        midtransErr?.message || midtransErr
+        midtransErr instanceof Error ? midtransErr.message : midtransErr
       );
     }
 
@@ -89,7 +89,7 @@ export async function POST(
       invoiceId,
       status: "cancelled",
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("[POST_BILLING_INVOICE_CANCEL_ERROR]", error);
     return errorResponse("SERVER_ERROR", "Gagal membatalkan pesanan", 500);
   }

@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
@@ -9,7 +8,7 @@ import {
   buildWhatsAppUrl,
   cleanInstagramUsername,
 } from "@/lib/social-links";
-import { BookOpen, Heart } from "lucide-react";
+import { BookOpen } from "lucide-react";
 
 export type ReadlyFooterProps = {
   brandName: string;
@@ -34,14 +33,14 @@ export const footerComponents: Config["components"] = {
       copyrightText: "© 2026 Readly Books. Hak cipta dilindungi undang-undang.",
       supportEmail: "halo@readlybooks.id",
     },
-    render: ({
+    render: function ReadlyFooterRender({
       brandName = "Readly Books",
       brandTagline = "Menerbitkan literatur dan panduan digital praktis.",
       copyrightText = "© 2026 Readly Books. Hak cipta dilindungi undang-undang.",
       supportEmail = "halo@readlybooks.id",
       puck,
       id,
-    }: any) => {
+    }: Partial<ReadlyFooterProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) {
       const componentId = id || puck?.id;
       const { socialWhatsapp, socialInstagram } = useSiteSocial();
       const waUrl = buildWhatsAppUrl(socialWhatsapp);

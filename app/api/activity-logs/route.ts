@@ -15,7 +15,7 @@ export async function GET(req: Request) {
 
     const { searchParams } = new URL(req.url);
     const showAll = searchParams.get("all") === "true";
-    const role = (session.user as any).role;
+    const role = (session.user as { role?: string }).role;
 
     const where = showAll && role === "superadmin"
       ? {}

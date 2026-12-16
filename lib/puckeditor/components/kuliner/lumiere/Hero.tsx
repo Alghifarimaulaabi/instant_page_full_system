@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
@@ -82,21 +81,21 @@ export const heroComponents: Config["components"] = {
     render: ({
       layoutAlignment = "left",
       imagePosition,
-      eyebrow,
-      headingLine1,
-      headingLine2,
-      description,
-      primaryCtaLabel,
-      primaryCtaHref,
-      secondaryCtaLabel,
-      secondaryCtaHref,
-      scrollHintLabel,
-      imageUrl,
-      imageAlt,
+      eyebrow = "",
+      headingLine1 = "",
+      headingLine2 = "",
+      description = "",
+      primaryCtaLabel = "",
+      primaryCtaHref = "",
+      secondaryCtaLabel = "",
+      secondaryCtaHref = "",
+      scrollHintLabel = "",
+      imageUrl = "",
+      imageAlt = "",
       overlayOpacity = 0.55,
       puck,
       id,
-    }: any) => {
+    }: Partial<LumiereHeroProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) => {
       const componentId = id || puck?.id;
       const effectiveAlignment = layoutAlignment || imagePosition || "left";
       const isCenter = effectiveAlignment === "center";

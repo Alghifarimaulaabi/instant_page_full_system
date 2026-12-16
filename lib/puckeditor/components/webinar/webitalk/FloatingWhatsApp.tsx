@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
@@ -26,13 +25,13 @@ export const floatingWhatsAppComponents: Config["components"] = {
       defaultMessage: "Halo Admin WebiTalk, saya ingin bertanya seputar pendaftaran webinar.",
       badgeText: "Tanya CS Webinar",
     },
-    render: ({
+    render: function WebitalkFloatingWhatsAppRender({
       phoneNumber = "6281234567890",
       defaultMessage = "Halo Admin WebiTalk...",
       badgeText = "Tanya CS Webinar",
       puck,
       id,
-    }: any) => {
+    }: Partial<WebitalkFloatingWhatsAppProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) {
       const componentId = id || puck?.id;
       const { socialWhatsapp } = useSiteSocial();
       const waUrl = resolveWhatsAppHref({

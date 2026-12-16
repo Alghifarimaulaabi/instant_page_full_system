@@ -44,7 +44,7 @@ export interface Lead {
 export interface ActivityLogItem {
   id: string;
   activity: string;
-  details?: any;
+  details?: Record<string, unknown> | string | null;
   createdAt: string;
 }
 

@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
@@ -35,12 +34,12 @@ export const floatingWhatsAppComponents: Config["components"] = {
       prefillText: "Halo MODE., saya ingin konsultasi ukuran & ketersediaan koleksi terbaru.",
       enableBadge: true,
     },
-    render: ({
+    render: function ModeFloatingWhatsAppRender({
       whatsappNumber = "6281234567890",
       badgeLabel = "Tanya Stylist Kami",
       prefillText = "Halo MODE.",
       enableBadge = true,
-    }: any) => {
+    }: Partial<ModeFloatingWhatsAppProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) {
       const { socialWhatsapp } = useSiteSocial();
       const waLink = resolveWhatsAppHref({
         siteWhatsapp: socialWhatsapp,

@@ -43,6 +43,14 @@ import { POST as domainPOST } from "@/app/api/sites/[id]/domain/route";
 import { POST as domainVerifyPOST } from "@/app/api/sites/[id]/domain/verify/route";
 import { GET as leadsGET } from "@/app/api/leads/route";
 
+const mockAuth = auth as unknown as ReturnType<typeof vi.fn>;
+const mockGetUserActivePlan = getUserActivePlan as unknown as ReturnType<typeof vi.fn>;
+const mockRequireSiteOwner = requireSiteOwner as unknown as ReturnType<typeof vi.fn>;
+const mockCustomDomainFindUnique = prisma.customDomain.findUnique as unknown as ReturnType<typeof vi.fn>;
+const mockCustomDomainUpsert = prisma.customDomain.upsert as unknown as ReturnType<typeof vi.fn>;
+const mockSiteFindMany = prisma.site.findMany as unknown as ReturnType<typeof vi.fn>;
+const mockLeadFindMany = prisma.lead.findMany as unknown as ReturnType<typeof vi.fn>;
+
 describe("Phase 7 — Starter Package Feature Gating (Custom Domain & CSV Export)", () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -50,13 +58,13 @@ describe("Phase 7 — Starter Package Feature Gating (Custom Domain & CSV Export
 
   describe("Custom Domain Feature Gating", () => {
     it("POST /api/sites/:id/domain mengembalikan 403 FORBIDDEN jika pengguna di paket Starter", async () => {
-      (requireSiteOwner as any).mockResolvedValue({
+      mockRequireSiteOwner.mockResolvedValue({
         authorized: true,
         user: { id: "user-starter" },
         site: { id: "site-1" },
       });
 
-      (getUserActivePlan as any).mockResolvedValue({
+      mockGetUserActivePlan.mockResolvedValue({
         id: "starter",
         name: "Starter",
         customDomainAllowed: false,
@@ -79,21 +87,21 @@ describe("Phase 7 — Starter Package Feature Gating (Custom Domain & CSV Export
     });
 
     it("POST /api/sites/:id/domain berhasil mendaftarkan domain jika pengguna di paket Growth", async () => {
-      (requireSiteOwner as any).mockResolvedValue({
+      mockRequireSiteOwner.mockResolvedValue({
         authorized: true,
         user: { id: "user-growth" },
         site: { id: "site-1" },
       });
 
-      (getUserActivePlan as any).mockResolvedValue({
+      mockGetUserActivePlan.mockResolvedValue({
         id: "growth",
         name: "Growth",
         customDomainAllowed: true,
         leadExportAllowed: true,
       });
 
-      (prisma.customDomain.findUnique as any).mockResolvedValue(null);
-      (prisma.customDomain.upsert as any).mockResolvedValue({
+      mockCustomDomainFindUnique.mockResolvedValue(null);
+      mockCustomDomainUpsert.mockResolvedValue({
         id: "cd-1",
         siteId: "site-1",
         domain: "mybusiness.com",
@@ -115,13 +123,13 @@ describe("Phase 7 — Starter Package Feature Gating (Custom Domain & CSV Export
     });
 
     it("POST /api/sites/:id/domain/verify mengembalikan 403 FORBIDDEN jika pengguna di paket Starter", async () => {
-      (requireSiteOwner as any).mockResolvedValue({
+      mockRequireSiteOwner.mockResolvedValue({
         authorized: true,
         user: { id: "user-starter" },
         site: { id: "site-1" },
       });
 
-      (getUserActivePlan as any).mockResolvedValue({
+      mockGetUserActivePlan.mockResolvedValue({
         id: "starter",
         name: "Starter",
         customDomainAllowed: false,
@@ -143,11 +151,11 @@ describe("Phase 7 — Starter Package Feature Gating (Custom Domain & CSV Export
 
   describe("CSV Lead Export Feature Gating", () => {
     it("GET /api/leads?format=csv mengembalikan 403 FORBIDDEN jika pengguna di paket Starter", async () => {
-      (auth as any).mockResolvedValue({
+      mockAuth.mockResolvedValue({
         user: { id: "user-starter" },
       });
 
-      (getUserActivePlan as any).mockResolvedValue({
+      mockGetUserActivePlan.mockResolvedValue({
         id: "starter",
         name: "Starter",
         leadExportAllowed: false,
@@ -164,18 +172,18 @@ describe("Phase 7 — Starter Package Feature Gating (Custom Domain & CSV Export
     });
 
     it("GET /api/leads?format=csv mengembalikan 200 text/csv jika pengguna di paket Pro", async () => {
-      (auth as any).mockResolvedValue({
+      mockAuth.mockResolvedValue({
         user: { id: "user-pro" },
       });
 
-      (getUserActivePlan as any).mockResolvedValue({
+      mockGetUserActivePlan.mockResolvedValue({
         id: "pro",
         name: "Pro",
         leadExportAllowed: true,
       });
 
-      (prisma.site.findMany as any).mockResolvedValue([{ id: "site-1" }]);
-      (prisma.lead.findMany as any).mockResolvedValue([
+      mockSiteFindMany.mockResolvedValue([{ id: "site-1" }]);
+      mockLeadFindMany.mockResolvedValue([
         {
           id: "lead-1",
           name: "Budi",

@@ -1,11 +1,10 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
 import { InlineImage } from "@/lib/puckeditor/InlineImage";
 import { imageField } from "@/lib/puckeditor/fields";
-import { Sparkles, Star, Quote, CheckCircle2 } from "lucide-react";
+import { Sparkles, Star, Quote } from "lucide-react";
 
 type TestimonialItem = {
   name: string;
@@ -98,7 +97,7 @@ export const testimonialsComponents: Config["components"] = {
       testimonials = [],
       puck,
       id,
-    }: any) => {
+    }: Partial<WebitalkTestimonialsProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) => {
       const componentId = id || puck?.id;
 
       return (

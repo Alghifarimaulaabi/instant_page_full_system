@@ -50,20 +50,34 @@ export const aboutSections: Config["components"] = {
         ratingText: "4.0(1,567 Reviews)",
       },
       render: ({
-        imagePosition,
-        textAlign,
-        subtitle,
-        title,
-        dogImgSrc,
-        expYears,
-        expText,
-        expDesc,
-        description,
-        doctorName,
-        ratingText,
+        imagePosition = "",
+        textAlign = "left",
+        subtitle = "",
+        title = "",
+        dogImgSrc = "",
+        expYears = "",
+        expText = "",
+        expDesc = "",
+        description = "",
+        doctorName = "",
+        ratingText = "",
         puck,
         id,
-      }: any) => {
+      }: Partial<{
+        imagePosition: string;
+        textAlign: "left" | "center" | "right";
+        subtitle: string;
+        title: string;
+        dogImgSrc: string;
+        expYears: string;
+        expText: string;
+        expDesc: string;
+        description: string;
+        doctorName: string;
+        ratingText: string;
+        puck?: { id?: string; isEditing?: boolean };
+        id?: string;
+      }>) => {
         const componentId = id || puck?.id;
         const imgOrder = imagePosition === "left" ? 1 : 2;
         const textOrder = imagePosition === "left" ? 2 : 1;
@@ -110,9 +124,13 @@ export const aboutSections: Config["components"] = {
 
                     <div className="user-avatar-stack">
                       <div className="avatar-group">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&h=120&q=80" alt="R1" className="avatar-img-item" />
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&h=120&q=80" alt="R2" className="avatar-img-item" />
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&h=120&q=80" alt="R3" className="avatar-img-item" />
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&h=120&q=80" alt="R4" className="avatar-img-item" />
                       </div>
                     </div>
@@ -158,7 +176,17 @@ export const aboutSections: Config["components"] = {
         stat2Val: "99.8%",
         stat2Lbl: "Satisfaction Rate",
       },
-      render: ({ subtitle, title, text, stat1Val, stat1Lbl, stat2Val, stat2Lbl, puck, id }: any) => {
+      render: ({ subtitle = "", title = "", text = "", stat1Val = "", stat1Lbl = "", stat2Val = "", stat2Lbl = "", puck, id }: Partial<{
+        subtitle: string;
+        title: string;
+        text: string;
+        stat1Val: string;
+        stat1Lbl: string;
+        stat2Val: string;
+        stat2Lbl: string;
+        puck?: { id?: string; isEditing?: boolean };
+        id?: string;
+      }>) => {
         const componentId = id || puck?.id;
         return (
           <section className="section" style={{ background: "var(--bg-cream-darker)", padding: "70px 0" }}>

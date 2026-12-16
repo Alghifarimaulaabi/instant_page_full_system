@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
@@ -96,7 +95,7 @@ export const pricingComponents: Config["components"] = {
       features = [],
       puck,
       id,
-    }: any) => {
+    }: Partial<WebitalkPricingProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) => {
       const componentId = id || puck?.id;
 
       return (

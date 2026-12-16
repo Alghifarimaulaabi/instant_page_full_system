@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
@@ -113,7 +112,7 @@ export const productsComponents: Config["components"] = {
         },
       ],
     },
-    render: ({
+    render: function ModeProductsRender({
       eyebrow = "NEW SEASON RELEASES",
       heading = "The Autumn Edition",
       description = "Setiap helai dirancang dalam jumlah terbatas...",
@@ -121,7 +120,7 @@ export const productsComponents: Config["components"] = {
       products = [],
       puck,
       id,
-    }: any) => {
+    }: Partial<ModeProductsProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) {
       const componentId = id || puck?.id;
       const { socialWhatsapp } = useSiteSocial();
 

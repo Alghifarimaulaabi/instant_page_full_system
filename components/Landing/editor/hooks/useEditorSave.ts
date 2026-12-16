@@ -3,16 +3,31 @@
 import { useState, useCallback, useRef, useEffect } from "react";
 import type { Data } from "@puckeditor/core";
 import { getDefaultColors } from "@/lib/puckeditor/config";
+import type { ThemeOverridesInput } from "@/lib/puckeditor/theme-utils";
 import type { SaveStatus } from "../types";
+
+interface RootThemeProps {
+  title?: string;
+  primaryColor?: string;
+  secondaryColor?: string;
+  bgColor?: string;
+  backgroundColor?: string;
+  textColor?: string;
+  text?: string;
+  bodyTextColor?: string;
+  bodyColor?: string;
+  paragraphColor?: string;
+  [key: string]: unknown;
+}
 
 interface UseEditorSaveParams {
   siteId: string;
   initialTitle: string;
   initialData: Data;
   initialStatus: string;
-  initialThemeOverrides?: any;
+  initialThemeOverrides?: ThemeOverridesInput | null;
   layoutId?: string;
-  onSaveCompleted?: (updatedSite: any) => void;
+  onSaveCompleted?: (updatedSite: Record<string, unknown>) => void;
 }
 
 export function useEditorSave({
@@ -27,12 +42,13 @@ export function useEditorSave({
   const [title, setTitle] = useState(initialTitle);
   const [data, setData] = useState<Data>(() => {
     const raw =
-      initialData && (initialData as any).content
+      initialData && Array.isArray(initialData.content)
         ? initialData
         : { content: [], root: { props: { title: initialTitle } } };
 
     const defaults = getDefaultColors(layoutId);
-    const existingProps: any = (raw.root?.props as any) || {};
+    const existingProps: RootThemeProps =
+      (raw.root?.props as RootThemeProps | undefined) || {};
 
     return {
       ...raw,
@@ -90,13 +106,17 @@ export function useEditorSave({
   }, []);
 
   const saveToDatabase = useCallback(
-    async (currentData: Data, currentTitle: string, extraData?: Record<string, any>) => {
+    async (
+      currentData: Data,
+      currentTitle: string,
+      extraData?: Record<string, unknown>
+    ) => {
       const saveVersion = statusVersionRef.current;
       isDirtyRef.current = false;
       setSaveStatus("saving");
       setErrorMessage(null);
 
-      const rootProps = currentData.root?.props as any;
+      const rootProps = currentData.root?.props as RootThemeProps | undefined;
       const themeOverridesToSave = {
         ...(initialThemeOverrides || {}),
         primary: rootProps?.primaryColor || initialThemeOverrides?.primary,

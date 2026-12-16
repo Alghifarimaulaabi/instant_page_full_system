@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import {
   Pencil,
   Check,
@@ -48,14 +49,14 @@ export function EditorHeader({
       {/* ── Left: Back · Title · Badge · Save Status ── */}
       <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
         {/* Back button */}
-        <a
+        <Link
           href="/dashboard"
           className="group flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 bg-slate-100/70 hover:bg-slate-100 border border-slate-200/80 transition-all duration-150 shrink-0 shadow-2xs"
           title="Kembali ke Dashboard"
         >
           <ArrowLeft className="w-3.5 h-3.5 text-slate-500 group-hover:text-slate-800 transition-transform duration-150 group-hover:-translate-x-0.5" />
           <span className="hidden sm:inline">Dashboard</span>
-        </a>
+        </Link>
 
         <div className="w-px h-4 sm:h-5 bg-slate-200 shrink-0" />
 

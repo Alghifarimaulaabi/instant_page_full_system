@@ -22,7 +22,7 @@ function normalizeAssetUrls<T>(obj: T): T {
     return obj.map((item) => normalizeAssetUrls(item)) as unknown as T;
   }
   if (typeof obj === "object") {
-    const result: Record<string, any> = {};
+    const result: Record<string, unknown> = {};
     for (const [key, value] of Object.entries(obj)) {
       result[key] = normalizeAssetUrls(value);
     }
@@ -41,7 +41,7 @@ export function buildInitialPuckData(params: {
     primary?: string;
     secondary?: string;
     background?: string;
-    [key: string]: any;
+    [key: string]: unknown;
   };
 }): Data {
   let baseData: Data | null = null;
@@ -120,7 +120,7 @@ export function buildInitialPuckData(params: {
 
     const alignment = params.themeOverrides?.layoutAlignment;
     if (alignment) {
-      baseData.content = baseData.content.map((item: any) => {
+      baseData.content = baseData.content.map((item) => {
         if (
           item.type === "KlinikGigiHero" ||
           item.type === "KlinikHewan_HeroSplit" ||

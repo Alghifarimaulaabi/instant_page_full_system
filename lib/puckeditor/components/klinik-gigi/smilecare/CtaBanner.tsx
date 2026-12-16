@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
@@ -39,17 +38,17 @@ export const ctaBannerComponents: Config["components"] = {
       secondaryLabel: "Tanya Customer Care via WhatsApp",
       secondaryHref: "https://wa.me/6281234567890",
     },
-    render: ({
-      badge,
-      heading,
-      description,
-      ctaLabel,
-      ctaHref,
-      secondaryLabel,
-      secondaryHref,
+    render: function SmilecareCtaBannerRender({
+      badge = "",
+      heading = "",
+      description = "",
+      ctaLabel = "",
+      ctaHref = "",
+      secondaryLabel = "",
+      secondaryHref = "",
       puck,
       id,
-    }: any) => {
+    }: Partial<SmilecareCtaBannerProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) {
       const componentId = id || puck?.id;
       const { socialWhatsapp } = useSiteSocial();
       const resolvedSecondaryHref = resolveWhatsAppHref({

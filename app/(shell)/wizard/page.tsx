@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, Suspense } from "react";
+import React, { useState, useEffect, useCallback, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
@@ -14,16 +14,8 @@ import {
   X,
   Loader2,
   CheckCircle2,
-  Lock,
   Layers,
-  Palette,
   Briefcase,
-  AlignLeft,
-  AlignCenter,
-  AlignRight,
-  Shield,
-  Heart,
-  AlertCircle,
 } from "lucide-react";
 import {
   BUSINESS_TYPE_OPTIONS,
@@ -32,26 +24,31 @@ import {
   TemplateVersionOption,
 } from "@/app/(shell)/dashboard/_components/CreateSiteWizardModal";
 import WizardTemplatePreview from "@/components/Landing/WizardTemplatePreview";
+import { getInitialWizardParams, parseWizardQueryParams } from "@/lib/wizard/query-params";
 
 function WizardContent() {
   const router = useRouter();
   const t = useTranslations("Wizard");
   const searchParams = useSearchParams();
-  const { data: session, status: authStatus } = useSession();
+  const { status: authStatus } = useSession();
+
+  const initialParams = getInitialWizardParams(searchParams);
 
   // Wizard Steps (1 | 2 | 3)
   const [currentStep, setCurrentStep] = useState<1 | 2 | 3>(1);
 
   // Step 1: Business Type & Version
-  const [businessType, setBusinessType] = useState<string>("klinik-hewan");
-  const [selectedVersionId, setSelectedVersionId] = useState<string>("v1");
+  const [businessType, setBusinessType] = useState<string>(initialParams.businessType);
+  const [selectedVersionId, setSelectedVersionId] = useState<string>(initialParams.selectedVersionId);
   const [siteTitle, setSiteTitle] = useState<string>("");
 
   // Step 2: Layout
-  const [selectedLayoutAlignment, setSelectedLayoutAlignment] = useState<"left" | "center" | "right">("right");
+  const [selectedLayoutAlignment, setSelectedLayoutAlignment] = useState<"left" | "center" | "right">(
+    initialParams.selectedLayoutAlignment
+  );
 
   // Step 3: Color Palette
-  const [selectedPresetId, setSelectedPresetId] = useState<string>("warm-terracotta");
+  const [selectedPresetId, setSelectedPresetId] = useState<string>(initialParams.selectedPresetId);
   const [isCustomColor, setIsCustomColor] = useState<boolean>(false);
   const [customPrimary, setCustomPrimary] = useState<string>("#CD8560");
   const [customSecondary, setCustomSecondary] = useState<string>("#2C1A0E");
@@ -63,11 +60,11 @@ function WizardContent() {
   // Submission states
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [noBranding, setNoBranding] = useState(false);
+  const [planNoBranding, setPlanNoBranding] = useState(false);
+  const noBranding = authStatus === "authenticated" && planNoBranding;
 
   useEffect(() => {
     if (authStatus !== "authenticated") {
-      setNoBranding(false);
       return;
     }
     let cancelled = false;
@@ -75,7 +72,7 @@ function WizardContent() {
       .then((res) => (res.ok ? res.json() : null))
       .then((json) => {
         if (!cancelled && json?.success) {
-          setNoBranding(Boolean(json?.data?.plan?.noBranding));
+          setPlanNoBranding(Boolean(json?.data?.plan?.noBranding));
         }
       })
       .catch(() => {});
@@ -84,78 +81,65 @@ function WizardContent() {
     };
   }, [authStatus]);
 
-  // Sync with searchParams on mount if provided
   useEffect(() => {
-    const typeParam = searchParams.get("type") || searchParams.get("niche");
-    const templateParam = searchParams.get("template");
-    const layoutParam = searchParams.get("layout");
-
+    const parsed = parseWizardQueryParams(searchParams);
     if (
-      typeParam &&
-      ["klinik-hewan", "klinik-gigi", "kuliner", "fashion", "ebook", "webinar"].includes(typeParam)
+      !parsed.businessType &&
+      !parsed.selectedVersionId &&
+      !parsed.selectedPresetId &&
+      !parsed.selectedLayoutAlignment
     ) {
-      setBusinessType(typeParam);
-      if (typeParam === "kuliner") {
-        setSelectedVersionId("kuliner-v1");
-        setSelectedPresetId("artisan-gold");
-      } else if (typeParam === "fashion") {
-        setSelectedVersionId("fashion-v1");
-        setSelectedPresetId("editorial-camel");
-      } else if (typeParam === "ebook") {
-        setSelectedVersionId("ebook-v1");
-        setSelectedPresetId("modern-indigo");
-      } else if (typeParam === "webinar") {
-        setSelectedVersionId("webinar-v1");
-        setSelectedPresetId("ocean-blue");
-      } else if (typeParam === "klinik-gigi") {
-        setSelectedVersionId("v1");
-        setSelectedPresetId("emerald-fresh");
-      } else {
-        setSelectedVersionId("v1");
-        setSelectedPresetId("warm-terracotta");
+      return;
+    }
+
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      if (parsed.businessType) setBusinessType(parsed.businessType);
+      if (parsed.selectedVersionId) setSelectedVersionId(parsed.selectedVersionId);
+      if (parsed.selectedPresetId) setSelectedPresetId(parsed.selectedPresetId);
+      if (parsed.selectedLayoutAlignment) {
+        setSelectedLayoutAlignment(parsed.selectedLayoutAlignment);
       }
-    }
-    if (templateParam === "vetcare") {
-      setBusinessType("klinik-hewan");
-      setSelectedVersionId("v2");
-      setSelectedPresetId("warm-terracotta");
-    } else if (templateParam === "anabul") {
-      setBusinessType("klinik-hewan");
-      setSelectedVersionId("v3");
-      setSelectedPresetId("warm-terracotta");
-    } else if (templateParam === "petcare" || templateParam === "klinik-hewan") {
-      setBusinessType("klinik-hewan");
-      setSelectedVersionId("v1");
-      setSelectedPresetId("warm-terracotta");
-    } else if (templateParam === "smilecare") {
-      setBusinessType("klinik-gigi");
-      setSelectedVersionId("v2");
-      setSelectedPresetId("emerald-fresh");
-    } else if (templateParam === "lumiere" || templateParam === "cafe" || templateParam === "kuliner") {
-      setBusinessType("kuliner");
-      setSelectedVersionId("kuliner-v1");
-      setSelectedPresetId("artisan-gold");
-    } else if (templateParam === "mode" || templateParam === "fashion" || templateParam === "fashion-store") {
-      setBusinessType("fashion");
-      setSelectedVersionId("fashion-v1");
-      setSelectedPresetId("editorial-camel");
-    } else if (templateParam === "readly" || templateParam === "ebook" || templateParam === "ebook-sales") {
-      setBusinessType("ebook");
-      setSelectedVersionId("ebook-v1");
-      setSelectedPresetId("modern-indigo");
-    } else if (templateParam === "webitalk" || templateParam === "webinar") {
-      setBusinessType("webinar");
-      setSelectedVersionId("webinar-v1");
-      setSelectedPresetId("ocean-blue");
-    } else if (templateParam === "classic" || templateParam === "klinik-gigi") {
-      setBusinessType("klinik-gigi");
-      setSelectedVersionId("v1");
-      setSelectedPresetId("emerald-fresh");
-    }
-    if (layoutParam === "left" || layoutParam === "center" || layoutParam === "right") {
-      setSelectedLayoutAlignment(layoutParam);
-    }
+    });
+
+    return () => {
+      cancelled = true;
+    };
   }, [searchParams]);
+
+  const handleCreateSiteDirect = useCallback(
+    async (payload: Record<string, unknown>) => {
+      setSubmitting(true);
+      setError(null);
+
+      try {
+        const res = await fetch("/api/sites", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+
+        const json = await res.json();
+        if (!res.ok || !json.success) {
+          if (res.status === 402 || json.error?.code === "QUOTA_EXCEEDED") {
+            router.push("/harga?from=wizard");
+            return;
+          }
+          throw new Error(json.error?.message || "Gagal membuat situs");
+        }
+
+        if (typeof window !== "undefined") {
+          localStorage.removeItem("instanpage-pending-wizard-draft");
+        }
+        router.push(`/editor/${json.data.id}`);
+      } catch (e: unknown) {
+        setError(e instanceof Error ? e.message : "Gagal membuat landing page. Silakan coba lagi.");
+        setSubmitting(false);
+      }
+    },
+    [router]
+  );
 
   // Resume pending draft only when explicitly returning with ?resume=1
   useEffect(() => {
@@ -165,14 +149,14 @@ function WizardContent() {
       const savedPending = localStorage.getItem("instanpage-pending-wizard-draft");
       if (savedPending) {
         try {
-          const parsed = JSON.parse(savedPending);
-          void handleCreateSiteDirect(parsed);
+          const parsed = JSON.parse(savedPending) as Record<string, unknown>;
+          void Promise.resolve().then(() => handleCreateSiteDirect(parsed));
         } catch {
           localStorage.removeItem("instanpage-pending-wizard-draft");
         }
       }
     }
-  }, [authStatus, searchParams]);
+  }, [authStatus, searchParams, handleCreateSiteDirect]);
 
   // Active configurations
   const currentBusinessObj =
@@ -201,7 +185,6 @@ function WizardContent() {
   const businessBadge = (id: string, fallback: string) => safeT(`business.${id}.badge`, fallback);
   const versionLabel = (id: string, fallback: string) => safeT(`versions.${id}.name`, fallback);
   const versionDescription = (id: string, fallback: string) => safeT(`versions.${id}.description`, fallback);
-  const versionBadge = (id: string, fallback: string) => safeT(`versions.${id}.badge`, fallback);
   const presetLabel = (id: string, fallback: string) => safeT(`colors.${id}.name`, fallback);
   const presetBadge = (id: string, fallback: string) => safeT(`colors.${id}.badge`, fallback);
 
@@ -247,36 +230,6 @@ function WizardContent() {
       else if (bizId === "webinar") setSiteTitle("WebiTalk Masterclass");
     }
   };
-
-  async function handleCreateSiteDirect(payload: any) {
-    setSubmitting(true);
-    setError(null);
-
-    try {
-      const res = await fetch("/api/sites", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-
-      const json = await res.json();
-      if (!res.ok || !json.success) {
-        if (res.status === 402 || json.error?.code === "QUOTA_EXCEEDED") {
-          router.push("/harga?from=wizard");
-          return;
-        }
-        throw new Error(json.error?.message || "Gagal membuat situs");
-      }
-
-      if (typeof window !== "undefined") {
-        localStorage.removeItem("instanpage-pending-wizard-draft");
-      }
-      router.push(`/editor/${json.data.id}`);
-    } catch (e: any) {
-      setError(e.message || "Gagal membuat landing page. Silakan coba lagi.");
-      setSubmitting(false);
-    }
-  }
 
   // Handle final completion
   async function handleFinishWizard() {
@@ -343,8 +296,8 @@ function WizardContent() {
 
       localStorage.removeItem("instanpage-pending-wizard-draft");
       router.push(`/editor/${json.data.id}`);
-    } catch (e: any) {
-      setError(e.message || "Gagal membuat landing page. Silakan coba lagi.");
+    } catch (e: unknown) {
+      setError(e instanceof Error ? e.message : "Gagal membuat landing page. Silakan coba lagi.");
       setSubmitting(false);
     }
   }
@@ -522,6 +475,7 @@ function WizardContent() {
                       >
                         {/* Thumbnail Image */}
                         <div className="relative w-full aspect-16/10 overflow-hidden bg-slate-900 border-b border-[#DDE8E1]">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={ver.previewImage}
                             alt={ver.name}
@@ -1014,6 +968,7 @@ function WizardContent() {
 
             <div className="p-6 overflow-y-auto space-y-5 flex-1">
               <div className="relative w-full rounded-2xl overflow-hidden border border-[#DDE8E1] bg-slate-950 shadow-inner">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={previewVersion.previewImage}
                   alt={previewVersion.name}

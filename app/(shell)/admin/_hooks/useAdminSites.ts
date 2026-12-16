@@ -117,7 +117,7 @@ export function useAdminSites() {
     }
   };
 
-  const sites = rawSites || [];
+  const sites = useMemo(() => rawSites || [], [rawSites]);
 
   // Filtered sites list using useMemo for performance
   const filteredSites = useMemo(() => {

@@ -37,21 +37,36 @@ export const doctorsSections: Config["components"] = {
         seeAllLabel: "See All Doctors →",
       },
       render: ({
-        titleHtml,
-        doctor1Img,
-        doctor1Name,
-        doctor1Role,
-        doctor2Img,
-        doctor2Name,
-        doctor2Role,
-        doctor3Img,
-        doctor3Name,
-        doctor3Role,
-        teamLink,
-        seeAllLabel,
+        titleHtml = "",
+        doctor1Img = "",
+        doctor1Name = "",
+        doctor1Role = "",
+        doctor2Img = "",
+        doctor2Name = "",
+        doctor2Role = "",
+        doctor3Img = "",
+        doctor3Name = "",
+        doctor3Role = "",
+        teamLink = "",
+        seeAllLabel = "",
         puck,
         id,
-      }: any) => {
+      }: Partial<{
+        titleHtml: string;
+        doctor1Img: string;
+        doctor1Name: string;
+        doctor1Role: string;
+        doctor2Img: string;
+        doctor2Name: string;
+        doctor2Role: string;
+        doctor3Img: string;
+        doctor3Name: string;
+        doctor3Role: string;
+        teamLink: string;
+        seeAllLabel: string;
+        puck?: { id?: string; isEditing?: boolean };
+        id?: string;
+      }>) => {
         const componentId = id || puck?.id;
         return (
           <section className="section doctors-section" id="doctors">
@@ -136,7 +151,19 @@ export const doctorsSections: Config["components"] = {
         doc4Name: "Dr. Sarah Jenkins",
         doc4Badge: "Feline Specialist",
       },
-      render: ({ title, doc1Name, doc1Badge, doc2Name, doc2Badge, doc3Name, doc3Badge, doc4Name, doc4Badge, puck, id }: any) => {
+      render: ({ title = "", doc1Name = "", doc1Badge = "", doc2Name = "", doc2Badge = "", doc3Name = "", doc3Badge = "", doc4Name = "", doc4Badge = "", puck, id }: Partial<{
+        title: string;
+        doc1Name: string;
+        doc1Badge: string;
+        doc2Name: string;
+        doc2Badge: string;
+        doc3Name: string;
+        doc3Badge: string;
+        doc4Name: string;
+        doc4Badge: string;
+        puck?: { id?: string; isEditing?: boolean };
+        id?: string;
+      }>) => {
         const componentId = id || puck?.id;
         return (
           <section className="section" style={{ background: "var(--bg-cream)", padding: "80px 0" }}>
@@ -146,6 +173,7 @@ export const doctorsSections: Config["components"] = {
               </h2>
               <div className="doctors-grid" style={{ display: "grid", gridTemplateColumns: "var(--doctors-cols, repeat(4, 1fr))", gap: 24 }}>
                 <div style={{ background: "#ffffff", padding: 24, borderRadius: "24px", textAlign: "center" }}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img loading="lazy" decoding="async" src="/assets/doctor1.png" alt={doc1Name} style={{ height: 220, objectFit: "contain", margin: "0 auto 16px" }} />
                   <span style={{ background: "var(--primary-gold-light)", color: "var(--primary-gold)", padding: "4px 12px", borderRadius: "50px", fontSize: "0.75rem", fontWeight: 800 }}>
                     <InlineText id={componentId} propName="doc1Badge" value={doc1Badge} tag="span" />
@@ -156,6 +184,7 @@ export const doctorsSections: Config["components"] = {
                 </div>
 
                 <div style={{ background: "#ffffff", padding: 24, borderRadius: "24px", textAlign: "center" }}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img loading="lazy" decoding="async" src="/assets/doctor2.png" alt={doc2Name} style={{ height: 220, objectFit: "contain", margin: "0 auto 16px" }} />
                   <span style={{ background: "var(--primary-gold-light)", color: "var(--primary-gold)", padding: "4px 12px", borderRadius: "50px", fontSize: "0.75rem", fontWeight: 800 }}>
                     <InlineText id={componentId} propName="doc2Badge" value={doc2Badge} tag="span" />
@@ -166,6 +195,7 @@ export const doctorsSections: Config["components"] = {
                 </div>
 
                 <div style={{ background: "#ffffff", padding: 24, borderRadius: "24px", textAlign: "center" }}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img loading="lazy" decoding="async" src="/assets/doctor.png" alt={doc3Name} style={{ height: 220, objectFit: "contain", margin: "0 auto 16px" }} />
                   <span style={{ background: "var(--primary-gold-light)", color: "var(--primary-gold)", padding: "4px 12px", borderRadius: "50px", fontSize: "0.75rem", fontWeight: 800 }}>
                     <InlineText id={componentId} propName="doc3Badge" value={doc3Badge} tag="span" />
@@ -176,6 +206,7 @@ export const doctorsSections: Config["components"] = {
                 </div>
 
                 <div style={{ background: "#ffffff", padding: 24, borderRadius: "24px", textAlign: "center" }}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img loading="lazy" decoding="async" src="/assets/doctor1.png" alt={doc4Name} style={{ height: 220, objectFit: "contain", margin: "0 auto 16px" }} />
                   <span style={{ background: "var(--primary-gold-light)", color: "var(--primary-gold)", padding: "4px 12px", borderRadius: "50px", fontSize: "0.75rem", fontWeight: 800 }}>
                     <InlineText id={componentId} propName="doc4Badge" value={doc4Badge} tag="span" />

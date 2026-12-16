@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
@@ -29,7 +28,11 @@ export const floatingWhatsAppComponents: Config["components"] = {
         "Halo Lumière Café & Resto, saya ingin reservasi meja / tanya menu hari ini.",
       tooltipText: "Reservasi Meja via WhatsApp",
     },
-    render: ({ phoneNumber, defaultMessage, tooltipText }: any) => {
+    render: function LumiereFloatingWhatsAppRender({
+      phoneNumber,
+      defaultMessage,
+      tooltipText,
+    }: Partial<LumiereFloatingWhatsAppProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) {
       const { socialWhatsapp } = useSiteSocial();
       const waUrl = resolveWhatsAppHref({
         siteWhatsapp: socialWhatsapp,

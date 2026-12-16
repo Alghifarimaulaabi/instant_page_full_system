@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import { Link } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
-import { CtaButton } from "@/components/marketing/CtaButton";
 import PricingCheckoutFlow from "@/components/marketing/PricingCheckoutFlow";
 
 export default function PricingPage() {

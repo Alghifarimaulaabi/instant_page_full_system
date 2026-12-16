@@ -1,16 +1,44 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect } from "react";
-import { NextIntlClientProvider } from "next-intl";
+import React, { createContext, useContext, useEffect, useSyncExternalStore } from "react";
+import { NextIntlClientProvider, type AbstractIntlMessages } from "next-intl";
 import idMessages from "@/messages/id.json";
 import enMessages from "@/messages/en.json";
 
 export type LocaleType = "id" | "en";
 
-const messagesMap: Record<LocaleType, any> = {
-  id: idMessages,
-  en: enMessages,
+const messagesMap: Record<LocaleType, AbstractIntlMessages> = {
+  id: idMessages as unknown as AbstractIntlMessages,
+  en: enMessages as unknown as AbstractIntlMessages,
 };
+
+const localeListeners = new Set<() => void>();
+
+function subscribeLocale(callback: () => void) {
+  localeListeners.add(callback);
+  const handleStorage = (e: StorageEvent) => {
+    if (e.key === "NEXT_LOCALE") callback();
+  };
+  if (typeof window !== "undefined") {
+    window.addEventListener("storage", handleStorage);
+  }
+  return () => {
+    localeListeners.delete(callback);
+    if (typeof window !== "undefined") {
+      window.removeEventListener("storage", handleStorage);
+    }
+  };
+}
+
+function getSavedLocale(): LocaleType | null {
+  if (typeof document === "undefined") return null;
+  const match = document.cookie.match(/(?:^|;\s*)NEXT_LOCALE=([^;]+)/);
+  const cookieLocale = match ? decodeURIComponent(match[1]) : null;
+  if (cookieLocale === "en" || cookieLocale === "id") return cookieLocale;
+  const localLocale = localStorage.getItem("NEXT_LOCALE");
+  if (localLocale === "en" || localLocale === "id") return localLocale;
+  return null;
+}
 
 interface DashboardLocaleContextValue {
   locale: LocaleType;
@@ -35,19 +63,12 @@ export function DashboardIntlProvider({
   children: React.ReactNode;
   initialLocale?: LocaleType;
 }) {
-  const [locale, setLocaleState] = useState<LocaleType>(initialLocale);
-
-  useEffect(() => {
-    // Read from cookie first, then localStorage
-    const match = document.cookie.match(/(?:^|;\s*)NEXT_LOCALE=([^;]+)/);
-    const cookieLocale = match ? (decodeURIComponent(match[1]) as LocaleType) : null;
-    const localLocale = localStorage.getItem("NEXT_LOCALE") as LocaleType | null;
-    const saved = (cookieLocale === "en" || cookieLocale === "id") ? cookieLocale : (localLocale === "en" || localLocale === "id") ? localLocale : null;
-
-    if (saved && saved !== locale) {
-      setLocaleState(saved);
-    }
-  }, []);
+  const savedLocale = useSyncExternalStore<LocaleType | null>(
+    subscribeLocale,
+    getSavedLocale,
+    () => null
+  );
+  const locale: LocaleType = savedLocale ?? initialLocale;
 
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -55,11 +76,11 @@ export function DashboardIntlProvider({
   }, [locale]);
 
   const setLocale = (nextLocale: LocaleType) => {
-    setLocaleState(nextLocale);
     document.cookie = `NEXT_LOCALE=${nextLocale}; path=/; max-age=31536000; SameSite=Lax`;
     localStorage.setItem("NEXT_LOCALE", nextLocale);
     document.documentElement.lang = nextLocale;
     document.documentElement.setAttribute("data-language", nextLocale);
+    localeListeners.forEach((listener) => listener());
   };
 
   const toggleLocale = () => {

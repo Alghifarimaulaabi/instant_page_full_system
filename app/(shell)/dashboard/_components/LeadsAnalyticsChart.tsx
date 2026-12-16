@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
   LineChart,
   Line,
@@ -75,7 +75,8 @@ export default function LeadsAnalyticsChart() {
   const [chartType, setChartType] = useState<ChartType>("area");
   const [data, setData] = useState<ChartDataPoint[]>([]);
   const [summary, setSummary] = useState<Summary | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loadedPeriod, setLoadedPeriod] = useState<Period | null>(null);
+  const loading = loadedPeriod !== period;
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const kebabMenuRef = useRef<HTMLDivElement>(null);
 
@@ -113,25 +114,27 @@ export default function LeadsAnalyticsChart() {
     { value: "bar", label: t("bar"), Icon: BarChart2 },
   ];
 
-  const fetchData = useCallback(async () => {
-    setLoading(true);
-    try {
-      const res = await fetch(`/api/analytics/leads?period=${period}`);
-      const json = await res.json();
-      if (res.ok && json.data) {
-        setData(json.data.chart);
-        setSummary(json.data.summary);
-      }
-    } catch (e) {
-      console.error(e);
-    } finally {
-      setLoading(false);
-    }
-  }, [period]);
-
   useEffect(() => {
-    fetchData();
-  }, [fetchData]);
+    let cancelled = false;
+    fetch(`/api/analytics/leads?period=${period}`)
+      .then((res) => res.json().then((json) => ({ ok: res.ok, json })))
+      .then(({ ok, json }) => {
+        if (cancelled) return;
+        if (ok && json.data) {
+          setData(json.data.chart);
+          setSummary(json.data.summary);
+        }
+      })
+      .catch((e) => {
+        if (!cancelled) console.error(e);
+      })
+      .finally(() => {
+        if (!cancelled) setLoadedPeriod(period);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [period]);
 
   const currentPeriodCount =
     period === "today"

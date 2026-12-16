@@ -121,11 +121,11 @@ export async function POST(req: NextRequest) {
       onlineSites: onlineSiteIds.length,
       offlineSites: offlineSiteIds.length,
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("[POST_DOWNGRADE_SELECTION_ERROR]", error);
     return errorResponse(
       "SERVER_ERROR",
-      error.message || "Gagal memproses alur pemilu situs downgrade",
+      error instanceof Error ? error.message : "Gagal memproses alur pemilu situs downgrade",
       500
     );
   }

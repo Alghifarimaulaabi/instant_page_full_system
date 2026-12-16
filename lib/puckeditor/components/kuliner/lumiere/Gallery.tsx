@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
@@ -79,7 +78,14 @@ export const galleryComponents: Config["components"] = {
         },
       ],
     },
-    render: ({ eyebrow, heading, subheading, images = [], puck, id }: any) => {
+    render: ({
+      eyebrow = "",
+      heading = "",
+      subheading = "",
+      images = [],
+      puck,
+      id,
+    }: Partial<LumiereGalleryProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) => {
       const componentId = id || puck?.id;
 
       return (

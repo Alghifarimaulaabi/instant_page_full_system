@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React, { useEffect, useState } from "react";
 import type { Config } from "@puckeditor/core";
@@ -118,7 +117,12 @@ export const galleryComponents: Config["components"] = {
         },
       ],
     },
-    render: ({ autoplayMs, slides = [], puck, id }: any) => {
+    render: function VetcareGalleryRender({
+      autoplayMs,
+      slides = [],
+      puck,
+      id,
+    }: Partial<GalleryCarouselProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) {
       const [index, setIndex] = useState(0);
       const componentId = id || puck?.id;
 
@@ -129,7 +133,7 @@ export const galleryComponents: Config["components"] = {
       }, [autoplayMs, slides.length]);
 
       const s = slides[index];
-      if (!s) return null;
+      if (!s) return <></>;
 
       return (
         <section className="banner-section container" id="gallery">

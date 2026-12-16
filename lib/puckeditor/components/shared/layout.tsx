@@ -47,22 +47,38 @@ export const layoutSections: Config["components"] = {
         cartBadgeCount: "1",
       },
       render: ({
-        logoText,
-        navLink1,
-        navLink1Href,
-        navLink2,
-        navLink2Href,
-        navLink3,
-        navLink3Href,
-        navLink4,
-        navLink4Href,
-        navLink5,
-        navLink5Href,
-        contactLabel,
-        cartBadgeCount,
+        logoText = "",
+        navLink1 = "",
+        navLink1Href = "",
+        navLink2 = "",
+        navLink2Href = "",
+        navLink3 = "",
+        navLink3Href = "",
+        navLink4 = "",
+        navLink4Href = "",
+        navLink5 = "",
+        navLink5Href = "",
+        contactLabel = "",
+        cartBadgeCount = "",
         puck,
         id,
-      }: any) => {
+      }: Partial<{
+        logoText: string;
+        navLink1: string;
+        navLink1Href: string;
+        navLink2: string;
+        navLink2Href: string;
+        navLink3: string;
+        navLink3Href: string;
+        navLink4: string;
+        navLink4Href: string;
+        navLink5: string;
+        navLink5Href: string;
+        contactLabel: string;
+        cartBadgeCount: string;
+        puck?: { id?: string; isEditing?: boolean };
+        id?: string;
+      }>) => {
         const componentId = id || puck?.id;
         return (
           <header className="header" id="header">
@@ -128,7 +144,18 @@ export const layoutSections: Config["components"] = {
         link4: "Contact Us",
         ctaText: "Emergency Call",
       },
-      render: ({ phoneText, hoursText, logoText, link1, link2, link3, link4, ctaText, puck, id }: any) => {
+      render: ({ phoneText = "", hoursText = "", logoText = "", link1 = "", link2 = "", link3 = "", link4 = "", ctaText = "", puck, id }: Partial<{
+        phoneText: string;
+        hoursText: string;
+        logoText: string;
+        link1: string;
+        link2: string;
+        link3: string;
+        link4: string;
+        ctaText: string;
+        puck?: { id?: string; isEditing?: boolean };
+        id?: string;
+      }>) => {
         const componentId = id || puck?.id;
         return (
           <header className="header-centered-wrapper">
@@ -230,37 +257,67 @@ export const layoutSections: Config["components"] = {
         newsletterBtnText: "Subscribe Now",
         copyright: "Copyright Â© 2025. All Rights Reserved.",
       },
-      render: ({
-        logoText,
-        address,
-        phone,
-        email,
-        facebookUrl,
-        twitterUrl,
-        whatsappUrl,
-        instagramUrl,
-        youtubeUrl,
-        quickLinksTitle,
-        link1Text,
-        link2Text,
-        link3Text,
-        link4Text,
-        link5Text,
-        link6Text,
-        openingHoursTitle,
-        mondayHours,
-        tuesdayHours,
-        thursdayHours,
-        fridayHours,
-        saturdayHours,
-        sundayHours,
-        newsletterTitleHtml,
-        newsletterPlaceholder,
-        newsletterBtnText,
-        copyright,
+      render: function FooterSectionRender({
+        logoText = "",
+        address = "",
+        phone = "",
+        email = "",
+        facebookUrl = "",
+        twitterUrl = "",
+        whatsappUrl = "",
+        instagramUrl = "",
+        youtubeUrl = "",
+        quickLinksTitle = "",
+        link1Text = "",
+        link2Text = "",
+        link3Text = "",
+        link4Text = "",
+        link5Text = "",
+        link6Text = "",
+        openingHoursTitle = "",
+        mondayHours = "",
+        tuesdayHours = "",
+        thursdayHours = "",
+        fridayHours = "",
+        saturdayHours = "",
+        sundayHours = "",
+        newsletterTitleHtml = "",
+        newsletterPlaceholder = "",
+        newsletterBtnText = "",
+        copyright = "",
         puck,
         id,
-      }: any) => {
+      }: Partial<{
+        logoText: string;
+        address: string;
+        phone: string;
+        email: string;
+        facebookUrl: string;
+        twitterUrl: string;
+        whatsappUrl: string;
+        instagramUrl: string;
+        youtubeUrl: string;
+        quickLinksTitle: string;
+        link1Text: string;
+        link2Text: string;
+        link3Text: string;
+        link4Text: string;
+        link5Text: string;
+        link6Text: string;
+        openingHoursTitle: string;
+        mondayHours: string;
+        tuesdayHours: string;
+        thursdayHours: string;
+        fridayHours: string;
+        saturdayHours: string;
+        sundayHours: string;
+        newsletterTitleHtml: string;
+        newsletterPlaceholder: string;
+        newsletterBtnText: string;
+        copyright: string;
+        puck?: { id?: string; isEditing?: boolean };
+        id?: string;
+      }>) {
         const componentId = id || puck?.id;
         const { isEditing } = useEditorContext();
         const { socialWhatsapp, socialInstagram } = useSiteSocial();
@@ -398,7 +455,13 @@ export const layoutSections: Config["components"] = {
         tagline: "Providing world class healthcare for your pets since 2020.",
         copyright: "Â© 2025 VetPet. All rights reserved.",
       },
-      render: ({ logoText, tagline, copyright, puck, id }: any) => {
+      render: function FooterMinimalRender({ logoText = "", tagline = "", copyright = "", puck, id }: Partial<{
+        logoText: string;
+        tagline: string;
+        copyright: string;
+        puck?: { id?: string; isEditing?: boolean };
+        id?: string;
+      }>) {
         const componentId = id || puck?.id;
         const { socialWhatsapp, socialInstagram } = useSiteSocial();
         const waHref = resolveWhatsAppHref({ siteWhatsapp: socialWhatsapp });

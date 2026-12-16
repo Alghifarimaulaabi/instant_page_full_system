@@ -46,7 +46,7 @@ export interface AdminLog {
   id: string;
   userId: string;
   activity: string;
-  details?: any;
+  details?: Record<string, unknown> | string | null;
   createdAt: string;
   user: {
     name?: string | null;

@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
@@ -150,7 +149,7 @@ export const heroComponents: Config["components"] = {
       speaker3Image,
       puck,
       id,
-    }: any) => {
+    }: Partial<WebitalkHeroProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) => {
       const componentId = id || puck?.id;
       const isReverse = layoutAlignment === "left";
       const isCenter = layoutAlignment === "center";
@@ -304,26 +303,31 @@ export const heroComponents: Config["components"] = {
                 <div className="flex items-center gap-3.5 pt-1">
                   {/* Overlapping Avatars */}
                   <div className="flex -space-x-2 overflow-hidden">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       className="inline-block h-8 w-8 rounded-full ring-2 ring-white/80 object-cover"
                       src="https://images.unsplash.com/photo-1762968274962-20c12e6e8ecd?auto=format&fit=crop&w=100&h=100&q=80"
                       alt="Peserta 1"
                     />
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       className="inline-block h-8 w-8 rounded-full ring-2 ring-white/80 object-cover"
                       src="https://images.unsplash.com/photo-1769839271768-aee5469799ee?auto=format&fit=crop&w=100&h=100&q=80"
                       alt="Peserta 2"
                     />
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       className="inline-block h-8 w-8 rounded-full ring-2 ring-white/80 object-cover"
                       src="https://images.unsplash.com/photo-1762968280286-0bfcc4afd0ea?auto=format&fit=crop&w=100&h=100&q=80"
                       alt="Peserta 3"
                     />
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       className="inline-block h-8 w-8 rounded-full ring-2 ring-white/80 object-cover"
                       src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&h=100&q=80"
                       alt="Peserta 4"
                     />
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       className="inline-block h-8 w-8 rounded-full ring-2 ring-white/80 object-cover"
                       src="https://images.unsplash.com/photo-1522075469751-3a6694c2a283?auto=format&fit=crop&w=100&h=100&q=80"

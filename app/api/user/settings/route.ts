@@ -4,7 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { successResponse, errorResponse } from "@/lib/api-response";
 
 // GET /api/user/settings - Get current notification settings
-export async function GET(_req: NextRequest) {
+export async function GET() {
   const session = await auth();
   if (!session?.user?.id) {
     return errorResponse("UNAUTHORIZED", "Sesi tidak valid", 401);

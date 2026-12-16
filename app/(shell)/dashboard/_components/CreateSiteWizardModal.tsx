@@ -16,16 +16,10 @@ import {
   Layers,
   Palette,
   Briefcase,
-  Layout,
   AlignLeft,
   AlignCenter,
   AlignRight,
-  Heart,
-  Shield,
-  Clock,
-  ChevronRight,
 } from "lucide-react";
-import Modal from "@/components/ui/Modal";
 import WizardTemplatePreview from "@/components/Landing/WizardTemplatePreview";
 
 // ── COLOR PRESETS ──
@@ -399,7 +393,6 @@ export default function CreateSiteWizardModal({
   onClose,
   onSuccess,
   initialBusinessType = "klinik-hewan",
-  initialLayoutId = "petcare",
   showBrandingMark = true,
 }: CreateSiteWizardModalProps) {
   const router = useRouter();
@@ -592,9 +585,11 @@ export default function CreateSiteWizardModal({
       if (onSuccess) onSuccess();
       onClose();
       router.push(`/editor/${json.data.id}`);
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error("Create site wizard error:", err);
-      setSubmitError(err.message || safeT("createError", "Terjadi kesalahan saat membuat landing page."));
+      setSubmitError(
+        err instanceof Error ? err.message : safeT("createError", "Terjadi kesalahan saat membuat landing page.")
+      );
       setIsSubmitting(false);
     }
   };
@@ -842,6 +837,7 @@ export default function CreateSiteWizardModal({
                           >
                             {/* Thumbnail Preview with Quick Lightbox Trigger */}
                             <div className="relative w-full aspect-16/10 overflow-hidden bg-slate-900 border-b border-[var(--line)]">
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
                               <img
                                 src={ver.previewImage}
                                 alt={templateName(ver.layoutId, ver.versionId, ver.name)}
@@ -1355,6 +1351,7 @@ export default function CreateSiteWizardModal({
             {/* Body */}
             <div className="p-4 sm:p-6 overflow-y-auto space-y-4 sm:space-y-5 flex-1">
               <div className="relative w-full rounded-2xl overflow-hidden border border-[var(--line)] bg-slate-950 shadow-inner">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={previewVersion.previewImage}
                   alt={templateName(previewVersion.layoutId, previewVersion.versionId, previewVersion.name)}

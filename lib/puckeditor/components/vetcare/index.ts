@@ -1,5 +1,4 @@
-﻿// @ts-nocheck
-import type { Config } from "@puckeditor/core";
+﻿import type { Config } from "@puckeditor/core";
 
 import { aboutComponents } from "./About";
 import { doctorsComponents } from "./Doctors";
@@ -17,8 +16,8 @@ export const vetcareSections: Config["components"] = {
   ...navbarComponents,
 };
 
-const prefixKeys = (obj: Record<string, any>, prefix: string) => {
-  const result: Record<string, any> = {};
+const prefixKeys = <T,>(obj: Record<string, T>, prefix: string): Record<string, T> => {
+  const result: Record<string, T> = {};
   for (const key in obj) {
     result[`${prefix}${key}`] = obj[key];
   }

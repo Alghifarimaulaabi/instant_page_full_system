@@ -1,11 +1,10 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { ArrowLeft, Download, Trash2, Phone, RefreshCw, AlertTriangle } from "lucide-react";
 import { useTranslations, useLocale } from "next-intl";
 import DashboardShell from "@/components/Layouts/DashboardShell";
-import Badge, { BadgeVariant } from "@/components/ui/Badge";
 import EmptyState from "@/components/ui/EmptyState";
 import LoadingState from "@/components/ui/LoadingState";
 import Toast from "@/components/ui/Toast";
@@ -34,43 +33,60 @@ export default function LeadsPage() {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [leadToDelete, setLeadToDelete] = useState<Lead | null>(null);
 
-  useEffect(() => {
-    fetchLeads();
-    fetchSubscription();
-  }, [siteId]);
-
   const showToast = (msg: string) => {
     setToastMessage(msg);
   };
 
-  const fetchSubscription = async () => {
-    try {
-      const res = await fetch("/api/billing/subscription");
-      const json = await res.json();
-      if (res.ok && json.data?.plan) {
-        setLeadExportAllowed(!!json.data.plan.leadExportAllowed);
+  const fetchLeads = useCallback(
+    async (signal?: AbortSignal) => {
+      setLoading(true);
+      setError("");
+      try {
+        const res = await fetch(`/api/sites/${siteId}/leads`, { signal });
+        const json = await res.json();
+        if (signal?.aborted) return;
+        if (json.success) {
+          setLeads(json.data);
+        } else {
+          setError(json.error?.message || t("loadError"));
+        }
+      } catch (err) {
+        if (signal?.aborted || (err instanceof Error && err.name === "AbortError")) {
+          return;
+        }
+        setError(t("networkError"));
+      } finally {
+        if (!signal?.aborted) {
+          setLoading(false);
+        }
       }
-    } catch {
-      // fallback keep state
-    }
-  };
+    },
+    [siteId, t]
+  );
 
-  const fetchLeads = async () => {
-    setLoading(true);
-    try {
-      const res = await fetch(`/api/sites/${siteId}/leads`);
-      const json = await res.json();
-      if (json.success) {
-        setLeads(json.data);
-      } else {
-        setError(json.error?.message || t("loadError"));
+  useEffect(() => {
+    const controller = new AbortController();
+    queueMicrotask(() => {
+      if (!controller.signal.aborted) {
+        void fetchLeads(controller.signal);
       }
-    } catch {
-      setError(t("networkError"));
-    } finally {
-      setLoading(false);
-    }
-  };
+    });
+
+    fetch("/api/billing/subscription", { signal: controller.signal })
+      .then((res) => res.json().then((json) => ({ ok: res.ok, json })))
+      .then(({ ok, json }) => {
+        if (!controller.signal.aborted && ok && json.data?.plan) {
+          setLeadExportAllowed(!!json.data.plan.leadExportAllowed);
+        }
+      })
+      .catch(() => {
+        // fallback keep state
+      });
+
+    return () => {
+      controller.abort();
+    };
+  }, [fetchLeads]);
 
   const updateStatus = async (id: string, status: string) => {
     try {
@@ -162,7 +178,7 @@ export default function LeadsPage() {
 
           <div className="flex items-center gap-2">
             <button
-              onClick={fetchLeads}
+              onClick={() => void fetchLeads()}
               className="p-2 border border-[var(--line)] rounded-xl hover:bg-[var(--surface-soft)] text-[var(--muted)] hover:text-[var(--ink)] transition cursor-pointer"
               title={t("refreshTitle")}
               aria-label={t("refreshAria")}

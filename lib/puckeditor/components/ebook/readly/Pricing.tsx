@@ -1,11 +1,10 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
 import { useSiteSocial } from "@/lib/puckeditor/SiteSocialContext";
 import { resolveWhatsAppHref } from "@/lib/social-links";
-import { Check, ShieldCheck, Zap, Lock, ShoppingBag, MessageSquare } from "lucide-react";
+import { Check, ShieldCheck, Zap, ShoppingBag, MessageSquare } from "lucide-react";
 
 export type ReadlyPricingProps = {
   eyebrow: string;
@@ -85,7 +84,7 @@ export const pricingComponents: Config["components"] = {
       guaranteeDesc:
         "Jika dalam 30 hari Anda merasa materi ini tidak membawa perubahan positif pada fokus dan rutinitas kerja Anda, kirimkan satu email dan uang Anda akan kami kembalikan 100% tanpa pertanyaan berbelit.",
     },
-    render: ({
+    render: function ReadlyPricingRender({
       eyebrow = "INVESTASI TERBAIK UNTUK DIRI ANDA",
       title = "Dapatkan Akses Lengkap Hari Ini dengan Penawaran Spesial",
       subtitle = "Beli sekali, miliki selamanya beserta seluruh pembaruan materi.",
@@ -110,7 +109,7 @@ export const pricingComponents: Config["components"] = {
       guaranteeDesc = "Jika dalam 30 hari Anda merasa materi ini tidak membantu, uang kami kembalikan 100%.",
       puck,
       id,
-    }: any) => {
+    }: Partial<ReadlyPricingProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) {
       const componentId = id || puck?.id;
       const { socialWhatsapp } = useSiteSocial();
       const waLink = resolveWhatsAppHref({

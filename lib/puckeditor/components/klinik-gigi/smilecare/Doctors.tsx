@@ -1,11 +1,10 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
 import { InlineImage } from "@/lib/puckeditor/InlineImage";
 import { imageField } from "@/lib/puckeditor/fields";
-import { Award, Calendar, GraduationCap, Clock, Stethoscope } from "lucide-react";
+import { Calendar, GraduationCap, Clock, Stethoscope } from "lucide-react";
 
 type DoctorItem = {
   name: string;
@@ -86,13 +85,13 @@ export const doctorsComponents: Config["components"] = {
       ],
     },
     render: ({
-      badge,
-      heading,
-      subheading,
+      badge = "",
+      heading = "",
+      subheading = "",
       doctors = [],
       puck,
       id,
-    }: any) => {
+    }: Partial<SmilecareDoctorsProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) => {
       const componentId = id || puck?.id;
 
       return (

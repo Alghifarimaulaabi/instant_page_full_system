@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React, { useRef } from "react";
 import type { Config } from "@puckeditor/core";
@@ -52,7 +51,7 @@ export const doctorsComponents: Config["components"] = {
         { name: "Dr. Hana", description: "General practitioner covering wellness checkups and nutrition plans.", imageUrl: "/assets/dr_hana.png" },
       ],
     },
-    render: ({ heading, doctors = [], puck, id }: any) => {
+    render: function DoctorsSliderRender({ heading = "", doctors = [], puck, id }: Partial<DoctorsSliderProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) {
       const trackRef = useRef<HTMLDivElement>(null);
       const componentId = id || puck?.id;
 

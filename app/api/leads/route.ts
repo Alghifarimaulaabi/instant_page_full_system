@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
+import type { Prisma } from "@/app/generated/prisma/client";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { successResponse, errorResponse } from "@/lib/api-response";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { z } from "zod";
-import { getUserActivePlan } from "@/lib/domain/plans";
 
 export const runtime = "nodejs";
 
@@ -180,7 +180,7 @@ export async function POST(req: Request) {
         name: validated.name,
         phone: validated.phone,
         message: validated.message,
-        payload: (validated.payload ?? undefined) as any,
+        payload: (validated.payload ?? undefined) as Prisma.InputJsonValue | undefined,
         status: "new",
       },
     });

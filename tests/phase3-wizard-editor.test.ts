@@ -40,7 +40,7 @@ describe("Phase 3 — Wizard & Editor DB Integration", () => {
       }),
     });
 
-    const res = await createSiteHandler(req as any);
+    const res = await createSiteHandler(req as unknown as Parameters<typeof createSiteHandler>[0]);
     expect(res.status).toBe(201);
 
     const json = await res.json();
@@ -55,7 +55,7 @@ describe("Phase 3 — Wizard & Editor DB Integration", () => {
     expect(siteInDb).not.toBeNull();
     expect(siteInDb?.title).toBe("Klinik Pet Care Phase 3");
 
-    const draftData = siteInDb?.draftData as any;
+    const draftData = siteInDb?.draftData as { content: Array<{ type: string; props?: Record<string, unknown> }> };
     expect(draftData).toBeDefined();
     expect(Array.isArray(draftData.content)).toBe(true);
     expect(draftData.content.length).toBeGreaterThan(0);
@@ -72,7 +72,7 @@ describe("Phase 3 — Wizard & Editor DB Integration", () => {
     const { GET: getSiteHandler } = await import("@/app/api/sites/[id]/route");
 
     const req = new Request(`http://localhost/api/sites/${createdSiteId}`);
-    const res = await getSiteHandler(req as any, {
+    const res = await getSiteHandler(req as unknown as Parameters<typeof getSiteHandler>[0], {
       params: Promise.resolve({ id: createdSiteId }),
     });
 
@@ -111,7 +111,7 @@ describe("Phase 3 — Wizard & Editor DB Integration", () => {
       }),
     });
 
-    const res = await updateSiteHandler(req as any, {
+    const res = await updateSiteHandler(req as unknown as Parameters<typeof updateSiteHandler>[0], {
       params: Promise.resolve({ id: createdSiteId }),
     });
 
@@ -124,7 +124,7 @@ describe("Phase 3 — Wizard & Editor DB Integration", () => {
     // Verify persistence in PostgreSQL
     const siteInDb = await prisma.site.findUnique({ where: { id: createdSiteId } });
     expect(siteInDb?.title).toBe("Klinik Pet Care Updated");
-    const persistedDraft = siteInDb?.draftData as any;
+    const persistedDraft = siteInDb?.draftData as { content: Array<{ type: string; props: Record<string, unknown> }> };
     expect(persistedDraft.content.length).toBe(3);
     expect(persistedDraft.content[1].props.title).toBe("Updated Hero Title");
 

@@ -53,21 +53,9 @@ function DashboardPageInner() {
 
   // Baca ?view= dari URL, fallback ke "overview"
   const viewFromUrl = searchParams.get("view") as DashboardView | null;
-  const initialView: DashboardView =
+  const activeView: DashboardView =
     viewFromUrl && validViews.includes(viewFromUrl) ? viewFromUrl : "overview";
-
-  const [activeView, setActiveView] = useState<DashboardView>(initialView);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
-
-  // Sinkronkan activeView saat URL berubah (misal: navigasi dari billing)
-  useEffect(() => {
-    const v = searchParams.get("view") as DashboardView | null;
-    if (v && validViews.includes(v)) {
-      setActiveView(v);
-    } else if (!v) {
-      setActiveView("overview");
-    }
-  }, [searchParams]);
 
   // Update URL ketika view berubah secara programatik (klik menu di sidebar)
   const handleViewChange = (view: DashboardView) => {
@@ -77,7 +65,6 @@ function DashboardPageInner() {
       return;
     }
 
-    setActiveView(view);
     if (view === "overview") {
       router.replace("/dashboard", { scroll: false });
     } else {
@@ -169,7 +156,7 @@ function DashboardPageInner() {
     if (activeView === "logs" && status === "authenticated") {
       fetchActivityLogs();
     }
-  }, [activeView, status]);
+  }, [activeView, status, fetchActivityLogs]);
 
 
 

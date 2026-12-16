@@ -85,7 +85,7 @@ export function useIframeInteractions({
       observer.observe(window.document.head, { childList: true, subtree: true });
     }
     if (iframeDoc.head && typeof MutationObserver !== "undefined") {
-      headOrderGuard = createIframeHeadOrderGuard(iframeDoc, (cb) => new MutationObserver(cb));
+      headOrderGuard = createIframeHeadOrderGuard<HTMLElement, HTMLHeadElement>(iframeDoc, (cb) => new MutationObserver(cb));
     }
 
     const preconnects = [

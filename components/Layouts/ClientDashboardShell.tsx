@@ -261,7 +261,7 @@ export default function ClientDashboardShell({
       }
     };
     fetchQuota();
-  }, [pathname]);
+  }, [pathname, tSidebar]);
 
   const handleNavClick = (
     view: "overview" | "pages" | "leads" | "templates" | "billing" | "settings" | "logs",

@@ -13,18 +13,18 @@ const mockLogActivity = vi.fn();
 vi.mock("@/lib/prisma", () => ({
   prisma: {
     subscription: {
-      findFirst: (...args: any[]) => mockSubscriptionFindFirst(...args),
-      update: (...args: any[]) => mockSubscriptionUpdate(...args),
+      findFirst: (...args: unknown[]) => mockSubscriptionFindFirst(...args),
+      update: (...args: unknown[]) => mockSubscriptionUpdate(...args),
     },
     site: {
-      findUnique: (...args: any[]) => mockSiteFindUnique(...args),
-      update: (...args: any[]) => mockSiteUpdate(...args),
+      findUnique: (...args: unknown[]) => mockSiteFindUnique(...args),
+      update: (...args: unknown[]) => mockSiteUpdate(...args),
     },
   },
 }));
 
 vi.mock("next/cache", () => ({
-  unstable_cache: (fn: (...args: any[]) => any) => fn,
+  unstable_cache: <T extends (...args: unknown[]) => unknown>(fn: T) => fn,
   revalidateTag: vi.fn(),
   revalidatePath: vi.fn(),
 }));
@@ -36,11 +36,11 @@ vi.mock("next/navigation", () => ({
 }));
 
 vi.mock("@/lib/auth/require-site-owner", () => ({
-  requireSiteOwner: (...args: any[]) => mockRequireSiteOwner(...args),
+  requireSiteOwner: (...args: unknown[]) => mockRequireSiteOwner(...args),
 }));
 
 vi.mock("@/lib/activity-logger", () => ({
-  logActivity: (...args: any[]) => mockLogActivity(...args),
+  logActivity: (...args: unknown[]) => mockLogActivity(...args),
 }));
 
 import {
@@ -139,12 +139,12 @@ describe("InstanPage Top-Right Branding Mark (Free Plan Enforcement)", () => {
         });
 
         // Verify Puck editable content does not embed any removable mark block
-        const serializedTypes = (data.content || []).map((c: any) => String(c.type).toLowerCase());
+        const serializedTypes = (data.content || []).map((c: { type: string }) => String(c.type).toLowerCase());
         expect(serializedTypes.some((t) => t.includes("watermark") || t.includes("brandingmark"))).toBe(false);
 
         const htmlWithMark = renderToString(
           React.createElement(PuckRenderClient, {
-            data: data as any,
+            data: data as unknown as React.ComponentProps<typeof PuckRenderClient>["data"],
             layoutId,
             showBrandingMark: true,
           })
@@ -155,7 +155,7 @@ describe("InstanPage Top-Right Branding Mark (Free Plan Enforcement)", () => {
 
         const htmlWithoutMark = renderToString(
           React.createElement(PuckRenderClient, {
-            data: data as any,
+            data: data as unknown as React.ComponentProps<typeof PuckRenderClient>["data"],
             layoutId,
             showBrandingMark: false,
           })
@@ -167,7 +167,7 @@ describe("InstanPage Top-Right Branding Mark (Free Plan Enforcement)", () => {
     it("keeps InstanPage mark rendered even if user deletes all Puck sections or overrides theme colors", () => {
       const html = renderToString(
         React.createElement(PuckRenderClient, {
-          data: { content: [], root: { props: { title: "Empty" } } } as any,
+          data: { content: [], root: { props: { title: "Empty" } } } as unknown as React.ComponentProps<typeof PuckRenderClient>["data"],
           layoutId: "lumiere",
           themeOverrides: {
             primary: "#000000",
@@ -189,22 +189,28 @@ describe("InstanPage Top-Right Branding Mark (Free Plan Enforcement)", () => {
   describe("4. Editor Canvas (PuckIframeWrapper) & Wizard Preview (WizardTemplatePreview)", () => {
     it("renders locked InstanPage mark outside Puck children in PuckIframeWrapper for Free plan", () => {
       const freeEditorHtml = renderToString(
-        React.createElement(PuckIframeWrapper, {
-          layoutId: "petcare",
-          showBrandingMark: true,
-          children: React.createElement("div", { "data-testid": "puck-canvas" }, "Puck Canvas"),
-        })
+        React.createElement(
+          PuckIframeWrapper,
+          {
+            layoutId: "petcare",
+            showBrandingMark: true,
+          } as React.ComponentProps<typeof PuckIframeWrapper>,
+          React.createElement("div", { "data-testid": "puck-canvas" }, "Puck Canvas")
+        )
       );
       expect(freeEditorHtml).toContain("Puck Canvas");
       expect(freeEditorHtml).toContain('data-instanpage-mark="true"');
       expect(freeEditorHtml).toContain('data-locked="true"');
 
       const paidEditorHtml = renderToString(
-        React.createElement(PuckIframeWrapper, {
-          layoutId: "petcare",
-          showBrandingMark: false,
-          children: React.createElement("div", { "data-testid": "puck-canvas" }, "Puck Canvas"),
-        })
+        React.createElement(
+          PuckIframeWrapper,
+          {
+            layoutId: "petcare",
+            showBrandingMark: false,
+          } as React.ComponentProps<typeof PuckIframeWrapper>,
+          React.createElement("div", { "data-testid": "puck-canvas" }, "Puck Canvas")
+        )
       );
       expect(paidEditorHtml).toContain("Puck Canvas");
       expect(paidEditorHtml).not.toContain('data-instanpage-mark="true"');
@@ -255,7 +261,7 @@ describe("InstanPage Top-Right Branding Mark (Free Plan Enforcement)", () => {
   });
 
   describe("5. Server SSR (PublicSlugPage) Subscription Enforcement", () => {
-    const createPublishedSiteMock = (layoutId = "petcare", extraOverrides: any = {}) => ({
+    const createPublishedSiteMock = (layoutId = "petcare", extraOverrides: Record<string, unknown> = {}) => ({
       id: "site-123",
       userId: "user-owner-1",
       title: "Klinik Sahabat",
@@ -386,7 +392,7 @@ describe("InstanPage Top-Right Branding Mark (Free Plan Enforcement)", () => {
         currentPeriodEnd: null,
       });
 
-      const resFree = await getSiteById({} as any, {
+      const resFree = await getSiteById({} as unknown as Parameters<typeof getSiteById>[0], {
         params: Promise.resolve({ id: "site-1" }),
       });
       const jsonFree = await resFree.json();
@@ -406,7 +412,7 @@ describe("InstanPage Top-Right Branding Mark (Free Plan Enforcement)", () => {
         status: "active",
         currentPeriodEnd: null,
       });
-      const resBlankPlan = await getSiteById({} as any, {
+      const resBlankPlan = await getSiteById({} as unknown as Parameters<typeof getSiteById>[0], {
         params: Promise.resolve({ id: "site-1" }),
       });
       const jsonBlankPlan = await resBlankPlan.json();
@@ -422,7 +428,7 @@ describe("InstanPage Top-Right Branding Mark (Free Plan Enforcement)", () => {
         currentPeriodEnd: new Date(Date.now() + 86400000),
       });
 
-      const resPaid = await getSiteById({} as any, {
+      const resPaid = await getSiteById({} as unknown as Parameters<typeof getSiteById>[0], {
         params: Promise.resolve({ id: "site-1" }),
       });
       const jsonPaid = await resPaid.json();
@@ -453,7 +459,7 @@ describe("InstanPage Top-Right Branding Mark (Free Plan Enforcement)", () => {
         }),
       });
 
-      const res = await putSiteById(req as any, {
+      const res = await putSiteById(req as unknown as Parameters<typeof putSiteById>[0], {
         params: Promise.resolve({ id: "site-1" }),
       });
       expect(res.status).toBe(200);

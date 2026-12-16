@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useContext, createContext } from "react";
-import { Puck } from "@puckeditor/core";
+import { Puck, type Overrides } from "@puckeditor/core";
 import "@puckeditor/core/dist/index.css";
 import { getConfig } from "@/lib/puckeditor/config";
 import { EditorContextProvider } from "@/lib/puckeditor/EditorContext";
@@ -120,7 +120,9 @@ export default function PuckEditorClient({
 
   // Dynamic theme overrides derived from live data.root.props
   const currentThemeOverrides = useMemo(() => {
-    const rootProps = data?.root?.props as any;
+    const rootProps = data?.root?.props as
+      | (ThemeOverridesInput & { bodyColor?: string | null })
+      | undefined;
     return {
       ...(themeOverrides || {}),
       primary: rootProps?.primaryColor || themeOverrides?.primary,
@@ -210,14 +212,35 @@ export default function PuckEditorClient({
 
   // Memoize overrides so Puck's <Frame> keeps a stable component identity and never
   // unmounts/remounts PuckIframeWrapper + InstanPageMark across autosaves or edits.
-  const puckOverrides = useMemo(
+  const puckOverrides = useMemo<Partial<Overrides>>(
     () => ({
       header: () => <MobilePuckInitializer />,
       iframe: StableIframeFrame,
       fieldTypes: {
-        custom: ({ field, value, onChange, id, readOnly, name }: any) => {
+        custom: ({
+          field,
+          value,
+          onChange,
+          id,
+          readOnly,
+          name,
+        }: {
+          field: {
+            customType?: string;
+            label?: string;
+            description?: string;
+            defaultValue?: string;
+            category?: string;
+          };
+          value: unknown;
+          onChange: (value: string) => void;
+          id?: string;
+          readOnly?: boolean;
+          name?: string;
+        }) => {
+          const stringValue = typeof value === "string" ? value : "";
           if (
-            (field as any).customType === "color" ||
+            field.customType === "color" ||
             name === "primaryColor" ||
             name === "secondaryColor" ||
             name === "bgColor" ||
@@ -226,12 +249,12 @@ export default function PuckEditorClient({
           ) {
             return (
               <ColorPickerField
-                value={value}
+                value={stringValue}
                 onChange={onChange}
-                label={(field as any).label}
-                description={(field as any).description}
-                defaultValue={(field as any).defaultValue}
-                category={(field as any).category}
+                label={field.label}
+                description={field.description}
+                defaultValue={field.defaultValue}
+                category={field.category}
                 id={id}
                 readOnly={readOnly}
               />
@@ -239,15 +262,15 @@ export default function PuckEditorClient({
           }
           return (
             <ImageUploadField
-              value={value ?? ""}
+              value={stringValue}
               onChange={onChange}
-              label={(field as any).label}
+              label={field.label}
               id={id}
               readOnly={readOnly}
             />
           );
         },
-      } as any,
+      } as Partial<Overrides["fieldTypes"]>,
     }),
     []
   );

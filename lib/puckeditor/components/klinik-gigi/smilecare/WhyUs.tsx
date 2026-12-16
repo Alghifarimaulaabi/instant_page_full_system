@@ -1,9 +1,8 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
-import { ShieldCheck, Cpu, HeartHandshake, FileCheck, Stethoscope, Sparkles } from "lucide-react";
+import { ShieldCheck, Cpu, FileCheck, Stethoscope } from "lucide-react";
 
 export type SmilecareWhyUsProps = {
   badge: string;
@@ -66,24 +65,24 @@ export const whyUsComponents: Config["components"] = {
         "Konsultasi komprehensif disertai rincian estimasi biaya transparan sebelum tindakan dimulai. Didukung fasilitas cicilan 0% dan kerja sama asuransi kesehatan terkemuka.",
     },
     render: ({
-      badge,
-      heading,
-      subheading,
-      card1Tag,
-      card1Title,
-      card1Desc,
-      card2Tag,
-      card2Title,
-      card2Desc,
-      card3Tag,
-      card3Title,
-      card3Desc,
-      card4Tag,
-      card4Title,
-      card4Desc,
+      badge = "",
+      heading = "",
+      subheading = "",
+      card1Tag = "",
+      card1Title = "",
+      card1Desc = "",
+      card2Tag = "",
+      card2Title = "",
+      card2Desc = "",
+      card3Tag = "",
+      card3Title = "",
+      card3Desc = "",
+      card4Tag = "",
+      card4Title = "",
+      card4Desc = "",
       puck,
       id,
-    }: any) => {
+    }: Partial<SmilecareWhyUsProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) => {
       const componentId = id || puck?.id;
 
       return (

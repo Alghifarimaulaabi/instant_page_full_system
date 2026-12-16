@@ -20,9 +20,7 @@ import {
   Users,
   Activity,
   Clock,
-  Shield,
   Search,
-  Filter,
 } from "lucide-react";
 import EmptyState from "@/components/ui/EmptyState";
 import LoadingState from "@/components/ui/LoadingState";

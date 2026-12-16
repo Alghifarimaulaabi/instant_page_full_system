@@ -1,9 +1,8 @@
-import { NextRequest } from "next/server";
 import { auth } from "@/auth";
 import { successResponse, errorResponse } from "@/lib/api-response";
 import { isMidtransProduction } from "@/lib/midtrans";
 
-export async function GET(req: NextRequest) {
+export async function GET() {
   try {
     const session = await auth();
     if (!session?.user?.id) {
@@ -21,7 +20,7 @@ export async function GET(req: NextRequest) {
       isProduction,
       snapScriptUrl,
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("[GET_BILLING_CONFIG_ERROR]", error);
     return errorResponse("SERVER_ERROR", "Gagal mengambil konfigurasi billing", 500);
   }

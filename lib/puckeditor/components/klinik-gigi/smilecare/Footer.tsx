@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
@@ -97,21 +96,21 @@ export const footerComponents: Config["components"] = {
       phoneText: "(021) 7280-9988",
       emailText: "care@smilecaredental.id",
     },
-    render: ({
-      brandName,
-      brandDescription,
-      licenseText,
-      copyrightText,
-      address,
-      operatingHours,
+    render: function SmilecareFooterRender({
+      brandName = "",
+      brandDescription = "",
+      licenseText = "",
+      copyrightText = "",
+      address = "",
+      operatingHours = "",
       quickLinks = [],
-      whatsappText,
-      whatsappHref,
-      phoneText,
-      emailText,
+      whatsappText = "",
+      whatsappHref = "",
+      phoneText = "",
+      emailText = "",
       puck,
       id,
-    }: any) => {
+    }: Partial<SmilecareFooterProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) {
       const componentId = id || puck?.id;
       const { socialWhatsapp, socialInstagram } = useSiteSocial();
       const resolvedWhatsappHref = resolveWhatsAppHref({

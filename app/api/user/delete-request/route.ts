@@ -3,7 +3,6 @@ import bcrypt from "bcryptjs";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { successResponse, errorResponse } from "@/lib/api-response";
-import { logActivity } from "@/lib/activity-logger";
 
 const deleteRequestSchema = z.object({
   confirmation: z.literal(true, {

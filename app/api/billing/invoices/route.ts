@@ -1,9 +1,10 @@
-import { NextRequest } from "next/server";
+import type { NextRequest } from "next/server";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { successResponse, errorResponse } from "@/lib/api-response";
 
-export async function GET(req: NextRequest) {
+export async function GET(req?: NextRequest) {
+  void req;
   try {
     const session = await auth();
     if (!session?.user?.id) {
@@ -41,7 +42,7 @@ export async function GET(req: NextRequest) {
         createdAt: inv.createdAt,
       }))
     );
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("[GET_BILLING_INVOICES_ERROR]", error);
     return errorResponse("SERVER_ERROR", "Gagal mengambil riwayat invoice", 500);
   }

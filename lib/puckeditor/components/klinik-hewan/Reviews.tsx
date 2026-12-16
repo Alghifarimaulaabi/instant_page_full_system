@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
@@ -97,7 +96,7 @@ export const reviewsComponents: Config["components"] = {
         },
       ],
     },
-    render: ({ sideImageUrl, title, subtitle, reviews = [], puck, id }: any) => {
+    render: ({ sideImageUrl = "", title = "", subtitle = "", reviews = [], puck, id }: Partial<ReviewsSectionProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) => {
       const componentId = id || puck?.id;
       return (
         <section className="reviews-section" id="reviews">

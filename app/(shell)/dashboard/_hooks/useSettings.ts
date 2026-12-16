@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useSession, signOut } from "next-auth/react";
 import useSWR from "swr";
 import { useTranslations } from "next-intl";
@@ -30,42 +30,28 @@ export function useSettings({ showToast }: UseSettingsProps) {
     }
   );
 
-  const [profileName, setProfileName] = useState("");
-  const [profileEmail, setProfileEmail] = useState("");
+  const [profileNameOverride, setProfileNameOverride] = useState<string | null>(null);
   const [newPassword, setNewPassword] = useState("");
   const [currentPassword, setCurrentPassword] = useState("");
   const [settingsStatus, setSettingsStatus] = useState<string | null>(null);
   const [settingsError, setSettingsError] = useState(false);
   const [settingsLoading, setSettingsLoading] = useState(false);
   const [nameLoading, setNameLoading] = useState(false);
-  const [leadNotifEnabled, setLeadNotifEnabled] = useState(true);
+  const [leadNotifOverride, setLeadNotifOverride] = useState<boolean | null>(null);
   const [notifToggleLoading, setNotifToggleLoading] = useState(false);
-  const [hasPassword, setHasPassword] = useState(true);
-  const [authProviders, setAuthProviders] = useState<string[]>([]);
-  const [deletionRequestedAt, setDeletionRequestedAt] = useState<string | null>(null);
+  const [hasPasswordOverride, setHasPasswordOverride] = useState<boolean | null>(null);
+
+  const profileEmail = session?.user?.email || userSettings?.email || "";
+  const profileName = profileNameOverride ?? userSettings?.name ?? session?.user?.name ?? "";
+  const setProfileName = (value: string) => setProfileNameOverride(value);
+  const leadNotifEnabled = leadNotifOverride ?? userSettings?.leadNotifEnabled ?? true;
+  const setLeadNotifEnabled = (value: boolean) => setLeadNotifOverride(value);
+  const hasPassword = hasPasswordOverride ?? userSettings?.hasPassword ?? true;
+  const setHasPassword = (value: boolean) => setHasPasswordOverride(value);
+  const authProviders = userSettings?.authProviders || [];
+  const deletionRequestedAt = userSettings?.deletionRequestedAt ?? null;
 
   const isOAuthUser = authProviders.includes("google") && !hasPassword;
-
-  useEffect(() => {
-    if (session?.user) {
-      setProfileEmail(session.user.email || "");
-      if (!userSettings?.name) {
-        setProfileName(session.user.name || "");
-      }
-    }
-  }, [session, userSettings?.name]);
-
-  useEffect(() => {
-    if (userSettings) {
-      if (userSettings.name) setProfileName(userSettings.name);
-      if (userSettings.leadNotifEnabled !== undefined) {
-        setLeadNotifEnabled(userSettings.leadNotifEnabled);
-      }
-      setHasPassword(userSettings.hasPassword);
-      setAuthProviders(userSettings.authProviders || []);
-      setDeletionRequestedAt(userSettings.deletionRequestedAt);
-    }
-  }, [userSettings]);
 
   const handleUpdateName = async (e: React.FormEvent) => {
     e.preventDefault();

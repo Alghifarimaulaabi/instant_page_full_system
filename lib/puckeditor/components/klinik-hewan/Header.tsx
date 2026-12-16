@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React, { useState } from "react";
 import type { Config } from "@puckeditor/core";
@@ -62,17 +61,17 @@ export const headerComponents: Config["components"] = {
         { label: "Contact", href: "#footer" },
       ],
     },
-    render: ({
-      logoTextDark,
-      logoTextHighlight,
-      phoneNumber,
-      phoneHref,
-      bookNowLabel,
-      bookNowHref,
+    render: function HeaderNavRender({
+      logoTextDark = "",
+      logoTextHighlight = "",
+      phoneNumber = "",
+      phoneHref = "",
+      bookNowLabel = "",
+      bookNowHref = "",
       navLinks = [],
       puck,
       id,
-    }: any) => {
+    }: Partial<HeaderNavProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) {
       const [menuOpen, setMenuOpen] = useState(false);
       const componentId = id || puck?.id;
 

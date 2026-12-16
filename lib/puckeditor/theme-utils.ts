@@ -100,7 +100,7 @@ export interface ThemeOverridesInput {
   paragraphColor?: string | null;
   subTextColor?: string | null;
   subText?: string | null;
-  [key: string]: any;
+  [key: string]: unknown;
 }
 
 /**
@@ -113,6 +113,7 @@ export function generateCustomThemeCss(
   themeOverrides?: ThemeOverridesInput | null,
   layoutId?: string | null
 ): string {
+  void layoutId;
   if (!themeOverrides) return "";
 
   const primary = themeOverrides.primary || themeOverrides.primaryColor;

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, Suspense } from "react";
+import React, { useState, Suspense } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useSession } from "next-auth/react";
@@ -26,27 +26,14 @@ function AdminDashboardInner() {
 
   // URL View state management
   const viewFromUrl = searchParams.get("view") as AdminViewType | null;
-  const initialView: AdminViewType =
+  const activeView: AdminViewType =
     viewFromUrl && validViews.includes(viewFromUrl) ? viewFromUrl : "dashboard";
-
-  const [activeView, setActiveView] = useState<AdminViewType>(initialView);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   // Site moderation & Cache Purge hook for global state
   const { purgeSlug, setPurgeSlug, purgeStatus, handleCachePurge } = useAdminSites();
 
-  // Sync state when URL searchParams change
-  useEffect(() => {
-    const v = searchParams.get("view") as AdminViewType | null;
-    if (v && validViews.includes(v)) {
-      setActiveView(v);
-    } else if (!v) {
-      setActiveView("dashboard");
-    }
-  }, [searchParams]);
-
   const handleViewChange = (view: AdminViewType) => {
-    setActiveView(view);
     if (view === "dashboard") {
       router.replace("/admin", { scroll: false });
     } else {

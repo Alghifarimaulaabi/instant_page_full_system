@@ -1,12 +1,13 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import {
   Search,
   FileText,
   Tag,
-  Image,
+  Image as ImageIcon,
   MessageCircle,
   AtSign,
   Loader2,
@@ -54,7 +55,31 @@ interface SiteSettingsModalProps {
   initialTab?: "seo" | "social" | "domain";
 }
 
-export default function SiteSettingsModal({
+interface DomainData {
+  domain: string;
+  status: string;
+  verifyToken: string;
+  verifiedAt?: string | null;
+}
+
+export default function SiteSettingsModal(props: SiteSettingsModalProps) {
+  if (!props.open) return null;
+
+  const syncKey = [
+    props.site.id,
+    props.site.seoTitle ?? "",
+    props.site.seoDescription ?? "",
+    props.site.seoKeywords ?? "",
+    props.site.seoOgImage ?? "",
+    props.site.socialWhatsapp ?? "",
+    props.site.socialInstagram ?? "",
+    props.initialTab ?? "seo",
+  ].join("|");
+
+  return <SiteSettingsModalContent key={syncKey} {...props} />;
+}
+
+function SiteSettingsModalContent({
   site,
   open,
   onClose,
@@ -76,50 +101,59 @@ export default function SiteSettingsModal({
 
   // === Custom Domain & Plan State ===
   const [domainInput, setDomainInput] = useState("");
-  const [domainData, setDomainData] = useState<any>(null);
-  const [domainLoading, setDomainLoading] = useState(false);
+  const [domainData, setDomainData] = useState<DomainData | null>(null);
+  const [domainLoading, setDomainLoading] = useState(true);
   const [domainSaving, setDomainSaving] = useState(false);
   const [domainVerifying, setDomainVerifying] = useState(false);
   const [domainMsg, setDomainMsg] = useState<{ type: "success" | "error" | "info"; text: string } | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
   const [userPlanConfig, setUserPlanConfig] = useState<{ customDomainAllowed: boolean; name: string } | null>(null);
 
-  const fetchDomainAndPlan = useCallback(async () => {
-    setDomainLoading(true);
-    try {
-      const [domRes, subRes] = await Promise.all([
-        fetch(`/api/sites/${site.id}/domain`),
-        fetch(`/api/billing/subscription`),
-      ]);
-      const domJson = await domRes.json();
-      const subJson = await subRes.json();
-
-      if (domRes.ok && domJson.data) {
-        setDomainData(domJson.data);
-        setDomainInput(domJson.data.domain || "");
-      } else {
-        setDomainData(null);
-        setDomainInput("");
-      }
-
-      if (subRes.ok && subJson.data?.plan) {
-        setUserPlanConfig({
-          customDomainAllowed: !!subJson.data.plan.customDomainAllowed,
-          name: subJson.data.plan.name || "Starter",
-        });
-      } else {
-        setUserPlanConfig({ customDomainAllowed: false, name: "Starter" });
-      }
-    } catch {
-      setDomainData(null);
-    } finally {
-      setDomainLoading(false);
-    }
-  }, [site.id]);
-
   useEffect(() => {
-    if (open) fetchDomainAndPlan();
-  }, [open, fetchDomainAndPlan]);
+    let cancelled = false;
+
+    const loadDomainAndPlan = async () => {
+      try {
+        const [domRes, subRes] = await Promise.all([
+          fetch(`/api/sites/${site.id}/domain`),
+          fetch(`/api/billing/subscription`),
+        ]);
+        const domJson = await domRes.json();
+        const subJson = await subRes.json();
+        if (cancelled) return;
+
+        if (domRes.ok && domJson.data) {
+          setDomainData(domJson.data);
+          setDomainInput(domJson.data.domain || "");
+        } else {
+          setDomainData(null);
+          setDomainInput("");
+        }
+
+        if (subRes.ok && subJson.data?.plan) {
+          setUserPlanConfig({
+            customDomainAllowed: !!subJson.data.plan.customDomainAllowed,
+            name: subJson.data.plan.name || "Starter",
+          });
+        } else {
+          setUserPlanConfig({ customDomainAllowed: false, name: "Starter" });
+        }
+      } catch {
+        if (!cancelled) {
+          setDomainData(null);
+        }
+      } finally {
+        if (!cancelled) {
+          setDomainLoading(false);
+        }
+      }
+    };
+
+    void loadDomainAndPlan();
+    return () => {
+      cancelled = true;
+    };
+  }, [site.id]);
 
   const handleSaveDomain = async () => {
     setDomainSaving(true);
@@ -151,7 +185,7 @@ export default function SiteSettingsModal({
       const res = await fetch(`/api/sites/${site.id}/domain/verify`, { method: "POST" });
       const json = await res.json();
       if (res.ok && json.data?.verified) {
-        setDomainData({ ...domainData, status: "active", verifiedAt: json.data.verifiedAt });
+        setDomainData((prev) => (prev ? { ...prev, status: "active", verifiedAt: json.data.verifiedAt } : prev));
         setDomainMsg({ type: "success", text: t("domainVerifySuccess") });
       } else if (res.ok && !json.data?.verified) {
         setDomainMsg({ type: "error", text: json.data?.message || t("domainVerifyPending") });
@@ -188,33 +222,6 @@ export default function SiteSettingsModal({
     setCopied(key);
     setTimeout(() => setCopied(null), 2000);
   };
-
-  // Sync state when site changes or modal opens
-  useEffect(() => {
-    setSeoTitle(site.seoTitle || "");
-    setSeoDescription(site.seoDescription || "");
-    setSeoKeywords(site.seoKeywords || "");
-    setSeoOgImage(site.seoOgImage || "");
-    setSocialWhatsapp(cleanWhatsAppDisplayNumber(site.socialWhatsapp));
-    setSocialInstagram(cleanInstagramUsername(site.socialInstagram));
-    setSaveStatus("idle");
-    setErrorMsg(null);
-    if (open) {
-      setActiveTab(initialTab);
-    }
-  }, [
-    site.id,
-    site.seoTitle,
-    site.seoDescription,
-    site.seoKeywords,
-    site.seoOgImage,
-    site.socialWhatsapp,
-    site.socialInstagram,
-    initialTab,
-    open,
-  ]);
-
-  if (!open) return null;
 
   const displayTitle = seoTitle || site.title;
   const displayDesc = seoDescription || t("defaultSiteDesc", { title: site.title });
@@ -256,7 +263,7 @@ export default function SiteSettingsModal({
         setSaveStatus("error");
         setErrorMsg(json.error?.message || t("saveError"));
       }
-    } catch (err: any) {
+    } catch {
       setSaveStatus("error");
       setErrorMsg(t("networkError"));
     } finally {
@@ -366,7 +373,7 @@ export default function SiteSettingsModal({
                   className="w-full px-3.5 py-2.5 text-xs font-medium border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition placeholder:text-[var(--muted)]"
                 />
                 <p className="text-[11px] text-[var(--muted)] font-medium mt-1">
-                  {t("seoTitleHintPrefix")} <em>"{site.title}"</em>
+                  {t("seoTitleHintPrefix")} <em>&ldquo;{site.title}&rdquo;</em>
                 </p>
               </div>
 
@@ -412,7 +419,7 @@ export default function SiteSettingsModal({
               <div>
                 <label className="block mb-1.5">
                   <span className="text-xs font-bold text-[var(--ink)] flex items-center gap-1.5">
-                    <Image className="w-3.5 h-3.5 text-emerald-500" />
+                    <ImageIcon className="w-3.5 h-3.5 text-emerald-500" aria-hidden="true" />
                     {t("ogImageLabel")}
                   </span>
                 </label>
@@ -425,6 +432,7 @@ export default function SiteSettingsModal({
                 />
                 {seoOgImage && (
                   <div className="mt-2 rounded-xl overflow-hidden border border-[var(--line)] bg-[var(--surface-soft)] p-2">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={seoOgImage}
                       alt="OG Preview"
@@ -637,12 +645,12 @@ export default function SiteSettingsModal({
                           </p>
                         </div>
                       </div>
-                      <a
+                      <Link
                         href="/dashboard/billing"
                         className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-lg transition"
                       >
                         {t("upgradePlan")}
-                      </a>
+                      </Link>
                     </div>
                   )}
 

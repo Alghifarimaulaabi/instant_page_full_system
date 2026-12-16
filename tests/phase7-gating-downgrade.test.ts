@@ -61,6 +61,13 @@ import { POST as publishSitePOST } from "@/app/api/sites/[id]/publish/route";
 import { POST as downgradeSelectionPOST } from "@/app/api/billing/downgrade-selection/route";
 import { NextRequest } from "next/server";
 
+const mockAuth = auth as unknown as ReturnType<typeof vi.fn>;
+const mockCheckSiteQuota = checkSiteQuota as unknown as ReturnType<typeof vi.fn>;
+const mockCheckPublishQuota = checkPublishQuota as unknown as ReturnType<typeof vi.fn>;
+const mockGetUserActivePlan = getUserActivePlan as unknown as ReturnType<typeof vi.fn>;
+const mockRequireSiteOwner = requireSiteOwner as unknown as ReturnType<typeof vi.fn>;
+const mockSiteFindMany = prisma.site.findMany as unknown as ReturnType<typeof vi.fn>;
+
 describe("Phase 7.4 & 7.5 — Plan Gating & Downgrade Selection API", () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -68,11 +75,11 @@ describe("Phase 7.4 & 7.5 — Plan Gating & Downgrade Selection API", () => {
 
   describe("Phase 7.4 — Plan Gating", () => {
     it("POST /api/sites mengembalikan 402 QUOTA_EXCEEDED jika kuota buat situs tercapai", async () => {
-      (auth as any).mockResolvedValue({
+      mockAuth.mockResolvedValue({
         user: { id: "user-1" },
       });
 
-      (checkSiteQuota as any).mockResolvedValue({
+      mockCheckSiteQuota.mockResolvedValue({
         allowed: false,
         currentCount: 1,
         limit: 1,
@@ -98,13 +105,13 @@ describe("Phase 7.4 & 7.5 — Plan Gating & Downgrade Selection API", () => {
     });
 
     it("POST /api/sites/:id/publish mengembalikan 402 QUOTA_EXCEEDED jika kuota situs published tercapai", async () => {
-      (requireSiteOwner as any).mockResolvedValue({
+      mockRequireSiteOwner.mockResolvedValue({
         authorized: true,
         user: { id: "user-1" },
         site: { id: "site-1", slug: "klinik-demo", draftData: {}, status: "draft" },
       });
 
-      (checkPublishQuota as any).mockResolvedValue({
+      mockCheckPublishQuota.mockResolvedValue({
         allowed: false,
         currentPublishedCount: 1,
         limit: 1,
@@ -128,7 +135,7 @@ describe("Phase 7.4 & 7.5 — Plan Gating & Downgrade Selection API", () => {
 
   describe("Phase 7.5 — Downgrade Site Selection API (FR-12)", () => {
     it("POST /api/billing/downgrade-selection mengembalikan 401 jika unauthenticated", async () => {
-      (auth as any).mockResolvedValue(null);
+      mockAuth.mockResolvedValue(null);
 
       const req = new NextRequest("http://localhost:3000/api/billing/downgrade-selection", {
         method: "POST",
@@ -140,11 +147,11 @@ describe("Phase 7.4 & 7.5 — Plan Gating & Downgrade Selection API", () => {
     });
 
     it("POST /api/billing/downgrade-selection mengembalikan 400 jika jumlah situs terpilih melebihi maxPublishedSites", async () => {
-      (auth as any).mockResolvedValue({
+      mockAuth.mockResolvedValue({
         user: { id: "user-1" },
       });
 
-      (getUserActivePlan as any).mockResolvedValue({
+      mockGetUserActivePlan.mockResolvedValue({
         id: "starter",
         name: "Starter",
         maxPublishedSites: 1,
@@ -166,11 +173,11 @@ describe("Phase 7.4 & 7.5 — Plan Gating & Downgrade Selection API", () => {
     });
 
     it("POST /api/billing/downgrade-selection berhasil memperbarui situs terpilih ke 'published' dan situs selebihnya ke 'offline_downgraded'", async () => {
-      (auth as any).mockResolvedValue({
+      mockAuth.mockResolvedValue({
         user: { id: "user-1" },
       });
 
-      (getUserActivePlan as any).mockResolvedValue({
+      mockGetUserActivePlan.mockResolvedValue({
         id: "starter",
         name: "Starter",
         maxPublishedSites: 1,
@@ -179,7 +186,7 @@ describe("Phase 7.4 & 7.5 — Plan Gating & Downgrade Selection API", () => {
       const uuid1 = "11111111-1111-4111-a111-111111111111";
       const uuid2 = "22222222-2222-4222-a222-222222222222";
 
-      (prisma.site.findMany as any).mockResolvedValue([
+      mockSiteFindMany.mockResolvedValue([
         { id: uuid1, slug: "site-online", status: "published" },
         { id: uuid2, slug: "site-offline", status: "published" },
       ]);

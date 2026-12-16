@@ -127,6 +127,7 @@ export function ImageUploadField({
             justifyContent: "center",
           }}
         >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={value}
             alt="Preview"

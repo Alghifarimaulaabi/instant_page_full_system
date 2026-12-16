@@ -58,6 +58,7 @@ export function MarketingNavbar() {
     <header className="site-header">
       <nav className="navbar container" aria-label="Navigasi utama">
         <Link href="/" className="brand" onClick={closeMenu} aria-label={t("brandLabel")}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             className="brand-logo brand-logo-light"
             src="/assets/logo/logo-dark.svg"
@@ -65,6 +66,7 @@ export function MarketingNavbar() {
             width="480"
             height="107"
           />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             className="brand-logo brand-logo-dark"
             src="/assets/logo/logo-light.svg"
@@ -163,6 +165,7 @@ export function MarketingNavbar() {
       <div className={`mobile-nav-overlay ${isMenuOpen ? "open" : ""}`} aria-hidden={!isMenuOpen}>
         <div className="mobile-nav-header">
           <Link href="/" className="brand" onClick={closeMenu} aria-label={t("brandLabel")}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               className="brand-logo brand-logo-light"
               src="/assets/logo/logo-dark.svg"
@@ -170,6 +173,7 @@ export function MarketingNavbar() {
               width="480"
               height="107"
             />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               className="brand-logo brand-logo-dark"
               src="/assets/logo/logo-light.svg"

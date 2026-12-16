@@ -1,4 +1,3 @@
-﻿// @ts-nocheck
 import type { Config } from "@puckeditor/core";
 
 import { heroComponents } from "./Hero";
@@ -11,14 +10,6 @@ export const klinikGigiSections: Config["components"] = {
   ...servicesComponents,
   ...doctorsComponents,
   ...footerComponents,
-};
-
-const prefixKeys = (obj: Record<string, any>, prefix: string) => {
-  const result: Record<string, any> = {};
-  for (const key in obj) {
-    result[`${prefix}${key}`] = obj[key];
-  }
-  return result;
 };
 
 // Catatan: komponen Klinik Gigi sudah di-ekspor dengan nama KlinikGigi* dari masing-masing file

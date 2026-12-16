@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { Link } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
 import { CtaButton } from "@/components/marketing/CtaButton";
 import { ChevronLeft, ChevronRight, Check } from "lucide-react";
@@ -17,9 +16,6 @@ export default function HomePage() {
 
   // Showcase slider state
   const [activeTemplateIdx, setActiveTemplateIdx] = useState(0);
-
-  // Currency toggle state
-  const [currency, setCurrency] = useState<"idr" | "usd">("idr");
 
   const templatesData = [
     {
@@ -124,6 +120,7 @@ export default function HomePage() {
           </div>
           <div className="hero-visual reveal">
             <div className="hero-photo">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/assets/hero-business-owner.png"
                 alt="Pemilik bisnis tersenyum melihat hasil promosi dari ponsel"
@@ -330,6 +327,7 @@ export default function HomePage() {
                   <i />
                 </div>
                 <div className="template-art" id="template-art">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     className="template-thumbnail"
                     id="template-thumbnail"

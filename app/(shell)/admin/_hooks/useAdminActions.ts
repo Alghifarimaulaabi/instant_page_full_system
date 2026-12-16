@@ -56,9 +56,32 @@ export function useAdminActions() {
   };
 
   useEffect(() => {
-    if (status === "authenticated" && session?.user?.role === "superadmin") {
-      fetchAdminSites();
+    if (status !== "authenticated" || session?.user?.role !== "superadmin") {
+      return;
     }
+    let cancelled = false;
+    fetch("/api/admin/sites")
+      .then((res) => res.json().then((data) => ({ ok: res.ok, data })))
+      .then(({ ok, data }) => {
+        if (cancelled) return;
+        if (ok && data.success) {
+          setSites(data.data || []);
+          setError(null);
+        } else {
+          setError(data.error?.message || "Gagal memuat daftar situs admin");
+        }
+      })
+      .catch((err) => {
+        if (cancelled) return;
+        console.error(err);
+        setError("Terjadi kesalahan koneksi saat memuat situs admin");
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [status, session]);
 
   const handleSuspend = async (e: React.FormEvent) => {

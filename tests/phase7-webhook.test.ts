@@ -27,6 +27,8 @@ import { prisma } from "@/lib/prisma";
 import { POST } from "@/app/api/webhooks/midtrans/route";
 import { NextRequest } from "next/server";
 
+const mockInvoiceFindUnique = prisma.invoice.findUnique as unknown as ReturnType<typeof vi.fn>;
+
 function generateSignature(orderId: string, statusCode: string, grossAmount: string): string {
   const raw = `${orderId}${statusCode}${grossAmount}${process.env.MIDTRANS_SERVER_KEY}`;
   return crypto.createHash("sha512").update(raw).digest("hex");
@@ -65,7 +67,7 @@ describe("Phase 7.3 — POST /api/webhooks/midtrans Endpoint", () => {
     const grossAmount = "99000";
     const signatureKey = generateSignature(orderId, statusCode, grossAmount);
 
-    (prisma.invoice.findUnique as any).mockResolvedValue(null);
+    mockInvoiceFindUnique.mockResolvedValue(null);
 
     const body = {
       order_id: orderId,
@@ -94,7 +96,7 @@ describe("Phase 7.3 — POST /api/webhooks/midtrans Endpoint", () => {
     const grossAmount = "99000";
     const signatureKey = generateSignature(orderId, statusCode, grossAmount);
 
-    (prisma.invoice.findUnique as any).mockResolvedValue({
+    mockInvoiceFindUnique.mockResolvedValue({
       id: "inv-paid",
       subscriptionId: "sub-paid",
       midtransOrderId: orderId,
@@ -129,7 +131,7 @@ describe("Phase 7.3 — POST /api/webhooks/midtrans Endpoint", () => {
     const grossAmount = "99000";
     const signatureKey = generateSignature(orderId, statusCode, grossAmount);
 
-    (prisma.invoice.findUnique as any).mockResolvedValue({
+    mockInvoiceFindUnique.mockResolvedValue({
       id: "inv-1",
       subscriptionId: "sub-1",
       midtransOrderId: orderId,
@@ -167,7 +169,7 @@ describe("Phase 7.3 — POST /api/webhooks/midtrans Endpoint", () => {
     const grossAmount = "99000";
     const signatureKey = generateSignature(orderId, statusCode, grossAmount);
 
-    (prisma.invoice.findUnique as any).mockResolvedValue({
+    mockInvoiceFindUnique.mockResolvedValue({
       id: "inv-2",
       subscriptionId: "sub-2",
       midtransOrderId: orderId,

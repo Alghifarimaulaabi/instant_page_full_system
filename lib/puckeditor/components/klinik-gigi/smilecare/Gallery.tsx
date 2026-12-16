@@ -1,11 +1,10 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
 import { InlineImage } from "@/lib/puckeditor/InlineImage";
 import { imageField } from "@/lib/puckeditor/fields";
-import { Camera, Sparkles, Shield } from "lucide-react";
+import { Camera } from "lucide-react";
 
 type GalleryItem = {
   title: string;
@@ -75,13 +74,13 @@ export const galleryComponents: Config["components"] = {
       ],
     },
     render: ({
-      badge,
-      heading,
-      subheading,
+      badge = "",
+      heading = "",
+      subheading = "",
       images = [],
       puck,
       id,
-    }: any) => {
+    }: Partial<SmilecareGalleryProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) => {
       const componentId = id || puck?.id;
 
       return (

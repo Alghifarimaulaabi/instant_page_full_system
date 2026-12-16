@@ -306,6 +306,7 @@ function PetcareAnabulPreview({
                   : "sm:col-span-5 sm:order-2 justify-end"
               }`}
             >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/assets/home_cat.png"
                 alt={isAnabul ? "Anabul Pet" : "PetCare Cat"}
@@ -355,6 +356,7 @@ function PetcareAnabulPreview({
                   className="p-2 rounded-xl border flex items-center gap-2"
                   style={{ backgroundColor: surfaceBg, borderColor: surfaceBorder }}
                 >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={s.img} alt={s.title} className="w-5 h-5 object-contain shrink-0" />
                   <span className="text-[10px] font-bold truncate" style={{ color: pageText }}>
                     {s.title}
@@ -399,6 +401,7 @@ function VetcarePreview({
     <div style={{ backgroundColor: effectiveBg, color: pageText }}>
       {/* Full-Bleed Hero Header */}
       <div className="relative overflow-hidden text-white">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/assets/hero_cat.jpg"
           alt="VetCare Hero"
@@ -477,6 +480,7 @@ function VetcarePreview({
                 }`}
               >
                 <div className="relative w-16 h-12 rounded-xl overflow-hidden shrink-0">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src="/assets/doctor_risa.jpg"
                     alt="Doctor Video"
@@ -675,6 +679,7 @@ function KlinikGigiClassicPreview({
                 : "order-2"
             }
           >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/assets/themes_thumbs/tema-klinik-gigi-thumbs.jpg"
               alt="Klinik Gigi Hero"
@@ -929,6 +934,7 @@ function SmilecarePreview({
               className="relative rounded-2xl overflow-hidden shadow-md border-4 aspect-4/3"
               style={{ borderColor: cardBg, backgroundColor: altBg }}
             >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOuOD0JANJfiw44yHqG-j4NH1NmLYSJ5ha35lOGl99_JodgNwbusxKzEED5dDM9lRrBUQsG9W3LHAB-XyxDdD8DJoEGyrZbfesLI8JqCNBAvFIRtGToJIfe8vupb0XA5bYYDOFqd0cXJS42m-Gbyp3trRKLMWr-A6-suShRekGkE7XsHa3pLsLGDXMcMQedVzj_QDAww9ugD2oOVrZYhQkVQcw_kSLG5E-XbyrlrXseA-5jSKuSXbn"
                 alt="SmileCare Clinic"
@@ -997,6 +1003,7 @@ function LumierePreview({
     <div style={{ backgroundColor: effectiveBg, color: heroText }}>
       {/* Full-Bleed Immersive Hero */}
       <div className="relative overflow-hidden">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1200&q=80"
           alt="Lumière Interior"
@@ -1312,6 +1319,7 @@ function ModePreview({
             }`}
           >
             <div className="relative rounded-2xl overflow-hidden shadow-lg aspect-4/5 max-w-[260px] mx-auto">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/assets/mode-editorial-hero.jpg"
                 alt="MODE. Editorial Fashion"
@@ -1370,6 +1378,7 @@ function ModePreview({
                 style={{ backgroundColor: cardBg, borderColor: borderCol }}
               >
                 <div className="w-full aspect-4/5 overflow-hidden bg-stone-100">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={item.img} alt={item.name} className="w-full h-full object-cover" />
                 </div>
                 <div className="text-[9px] font-bold truncate" style={{ color: pageText }}>
@@ -1585,6 +1594,7 @@ function ReadlyPreview({
                   "photo-1507003211169-0a1dd7228f2d",
                   "photo-1517841905240-472988babdf9",
                 ].map((id, i) => (
+                  // eslint-disable-next-line @next/next/no-img-element
                   <img
                     key={i}
                     className="w-5 h-5 rounded-full ring-1 ring-white object-cover"
@@ -1867,6 +1877,7 @@ function WebitalkPreview({
                     "photo-1517841905240-472988babdf9",
                     "photo-1500648767791-00dcc994a43e",
                   ].map((id, i) => (
+                    // eslint-disable-next-line @next/next/no-img-element
                     <img
                       key={i}
                       className="w-5 h-5 rounded-full ring-1 ring-white/80 object-cover"
@@ -1895,6 +1906,7 @@ function WebitalkPreview({
               <div className="relative w-full max-w-[290px] h-[225px] rounded-2xl bg-white/12 border border-white/25 backdrop-blur-md flex items-end justify-center px-3 pt-4 overflow-visible">
                 {/* Speaker 2 (Left Back) */}
                 <div className="absolute left-3 bottom-4 w-[82px] aspect-3/4 rounded-xl overflow-hidden shadow-lg border border-white/35 -rotate-3 bg-slate-800">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=75"
                     alt="Speaker 2"
@@ -1907,6 +1919,7 @@ function WebitalkPreview({
 
                 {/* Speaker 3 (Right Back) */}
                 <div className="absolute right-3 bottom-4 w-[82px] aspect-3/4 rounded-xl overflow-hidden shadow-lg border border-white/35 rotate-3 bg-slate-800">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=300&q=75"
                     alt="Speaker 3"
@@ -1919,6 +1932,7 @@ function WebitalkPreview({
 
                 {/* Speaker 1 (Center Front) */}
                 <div className="relative z-10 w-[112px] aspect-3/4 rounded-xl overflow-hidden shadow-2xl border-2 border-white/60 bg-slate-900">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src="https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&fit=crop&w=400&q=80"
                     alt="Main Speaker"

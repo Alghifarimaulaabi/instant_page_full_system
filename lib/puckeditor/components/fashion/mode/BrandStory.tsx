@@ -1,11 +1,10 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
 import { InlineText } from "@/lib/puckeditor/InlineText";
 import { InlineImage } from "@/lib/puckeditor/InlineImage";
 import { imageField } from "@/lib/puckeditor/fields";
-import { Sparkles, ShieldCheck, Feather } from "lucide-react";
+import { Feather } from "lucide-react";
 
 export type ModeBrandStoryProps = {
   eyebrow: string;
@@ -75,7 +74,7 @@ export const brandStoryComponents: Config["components"] = {
       stat3Label = "Atelier Founded",
       puck,
       id,
-    }: any) => {
+    }: Partial<ModeBrandStoryProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) => {
       const componentId = id || puck?.id;
 
       return (

@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import React from "react";
 import type { Config } from "@puckeditor/core";
@@ -46,7 +45,7 @@ export const servicesComponents: Config["components"] = {
       headingHighlight: "Profesional & Terpercaya",
       services: defaultServices,
     },
-    render: ({ heading = "Layanan Gigi", headingHighlight = "", services = [], puck, id }: any) => {
+    render: ({ heading = "Layanan Gigi", headingHighlight = "", services = [], puck, id }: Partial<KlinikGigiServicesProps> & { puck?: { id?: string; isEditing?: boolean }; id?: string }) => {
       const componentId = id || puck?.id;
       return (
         <section style={{
